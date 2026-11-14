@@ -1,0 +1,27 @@
+# Dependencies and task caches
+node_modules/
+.turbo/
+
+# Generated application output
+dist/
+coverage/
+.expo/
+*.tsbuildinfo
+*.log
+
+# Local secrets; examples may be committed
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Native builds and database data
+**/android/.gradle/
+**/android/**/build/
+**/ios/Pods/
+**/ios/build/
+mysql-data/
+
+# Local OS files
+.DS_Store
+Thumbs.db

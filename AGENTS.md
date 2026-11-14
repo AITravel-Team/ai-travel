@@ -1,4 +1,31 @@
-# AI Travel: Product Owner working instructions
+# AI Travel monorepo agent instructions
+
+## Scope and confirmed technology
+
+This is the repository root. Read application-specific AGENTS.md when entering apps/mobile or apps/api. Mobile targets React Native + Expo + TypeScript; API targets NestJS + TypeScript; the official database is MySQL 8.x. pnpm workspaces and Turborepo manage tooling.
+
+Current phase is structure and documentation only. Do not initialize application code, choose an ORM, create database schema/migrations, or implement features without a separately authorized task. Do not commit or push unless explicitly requested.
+
+## Document reading order
+
+1. Read docs/README.md, then docs/research/README.md for source status and integrity.
+2. For PO work, read relevant research and existing approved artifacts in docs/product/.
+3. For mobile design, read relevant research, approved product requirements and docs/design/.
+4. For technical work, read docs/architecture/README.md and relevant approved requirements.
+5. Read only the existing skill and references needed for the task; do not load all 69 skills by default.
+
+Resolve paths in this root file from the repository root. There is no approved MVP/PRD/backlog added by this setup. Research, draft personas and proposed acceptance criteria are not product approvals. Preserve both research DOCX files byte-for-byte; record any future authorized revisions as separate versions with provenance and hashes. A Markdown derivative must be explicitly identified and kept consistent with its source.
+
+## Workspace boundaries
+
+- apps/* contains independent applications; packages/* contains genuinely shared code/configuration. Use unique @ai-travel package names and workspace:* for internal dependencies when introduced.
+- Do not import one app's internals from another app. Mobile must not import server dependencies, database drivers or secrets. MySQL is accessed by the API.
+- Workspace globs include only apps/* and packages/*; .agents is vendor content, not an application workspace.
+- Root Turbo tasks only orchestrate real package scripts. Never add no-op scripts to claim successful tests/builds. No app manifests or source code have been created yet.
+- Inspect existing files and changes before editing. Preserve user work and installed skill contents. Do not create substitute or fabricated skills.
+- Record proposals separately from accepted decisions. Report unavailable checks and capability limits honestly.
+
+## Existing PO guidance
 
 Project: AI-powered smart travel planning platform. The current source README is in README.md at the project root. Inspect the current project before assuming features, architecture, users, or implementation status.
 
@@ -42,7 +69,7 @@ For AI Travel, consider itinerary generation/loading/cancellation, empty search 
 
 Run validators when Python is available, using the application path explicitly, for example:
 python .agents/skills/mobile-uiux-pro-max/quality-checks/validators/run_all.py <application-source-path>
-The installation environment currently has no working Python runtime. Report validators as not run until a working runtime is available. Source heuristics and the bundled token contrast checks do not prove runtime accessibility, actual hit areas, or complete UI states. Report validator exceptions as failed checks even if the runner prints PASS. Verify rendering, screen-reader behavior, text scaling, themes, and navigation on available devices/simulators as appropriate.
+A bundled Codex Python runtime is available on the current host, although the default python command may be unavailable. Resolve the active runtime rather than hardcoding a machine-specific path. No application source exists yet, so do not report an application audit as passed. Source heuristics and the bundled token contrast checks do not prove runtime accessibility, actual hit areas, or complete UI states. Report validator exceptions as failed checks even if the runner prints PASS. Verify rendering, screen-reader behavior, text scaling, themes, and navigation on available devices/simulators as appropriate.
 
 Source: https://github.com/noumanzindani/mobile-app-uiux-pro-max-skill
 Pinned commit: 9501388411dca7439cd2a7a066a6cf41b39808d1
