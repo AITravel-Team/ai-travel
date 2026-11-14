@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/noumanzindani/mobile-app-uiux-pro-max-skill",
+  "commit": "9501388411dca7439cd2a7a066a6cf41b39808d1",
+  "version": "0.4.0",
+  "installed": "2026-11-14",
+  "verified_upstream_files": 313,
+  "excluded": [
+    ".git",
+    ".github"
+  ],
+  "method": "PowerShell copy from inspected source checkout; Python skill-installer helper unavailable"
+}
