@@ -2,7 +2,7 @@
 
 | Thư mục | Nội dung | Đọc khi |
 | --- | --- | --- |
-| [research](research/README.md) | Nghiên cứu gốc và bản biên tập | Discovery, PO, thiết kế và kiểm tra giả thuyết |
+| [research](research/README.md) | Nghiên cứu Markdown theo chủ đề và bản chụp gốc | Discovery, PO, thiết kế và kiểm tra giả thuyết |
 | [product](product/README.md) | Yêu cầu, backlog và quyết định sản phẩm | Phân tích phạm vi hoặc triển khai yêu cầu đã duyệt |
 | [design](design/README.md) | Luồng, UI/UX và design system của ứng dụng | Thiết kế hoặc triển khai giao diện |
 | [architecture](architecture/README.md) | Công nghệ và quyết định kỹ thuật | Thiết kế hệ thống, công cụ và tích hợp |

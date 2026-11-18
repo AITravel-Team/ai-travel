@@ -1,21 +1,32 @@
 # AI Travel research
 
-Hai tài liệu dưới đây được sao chép nguyên vẹn ngày 2026-11-14. Hai bản phục vụ mục đích khác nhau và cùng được giữ để truy xuất nguồn.
+**Markdown là nguồn làm việc chính của nghiên cứu từ ngày 17/11/2026.** Không cập nhật một bản Word song song. Đọc [summary.md](summary.md) trước, sau đó chỉ đọc chuyên đề liên quan đến nhiệm vụ.
 
-| File | Vai trò | Trạng thái |
-| --- | --- | --- |
-| [AI_Travel_Research_Tong_Hop.docx](AI_Travel_Research_Tong_Hop.docx) | Bản tổng hợp nghiên cứu gốc do người dùng cung cấp | Bằng chứng và suy luận theo hồ sơ nguồn; không mặc định đã kiểm chứng mọi trích dẫn |
-| [AI_Travel_Research_Hoan_Thien.docx](AI_Travel_Research_Hoan_Thien.docx) | Bản biên tập bổ sung synthesis và kế hoạch hoàn thiện | Các mục MVP, quy tắc, KPI và kế hoạch bổ sung là đề xuất cần chốt |
+## Chuyên đề
 
-## SHA 256
+- [Tổng hợp nghiên cứu AI Travel](summary.md)
+- [Persona người dùng](personas.md)
+- [Hành trình người dùng hiện tại](user-journey.md)
+- [Các điểm cần xác nhận](open-questions.md)
+- [Nghiên cứu thị trường](market-research.md)
+- [Nghiên cứu người dùng](user-research.md)
+- [Nghiên cứu đối thủ](competitor-research.md)
+- [Nghiên cứu lập lịch trình](itinerary-research.md)
+- [Nghiên cứu ngân sách và chi tiêu](budget-research.md)
+- [Nghiên cứu lưu trú và di chuyển](hotel-transport-research.md)
+- [Điểm đến và sở thích](destination-preferences.md)
+- [Nghiên cứu AI và công nghệ](ai-technology.md)
+- [Nghiên cứu dữ liệu](data-research.md)
+- [Nguồn tổng hợp nghiên cứu và tài liệu liên kết](research-synthesis.md)
 
-- `AI_Travel_Research_Tong_Hop.docx`: `88d5d7c05f67a1e5930518217b405fe51ad280e5c9dbccbe9a04fbf0e4cb3f10`
-- `AI_Travel_Research_Hoan_Thien.docx`: `6daf10515a8ed45fdd30bbfcc86647cd3c17de48d89ac35cfd21e75c5251d46d`
+## Bản gốc và truy xuất nguồn
 
-## Quy tắc đọc
+- [Bản chụp nội dung nghiên cứu gốc](archive/original-research.md): chỉ dùng để đối chiếu lịch sử khi có mâu thuẫn hoặc cần kiểm tra nguồn; không mặc định đọc cùng mọi tác vụ.
+- [Biên bản chuyển đổi](conversion-manifest.json): hash hai nguồn Word, số khối/bảng và ánh xạ chuyên đề.
+- Hai file Word đã được đưa ra ngoài repository, giữ bản dự phòng byte-for-byte trên máy. Nội dung văn bản và bảng của bản biên tập được phân chia vào các chuyên đề; nội dung bản gốc còn trong bản chụp Markdown.
 
-Đọc phần tổng hợp của bản biên tập để định hướng, rồi đối chiếu nghiên cứu chi tiết và bản gốc khi cần bằng chứng. Nếu hai bản khác nhau, ghi rõ khác biệt; không âm thầm coi bản biên tập là nguồn thực nghiệm thay thế.
+## Quy tắc đọc và chỉnh sửa
 
-Persona là nhân vật tổng hợp. Giá mẫu, trọng số, điểm chất lượng dữ liệu và sprint chưa phải dữ liệu vận hành hoặc cam kết đã duyệt. Các nội dung liên kết Google Sheets/Drive chưa có trong file phải được đọc riêng trước khi khẳng định quyết định ở đó.
+Phân biệt bằng chứng theo khảo sát, nghiên cứu thứ cấp, persona tổng hợp, giả thuyết, đề xuất và quyết định đã duyệt. Giá, trọng số, điểm chất lượng và sprint minh họa không phải dữ liệu vận hành hay cam kết. Liên kết Drive/Sheets trong nghiên cứu chưa được nhập nội dung; cần đọc riêng trước khi khẳng định quyết định bên trong.
 
-Không chỉnh sửa, chuyển đổi hoặc ghi đè hai file này trong lần thiết lập cấu trúc. Khi được yêu cầu cập nhật sau này, giữ phiên bản gốc và ghi nguồn, thời gian, hash và trạng thái. Chưa tạo bản Markdown nghiên cứu trong lần thiết lập này.
+Không diễn giải việc đổi định dạng thành xác thực dữ liệu hoặc phê duyệt MVP. Khi sửa Markdown, ghi rõ nguồn/bằng chứng và cập nhật các liên kết liên quan. Không chỉnh bản chụp archive để đồng bộ theo bản làm việc. Hash Markdown trong biên bản là hash tại thời điểm chuyển đổi, không phải yêu cầu giữ bất biến bản làm việc.
