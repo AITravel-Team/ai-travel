@@ -26,7 +26,7 @@ Nguồn: [Itinerary Research](itinerary-research.md), FR và luồng lập lịc
 
 D02 giới hạn Đà Nẵng–Hội An 1–3 ngày. D10 không bắt buộc hiển thị bản đồ, nhưng không loại nhu cầu ước lượng di chuyển để lập timeline. D09 yêu cầu đề xuất thay đổi rồi xác nhận; chính sách dữ liệu thiếu cần làm rõ trước khi thay lịch. D03 không cho phép kéo thêm chatbot ngân sách, cộng tác hoặc thực chi vào phạm vi. Nguồn quyết định: [Decision Log](../product/decision-log.md).
 
-Chưa chọn provider, gói trả phí, quyền cache/lưu/hiển thị lại, giới hạn gọi, nguồn dự phòng hay mức chi; D05 còn proposed. Chưa có căn cứ để đưa ra tổng ngân sách API hoặc khẳng định nguồn ứng viên cho phép dùng thương mại.
+Chưa chọn provider, gói trả phí, quyền cache/lưu/hiển thị lại, giới hạn gọi, nguồn dự phòng hay mức chi; D05 đã approved về POI do nhóm xác minh, AI qua backend và ưu tiên gói miễn phí có giới hạn; các lựa chọn/chi tiết vừa nêu vẫn chưa được duyệt. Chưa có căn cứ để đưa ra tổng ngân sách API hoặc khẳng định nguồn ứng viên cho phép dùng thương mại.
 
 ## Bước kiểm chứng đề xuất
 

@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Architecture documentation
 
 ## Công nghệ đã xác nhận

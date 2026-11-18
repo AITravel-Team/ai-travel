@@ -1,3 +1,8 @@
+---
+status: reference
+note: "nội dung đề xuất không phải yêu cầu đã duyệt; khi mâu thuẫn ưu tiên decision-log.md"
+---
+
 # Hành trình người dùng hiện tại
 
 Trạng thái: nghiên cứu và đề xuất, chưa mặc định được phê duyệt.

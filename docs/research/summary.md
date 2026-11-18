@@ -1,3 +1,8 @@
+---
+status: reference
+note: "nội dung đề xuất không phải yêu cầu đã duyệt; khi mâu thuẫn ưu tiên decision-log.md"
+---
+
 # Tổng hợp nghiên cứu AI Travel
 
 Trạng thái: nghiên cứu và đề xuất, chưa mặc định được phê duyệt.
@@ -235,7 +240,7 @@ Mục tiêu số chưa được chốt. Đo baseline bằng cách làm hiện t�
 
 ### Sổ quyết định cần hoàn tất
 
-D01 Persona chính; D02 khu vực và độ dài chuyến; D03 phạm vi MVP; D04 yêu cầu đăng nhập và chia sẻ; D05 nguồn dữ liệu và ngân sách API; D06 ngưỡng đo; D07 phạm vi offline; D08 người duyệt scope và kết quả. Tất cả đang ở trạng thái cần chốt; không tự điền tên người hoặc deadline chưa có.
+Trạng thái hiện hành: D01 persona sinh viên/người trẻ 18–25 tự túc; D02 Đà Nẵng–Hội An 1–3 ngày; D03 nhập có cấu trúc → sinh → sửa; D04 không bắt buộc đăng nhập, lưu thiết bị và mở lại; D05 nhóm xác minh POI, AI qua backend, ưu tiên gói miễn phí có giới hạn; D06 khả thi → phù hợp → tốc độ; D07 offline để sau; D08 M01/PO duyệt sản phẩm, M08 kiểm tra AI, M09 kiểm tra kỹ thuật/dữ liệu, M10 kiểm thử (hệ mã mới). Các nội dung trên đã approved by PO; xem [Decision Log](../product/decision-log.md) cho D09–D13 và giới hạn phê duyệt. Provider, quota/chi phí, ngưỡng đo, chi tiết chia sẻ/lưu và lịch review vẫn còn mở; không tự điền deadline.
 
 ### Quy tắc sử dụng cùng bộ PO và mobile UI UX
 

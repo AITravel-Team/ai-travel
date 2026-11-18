@@ -12,7 +12,7 @@ Người tự chuẩn bị chuyến đi cần chọn địa điểm phù hợp v
 
 ## User Impact
 
-**Persona ưu tiên — approved by PO:** sinh viên và người trẻ 18–25 tuổi đi du lịch tự túc (D01, PO-2026-11-18-02). Lý do PO: phù hợp nhất với mẫu nghiên cứu hiện tại. Tình huống MVP vẫn là Đà Nẵng–Hội An 1–3 ngày theo D02 trong [Decision Log](decision-log.md). Đây là lựa chọn phạm vi của PO, không chứng minh khảo sát đại diện toàn bộ nhóm 18–25.
+**Persona ưu tiên PER-01 — approved by PO:** sinh viên và người trẻ 18–25 tuổi đi du lịch tự túc (D01, PO-2026-11-18-02; mã persona tại [AI Context](ai-context.md)). Lý do PO: phù hợp nhất với mẫu nghiên cứu hiện tại. Tình huống MVP vẫn là Đà Nẵng–Hội An 1–3 ngày theo D02 trong [Decision Log](decision-log.md). Đây là lựa chọn phạm vi của PO, không chứng minh khảo sát đại diện toàn bộ nhóm 18–25.
 
 **Ảnh hưởng được báo cáo:** 40/64 gặp khó khăn tìm địa điểm, 34/64 sắp xếp lịch, 34/64 tính chi phí; 28/64 chuẩn bị trong nhiều ngày ([User Research](../research/user-research.md), các mục khó khăn/thời gian; INS-01–04). Không cộng những nhóm có thể giao nhau và không xem đây là tần suất cho toàn thị trường. Quy mô phân khúc mục tiêu và thời gian thao tác hiện tại chưa biết.
 

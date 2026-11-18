@@ -1,3 +1,7 @@
+---
+status: proposed
+---
+
 # Roadmap đề xuất cho AI Travel
 
 Ngày lập: 2026-11-17. Trạng thái: **proposed**, chưa phải phạm vi MVP hoặc lịch phát hành đã duyệt.
@@ -8,7 +12,7 @@ Kiểm chứng một ứng dụng mobile giúp người tự tổ chức chuyế
 
 Nguồn đầu vào: [tổng hợp nghiên cứu](../research/summary.md) và các chuyên đề trong [chỉ mục nghiên cứu](../research/README.md); đối chiếu [bản chụp gốc](../research/archive/original-research.md) khi cần bằng chứng lịch sử. Khảo sát 64 người chỉ là tín hiệu trong mẫu; persona, giá mẫu và các mức ưu tiên trong nghiên cứu không tự động thành quyết định sản phẩm.
 
-Trạng thái repo khi lập: đã có khung pnpm/Turborepo, 68 PO skill và 1 mobile UI/UX skill; apps/mobile và apps/api chỉ có tài liệu, chưa có mã ứng dụng. Chưa có PRD hoặc MVP scope được duyệt trong docs/product.
+Trạng thái repo khi lập: đã có khung pnpm/Turborepo, 68 PO skill và 1 mobile UI/UX skill; apps/mobile và apps/api chỉ có tài liệu, chưa có mã ứng dụng. Tại thời điểm lập chưa có PRD hoặc MVP scope được duyệt; hiện phạm vi và các nội dung D01–D13 đã được PO chốt tại [Decision Log](decision-log.md), chưa có PRD. Roadmap này vẫn proposed.
 
 Công nghệ đã xác nhận: React Native + Expo + TypeScript, NestJS + TypeScript, MySQL 8.x, pnpm workspaces + Turborepo. Roadmap này không cấp quyền khởi tạo mã, chọn ORM, tạo schema/migration, commit hoặc push; từng công việc triển khai cần được giao riêng.
 
@@ -35,13 +39,13 @@ R2 có thể có thử nghiệm kỹ thuật nhỏ khi được giao riêng, kh�
 
 ### Cốt lõi
 
-1. Nhập điểm đến, ngày giờ, ngân sách theo người/nhóm, số thành viên, sở thích, phương tiện và điểm xuất phát.
+1. Đầu vào bắt buộc theo D11: điểm đến/khu vực, ngày đi, số ngày, số người, ngân sách; sở thích, phương tiện và điểm xuất phát là tùy chọn. Ngân sách chọn theo người/cả nhóm theo D12.
 2. Gợi ý POI trong một khu vực thí điểm với lý do phù hợp, nguồn và trạng thái dữ liệu.
-3. Tạo lịch trình ngắn theo ngày; đề xuất khởi đầu 1–3 ngày, cần chốt tại R1.
+3. Tạo lịch trình ngắn theo ngày; D02 đã chốt Đà Nẵng–Hội An, 1–3 ngày.
 4. Kiểm tra thời lượng, giờ mở cửa, chặng nối và ngân sách bằng logic backend.
 5. Hiển thị timeline, chi phí ước tính và bản đồ/tuyến theo khả năng nguồn đã kiểm chứng ở R2.
 6. Thêm/xóa/thay thế/đổi thứ tự và tính lại tác động; người dùng quyết định thay đổi cuối cùng.
-7. Lưu và mở lại theo mô hình tài khoản hoặc khách được chốt tại R1/R3.
+7. D04 đã chốt không bắt buộc đăng nhập, lưu lịch trên thiết bị và mở lại; offline hoãn theo D07, chi tiết lưu vẫn còn mở.
 8. Phân biệt thông tin kiểm chứng, ước tính và thiếu dữ liệu; xử lý lỗi API và thiếu quyền vị trí.
 
 Không dùng RICE/ICE với điểm tự đặt để tạo cảm giác chính xác: hiện thiếu reach, effort và capacity thực. Thứ tự ở đây dựa trên rủi ro và phụ thuộc: chốt bài toán → dữ liệu → trải nghiệm → lát cắt đầu cuối → hoàn thiện → đo lường.
@@ -61,15 +65,15 @@ Booking/thanh toán trực tiếp; cộng tác chỉnh sửa thời gian thực;
 
 | Quyết định | Chốt trước | Vai trò phụ trách đề xuất |
 | --- | --- | --- |
-| Persona chính, vấn đề ưu tiên, khu vực và thời lượng chuyến | Kết thúc R1 | PO và nhóm nghiên cứu |
+| Persona và vùng/thời lượng đã chốt tại D01/D02; kiểm chứng vấn đề còn cần thực hiện | Kết thúc R1 (mốc đề xuất) | M01/PO duyệt sản phẩm; nhóm nghiên cứu thực hiện chưa phân công |
 | Deadline đồ án, giờ làm việc thực và người phụ trách | Lập lịch thực hiện | Nhóm dự án |
 | Nguồn POI/giá/giờ/tuyến và ngân sách API | Kết thúc R2 | Data, kỹ thuật và PO |
-| Đăng nhập, lưu bản nháp, quyền chia sẻ và phạm vi offline | Kết thúc R3 | PO, thiết kế và kỹ thuật |
+| D04 không bắt buộc đăng nhập, lưu local/mở lại; D07 hoãn offline; lưu nháp, chia sẻ và mở local khi mất mạng còn mở | Kết thúc R3 (mốc đề xuất) | M01/PO duyệt sản phẩm; phối hợp thiết kế/kỹ thuật chưa giao cụ thể |
 | Quy tắc khi ngân sách/giờ/điểm bắt buộc xung đột | Kết thúc R3 | PO, kỹ thuật và data |
 | ORM và thiết lập môi trường MySQL | Trước R4 | Kỹ thuật |
 | Ngưỡng chấp nhận và cách đo so với baseline | Trước R7 | PO, QA và kỹ thuật |
 
-Các vai trò ở đây là trách nhiệm đề xuất, chưa phân công cá nhân hoặc xác nhận đội hình.
+D08 đã chốt hệ mã mới: M01/PO duyệt sản phẩm, M08 kiểm tra AI, M09 kiểm tra kỹ thuật/dữ liệu, M10 kiểm thử. Các vai trò thực hiện khác trong roadmap còn là đề xuất; chưa xác nhận cá nhân, năng lực hoặc lịch làm việc.
 
 ## Cách đánh giá kết quả
 

@@ -31,7 +31,7 @@ Các đường dẫn được lưu làm tài liệu tham chiếu; nội dung Goo
 
 ## Synthesis bổ sung ngày 18/11/2026
 
-status của file là draft; chỉ bốn quyết định D02, D03, D09, D10 tại [Decision Log](../product/decision-log.md) được approved by PO. Phần nguồn/link bên trên giữ nguyên; không khẳng định đã đọc nội dung Sheets/Drive. INS dưới đây tra tại [Evidence Register](evidence-register.md).
+status của file là draft; các nội dung đã chốt trong D01–D13 tại [Decision Log](../product/decision-log.md) được approved by PO. Phần nguồn/link bên trên giữ nguyên; không khẳng định đã đọc nội dung Sheets/Drive. INS dưới đây tra tại [Evidence Register](evidence-register.md).
 
 ### 1. Nhu cầu được hỗ trợ bởi dữ liệu hiện có
 
@@ -43,7 +43,7 @@ status của file là draft; chỉ bốn quyết định D02, D03, D09, D10 tạ
 
 ### 2. Điều chưa thể kết luận
 
-Chưa chọn persona cuối cùng: mẫu thiên về 18–22 (43/64) và hình thức đi nhóm không chỉ ra ai lập kế hoạch (INS-06, INS-12; [User Research](user-research.md), mục 1.1–1.2; [Personas](personas.md)). Chưa có dữ liệu gốc/phương pháp để suy rộng khảo sát hoặc đối soát toàn bộ quote ([Survey Methodology](survey-methodology.md)). Số liệu AI ở [Market Research](market-research.md) là dẫn nguồn thứ cấp về ý định, không đo adoption hay willingness-to-pay của mẫu dự án (INS-10). [Competitor Research](competitor-research.md) chưa có benchmark cùng tác vụ để chứng minh lợi thế khác biệt (INS-11).
+Persona ưu tiên đã được PO chốt tại D01: sinh viên và người trẻ 18–25 tuổi đi tự túc. Giới hạn bằng chứng vẫn còn: mẫu thiên về 18–22 (43/64) và hình thức đi nhóm không chỉ ra ai lập kế hoạch (INS-06, INS-12; [User Research](user-research.md), mục 1.1–1.2; [Personas](personas.md)). Chưa có dữ liệu gốc/phương pháp để suy rộng khảo sát hoặc đối soát toàn bộ quote ([Survey Methodology](survey-methodology.md)). Số liệu AI ở [Market Research](market-research.md) là dẫn nguồn thứ cấp về ý định, không đo adoption hay willingness-to-pay của mẫu dự án (INS-10). [Competitor Research](competitor-research.md) chưa có benchmark cùng tác vụ để chứng minh lợi thế khác biệt (INS-11).
 
 ### 3. Hệ quả cho phạm vi và xử lý mâu thuẫn
 
@@ -53,10 +53,10 @@ Chưa chọn persona cuối cùng: mẫu thiên về 18–22 (43/64) và hình t
 | Chat input/chatbot, cộng tác và thực chi xuất hiện ở ưu tiên cục bộ | D03 chỉ nhập có cấu trúc → sinh → sửa; chatbot ngân sách, cộng tác, thực chi để sau |
 | Itinerary research có diễn đạt tự động thay thế | D09 chỉ đề xuất, người dùng xác nhận mới áp dụng |
 | FR06 yêu cầu timeline và map | D10 timeline bắt buộc, map không bắt buộc |
-| Summary vẫn ghi toàn bộ D01–D08 cần chốt | Giữ lịch sử nguồn; tra trạng thái hiện hành ở decision-log, không mặc định các mục còn lại đã duyệt |
+| Summary đã cập nhật trạng thái D01–D08 theo quyết định PO | Tra D01–D13 tại decision-log; chỉ nội dung được ghi approved có hiệu lực, các chi tiết còn mở chưa được duyệt |
 
 Nguồn cũ: [Budget](budget-research.md), [Hotel & Transport](hotel-transport-research.md), [Competitor](competitor-research.md), [AI Technology](ai-technology.md), [Itinerary](itinerary-research.md), [Summary](summary.md). Quyền ưu tiên trong bảng đến từ tin nhắn PO được lưu dấu tại decision-log, không từ việc tự hợp nhất Must/P0.
 
 ### 4. Kết luận hành động đề xuất
 
-Tập trung kiểm chứng một người lập chuyến ngắn ngày có thể tạo và sửa lịch dùng được qua timeline, vẫn nắm quyền quyết định. Trước khi soạn PRD, cần chốt persona, trường nhập và ràng buộc; đối soát khảo sát; kiểm tra dữ liệu một hành trình; chốt lưu/offline, ngưỡng đánh giá và người duyệt. Kế hoạch cụ thể tại [Problem Statement](../product/problem-statement.md), [Validation Plan](validation-plan.md), [Data Feasibility](data-feasibility.md) và [Decision Log](../product/decision-log.md). Chưa có kết quả validation, lợi ích định lượng hay cam kết phát triển được xác lập trong bản tổng hợp này.
+Tập trung kiểm chứng một người lập chuyến ngắn ngày có thể tạo và sửa lịch dùng được qua timeline, vẫn nắm quyền quyết định. Persona (D01), trường nhập (D11), lưu thiết bị/mở lại không bắt buộc đăng nhập (D04), hoãn offline (D07) và phân công duyệt/kiểm tra (D08) đã được PO chốt. Trước khi soạn PRD, vẫn cần đối soát khảo sát, kiểm tra dữ liệu một hành trình và làm rõ ràng buộc, chi tiết lưu/đọc local khi mất mạng, ngưỡng đánh giá và lịch review; thứ tự đánh giá đã chốt tại D06. Kế hoạch cụ thể tại [Problem Statement](../product/problem-statement.md), [Validation Plan](validation-plan.md), [Data Feasibility](data-feasibility.md) và [Decision Log](../product/decision-log.md). Chưa có kết quả validation, lợi ích định lượng hay cam kết phát triển được xác lập trong bản tổng hợp này.

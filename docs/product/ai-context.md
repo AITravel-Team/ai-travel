@@ -11,6 +11,10 @@ Bản đọc nhanh; chỉ tóm tắt kết quả đã duyệt tại [Decision Lo
 
 Ứng dụng mobile hỗ trợ lập và chỉnh sửa lịch trình du lịch tự túc. Persona ưu tiên: **sinh viên và người trẻ 18–25 tuổi** (D01); thí điểm **Đà Nẵng–Hội An, 1–3 ngày** (D02). Ví dụ 4 ngày trong nghiên cứu ngân sách chỉ minh họa. Phạm vi tuổi là lựa chọn của PO, không phải tuyên bố khảo sát đại diện toàn bộ nhóm này.
 
+## Mã persona
+
+**PER-01:** sinh viên và người trẻ 18–25 tuổi đi du lịch tự túc — persona ưu tiên theo D01. Các persona tổng hợp khác trong research chưa cần gán PER-02/PER-03; không tự coi là persona ưu tiên đã duyệt.
+
 ## MVP: in / out / deferred
 
 - **In:** nhập nhu cầu có cấu trúc → sinh lịch trình → chỉnh sửa (D03); timeline (D10); lưu trên thiết bị và mở lại, không bắt buộc đăng nhập (D04); sửa bản nháp, kiểm tra hệ quả/xung đột và xác nhận cả nhóm thay đổi (D09, D13).

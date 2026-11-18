@@ -23,7 +23,7 @@ Các INS tra tại [Evidence Register](evidence-register.md); quyết định t�
 
 ## Target User Segment
 
-Đề xuất tuyển người đã trực tiếp lập chuyến ngắn ngày, phân biệt người lên kế hoạch với người chỉ đi cùng. Chốt nhóm ưu tiên qua D01 trước tuyển; quy mô phân khúc chưa biết. Khảo sát n=64 không đồng nghĩa có 64 người đủ điều kiện hay đồng ý tham gia vòng tiếp theo ([Survey Methodology](survey-methodology.md)).
+Đề xuất tuyển người đã trực tiếp lập chuyến ngắn ngày, phân biệt người lên kế hoạch với người chỉ đi cùng. D01 đã chốt nhóm ưu tiên sinh viên/người trẻ 18–25 đi tự túc; quy mô phân khúc chưa biết. Khảo sát n=64 không đồng nghĩa có 64 người đủ điều kiện hay đồng ý tham gia vòng tiếp theo ([Survey Methodology](survey-methodology.md)).
 
 ## Success Metrics
 
@@ -33,14 +33,14 @@ H01: thời gian chủ động đến lịch được chấp nhận và tỷ l�
 
 | Thứ tự | Phương pháp đề xuất | Đầu ra cần thu | Điều kiện chuyển bước |
 | --- | --- | --- | --- |
-| V01 | Đối soát khảo sát và trao đổi ngữ cảnh với người thực sự lập chuyến | Biểu mẫu, dữ liệu ẩn danh, tình huống gần nhất, cách làm và ràng buộc thực | Có quyền dùng dữ liệu; PO chốt D01; xử lý thiếu mẫu số |
+| V01 | Đối soát khảo sát và trao đổi ngữ cảnh với người thực sự lập chuyến | Biểu mẫu, dữ liệu ẩn danh, tình huống gần nhất, cách làm và ràng buộc thực | Có quyền dùng dữ liệu; tuyển đúng persona đã chốt tại D01; xử lý thiếu mẫu số |
 | V02 | Kiểm tra bàn giấy một chuyến thực bằng dữ liệu có nguồn; chưa viết code | Bảng POI/giờ/thời lượng/di chuyển/giá nếu dùng, nguồn, ngày kiểm tra, trường thiếu; kiểm tra quyền sử dụng | D05 xác định nguồn và chi phí; các khoảng thiếu được xử lý theo chính sách PO đồng ý |
 | V03 | Sau khi được phép làm prototype: thử tác vụ cách hiện tại và luồng đề xuất trên tình huống tương đương, cân bằng thứ tự để giảm hiệu ứng học | Thời gian chủ động/chờ, hoàn thành, trợ giúp, lỗi và lý do từ chối; nhật ký đồng thuận | Chốt cách đo/ngưỡng D06 trước đánh giá; có prototype ở một nhiệm vụ riêng |
 | V04 | Kiểm tra tình huống lỗi và duyệt bằng chứng | Kết quả có nguồn, lỗi, thay đổi được đề xuất và quyết định tiếp tục/chỉnh/hoãn | Người duyệt D08 xác nhận; chưa có kết quả ở thời điểm soạn |
 
 **Cỡ mẫu và thời gian:** chưa chốt; xác định sau D01, nguồn lực D08 và baseline thử sơ bộ. Đây là kế hoạch discovery/usability và kiểm chứng dữ liệu, chưa là thí nghiệm A/B hay cam kết thống kê. Không tuyển người, tạo prototype hoặc chạy tích hợp trong tác vụ hiện tại.
 
-**Tình huống đề xuất:** điểm đóng cửa/giờ nghỉ; quá nhiều điểm bắt buộc; ngân sách không đủ nếu có ràng buộc ngân sách; sửa thứ tự tạo xung đột; thiếu giá/giờ; API lỗi; không cấp vị trí. Nguồn [Summary](summary.md), T01–T07; [Itinerary Research](itinerary-research.md). Thêm kiểm tra từ chối đề xuất giữ lịch cũ và chỉ áp dụng sau xác nhận (D09), đọc/sửa qua timeline không map (D10). T08 quay lại bản lưu chỉ áp dụng nếu lưu/offline được duyệt qua D04/D07.
+**Tình huống đề xuất:** điểm đóng cửa/giờ nghỉ; quá nhiều điểm bắt buộc; ngân sách không đủ nếu có ràng buộc ngân sách; sửa thứ tự tạo xung đột; thiếu giá/giờ; API lỗi; không cấp vị trí. Nguồn [Summary](summary.md), T01–T07; [Itinerary Research](itinerary-research.md). Thêm kiểm tra từ chối đề xuất giữ lịch cũ và chỉ áp dụng sau xác nhận (D09), đọc/sửa qua timeline không map (D10). T08 kiểm tra lưu trên thiết bị và mở lại theo D04; offline hoãn theo D07, yêu cầu mở bản local khi mất mạng vẫn cần làm rõ.
 
 **Quy tắc kết luận đề xuất:** H01/H04 chỉ có thể coi là được ủng hộ khi đạt ngưỡng D06 định trước trên tác vụ mục tiêu và không vi phạm guardrails; kết quả ngược hướng là căn cứ bác bỏ/điều chỉnh. H02 thất bại nếu không có dữ liệu hợp lệ cho ràng buộc bắt buộc; không che thiếu bằng dữ liệu bịa. Với H03, bất kỳ thay đổi nào áp dụng khi chưa xác nhận đều không phù hợp D09. Thiếu baseline, thiếu mẫu hoặc kết quả lẫn lộn → ghi inconclusive, không đánh dấu validated.
 
@@ -50,4 +50,4 @@ Mẫu thiên lệch tuổi, thiếu dữ liệu gốc, học lại tác vụ, c�
 
 ## Timeline
 
-Trình tự V01 → V02 → V03 → V04 là đề xuất; ngày, thời lượng, người thực hiện và người duyệt chưa được giao. D01/D05/D06/D08 là các điểm cần chốt trước hoạt động phụ thuộc. Tài liệu này không báo cáo tiến độ hay kết quả kiểm chứng đã hoàn thành.
+Trình tự V01 → V02 → V03 → V04 là đề xuất; ngày, thời lượng và người thực hiện từng hoạt động chưa được giao. D01 đã chốt persona; D05 đã chốt định hướng dữ liệu/API; D06 đã chốt thứ tự đánh giá; D08 đã giao M01/PO duyệt sản phẩm, M08 kiểm tra AI, M09 kiểm tra kỹ thuật/dữ liệu, M10 kiểm thử. Nguồn/quota/chi phí cụ thể, ngưỡng đo và lịch review vẫn cần chốt trước hoạt động phụ thuộc. Tài liệu này không báo cáo tiến độ hay kết quả kiểm chứng đã hoàn thành.

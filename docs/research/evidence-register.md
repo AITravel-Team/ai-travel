@@ -41,4 +41,4 @@ Mã E01–E06 trong [summary](summary.md) là mã lịch sử riêng: E01 → IN
 
 ## Khoảng trống bằng chứng ưu tiên
 
-Xin biểu mẫu, dữ liệu ẩn danh và thông tin thu thập để đối soát số đếm; xác minh người thực sự lập kế hoạch; đo tác vụ hiện tại; kiểm tra dữ liệu cho cùng một chuyến Đà Nẵng–Hội An. Phân công, thời hạn và quyền truy cập chưa có xác nhận; xem [validation-plan](validation-plan.md).
+Xin biểu mẫu, dữ liệu ẩn danh và thông tin thu thập để đối soát số đếm; xác minh người thực sự lập kế hoạch; đo tác vụ hiện tại; kiểm tra dữ liệu cho cùng một chuyến Đà Nẵng–Hội An. Phân công kiểm tra/duyệt đã chốt tại D08: M01/PO sản phẩm, M08 AI, M09 kỹ thuật/dữ liệu, M10 kiểm thử. Người thực hiện từng hoạt động, thời hạn và quyền truy cập vẫn chưa xác nhận; xem [validation-plan](validation-plan.md).

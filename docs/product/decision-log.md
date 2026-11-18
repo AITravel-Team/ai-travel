@@ -238,11 +238,12 @@ Giữ D01–D08 theo [Summary](../research/summary.md), mục “Sổ quyết đ
 
 ## Đối chiếu nội dung chưa đồng bộ trong docs/
 
-- [Research Synthesis](../research/research-synthesis.md), [Survey Methodology](../research/survey-methodology.md), [Evidence Register](../research/evidence-register.md), [Validation Plan](../research/validation-plan.md), [Summary](../research/summary.md) còn mô tả một số quyết định là chưa chốt. Giữ nguyên các file này theo phạm vi yêu cầu; trạng thái mới truy về sổ này.
-- [Itinerary Research](../research/itinerary-research.md) có câu “Backend tự động thay thế”; khác D09/D13. Mâu thuẫn đã ghi nhận, không tự sửa nguồn.
-- [Hotel & Transport](../research/hotel-transport-research.md) nhắc Member 10 ở ngữ cảnh PO/tổng hợp ưu tiên; không dùng để định nghĩa M10. PO đã xác nhận M10 là mã mới nên không coi là cùng người hay thay đổi phân công cũ.
-- [Roadmap](roadmap.md) còn ghi persona/lưu/offline/người phụ trách là đề xuất; không tự cập nhật roadmap hoặc cam kết tiến độ.
-- D04/D07 có điểm cần làm rõ về đọc lịch local khi mất mạng; không tự giải quyết bằng thay đổi yêu cầu.
+- Đã cập nhật các dòng trạng thái quyết định trong research-synthesis, summary, data-feasibility, validation-plan, survey-methodology, evidence-register, product README và roadmap theo D01–D13. Các quyết định đã chốt không còn được liệt kê như việc cần quyết định lại; chi tiết provider/quota/chi phí, ngưỡng đo, lịch review và hành vi lưu còn mở vẫn giữ nguyên.
+- Đã bổ sung frontmatter: README dùng draft, roadmap dùng proposed, research cũ dùng reference kèm note ưu tiên decision-log. Mục lục docs/README.md đã cập nhật theo frontmatter; conversion-manifest.json không áp dụng status sản phẩm và giữ nguyên nội dung.
+- Mã địa điểm trong destination-preferences và archive đã đổi thành POI-01–POI-15; D01–D13 chỉ dùng cho quyết định. PER-01 định danh persona ưu tiên trong AI Context và Problem Statement.
+- Các điểm còn lệch trong research cũ: tự động thay lịch (Itinerary), map bắt buộc (Itinerary/đề xuất ưu tiên), bảy nhóm đầu vào (Itinerary), chatbot (Budget/AI Technology/Competitor) và vùng có Huế (Hotel & Transport): **giữ nguyên làm bằng chứng, status reference, ưu tiên decision-log**. Không dùng những đề xuất này để mở rộng MVP hoặc thay đổi D02/D03/D09/D10/D11/D13.
+- M01/M08/M09/M10 là hệ mã mới theo xác nhận PO; không đồng nhất với Member xx trong research. Khoảng tuổi khảo sát 18–22 khác persona 18–25 là giới hạn bằng chứng, không tự sửa số liệu.
+- D04/D07 vẫn cần làm rõ việc mở lịch local khi mất mạng. Các OQ-01–OQ-10 chưa được đóng thêm; việc đồng bộ tài liệu không tạo kết quả validation hay phê duyệt yêu cầu mới.
 
 ## Những phần chưa được phê duyệt
 

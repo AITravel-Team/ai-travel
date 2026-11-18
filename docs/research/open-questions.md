@@ -58,6 +58,11 @@ Nguồn: PO-2026-11-18-02 và PO-2026-11-18-03 tại [Decision Log](../product/d
 | OQ-09 | Dữ liệu khảo sát gốc và phương pháp đã đối soát chưa? | Có biểu mẫu, dữ liệu ẩn danh, mẫu số được giải thích và nguồn quote theo [Survey Methodology](survey-methodology.md) | INS-01–06, INS-12 |
 | OQ-10 | Có cần chia sẻ chỉ đọc, và các chi tiết ngoài phạm vi đã chốt không? | PO quyết định riêng nếu cần; không tự thêm vào MVP, cộng tác vẫn hoãn | D04, D03 |
 
-## Nội dung lệch/chưa đồng bộ được báo cáo, chưa tự sửa
+## Ghi nhận đồng bộ và các điểm reference còn lệch
 
-Research synthesis, summary, survey methodology, evidence register, validation plan và roadmap vẫn có câu “chưa chốt” về các quyết định nay đã được PO trả lời. Itinerary research có diễn đạt tự thay thế, khác D09/D13. Các file đó giữ nguyên; tra quyết định hiện hành tại decision-log. M10 là mã mới, không đồng nhất với Member 10 trong research. Khoảng tuổi mẫu 18–22 khác persona 18–25 là giới hạn bằng chứng, không tự điều chỉnh số liệu nguồn.
+- Đã cập nhật các dòng trạng thái quyết định trong research-synthesis, summary, data-feasibility, validation-plan, survey-methodology, evidence-register, product README và roadmap theo D01–D13. Các quyết định đã chốt không còn được liệt kê như việc cần quyết định lại; chi tiết provider/quota/chi phí, ngưỡng đo, lịch review và hành vi lưu còn mở vẫn giữ nguyên.
+- Đã bổ sung frontmatter: README dùng draft, roadmap dùng proposed, research cũ dùng reference kèm note ưu tiên decision-log. Mục lục docs/README.md đã cập nhật theo frontmatter; conversion-manifest.json không áp dụng status sản phẩm và giữ nguyên nội dung.
+- Mã địa điểm trong destination-preferences và archive đã đổi thành POI-01–POI-15; D01–D13 chỉ dùng cho quyết định. PER-01 định danh persona ưu tiên trong AI Context và Problem Statement.
+- Các điểm còn lệch trong research cũ: tự động thay lịch (Itinerary), map bắt buộc (Itinerary/đề xuất ưu tiên), bảy nhóm đầu vào (Itinerary), chatbot (Budget/AI Technology/Competitor) và vùng có Huế (Hotel & Transport): **giữ nguyên làm bằng chứng, status reference, ưu tiên decision-log**. Không dùng những đề xuất này để mở rộng MVP hoặc thay đổi D02/D03/D09/D10/D11/D13.
+- M01/M08/M09/M10 là hệ mã mới theo xác nhận PO; không đồng nhất với Member xx trong research. Khoảng tuổi khảo sát 18–22 khác persona 18–25 là giới hạn bằng chứng, không tự sửa số liệu.
+- D04/D07 vẫn cần làm rõ việc mở lịch local khi mất mạng. Các OQ-01–OQ-10 chưa được đóng thêm; việc đồng bộ tài liệu không tạo kết quả validation hay phê duyệt yêu cầu mới.

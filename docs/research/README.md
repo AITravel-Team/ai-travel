@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # AI Travel research
 
 **Markdown là nguồn làm việc chính của nghiên cứu từ ngày 17/11/2026.** Không cập nhật một bản Word song song. Đọc [summary.md](summary.md) trước, sau đó chỉ đọc chuyên đề liên quan đến nhiệm vụ.

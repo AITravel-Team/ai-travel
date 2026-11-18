@@ -83,3 +83,20 @@ Installed: 2026-11-14. Apache-2.0 LICENSE and NOTICE are preserved inside the sk
 - Thứ tự ưu tiên khi mâu thuẫn: decision-log > prd > user-stories > research. Nếu PRD hoặc user stories chưa tồn tại/chưa approved thì không tự tạo hoặc suy ra yêu cầu từ chúng. Các ghi chú lịch sử trong hướng dẫn hiện có không thay thế quyết định approved hiện hành.
 - Thiếu thông tin hoặc gặp câu hỏi còn mở thì hỏi, không tự bịa. Không tự đánh dấu câu hỏi đã đóng hoặc nâng draft/proposed thành approved.
 - Mỗi task phải trỏ về một mã US/FR/D. Ghi mã và đường dẫn nguồn trong mô tả task hoặc báo cáo; hiện có thể dùng Dxx approved khi chưa có US/FR approved. FR trong research không mặc định approved; không tạo mã giả để hợp thức hóa triển khai.
+
+## Điều phối nhiệm vụ Codex
+
+Áp dụng cùng "Quy tắc dùng tài liệu" ở trên. Đây là phân vai theo nhiệm vụ, không tạo Agent mới. Giữ nguyên 68 PM/PO Skills và 1 Mobile UI/UX Skill cùng toàn bộ tài nguyên upstream.
+
+- **PO:** Đọc docs/product/ai-context.md và docs/product/decision-log.md; chỉ lấy nội dung approved làm ràng buộc triển khai. Chọn discover-* cho Discovery, define-* cho Definition, deliver-prd cho PRD, deliver-user-stories cho Stories, deliver-acceptance-criteria cho AC và measure-* cho Metrics/Instrumentation. Nhiệm vụ PO không tự chuyển sang viết code.
+- **Design:** Ưu tiên mobile-uiux-pro-max cho Mobile UI/UX, Design System, Prototype và Accessibility; tuân thủ phạm vi approved, không tự thêm chức năng. Phân biệt prototype dùng đánh giá với implementation dùng trong ứng dụng; yêu cầu prototype không tự cấp quyền triển khai production.
+- **Mobile:** Tuân thủ root AGENTS.md và apps/mobile/AGENTS.md; triển khai theo US/FR/D đã xác minh và được duyệt trong phạm vi nhiệm vụ. Chỉ dùng Design Skill khi có việc UI/UX; không tự gọi PO Skills cho tác vụ kỹ thuật đơn giản.
+- **API:** Tuân thủ root AGENTS.md và apps/api/AGENTS.md; triển khai theo yêu cầu và API contract đã xác minh. Không tự sửa schema hoặc API contract ngoài phạm vi được giao; không dùng Mobile UI/UX Skill cho tác vụ backend.
+- **Maintenance:** Chỉ dùng Skills bảo trì upstream khi được yêu cầu rõ: utility-update-pm-skills, utility-pm-skill-*, utility-pm-workflow-builder, utility-pm-release-conductor và utility-pm-changelog-curator. Không tự kích hoạt workflow nhiều bước; không chọn nhiều Skills nếu một Skill đủ. Không dùng utility-slideshow-creator để xuất file khi scripts/generate-deck.js và scripts/export-pdf.mjs cần thiết còn thiếu.
+
+Trước, trong và sau khi code:
+
+1. Xác định mục tiêu, phạm vi, mã US/FR/D và nguồn yêu cầu/quyết định; phân biệt approved, proposed/reference và chưa xác minh. Hỏi khi thông tin thiếu ảnh hưởng triển khai; không lấy đề xuất làm yêu cầu đã duyệt.
+2. Chọn Skill nếu thực sự cần và xác định các file dự kiến thay đổi; đọc SKILL.md cùng tài nguyên liên quan trước khi áp dụng.
+3. Chỉ sửa file liên quan; không tự thêm chức năng, refactor ngoài phạm vi, đổi kiến trúc hoặc ghi đè thay đổi đang có của người khác.
+4. Chạy kiểm tra phù hợp; báo cáo file đã sửa, kết quả test và phần chưa xác minh. Chỉ báo PASS cho kiểm tra đã chạy thực tế và thành công.

@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Design documentation
 
 Nơi lưu user flow, wireframe, screen specification, accessibility và design system riêng của AI Travel khi được yêu cầu.

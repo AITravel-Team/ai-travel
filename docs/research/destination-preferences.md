@@ -1,3 +1,8 @@
+---
+status: reference
+note: "nội dung đề xuất không phải yêu cầu đã duyệt; khi mâu thuẫn ưu tiên decision-log.md"
+---
+
 # Điểm đến và sở thích
 
 Trạng thái: nghiên cứu và đề xuất, chưa mặc định được phê duyệt.
@@ -119,21 +124,21 @@ Metadata là tập hợp thông tin mô tả đặc điểm của từng địa 
 
 | ID | Địa điểm | Location | Category | Tags | Budget |
 | --- | --- | --- | --- | --- | --- |
-| D01 | Bà Nà Hills | Đà Nẵng | Nature, Family | Mountain, Cable Car, Sightseeing | High |
-| D02 | Biển Mỹ Khê | Đà Nẵng | Beach, Photography | Swimming, Relaxing, Seafood | Medium |
-| D03 | Phố cổ Hội An | Quảng Nam | Culture, Food | Ancient Town, Lantern, Local Food | Medium |
-| D04 | Cố đô Huế | Huế | Culture | History, Heritage, Architecture | Medium |
-| D05 | Sa Pa | Lào Cai | Mountain, Nature | Trekking, Cloud Hunting, Landscape | Medium |
-| D06 | Vịnh Hạ Long | Quảng Ninh | Nature, Adventure | Island, Kayaking, Cruise | High |
-| D07 | Tràng An | Ninh Bình | Nature, Culture | Boat Trip, Cave, Landscape | Medium |
-| D08 | Đà Lạt | Lâm Đồng | Mountain, Photography | Flower, Pine Forest, Camping | Medium |
-| D09 | Phú Quốc | Kiên Giang | Beach, Family | Island, Snorkeling, Resort | High |
-| D10 | Nha Trang | Khánh Hòa | Beach, Food | Swimming, Diving, Seafood | Medium |
-| D11 | Fansipan | Lào Cai | Mountain, Adventure | Hiking, Climbing, Cloud Hunting | High |
-| D12 | Chợ Bến Thành | TP. HCM | Shopping, Food | Local Market, Souvenir, Street Food | Low |
-| D13 | Chợ Cồn | Đà Nẵng | Food, Shopping | Local Food, Street Food, Shopping | Low |
-| D14 | Phố Bùi Viện | TP. HCM | Nightlife, Food | Nightlife, Entertainment, Street Food | Medium |
-| D15 | Vườn quốc gia Cúc Phương | Ninh Bình | Nature, Adventure | Forest, Wildlife, Trekking | Medium |
+| POI-01 | Bà Nà Hills | Đà Nẵng | Nature, Family | Mountain, Cable Car, Sightseeing | High |
+| POI-02 | Biển Mỹ Khê | Đà Nẵng | Beach, Photography | Swimming, Relaxing, Seafood | Medium |
+| POI-03 | Phố cổ Hội An | Quảng Nam | Culture, Food | Ancient Town, Lantern, Local Food | Medium |
+| POI-04 | Cố đô Huế | Huế | Culture | History, Heritage, Architecture | Medium |
+| POI-05 | Sa Pa | Lào Cai | Mountain, Nature | Trekking, Cloud Hunting, Landscape | Medium |
+| POI-06 | Vịnh Hạ Long | Quảng Ninh | Nature, Adventure | Island, Kayaking, Cruise | High |
+| POI-07 | Tràng An | Ninh Bình | Nature, Culture | Boat Trip, Cave, Landscape | Medium |
+| POI-08 | Đà Lạt | Lâm Đồng | Mountain, Photography | Flower, Pine Forest, Camping | Medium |
+| POI-09 | Phú Quốc | Kiên Giang | Beach, Family | Island, Snorkeling, Resort | High |
+| POI-10 | Nha Trang | Khánh Hòa | Beach, Food | Swimming, Diving, Seafood | Medium |
+| POI-11 | Fansipan | Lào Cai | Mountain, Adventure | Hiking, Climbing, Cloud Hunting | High |
+| POI-12 | Chợ Bến Thành | TP. HCM | Shopping, Food | Local Market, Souvenir, Street Food | Low |
+| POI-13 | Chợ Cồn | Đà Nẵng | Food, Shopping | Local Food, Street Food, Shopping | Low |
+| POI-14 | Phố Bùi Viện | TP. HCM | Nightlife, Food | Nightlife, Entertainment, Street Food | Medium |
+| POI-15 | Vườn quốc gia Cúc Phương | Ninh Bình | Nature, Adventure | Forest, Wildlife, Trekking | Medium |
 
 #### 7.4.3. Metadata bổ sung
 
@@ -141,21 +146,21 @@ Metadata là tập hợp thông tin mô tả đặc điểm của từng địa 
 
 | ID | Suitable Season | Travel Style |
 | --- | --- | --- |
-| D01 | All year | Exploring, Family |
-| D02 | March – September | Relaxing, Photography |
-| D03 | February – April | Culture, Exploring |
-| D04 | February – April | Culture, Exploring |
-| D05 | March – May, September – November | Adventure, Exploring |
-| D06 | October – April | Relaxing, Exploring |
-| D07 | January – March | Nature, Culture |
-| D08 | November – March | Relaxing, Photography |
-| D09 | November – April | Relaxing, Adventure |
-| D10 | January – August | Relaxing, Adventure |
-| D11 | October – April | Adventure, Exploring |
-| D12 | All year | Shopping, Food |
-| D13 | All year | Food, Exploring |
-| D14 | All year | Nightlife, Entertainment |
-| D15 | November – April | Nature, Adventure |
+| POI-01 | All year | Exploring, Family |
+| POI-02 | March – September | Relaxing, Photography |
+| POI-03 | February – April | Culture, Exploring |
+| POI-04 | February – April | Culture, Exploring |
+| POI-05 | March – May, September – November | Adventure, Exploring |
+| POI-06 | October – April | Relaxing, Exploring |
+| POI-07 | January – March | Nature, Culture |
+| POI-08 | November – March | Relaxing, Photography |
+| POI-09 | November – April | Relaxing, Adventure |
+| POI-10 | January – August | Relaxing, Adventure |
+| POI-11 | October – April | Adventure, Exploring |
+| POI-12 | All year | Shopping, Food |
+| POI-13 | All year | Food, Exploring |
+| POI-14 | All year | Nightlife, Entertainment |
+| POI-15 | November – April | Nature, Adventure |
 
 ### 7.5. Application to AI Recommendation
 
