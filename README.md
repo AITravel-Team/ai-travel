@@ -10,7 +10,7 @@ Monorepo sử dụng pnpm workspaces và Turborepo. Giai đoạn hiện tại ch
 apps/mobile/                 React Native + Expo + TypeScript, chưa khởi tạo
 apps/api/                    NestJS + TypeScript, chưa khởi tạo
 packages/typescript-config/  Cấu hình TypeScript dùng chung
-docs/research/               Hai bản nghiên cứu được sao chép nguyên vẹn
+docs/research/               Nghiên cứu Markdown theo chủ đề và bản chụp gốc
 docs/product/                Yêu cầu và quyết định sản phẩm
 docs/design/                 Thiết kế ứng dụng
 docs/architecture/           Công nghệ và quyết định kỹ thuật
@@ -37,4 +37,4 @@ Không chạy `pnpm dev` để khởi động app ở giai đoạn này. Các ge
 
 Bắt đầu ở [docs/README.md](docs/README.md). Quy tắc chung ở [AGENTS.md](AGENTS.md); mỗi ứng dụng có AGENTS.md riêng. Hướng dẫn skill ở [PO-SKILLS.md](PO-SKILLS.md).
 
-Nghiên cứu gốc và bản biên tập có SHA-256 trong [research/README.md](docs/research/README.md). Bản biên tập chứa đề xuất cần chốt; không tự động trở thành phạm vi sản phẩm đã duyệt.
+Bắt đầu từ [tổng hợp nghiên cứu](docs/research/summary.md), rồi đọc chuyên đề qua [chỉ mục nghiên cứu](docs/research/README.md). Markdown là bản làm việc; bản chụp gốc chỉ để đối chiếu lịch sử. Các đề xuất không tự động trở thành phạm vi sản phẩm đã duyệt.

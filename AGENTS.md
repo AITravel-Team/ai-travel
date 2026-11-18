@@ -14,7 +14,7 @@ Current phase is structure and documentation only. Do not initialize application
 4. For technical work, read docs/architecture/README.md and relevant approved requirements.
 5. Read only the existing skill and references needed for the task; do not load all 69 skills by default.
 
-Resolve paths in this root file from the repository root. There is no approved MVP/PRD/backlog added by this setup. Research, draft personas and proposed acceptance criteria are not product approvals. Preserve both research DOCX files byte-for-byte; record any future authorized revisions as separate versions with provenance and hashes. A Markdown derivative must be explicitly identified and kept consistent with its source.
+Resolve paths in this root file from the repository root. There is no approved MVP/PRD/backlog added by this setup. Research, draft personas and proposed acceptance criteria are not product approvals. Research Markdown is the working source: start at docs/research/summary.md and read relevant topics via docs/research/README.md. The original text snapshot in docs/research/archive/original-research.md is historical reference only. The source Word files were backed up outside the repository during the authorized conversion; do not require them for normal work or maintain parallel Word edits. Preserve evidence, uncertainty and provenance when updating Markdown; do not rewrite the archive snapshot.
 
 ## Workspace boundaries
 
@@ -75,3 +75,11 @@ Source: https://github.com/noumanzindani/mobile-app-uiux-pro-max-skill
 Pinned commit: 9501388411dca7439cd2a7a066a6cf41b39808d1
 Installed: 2026-11-14. Apache-2.0 LICENSE and NOTICE are preserved inside the skill directory. No scripts or hooks were executed during installation.
 
+
+## Quy tắc dùng tài liệu
+
+- Đọc docs/product/ai-context.md trước mỗi tác vụ, sau đó đọc tài liệu liên quan. Quy tắc này bổ sung điểm bắt đầu cho mục Document reading order hiện có.
+- Chỉ triển khai theo nội dung có status approved; draft/proposed chỉ để tham khảo. Kiểm tra status của từng quyết định/yêu cầu, không suy ra cả file được duyệt: decision-log.md có status draft nhưng chứa các mục Dxx approved. Bản ai-context.md là tóm tắt, không tự cấp phê duyệt.
+- Thứ tự ưu tiên khi mâu thuẫn: decision-log > prd > user-stories > research. Nếu PRD hoặc user stories chưa tồn tại/chưa approved thì không tự tạo hoặc suy ra yêu cầu từ chúng. Các ghi chú lịch sử trong hướng dẫn hiện có không thay thế quyết định approved hiện hành.
+- Thiếu thông tin hoặc gặp câu hỏi còn mở thì hỏi, không tự bịa. Không tự đánh dấu câu hỏi đã đóng hoặc nâng draft/proposed thành approved.
+- Mỗi task phải trỏ về một mã US/FR/D. Ghi mã và đường dẫn nguồn trong mô tả task hoặc báo cáo; hiện có thể dùng Dxx approved khi chưa có US/FR approved. FR trong research không mặc định approved; không tạo mã giả để hợp thức hóa triển khai.
