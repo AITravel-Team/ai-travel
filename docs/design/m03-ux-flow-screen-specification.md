@@ -1,117 +1,157 @@
 ---
 status: draft
-version: "0.1"
-updated: 2026-11-19
+version: "0.2"
+updated: 2026-11-20
 owner: M03 — UX Analyst / UX Designer
 consumers: M06 (Part A: SC-01, SC-02, SC-06), M07 (Part B: SC-03, SC-04, SC-05)
 reviewers: M01 (PO), M08 (AI Review), M09 (Tech Lead), M10 (QA)
 approval: pending_review
+changelog: "v0.2 — Cập nhật vòng cuối theo toàn bộ góp ý review M01: dẫn link về Screen Contracts duy nhất tại design-system.md#screens, cập nhật OQ-01..08, đồng bộ luồng User Flow/Navigation Flow, sơ đồ ASCII và PNG, state matrix, accessibility, timing giả lập và checklist 4 cấp độ."
 ---
 
-# M03 — UX Flow & Screen Specification (Screen Contracts v0.1)
+# M03 — UX Flow & Screen Specification v0.2
 
-Tài liệu đặc tả luồng người dùng (**User Flow**), bản đồ màn hình (**Screen Map**), ma trận trạng thái (**Screen States Matrix**) và hợp đồng giao diện (**Screen Contracts v0.1**) cho 6 màn hình thuộc phạm vi Tuần 2 của dự án AI Travel. Tài liệu phục vụ bàn giao trực tiếp cho **M06 (Part A)** và **M07 (Part B)** triển khai.
-
----
-
-## 1. Giới thiệu & Mục tiêu phạm vi M03
-
-### 1.1. Mục tiêu
-- Chuẩn hóa luồng tương tác và trải nghiệm người dùng từ lúc nhập thông tin chuyến đi đến khi chỉnh sửa và lưu trữ lịch trình.
-- Xác lập hợp đồng giao diện rõ ràng (Input, Output, Trạng thái, Navigation, Acceptance Criteria) cho 6 màn hình: `SC-01` đến `SC-06`.
-- Đảm bảo tính nhất quán tuyệt đối với các quyết định kinh doanh đã duyệt (**D01–D13**) trong Decision Log.
-
-### 1.2. Phân định trách nhiệm và phạm vi
-- **Phân hệ Part A (M06):** Phụ trách các màn hình `SC-01` (Trip Input), `SC-02` (Mock Generation), `SC-06` (Save & Reopen).
-- **Phân hệ Part B (M07):** Phụ trách các màn hình `SC-03` (Timeline), `SC-04` (Draft Editing), `SC-05` (Review & Confirmation).
-- **Trách nhiệm M03:** Đặc tả UX/UI, Screen Map, User Flow, Screen States và Screen Contracts v0.1. Không can thiệp code ứng dụng.
+> [!IMPORTANT]
+> **Nguồn chính thức duy nhất cho Screen Contracts SC-01 đến SC-06** là [`docs/design/design-system.md#screens`](design-system.md#screens).
+> File này chỉ chứa UX Flow, sơ đồ điều hướng (Screen Navigation Flow), Screen Map, Screen States Matrix và các ghi chú UX bổ sung. Mọi hợp đồng giao diện, input/output, validation policy và state invariants chính thức được quản lý tập trung tại nguồn trên để tránh trùng lặp.
 
 ---
 
-## 2. Ràng buộc nghiệp vụ bắt buộc & Tình trạng quyết định
+## 1. Mục tiêu & Phạm vi M03
 
-### 2.1. Các quyết định đã duyệt (Approved Invariants — Decision Log D01–D13)
-- **D01 (Persona):** Sinh viên và người trẻ 18–25 tuổi đi du lịch tự túc (`PER-01`).
-- **D02 (Phạm vi địa lý & thời gian):** Điểm đến: **Đà Nẵng – Hội An**. Thời lượng: **1 đến 3 ngày** (giới hạn cứng của MVP, không hỗ trợ 4 ngày).
-- **D03 (Phạm vi chức năng MVP):** Nhập liệu có cấu trúc $\to$ Sinh lịch trình mẫu $\to$ Chỉnh sửa & Lưu. Hoãn: Chatbot, cộng tác nhóm, theo dõi thực chi.
-- **D04 (Lưu trữ):** **Không bắt buộc đăng nhập**. Lưu và mở lại lịch trình từ bộ nhớ thiết bị. Hoãn Cloud Sync và chia sẻ.
-- **D05 & D06 (AI/Data):** Dùng Mock Engine & Mock Data cho Tuần 2, không gọi API LLM thật. Thứ tự ưu tiên: Khả thi $\to$ Phù hợp $\to$ Tốc độ.
-- **D07 (Offline):** Hoãn ngoại tuyến sau MVP (xem OQ-04c về mở lịch local).
-- **D09 & D13 (Draft & Batch Confirmation):** Mọi thao tác chỉnh sửa nằm trên **Bản nháp (Draft)** độc lập. Lịch trình chính thức (**Committed Itinerary**) không đổi trong suốt quá trình sửa. Người dùng phải chủ động bấm **Xác nhận áp dụng tất cả (Batch Confirmation)** tại SC-05 thì lịch mới cập nhật. Tuyệt đối không tự động áp dụng.
-- **D10 (Timeline):** Timeline dạng danh sách là **bắt buộc**. Bản đồ (Map) **hoãn, không có trong MVP**.
-- **D11 (Đầu vào):** **5 trường bắt buộc:** Điểm đến (Đà Nẵng–Hội An), Ngày bắt đầu, Số ngày (1–3), Số người, Ngân sách. Các trường sở thích, phương tiện, điểm đón là **tùy chọn** (không tự biến thành bắt buộc).
-- **D12 (Ngân sách):** Nhập tổng ngân sách, cho phép chọn cơ sở tính **theo người** hoặc **cả nhóm**.
+### 1.1. Nội dung tài liệu này
+- **Sơ đồ điều hướng (Screen Navigation Flow):** Quan hệ chuyển đổi giữa 6 nhóm màn hình/trạng thái SC-01 đến SC-06 và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`).
+- **User Flow 10 bước:** Phân tích chi tiết hành động người dùng, xử lý hệ thống, điều kiện chuyển bước và các nhánh ngoại lệ.
+- **Screen Map:** Bảng tổng hợp vai trò, ownership và route đề xuất (cần M09 review trước khi triển khai).
+- **Screen States Matrix:** Ma trận 7 trạng thái UI chuẩn theo skill `mobile-uiux-pro-max`, bao gồm trạng thái Offline (hoãn D07).
+- **Ghi chú UX bổ sung:** Accessibility (WCAG 2.2 / skill guidelines), nguyên tắc Draft vs Committed và quản lý câu hỏi mở OQ-01..08.
 
-### 2.2. Các câu hỏi đang chờ PO quyết định (Pending PO Decision — Giữ nguyên TBD)
-- **OQ-01 (Budget):** Khoản mục bao gồm và tiền tệ $\to$ `Pending PO Decision` (Đề xuất M06: chi tại điểm đến, cố định VND chỉ là tham khảo).
-- **OQ-02 (Input Defaults & Validation):** Giá trị mặc định khi thiếu trường tùy chọn; biên số người/ngân sách $\to$ `Pending PO Decision`.
-- **OQ-03 (Conflict Policy):** Xung đột cứng (Hard Conflict) có chặn hoàn toàn nút xác nhận hay không $\to$ `Pending PO Decision`.
-- **OQ-04 (Local Persistence):** Thời điểm lưu (thủ công hay autosave); mở local khi mất mạng $\to$ `Pending PO/Tech Decision`.
-- **Data Schema:** Cấu trúc thực thể mang nhãn `Pending M02 Schema`.
+### 1.2. Phân định trách nhiệm
+- **M03 (tài liệu này):** UX Flow, sơ đồ điều hướng, Screen Map, Screen States Matrix, ghi chú UX.
+- **M06 (Part A):** Phụ trách triển khai SC-01 (Trip Input), SC-02 (Mock Generation), SC-06 (Save & Reopen).
+- **M07 (Part B):** Phụ trách triển khai SC-03 (Timeline), SC-04 (Draft Editing), SC-05 (Review & Confirmation).
+- **M01 (PO):** Phê duyệt sản phẩm và các quyết định kinh doanh. RACI trong tài liệu này không thay đổi trách nhiệm đã được M01 xác nhận trong Decision Log.
+- **M08:** Review nội dung AI và copy thông báo.
+- **M09:** Review kỹ thuật, dữ liệu, state lifecycle, orchestration và route mapping.
+- **M10:** Kiểm thử theo kế hoạch D08.
+
+---
+
+## 2. Ràng buộc nghiệp vụ — Diễn giải đúng quyết định đã duyệt
+
+> [!NOTE]
+> Phần này diễn giải chính xác các quyết định đã có trong Decision Log ([`docs/product/decision-log.md`](../product/decision-log.md)). Không tự mở rộng hoặc thu hẹp phạm vi quyết định.
+
+### 2.1. Các quyết định đã duyệt — diễn giải đúng phạm vi
+
+| Mã | Nội dung quyết định đã duyệt | Diễn giải đúng phạm vi Tuần 2 | Không suy ra |
+|---|---|---|---|
+| **D01** | Persona: Sinh viên/người trẻ 18–25 tự túc (`PER-01`). | Thiết kế UX và tông giọng hướng đến nhóm này. | Không loại trừ người dùng khác. |
+| **D02** | Điểm đến: Đà Nẵng–Hội An. Thời lượng 1–3 ngày (giới hạn cứng). | Các control giới hạn số ngày 1, 2, 3. | Không hỗ trợ 4 ngày hoặc vùng khác trong prototype Tuần 2. |
+| **D03** | Luồng: Nhập liệu → Sinh mẫu → Chỉnh sửa & Lưu. Hoãn: chatbot, cộng tác, thực chi. | Phạm vi 6 màn hình SC-01–SC-06. | Không tự thêm chức năng hoãn vào flow. |
+| **D04** | **Không ép đăng nhập.** Lưu/mở lại từ thiết bị. Cloud Sync/chia sẻ hoãn. | SC-06 hoạt động trên thiết bị không cần tài khoản. | **Không đồng nghĩa cấm tài khoản** — tính năng tài khoản chưa đưa vào phạm vi, không phải bị cấm. |
+| **D05** | Mock Engine & Mock Data cho **prototype Tuần 2**, không gọi API LLM thật. | SC-02 dùng mock fixture tạo mẫu. | **D05 là phạm vi prototype Tuần 2**, không phải toàn bộ nội dung D05. |
+| **D07** | Hoãn ngoại tuyến sau MVP; không mở rộng offline cho lưu trữ hoặc AI. | Trạng thái Offline ghi `Hoãn D07`. | Không tự thêm tính năng offline queue hay offline caching. |
+| **D09/D13** | Nhiều thay đổi trên Draft; kiểm tra và hiển thị hệ quả/xung đột trước xác nhận; chưa xác nhận thì không áp dụng. | Batch Confirmation tại SC-05 là chốt chặn duy nhất cập nhật $I_C$. | Không tự mặc định hành vi cụ thể (thao tác sửa, chính sách discard…) chưa được PO duyệt. |
+| **D10** | **Timeline bắt buộc.** Map **không bắt buộc** — Tuần 2 không triển khai map theo kế hoạch. | SC-03 chỉ có timeline dạng danh sách. | **D10 không cấm map khỏi toàn bộ MVP.** Map hoãn theo kế hoạch Tuần 2, không phải cấm vĩnh viễn. |
+| **D11** | 5 trường bắt buộc; các trường khác là tùy chọn. | SC-01 phân biệt rõ bắt buộc và tùy chọn. | Không tự biến trường tùy chọn thành bắt buộc. |
+| **D12** | Ngân sách: nhập tổng, chọn cơ sở theo người hoặc cả nhóm. | SC-01 có toggle basis `per_person` / `per_group`. | Khoản mục/tiền tệ chờ OQ-01. |
+
+### 2.2. Danh mục Open Questions (OQ-01 đến OQ-08)
+
+Các nội dung dưới đây **chưa có quyết định chính thức**, giữ nguyên trạng thái `Pending / TBD / Proposed` ở cả hai file; không đưa thành Acceptance Criteria bắt buộc và không dùng làm căn cứ code cho đến khi M01 phê duyệt:
+
+| Mã OQ | Nội dung câu hỏi mở | Trạng thái | Ghi chú & Thẩm quyền |
+|---|---|---|---|
+| **OQ-01** | Currency, coverage và các thành phần ngân sách. | `Pending PO Decision` | Đề xuất M06 (chi tại điểm đến, VND) chỉ là tham khảo. |
+| **OQ-02** | Defaults cho trường tùy chọn, boundaries số người/ngân sách, valid-date policy. | `Pending PO Decision` | Chờ M01 chốt trước khi M06 lập trình validation. |
+| **OQ-03** | Hard/soft conflict và điều kiện `canConfirm` tại SC-05. | `Pending PO Decision` | Nút xác nhận tại SC-05 không mặc định luôn bật. |
+| **OQ-04** | Save trigger (thủ công/autosave), đặt tên, ghi đè và xóa lịch tại SC-06. | `Pending PO/Tech Decision` | Chờ M01 và M09 chốt chính thức. |
+| **OQ-05** | Draft handling sau cả Discard tại SC-04 và Reject tại SC-05 (xóa hay giữ nháp). | `Pending PO Decision` | Không tự suy diễn thành xóa Draft; giữ TBD. |
+| **OQ-06** | Có chặn xóa toàn bộ activity trong một ngày hay không tại SC-04. | `Pending PO Decision` | Đề xuất bảo vệ lịch; chưa có quyết định approved. |
+| **OQ-07** | Ngưỡng và hành vi cảnh báo ngân sách thấp tại SC-01. | `Pending PO Decision` | Cảnh báo đề xuất; ngưỡng và loại cảnh báo chưa chốt. |
+| **OQ-08** | Phạm vi thao tác chỉnh sửa Draft được phép trong prototype (thêm, xóa, đổi POI, đổi thứ tự). | `Pending PO Decision` | Các thao tác này là đề xuất kỹ thuật, không phải AC đã duyệt. |
+| **Data Schema** | Cấu trúc thực thể và field types. | `Pending M02` | Xem Mock Schema tại [design-system.md#mock](design-system.md#mock). |
 
 ---
 
 ## 3. Screen Map & Sơ đồ điều hướng (Screen Navigation Flow)
 
-### 3.1. Sơ đồ luồng tổng thể (Screen Navigation Flow)
+### 3.1. Sơ đồ điều hướng tổng thể
 
-Sơ đồ điều hướng hiển thị trực quan các màn hình dạng hình chữ nhật với mã `SC-01` đến `SC-06`, đường nối có chú thích hành động và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`):
+> [!NOTE]
+> - SC-01 đến SC-06 là **nhóm màn hình/trạng thái**, không bắt buộc sáu route riêng. Mapping route cụ thể cần M09 review (xem [`docs/planning/agent-guide.md#expo`](../planning/agent-guide.md#expo)).
+> - Nhánh **Discard** (hủy draft từ SC-04) và **Reject** (từ chối thay đổi tại SC-05) đều điều hướng về SC-03. Việc giữ hay xóa bản nháp sau Discard/Reject giữ TBD theo OQ-05, không tự suy diễn thành xóa Draft.
+> - **Constraint Check** được khởi tạo khi người dùng bấm "Xem lại" tại SC-04; kết quả được hiển thị tại SC-05. M09 cần review thứ tự kỹ thuật và state lifecycle.
+> - Đề xuất nút **Hủy khi SC-02 đang loading**: quay về SC-01 giữ dữ liệu form (hành vi đề xuất chờ PO duyệt); kết quả giả lập về muộn không được tự động chuyển màn hình hay ghi đè (yêu cầu kỹ thuật đề xuất để M09 review).
+> - Các mốc thời gian (1–2s, 100ms, 500ms–1s, storage <100ms) chỉ là thời gian giả lập đề xuất cho prototype, không phải SLA hoặc tiêu chí nghiệm thu hiệu năng đã duyệt. Delay 100ms không chứng minh xử lý được race condition.
+
+![Sơ đồ điều hướng tổng thể - Screen Navigation Flow](assets/navigation-flow.png)
 
 ```text
                           ┌────────────────────────┐
                           │   SC-01: Trip Input    │◄───────────────────────────┐
                           └───────────┬────────────┘                            │
                                       │                                         │
-                                      │ (Submit valid input)                    │
+                                      │ (Submit valid input — 5 trường hợp lệ)  │
                                       ▼                                         │
                           ┌────────────────────────┐                            │
             ┌─────────────┤ SC-02: Mock Generation ├─────────────┐              │
-            │             └───────────┬────────────┘             │ (Retry)      │
-            │                         │                          ▼              │
-            │ (Back / Error)          │ (Mock Generation   [ SC-02: Retry ]     │
-            │                         │  Success)                               │
+            │             └───────────┬────────────┘             │              │
+            │                         │                          │              │
+            │ (Hủy/Quay lại: đề xuất  │ (Thành công)             │ (Retry: TBD) │
+            │  về SC-01 giữ form,     │                          └──────────────┤
+            │  trễ không ghi đè)      │                                         │
             │                         ▼                                         │
-            │             ┌────────────────────────┐ (Save / Reopen) ┌──────────┴──────────┐
-            │             │    SC-03: Timeline     │◄───────────────►│ SC-06: Save & Reopen │
-            │             │  (Lịch chính thức Ic)  │                 └─────────────────────┘
-            │             └───────────┬────────────┘                            ▲
+            │             ┌───────────────────────────────┐  (Save)  ┌──────────┴──────────┐
+            │             │       SC-03: Timeline         │◄────────►│  SC-06: Save/Reopen  │
+            │             │  (Lịch chính thức Ic — D10:   │          └─────────────────────┘
+            │             │   Timeline bắt buộc; map       │                     ▲
+            │             │   không trong Tuần 2)          │                     │
+            │             └───────────┬───────────────────┘                     │
             │                         │                                         │
-            │                         │ (Edit requested: Tạo Draft)             │
+            │                         │ (Bấm Chỉnh sửa → Tạo Draft Id = Clone) │
             │                         ▼                                         │
-            │             ┌────────────────────────┐                            │
-            │             │  SC-04: Draft Editing  │                            │
-            │             │       (Draft Id)       ├────────(Discard Draft)─────┤
-            │             └───────────┬────────────┘                            │
+            │             ┌───────────────────────────────┐                     │
+            │             │      SC-04: Draft Editing     │                     │
+            │             │   (Id độc lập; sửa TBD OQ-08; │──(Discard: về SC-03  │
+            │             │    chặn xóa hết TBD OQ-06)    │   draft TBD OQ-05)──►│
+            │             └───────────┬───────────────────┘                     │
             │                         │                                         │
-            │                         │ (Review requested: Xem lại)             │
+            │                         │ (Bấm Xem lại → Khởi động Check)         │
             │                         ▼                                         │
-            │             ┌────────────────────────┐                            │
-            │             │ SC-05: Review & Conf.  │                            │
-            │             └─────┬──────┬─────┬─────┘                            │
-            │                   │      │     │                                  │
-            │   (Batch Confirm) │      │     │ (Reject Changes)                 │
-            │                   │      │     └──────────────────────────────────┤
-            │                   │      │ (Continue Edit)                        │
-            │                   │      └────────────────────┐                   │
-            │                   ▼                           ▼                   │
-            │       ┌────────────────────────┐  ┌────────────────────────┐      │
-            └──────►│    SC-03: Timeline     │  │  SC-04: Draft Editing  │      │
-                    │  (Commit & Cập nhật)   │  │     (Sửa tiếp nháp)    │      │
-                    └────────────────────────┘  └────────────────────────┘      │
-                                ▲                                               │
-                                └───────────────────────────────────────────────┘
+            │             ┌───────────────────────────────┐                     │
+            │             │  SC-05: Review & Confirmation │                     │
+            │             │  [canConfirm phụ thuộc OQ-03] │                     │
+            │             └───┬───────────┬───────────┬───┘                     │
+            │                 │           │           │                         │
+            │  (Batch Confirm │  (Continue│  (Reject: │                         │
+            │   D09/D13)      │   Edit)   │   về SC-03│                         │
+            │                 │           │   draft   │                         │
+            │                 │           │   TBD     │                         │
+            │                 │           │   OQ-05)──┼─────────────────────────┤
+            │                 │           ▼           ▼                         │
+            │                 │  ┌──────────────────────────┐                   │
+            │                 │  │   SC-04: Draft Editing   │                   │
+            │                 │  │      (Sửa tiếp nháp)     │                   │
+            │                 │  └──────────────────────────┘                   │
+            │                 ▼                                                  │
+            └────────────►SC-03: Timeline (Ic cập nhật sau Batch Confirm) ───────┘
 ```
 
-### 3.2. Bảng mô tả chi tiết Screen Map
+### 3.2. Bảng Screen Map
 
-| Mã MH | Tên màn hình | Phụ trách | Mục đích chính | Route đề xuất | Màn hình trước | Màn hình sau |
-|---|---|---|---|---|---|---|
-| **SC-01** | Trip Input | M06 (Part A) | Nhập 5 trường bắt buộc (D11/D02) và các tùy chọn; live validation chặn dữ liệu sai biên. | `/` | Khởi động / SC-06 | SC-02 |
-| **SC-02** | Mock Generation | M06 (Part A) | Màn hình chờ tạo lịch trình mẫu bằng Mock Engine; hiển thị nhãn minh bạch Mock AI; xử lý Thử lại/Quay lại khi lỗi. | `/generation` | SC-01 | SC-03 (thành công)<br>SC-01 (quay lại) |
-| **SC-03** | Timeline | M07 (Part B) | Hiển thị Lịch trình chính thức ($I_C$) theo từng ngày (1–3 ngày); không có bản đồ (D10); nút chuyển sang sửa nháp hoặc lưu. | `/itinerary` | SC-02 / SC-05 / SC-06 | SC-04 (sửa)<br>SC-06 (lưu) |
-| **SC-04** | Draft Editing | M07 (Part B) | Không gian chỉnh sửa trên Bản nháp ($I_D$) độc lập (thêm, xóa, đổi thứ tự, đổi POI); $I_C$ không đổi; nút hủy nháp. | `/itinerary/edit` | SC-03 / SC-05 | SC-05 (xem lại)<br>SC-03 (hủy nháp) |
-| **SC-05** | Review & Confirmation | M07 (Part B) | Đối soát Before/After, hệ quả chi phí/thời gian và xung đột; chốt chặn duy nhất để người dùng bấm Xác nhận nhóm (Batch Confirmation). | `/itinerary/review` | SC-04 | SC-03 (xác nhận/từ chối)<br>SC-04 (sửa tiếp) |
-| **SC-06** | Save & Reopen | M06 (Part A) | Lưu $I_C$ vào bộ nhớ thiết bị; hiển thị danh sách các chuyến đi đã lưu; nạp lại lịch mà không cần đăng nhập (D04). | `/saved` | SC-03 / Menu | SC-03 (mở lịch)<br>SC-01 (tạo mới) |
+> [!NOTE]
+> Screen Contracts chi tiết từng màn hình được quản lý duy nhất tại [`docs/design/design-system.md#screens`](design-system.md#screens). Bảng dưới đây định vị vai trò màn hình, route đề xuất (cần M09 review) và liên kết nguồn chính.
+
+| Mã MH | Tên màn hình | Owner | Mục đích chính | Route đề xuất (cần M09 review) | Màn hình trước | Màn hình sau | Chi tiết Contract |
+|---|---|---|---|---|---|---|---|
+| **SC-01** | Trip Input | M06 Part A | Thu thập 5 trường bắt buộc (D11/D02) và tùy chọn; live validation; cảnh báo ngân sách thấp proposed TBD OQ-07. | `/` hoặc `/trip-input` | Khởi động / SC-06 | SC-02 | [SC-01 Contract](design-system.md#screens) |
+| **SC-02** | Mock Generation | M06 Part A | Chờ Mock Engine sinh fixture (D05 — Tuần 2); nhãn mock; đề xuất nút Hủy về form giữ dữ liệu (chờ PO duyệt), trễ không tự điều hướng. | `/generation` hoặc state của SC-01 | SC-01 | SC-03 (thành công) / SC-01 (Hủy/Quay lại) | [SC-02 Contract](design-system.md#screens) |
+| **SC-03** | Timeline | M07 Part B | Hiển thị $I_C$ theo ngày (D10: timeline bắt buộc, map không trong Tuần 2); không kết luận khả thi chỉ vì đã xác nhận; dữ liệu thiếu giữ unknown. | `/itinerary` | SC-02 / SC-05 / SC-06 | SC-04 (sửa) / SC-06 (lưu) | [SC-03 Contract](design-system.md#screens) |
+| **SC-04** | Draft Editing | M07 Part B | Chỉnh sửa trên $I_D = \text{Clone}(I_C)$ độc lập; $I_C$ không đổi; phạm vi sửa proposed TBD OQ-08; chặn xóa hết proposed TBD OQ-06; Discard về SC-03 draft TBD OQ-05. | `/itinerary/edit` hoặc state | SC-03 / SC-05 | SC-05 (xem lại) / SC-03 (Discard — draft TBD OQ-05) | [SC-04 Contract](design-system.md#screens) |
+| **SC-05** | Review & Confirmation | M07 Part B | Đối soát Before/After; chốt chặn Batch Confirmation (D09/D13); `canConfirm` TBD OQ-03 (nút không mặc định luôn bật); Reject về SC-03 draft TBD OQ-05. | `/itinerary/review` hoặc state | SC-04 | SC-03 (xác nhận hoặc Reject — draft TBD OQ-05) / SC-04 (sửa tiếp) | [SC-05 Contract](design-system.md#screens) |
+| **SC-06** | Save & Reopen | M06 Part A | Lưu $I_C$ vào thiết bị (D04 — không ép login); quản lý danh sách; trigger, đặt tên, ghi đè, xóa lịch TBD OQ-04; draft persistence TBD OQ-05; đọc offline Hoãn D07. | `/saved` | SC-03 / Menu | SC-03 (mở lịch) / SC-01 (tạo mới) | [SC-06 Contract](design-system.md#screens) |
 
 ---
 
@@ -119,288 +159,228 @@ Sơ đồ điều hướng hiển thị trực quan các màn hình dạng hình
 
 ### 4.1. Sơ đồ User Flow
 
-Sơ đồ thể hiện chuỗi 10 bước nghiệp vụ được bố trí theo chiều dọc, mỗi bước là một ô chữ nhật rõ ràng với các đường nối mang nhãn hành động và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`):
-
+![Sơ đồ User Flow chi tiết](assets/user-flow.png)
 
 ```text
 ┌────────────────────────────────────────────────────────┐
-│             BƯỚC 1: SC-01 - Trip Input                 │
-│      (Nhập 5 trường bắt buộc: Điểm đến, ngày,          │
-│       số ngày 1-3, số người >= 1, ngân sách > 0)       │
+│          BƯỚC 1: SC-01 — Trip Input                    │
+│   Nhập 5 trường bắt buộc (D11): Điểm đến, Ngày bắt    │
+│   đầu, Số ngày 1–3, Số người, Ngân sách (D12 basis)   │
+│   + Trường tùy chọn (D11); biên số TBD OQ-02          │
 └───────────────────────────┬────────────────────────────┘
                             │
-                            │ (Nhập liệu & kiểm tra tại máy)
+                            │ (Người dùng nhập / thay đổi)
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│             BƯỚC 2: SC-01 - Form Validation            │
-│         (Kiểm thực 5 trường bắt buộc & biên số)        ├─(Lỗi biên / Thiếu trường)─► [ Báo lỗi đỏ tại chỗ ]
+│          BƯỚC 2: SC-01 — Validation form               │
+│   Kiểm thực 5 trường bắt buộc theo D02/D11;           │
+│   biên OQ-02 chờ PO; cảnh báo ngân sách TBD OQ-07     ├─► [ Lỗi: báo tại chỗ + focus trường lỗi đầu ]
 └───────────────────────────┬────────────────────────────┘
                             │
-                            │ (Form hợp lệ -> Bấm 'Tạo lịch trình')
+                            │ (Form hợp lệ → Người dùng bấm "Tạo lịch trình")
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│             BƯỚC 3: SC-02 - Mock Generation            │
-│       (Chạy Mock Engine tạo mẫu, minh bạch D05)        ├─(Lỗi giả lập / Timeout)───► [ Bấm Thử lại / Quay lại ]
+│          BƯỚC 3: SC-02 — Mock Generation               │
+│   Mock Engine sinh fixture (D05 — phạm vi Tuần 2);    │
+│   hiển thị nhãn minh bạch; đề xuất Hủy giữ form data; ├─► [ Lỗi: banner + Thử lại / Quay lại ]
+│   kết quả trễ không tự điều hướng hoặc ghi đè         │    [ Thử lại / Back TBD ]
 └───────────────────────────┬────────────────────────────┘
                             │
-                            │ (Tạo mẫu thành công)
+                            │ (Thành công → tự chuyển sang SC-03)
                             ▼
-┌────────────────────────────────────────────────────────┐ (Lưu chuyến đi) ┌───────────────────────────────┐
-│             BƯỚC 4: SC-03 - Timeline                   ├────────────────►│      BƯỚC 10a: SC-06 - Save   │
-│      (Hiển thị lịch chính thức Ic theo từng ngày,      │                 │    (Lưu vào bộ nhớ máy D04)   │
-│       tuyệt đối không có bản đồ số theo D10)           │◄─(Mở lại lịch)──┤                               │
-└───────────────────────────┬────────────────────────────┘                 │     BƯỚC 10b: SC-06 - Reopen  │
-                            │                                              │   (Nạp lịch từ máy không login)│
-                            │ (Bấm 'Chỉnh sửa' -> Tạo Draft Id độc lập)    └───────────────────────────────┘
-                            ▼                                                              ▲
-┌────────────────────────────────────────────────────────┐                                 │
-│             BƯỚC 5: SC-04 - Draft Editing              │                                 │
-│      (Thêm, xóa, đổi thứ tự, đổi POI trên Id;          ├───────(Bấm 'Hủy bỏ bản nháp')───┤
-│       Lịch chính thức Ic giữ nguyên hoàn toàn)         │                                 │
-└───────────────────────────┬────────────────────────────┘                                 │
-                            │                                                              │
-                            │ (Bấm 'Xem lại & Kiểm tra' khi có >= 1 thay đổi)              │
-                            ▼                                                              │
-┌────────────────────────────────────────────────────────┐                                 │
-│      BƯỚC 6: Engine - Kiểm tra ràng buộc & Xung đột    │                                 │
-│     (Đối soát giờ mở cửa, ngân sách, thời gian đi)     │                                 │
-└───────────────────────────┬────────────────────────────┘                                 │
-                            │                                                              │
-                            │ (Hoàn tất kiểm tra -> Chuyển màn hình)                       │
-                            ▼                                                              │
-┌────────────────────────────────────────────────────────┐                                 │
-│             BƯỚC 7: SC-05 - Review & Confirmation      │                                 │
-│     (Xem bảng Before/After, chi phí lệch, cảnh báo)    │                                 │
-└───────┬───────────────────┬────────────────────┬───────┘                                 │
-        │                   │                    │                                         │
-        │ (Tiếp tục sửa)    │ (Từ chối thay đổi) │ (Chủ động bấm 'Xác nhận áp dụng tất cả')│
-        ▼                   ▼                    ▼                                         │
-[ Quay lại BƯỚC 5: SC-04 ]  [ Về BƯỚC 4: SC-03 ] ┌───────────────────────────────────────┐ │
-                                                 │      BƯỚC 8: SC-05 - Chốt chặn        │ │
-                                                 │       Batch Confirmation (D09/D13)    │ │
-                                                 └──────────────────┬────────────────────┘ │
-                                                                    │                      │
-                                                                    │ (Cam kết nguyên tử:  │
-                                                                    │  Ic := Id, xóa Id)   │
-                                                                    ▼                      │
-                                                 ┌───────────────────────────────────────┐ │
-                                                 │      BƯỚC 9: SC-03 - Cập nhật Timeline│ │
-                                                 │   (Render lại lịch mới & Báo Toast)   ├─┘
-                                                 └───────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐  (Lưu)  ┌───────────────────────┐
+│          BƯỚC 4: SC-03 — Timeline                            ├────────►│ BƯỚC 10a: SC-06 Save  │
+│   Hiển thị Ic theo ngày (D10 — Timeline bắt buộc;           │         │ Trigger/đặt tên TBD   │
+│   map không trong Tuần 2); nhãn "Lịch chính thức";          │◄(Mở lại)│       OQ-04           │
+│   xác nhận người dùng không chứng minh lịch khả thi         │         └───────────────────────┘
+└───────────────────────────┬──────────────────────────────────┘                     ▲
+                            │                                                        │
+                            │ (Bấm Chỉnh sửa → tạo bản sao Draft Id = Clone(Ic))    │
+                            ▼                                                        │
+┌────────────────────────────────────────────────────────┐                           │
+│          BƯỚC 5: SC-04 — Draft Editing                 │                           │
+│   Sửa trên Id; Ic không đổi; phạm vi sửa TBD OQ-08;   │──(Discard: về SC-03; ─────┘
+│   chặn xóa hết activity/ngày TBD OQ-06                │   hành vi với Id TBD OQ-05)
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            │ (Bấm "Xem lại" khi có ≥ 1 thay đổi
+                            │  → Khởi động Constraint Check)
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│          BƯỚC 6: Constraint Check (Mock Engine)        │
+│   Đối soát Id với mock data: giờ mở cửa, ngân sách,   │
+│   thời gian di chuyển; kết quả hiển thị tại SC-05;    │
+│   M09 review thứ tự kỹ thuật; thời gian là ước lượng  │
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            │ (Chuyển sang SC-05 với kết quả kiểm tra)
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│          BƯỚC 7: SC-05 — Review & Confirmation         │
+│   Hiển thị Before/After, hệ quả chi phí/thời gian,   │
+│   cảnh báo xung đột; canConfirm TBD OQ-03;            │
+│   nút xác nhận KHÔNG mặc định "luôn bật"              │
+└───────┬───────────────────┬────────────────────┬───────┘
+        │                   │                    │
+        │ (Continue Edit)   │ (Reject: về SC-03  │ (Chủ động bấm
+        │                   │  draft TBD OQ-05)  │  "Xác nhận tất cả"
+        ▼                   ▼                    │  — D09/D13)
+[ SC-04: sửa tiếp ]  [ SC-03: Ic cũ ]           ▼
+                                    ┌────────────────────────────┐
+                                    │ BƯỚC 8: Batch Confirmation │
+                                    │  Điều kiện canConfirm      │
+                                    │  phụ thuộc OQ-03           │
+                                    └──────────────┬─────────────┘
+                                                   │
+                                                   │ (Thỏa điều kiện xác nhận)
+                                                   ▼
+                                    ┌────────────────────────────┐
+                                    │ BƯỚC 9: Atomic Commit      │
+                                    │  Ic := Id; Id bị giải phóng│
+                                    │  SC-03 render lại Ic mới   │
+                                    └────────────────────────────┘
 ```
 
-### 4.2. Bảng phân tích chi tiết 10 bước của User Flow
+### 4.2. Bảng phân tích 10 bước User Flow
 
-| Bước | Tên bước | Màn hình | Tác nhân | Điều kiện đầu vào | Hành động & Xử lý hệ thống | Điều kiện chuyển bước | Kết quả đầu ra | Nhánh ngoại lệ / Lỗi |
-|---|---|---|---|---|---|---|---|---|
-| **1** | Nhập thông tin | `SC-01` | Người dùng | Mở ứng dụng (không cần login). | Người dùng điền 5 trường bắt buộc (D11) và tùy chọn; hệ thống lưu form state. | Người dùng nhập liệu. | `TripInputFormState`. | Nhập sai ký tự $\to$ Chặn nhập. |
-| **2** | Kiểm thực đầu vào | `SC-01` | Hệ thống | Form có thay đổi. | Hệ thống kiểm tra: đủ 5 trường, ngày hợp lệ, số ngày 1–3 (D02), người $\ge 1$, ngân sách $>0$. | 5 trường hợp lệ $\to$ Nút Submit mở khóa (`enabled`). | Form sẵn sàng submit. | Thiếu/sai $\to$ Báo lỗi tại chỗ (`errorText`), nút khóa (`disabled`). |
-| **3** | Tạo lịch trình mẫu | `SC-02` | Hệ thống | Submit form hợp lệ từ SC-01. | Hệ thống hiện spinner + nhãn Mock Data (D05); Mock Engine tạo fixture mẫu (1–2s). | Engine thành công $\to$ Tự chuyển SC-03. | Lịch trình ban đầu ($I_C$). | Lỗi mock/timeout $\to$ Hiện banner lỗi kèm nút "Thử lại" và "Quay lại SC-01". |
-| **4** | Xem Timeline | `SC-03` | Người dùng | $I_C$ từ SC-02, SC-05 hoặc SC-06. | Hệ thống hiển thị dòng thời gian theo ngày (không có map theo D10); người dùng duyệt lịch. | Bấm "Sửa" $\to$ SC-04.<br>Bấm "Lưu" $\to$ SC-06. | Dòng thời gian chính thức hiển thị. | Thiếu thông tin POI $\to$ Hiện nhãn `[Chưa có thông tin]`. |
-| **5** | Sửa bản nháp | `SC-04` | Người dùng | Bấm "Chỉnh sửa" từ SC-03. | Hệ thống tạo $I_D = \text{DeepClone}(I_C)$; người dùng thêm, xóa, đổi thứ tự, đổi POI trên $I_D$. | Bấm "Xem lại" (có $\ge 1$ thay đổi) $\to$ SC-05. | Bản nháp $I_D$ + danh sách thay đổi. | Bấm "Hủy nháp" $\to$ Hộp thoại xác nhận $\to$ Hủy $I_D$, về SC-03 giữ nguyên lịch cũ. |
-| **6** | Kiểm tra ràng buộc | `SC-04/05` | Hệ thống | Bấm "Xem lại" tại SC-04. | Mock Engine kiểm tra $I_D$ với giờ mở cửa POI, ngân sách, thời gian di chuyển. | Kiểm tra xong $\to$ Chuyển SC-05. | Kết quả kiểm tra ràng buộc & xung đột. | Lỗi engine kiểm tra $\to$ Báo lỗi tại SC-05, xử lý nút xác nhận theo OQ-03b. |
-| **7** | Đối soát thay đổi | `SC-05` | Người dùng | Nhận $I_D, I_C$ và kết quả kiểm tra. | Hệ thống hiện danh sách Before/After, chênh lệch chi phí/thời gian, cảnh báo xung đột. | Bấm xác nhận / sửa tiếp / từ chối. | Quyết định của người dùng. | Có Hard Conflict $\to$ Đánh dấu đỏ; khóa nút xác nhận theo OQ-03a (Pending PO). |
-| **8** | Xác nhận nhóm | `SC-05` | Người dùng | Bấm "Xác nhận áp dụng tất cả" (D09/D13). | Người dùng chủ động xác nhận; hệ thống kiểm tra điều kiện chốt chặn xung đột. | Thỏa mãn điều kiện xác nhận. | Lệnh cam kết nguyên tử (Atomic Commit). | Bị chặn xung đột $\to$ Yêu cầu quay lại SC-04 sửa. |
-| **9** | Cập nhật Timeline | `SC-03` | Hệ thống | Nhận lệnh Atomic Commit từ bước 8. | Hệ thống ghi đè $I_C := I_D$; xóa bỏ $I_D$; render lại SC-03 với lịch trình mới. | Cập nhật xong $\to$ Hiện toast thành công. | $I_C$ được cập nhật mới hoàn toàn. | N/A (xử lý in-memory phiên). |
-| **10** | Lưu & Mở lại | `SC-06` | Người dùng | Bấm "Lưu" tại SC-03 hoặc mở quản lý chuyến đi đã lưu. | • Lưu: Đặt tên, ghi $I_C$ vào storage máy (D04).<br>• Mở: Chọn chuyến đi, đọc storage, nạp vào $I_C$, mở SC-03. | Lưu xong $\to$ Về SC-03.<br>Mở xong $\to$ Nạp vào SC-03. | Bản ghi lưu trữ cục bộ (`LocalRecord`). | Bộ nhớ đầy / tệp hỏng $\to$ Báo lỗi tại chỗ, cho phép xóa bản ghi hỏng. |
+| Bước | Màn hình | Tác nhân | Đầu vào | Hành động & Xử lý hệ thống | Đầu ra | Nhánh ngoại lệ / Lỗi |
+|---|---|---|---|---|---|---|
+| **1** | SC-01 | Người dùng | Mở ứng dụng (D04 — không ép login). | Người dùng điền 5 trường bắt buộc (D11/D02) và tùy chọn; hệ thống lưu form state. Biên số TBD OQ-02. | `TripInputFormState`. | Nhập sai ký tự → chặn nhập. |
+| **2** | SC-01 | Hệ thống | Form có thay đổi. | Kiểm thực 5 trường bắt buộc; biên OQ-02 TBD; cảnh báo ngân sách thấp TBD OQ-07. | Form hợp lệ → Nút Submit mở (`enabled`). | Thiếu/sai → báo lỗi tại trường; focus tự động về trường lỗi đầu tiên (accessibility). |
+| **3** | SC-02 | Hệ thống | Submit form hợp lệ từ SC-01. | Mock Engine sinh fixture (D05 — prototype Tuần 2); hiển thị nhãn minh bạch. Đề xuất nút Hủy: quay về SC-01 giữ form; kết quả trễ không tự điều hướng/ghi đè. Thời gian ước lượng giả lập. | $I_C$ ban đầu khi thành công. | Lỗi/timeout → banner + nút Thử lại / Quay lại (hành vi chi tiết TBD). |
+| **4** | SC-03 | Người dùng | $I_C$ từ SC-02, SC-05 hoặc SC-06. | Hiển thị timeline theo ngày (D10: timeline bắt buộc, map không trong Tuần 2). Nhãn "Lịch chính thức". Xác nhận người dùng không chứng minh lịch khả thi. | Dòng thời gian hiển thị; nút Chỉnh sửa / Lưu. | Thiếu thông tin POI → nhãn `[Chưa có thông tin]`. |
+| **5** | SC-04 | Người dùng | Bấm Chỉnh sửa từ SC-03. | Tạo $I_D = \text{Clone}(I_C)$ độc lập. Phạm vi thao tác sửa proposed TBD OQ-08; chặn xóa hết activity/ngày proposed TBD OQ-06. $I_C$ không bị mutate. | $I_D$ + danh sách thay đổi. | Bấm Discard → điều hướng về SC-03; việc giữ hay xóa nháp phụ thuộc OQ-05. |
+| **6** | SC-04→05 | Hệ thống | Bấm "Xem lại" tại SC-04 (có $\ge 1$ thay đổi). | Khởi động Mock Constraint Check đối soát $I_D$. M09 review thứ tự kỹ thuật và state lifecycle. Mốc thời gian là ước lượng giả lập. | Kết quả kiểm tra hiển thị tại SC-05. | Lỗi engine check → báo tại SC-05; điều kiện xác nhận phụ thuộc OQ-03. |
+| **7** | SC-05 | Người dùng | $I_D, I_C$, kết quả kiểm tra. | Hiển thị bảng Before/After, hệ quả chi phí/thời gian, cảnh báo xung đột. Nút xác nhận không mặc định luôn bật; `canConfirm` TBD OQ-03. | Quyết định của người dùng: xác nhận / sửa tiếp / từ chối. | Có xung đột → hiển thị phân loại; hành vi nút TBD OQ-03. |
+| **8** | SC-05 | Người dùng | Bấm "Xác nhận áp dụng tất cả" (D09/D13). | Hệ thống kiểm tra điều kiện `canConfirm` theo policy OQ-03. Không tự động áp dụng khi chưa bấm. | Lệnh Atomic Commit khi thỏa điều kiện. | Bị chặn xung đột theo policy → yêu cầu sửa tiếp tại SC-04. |
+| **9** | SC-03 | Hệ thống | Lệnh Atomic Commit từ bước 8. | Cam kết nguyên tử: $I_C := I_D$; giải phóng $I_D$; render lại SC-03 với lịch mới kèm toast thông báo. | $I_C$ được cập nhật mới. | — |
+| **10** | SC-06 | Người dùng | Bấm Lưu tại SC-03 hoặc mở quản lý chuyến đi đã lưu. | • Lưu (10a): ghi $I_C$ vào storage máy (D04).<br>• Mở (10b): nạp $I_C$ từ storage vào SC-03.<br>Trigger, đặt tên, ghi đè, xóa TBD OQ-04; draft persistence TBD OQ-05; đọc offline Hoãn D07. | Bản ghi `LocalRecord` / $I_C$ nạp lại. | Bộ nhớ đầy / tệp hỏng → báo lỗi tại chỗ. Chưa code/test nên chưa tuyên bố đáp ứng D04. |
 
 ---
 
 ## 5. Phân công trách nhiệm màn hình (Screen Ownership & RACI)
 
-| Mã MH | Tên màn hình | Phân hệ | Responsible (R) | Accountable (A) | Consulted (C) | Informed (I) | Approver |
+> [!IMPORTANT]
+> Bảng RACI này phản ánh phân công phối hợp công việc hiện tại. **RACI không thay đổi bất kỳ trách nhiệm nào đã được M01 xác nhận trong Decision Log.** Mọi thay đổi phân công phải do M01 quyết định.
+
+| Mã MH | Tên màn hình | Phân hệ | Responsible (R) — Thiết kế UX | Accountable (A) — Lead triển khai | Consulted (C) | Informed (I) | Approver |
 |---|---|---|---|---|---|---|---|
-| **SC-01** | Trip Input | Part A | **M03** (Thiết kế UX) | **M06** (Lead Part A) | M04 (Tokens), M05 (Components), M02 (Schema) | M09 (Tích hợp), M10 (QA) | **M01** (PO) |
-| **SC-02** | Mock Generation | Part A | **M03** (Thiết kế UX) | **M06** (Lead Part A) | M08 (AI Review), M09 (Mock Adapter) | M10 (QA) | **M01** (PO) |
-| **SC-03** | Timeline | Part B | **M03** (Thiết kế UX) | **M07** (Lead Part B) | M04 (Typography), M05 (Card), M02 (Schema) | M09 (Router), M10 (QA) | **M01** (PO) |
-| **SC-04** | Draft Editing | Part B | **M03** (Thiết kế UX) | **M07** (Lead Part B) | M05 (Reorder UI), M09 (State Invariants) | M08 (AI Copy), M10 (QA) | **M01** (PO) |
-| **SC-05** | Review & Confirmation | Part B | **M03** (Thiết kế UX) | **M07** (Lead Part B) | M08 (Conflict Copy), M05 (ReviewPanel), M09 (Commit) | M10 (QA) | **M01** (PO) |
-| **SC-06** | Save & Reopen | Part A | **M03** (Thiết kế UX) | **M06** (Lead Part A) | M09 (Local Storage), M05 (Dialog/Card) | M10 (QA) | **M01** (PO) |
-
-*Ghi chú:* M06 chịu trách nhiệm phân hệ Part A (SC-01, SC-02, SC-06); M07 chịu trách nhiệm phân hệ Part B (SC-03, SC-04, SC-05); M03 chịu trách nhiệm thiết kế đặc tả UX; M01 (PO) là người phê duyệt duy nhất.
+| **SC-01** | Trip Input | Part A | M03 | M06 | M04 (Tokens), M05 (Components), M02 (Schema), M09 (Validation policy OQ-02) | M10 (QA) | **M01** (PO) |
+| **SC-02** | Mock Generation | Part A | M03 | M06 | M08 (AI copy/label), M09 (Mock Adapter, cancel behavior) | M10 (QA) | **M01** (PO) |
+| **SC-03** | Timeline | Part B | M03 | M07 | M04 (Typography), M05 (Card), M02 (Schema), M09 (Router) | M10 (QA) | **M01** (PO) |
+| **SC-04** | Draft Editing | Part B | M03 | M07 | M05 (Reorder UI), M09 (State Invariants, OQ-05/06/08) | M08 (AI copy), M10 (QA) | **M01** (PO) |
+| **SC-05** | Review & Confirmation | Part B | M03 | M07 | M08 (Conflict copy), M05 (ReviewPanel), M09 (Commit, OQ-03) | M10 (QA) | **M01** (PO) |
+| **SC-06** | Save & Reopen | Part A | M03 | M06 | M09 (Local Storage, OQ-04), M05 (Dialog/Card) | M10 (QA) | **M01** (PO) |
 
 ---
 
-## 6. Screen States Matrix – Ma trận 7 trạng thái giao diện chuẩn
+## 6. Screen States Matrix — Ma trận 7 trạng thái UI
 
-### 6.1. Bảng đối chiếu 7 trạng thái trên 6 màn hình
+> [!NOTE]
+> Skill nguồn: `mobile-uiux-pro-max`. Ma trận ghi rõ **applicable / N/A / pending** cho từng ô. **Offline state** được ghi `Hoãn D07` theo đúng phạm vi dự án, không tự mở rộng.
 
-| Mã MH | 1. Empty State | 2. Loading / Busy State | 3. Ideal / Active State | 4. Error State | 5. Success State | 6. Conflict / Warning State | 7. Permission State |
+### 6.1. Bảng 7 trạng thái trên 6 màn hình
+
+| Mã MH | 1. Empty State | 2. Loading / Busy | 3. Ideal / Active | 4. Error State | 5. Success State | 6. Conflict / Warning | 7. Permission State |
 |---|---|---|---|---|---|---|---|
-| **SC-01** | Form mở ban đầu, ô nhập trống, nút Submit khóa (`disabled`). | `N/A` (Validation chạy đồng bộ tại máy khách). | Đủ 5 trường bắt buộc hợp lệ, nút Submit mở (`enabled`). | Báo lỗi validation đỏ dưới trường sai (`errorText`). | Bấm Submit $\to$ Form khóa nhẹ, chuyển SC-02. | Cảnh báo vàng nếu ngân sách thấp so với số ngày. | `N/A` (Không dùng quyền hệ thống theo D04/D10). |
-| **SC-02** | `N/A` (Màn hình chuyển tiếp nhận snapshot). | Spinner xoay + thông điệp tiến trình Mock AI (1–2s). | Đồng nhất Loading State (màn hình chuyển tiếp). | Banner đỏ báo lỗi tạo mẫu kèm nút Thử lại & Quay lại. | Tạo mẫu xong $\to$ Tự động chuyển tiếp sang SC-03. | Cảnh báo trễ (Timeout) khi tiến trình vượt ngưỡng chờ. | `N/A` (Chạy mock nội bộ, không quyền thiết bị). |
-| **SC-03** | Ngày trống (chưa có hoạt động nào trong ngày). | Skeleton loading khi nạp lịch từ bộ nhớ máy. | Lịch chính thức ($I_C$) hiển thị đầy đủ thẻ theo ngày. | Banner đỏ báo tệp lịch trình hỏng/không đọc được. | Toast xanh báo cập nhật lịch thành công. | `N/A` (Lịch chính thức đã qua duyệt từ trước). | `N/A` (Không dùng bản đồ số GPS theo D10). |
-| **SC-04** | Bản nháp mới mở (`Clean Draft`), nút Xem lại khóa. | Busy ngắn khi thả thẻ/đổi POI (100ms chống race-condition). | Bản nháp có sửa (`Dirty Draft`), badge đếm mục sửa, nút Xem lại mở. | Banner đỏ chặn xóa hết hoạt động trong một ngày. | Dữ liệu nháp hợp lệ, nút Xem lại sẵn sàng bấm. | Thẻ hoạt động viền vàng cảnh báo mốc giờ sơ bộ. | `N/A` (Thao tác hoàn toàn in-memory). |
-| **SC-05** | `N/A` (Chỉ vào khi có $\ge 1$ thay đổi từ SC-04). | Hoạt ảnh kiểm tra ràng buộc mẫu (500ms–1s). | Bảng Before/After sẵn sàng, nút Xác nhận mở rõ. | Banner đỏ báo lỗi engine kiểm tra ràng buộc. | Toast xanh xác nhận thành công $\to$ Về SC-03. | Khung cảnh báo Soft Warning (vàng) hoặc Hard Conflict (đỏ). | `N/A` (Xử lý thuật toán dữ liệu thuần túy). |
-| **SC-06** | Chưa lưu chuyến đi nào (hình minh họa trống + nút Tạo mới). | Đang đọc/ghi I/O tệp bộ nhớ máy (<100ms). | Danh sách chuyến đi hiển thị đầy đủ; ô nhập tên sẵn sàng lưu. | Banner đỏ báo bộ nhớ đầy hoặc tệp hỏng. | Toast xanh xác nhận lưu chuyến đi thành công. | Cảnh báo vàng hỏi ghi đè khi lưu trùng tên chuyến đi. | `N/A` (Dùng sandbox app storage, không quyền ngoài). |
+| **SC-01** | Form mở ban đầu, ô nhập trống, nút Submit khóa (`disabled`). | N/A — Validation chạy đồng bộ tại client, không có tác vụ mạng async. | Đủ 5 trường bắt buộc hợp lệ, nút Submit mở (`enabled`). | Báo lỗi validation đỏ dưới trường sai; focus tự động về trường lỗi đầu tiên (accessibility). | Submit hợp lệ → form khóa nhẹ, chuyển SC-02. | Cảnh báo ngân sách thấp: `Pending OQ-07` (ngưỡng và loại cảnh báo là đề xuất, chưa chốt). | N/A — D04 không ép login (không cấm tài khoản); D10 map hoãn Tuần 2. Không xin quyền hệ thống. |
+| **SC-02** | N/A — Màn hình chỉ xuất hiện khi đã nhận snapshot hợp lệ từ SC-01. | Spinner xoay + thông điệp mock AI; thời gian ước lượng giả lập (1–2s), không phải SLA. | Đồng nhất với Loading State (màn hình chuyển tiếp tiến trình). | Banner lỗi đỏ rõ ràng; nút Thử lại / Quay lại (hành vi chi tiết TBD). Hủy khi loading: đề xuất về form giữ data (chờ PO duyệt). | Sinh mẫu xong → tự chuyển sang SC-03. Kết quả trễ không tự điều hướng/ghi đè. | Cảnh báo trễ (timeout) nếu vượt ngưỡng ước lượng giả lập. | N/A — Chạy mock nội bộ, không quyền thiết bị. |
+| **SC-03** | Ngày có fixture trống (chưa có hoạt động nào trong ngày). | Skeleton loading khi nạp lịch từ storage SC-06. | $I_C$ hiển thị đầy đủ thẻ theo ngày; nhãn "Lịch chính thức". Dữ liệu thiếu giữ unknown, không tự đánh dấu verified. | Banner báo tệp lịch hỏng / không đọc được (lỗi từ SC-06). | Toast xanh khi $I_C$ vừa cập nhật sau Batch Confirmation. | **N/A với lý do đúng: SC-03 hiển thị $I_C$ nhưng xác nhận của người dùng không chứng minh lịch khả thi và SC-03 không có ngữ cảnh constraint check.** | N/A — Không GPS (D10 map hoãn Tuần 2 theo kế hoạch). |
+| **SC-04** | Clean Draft mới mở (`0 thay đổi`), nút Xem lại khóa. | Busy ngắn khi thả thẻ/đổi POI (ước lượng giả lập, không phải ngưỡng duyệt; delay 100ms không chứng minh giải quyết race condition). | Dirty Draft, badge đếm mục sửa, nút Xem lại mở. Phạm vi sửa proposed TBD OQ-08. | Chặn xóa hết hoạt động trong một ngày: `Pending OQ-06` (đề xuất, chưa duyệt). | Dữ liệu nháp hợp lệ, nút Xem lại sẵn sàng bấm. | Thẻ hoạt động có cảnh báo giờ sơ bộ (soft warning đề xuất; policy TBD). | N/A — Thao tác hoàn toàn in-memory. |
+| **SC-05** | N/A — Chỉ vào khi có $\ge 1$ thay đổi từ SC-04. | Hiển thị kết quả Constraint Check (ước lượng giả lập 500ms–1s, không phải SLA). | Before/After hiển thị; **nút xác nhận không mặc định luôn bật, `canConfirm` phụ thuộc OQ-03**. | Banner đỏ khi engine check lỗi; trạng thái nút xác nhận TBD OQ-03. | Toast xanh xác nhận thành công → chuyển về SC-03. | Soft Warning (vàng) / Hard Conflict (đỏ); cơ chế chặn hay cảnh báo phụ thuộc OQ-03. | N/A — Xử lý dữ liệu thuật toán thuần túy. |
+| **SC-06** | Chưa lưu chuyến đi nào (hình minh họa trống + nút Tạo chuyến mới). | Đọc/ghi storage (ước lượng giả lập); Khả năng đọc offline: `Hoãn D07`. | Danh sách chuyến đi hiển thị; trigger lưu, đặt tên, ghi đè, xóa là proposed `Pending OQ-04`. | Banner đỏ báo bộ nhớ đầy / tệp hỏng. | Toast xanh xác nhận lưu thành công. | Cảnh báo ghi đè khi trùng tên chuyến đi: proposed `Pending OQ-04`. | N/A — Sandbox app storage, không quyền ngoài. |
 
-### 6.2. Nguyên tắc áp dụng N/A
-- **Permission State = N/A trên cả 6 màn hình:** MVP Tuần 2 tuân thủ nghiêm ngặt **D04** (không tài khoản) và **D10** (không bản đồ), không sử dụng GPS, Camera, Danh bạ hay Push Notifications, lưu trữ dùng sandbox nội bộ ứng dụng.
-- **Empty State = N/A tại SC-02 và SC-05:** SC-02 chỉ xuất hiện khi đã có snapshot hợp lệ; SC-05 chỉ xuất hiện khi có $\ge 1$ thay đổi từ SC-04.
-- **Loading State = N/A tại SC-01:** Form kiểm thực đồng bộ tại client, không có tác vụ mạng bất đồng bộ.
-
----
-
-## 7. Chi tiết Screen Contracts v0.1 (SC-01 đến SC-06)
-
-### SC-01: Trip Input
-- **Owner:** M06 (Part A) | **Route đề xuất:** `/` (hoặc `/trip-input`).
-- **Mục đích:** Thu thập 5 trường bắt buộc (D11) và các tùy chọn; kiểm thực dữ liệu trước khi tạo lịch trình.
-- **Dữ liệu vào (Input):** Form người dùng nhập. `[Pending M02 Schema]`:
-  - 5 trường bắt buộc: `destinationRegion` ("Đà Nẵng – Hội An" - D02), `startDate` (YYYY-MM-DD), `numberOfDays` (1 | 2 | 3 - D02), `travelerCount` ($\ge 1$), `budget` (số tiền $>0$ + `budgetBasis`: `per_person` | `per_group` - D12).
-  - Tùy chọn (D11): `travelPreferences` (tags), `transportMode`, `startPoint`.
-- **Dữ liệu ra (Output):** Sự kiện `SubmitTripInput` mang đối tượng `TripInputSnapshot`.
-- **Thành phần UI chính:** Region display (read-only), DatePickerControl, DurationSegmentControl (1, 2, 3 ngày), TravelerStepper, BudgetInputBlock (ô tiền + toggle Theo người/Cả nhóm), OptionalAccordion, SubmitActionButton, FeedbackBanner.
-- **Hành vi & Validation:**
-  - Live validation: Nút "Tạo lịch trình" chỉ mở khóa khi đủ 5 trường bắt buộc, số ngày $\in [1, 3]$ và ngân sách $>0$.
-  - Thiếu hoặc sai $\to$ Hiện lỗi đỏ dưới chân trường đó (`errorText`), nút submit bị khóa (`disabled`).
-- **Điều hướng:** Submit hợp lệ $\to$ Chuyển sang `SC-02`.
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Hiển thị đúng 5 trường bắt buộc, phân biệt rõ với trường tùy chọn (D11).
-  - [ ] Giới hạn cứng số ngày 1–3 ngày, không chọn được giá trị khác (D02).
-  - [ ] Nút "Tạo lịch trình" chỉ bấm được khi form hợp lệ.
-  - [ ] Không yêu cầu đăng nhập tài khoản (D04).
+### 6.2. Giải thích N/A, Pending và Offline State
+- **Permission State = N/A** (cả 6 màn hình): Tuần 2 không dùng GPS, Camera, Danh bạ, Push Notification. D04 không ép login (không đồng nghĩa cấm tài khoản). D10 map hoãn Tuần 2.
+- **Offline State:** D07 hoãn offline sau MVP. Khả năng đọc offline của SC-06 ghi `Hoãn D07`, không tự mở rộng chức năng offline.
+- **SC-03 Conflict/Warning = N/A:** SC-03 hiển thị $I_C$; người dùng xác nhận không chứng minh lịch khả thi và SC-03 không có ngữ cảnh constraint check. Cảnh báo xung đột thuộc về SC-05.
+- **Các ô ghi Pending:** Không tự ý triển khai hành vi pending làm mặc định; chờ M01 phê duyệt.
 
 ---
 
-### SC-02: Mock Generation
-- **Owner:** M06 (Part A) | **Route đề xuất:** `/generation`.
-- **Mục đích:** Màn hình chờ mô phỏng tạo lịch trình mẫu bằng Mock Engine; minh bạch dữ liệu mẫu (D05); xử lý lỗi/thử lại.
-- **Dữ liệu vào (Input):** `TripInputSnapshot` từ SC-01.
-- **Dữ liệu ra (Output):** Thực thể Lịch trình cam kết ban đầu ($I_C$) khi thành công; hoặc thông báo lỗi khi thất bại.
-- **Thành phần UI chính:** ProgressSpinnerBlock, StatusMessageLabel, TransparencyBadge ("Bản thử nghiệm — Sử dụng dữ liệu mô phỏng Mock Data"), ErrorDisplayPanel, RetryButton, BackButton.
-- **Hành vi:**
-  - Chạy Mock Adapter nội bộ (1–2s), tuyệt đối không gọi API thật (D05).
-  - Thành công $\to$ Tự động chuyển sang `SC-03`.
-  - Lỗi giả lập/Timeout $\to$ Hiện banner lỗi đỏ + nút "Thử lại" và "Quay lại chỉnh sửa".
-- **Điều hướng:** Thành công $\to$ `SC-03`; Bấm quay lại $\to$ `SC-01` (khôi phục dữ liệu đã điền).
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Có chỉ báo loading và thông điệp minh bạch về Mock AI (D05).
-  - [ ] Tự động chuyển tiếp sang SC-03 khi tạo mẫu thành công.
-  - [ ] Cung cấp nút "Thử lại" và "Quay lại" khi gặp lỗi giả lập.
+## 7. Ghi chú UX bổ sung — Accessibility
+
+> [!IMPORTANT]
+> Các yêu cầu accessibility dưới đây là **đề xuất từ M03** căn cứ trên skill `mobile-uiux-pro-max` và WCAG 2.2, đồng bộ với Component Contracts trong `design-system.md`. Chưa có implementation, chưa chạy validator. Cần M09 (kỹ thuật) và M10 (kiểm thử) xác nhận khi triển khai code.
+
+| Yêu cầu Accessibility | Màn hình áp dụng | Trạng thái kỹ thuật |
+|---|---|---|
+| Phân biệt trạng thái bằng **text/icon bổ sung ngoài màu sắc** (không chỉ dựa màu đỏ/vàng/xanh). | SC-01 (lỗi), SC-04 (warning), SC-05 (conflict) | Đề xuất M03 — M05/M09 thực thi trong components. |
+| Mỗi control có `accessibilityLabel` và `role` phù hợp. | Tất cả màn hình | Đề xuất M03 — M05 (Component Contracts) thực thi. |
+| Khi báo lỗi validation, **focus tự động về trường lỗi đầu tiên** và thông báo lỗi. | SC-01 | Đề xuất M03 — M06/M09 thực thi trong form handler. |
+| Thông báo thay đổi trạng thái qua `accessibilityLiveRegion` (loading, success toast, error). | SC-02, SC-03, SC-05, SC-06 | Đề xuất M03 — M09/M06/M07 thực thi. |
+| **Text scaling:** Hỗ trợ cỡ chữ lớn hệ thống, layout không vỡ, không cắt cụt text quan trọng. | Tất cả màn hình | Đề xuất M03 — M10 kiểm thử khi có UI. |
+| **Touch target:** Tối thiểu 44pt/48dp cho tất cả các nút và vùng tương tác theo skill. | Tất cả màn hình | Đề xuất từ skill — M09/M10 xác nhận. |
 
 ---
 
-### SC-03: Timeline
-- **Owner:** M07 (Part B) | **Route đề xuất:** `/itinerary`.
-- **Mục đích:** Hiển thị Lịch trình chính thức ($I_C$) theo từng ngày; điểm xuất phát để sửa nháp (SC-04) hoặc lưu (SC-06).
-- **Dữ liệu vào (Input):** `currentItinerary` ($I_C$) gồm: thông tin chuyến đi (1–3 ngày) và mảng các ngày với danh sách hoạt động (giờ, POI, thời lượng, chi phí, di chuyển). `[Pending M02 Schema]`.
-- **Dữ liệu ra (Output):** Sự kiện `RequestEdit` (sao chép sang Draft) hoặc `SaveTrip` (sang SC-06).
-- **Thành phần UI chính:** TripOverviewHeader, DayNavigationTabs (Day 1..Day N, tối đa 3 tab), TimelineFeed (`TimelineCard` chế độ xem, TransitIndicatorCard), StatusCommitmentBadge ("Lịch trình chính thức"), BottomActionDock ("Chỉnh sửa lịch trình" - Primary, "Lưu chuyến đi" - Secondary). **Tuyệt đối không có bản đồ (D10)**.
-- **Hành vi:**
-  - Hiển thị dữ liệu $I_C$ chuẩn xác theo ngày và giờ. Không thể chỉnh sửa trực tiếp tại đây.
-  - Bấm "Chỉnh sửa lịch trình" $\to$ Tạo bản sao sâu $I_D = \text{DeepClone}(I_C)$, giữ nguyên $I_C$, chuyển `SC-04`.
-  - Bấm "Lưu chuyến đi" $\to$ Chuyển sang `SC-06`.
-- **Điều hướng:** Sang sửa $\to$ `SC-04`; Sang lưu $\to$ `SC-06`.
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Hiển thị dòng thời gian theo từng ngày (1–3 ngày), không có bản đồ (D10).
-  - [ ] Thể hiện rõ nhãn nhận biết Lịch trình chính thức.
-  - [ ] Bấm "Chỉnh sửa" tạo bản sao Draft độc lập và chuyển sang SC-04 mà không làm thay đổi lịch hiện hành.
+## 8. Nguyên tắc Draft vs Committed & Batch Confirmation (D09/D13)
+
+1. **Phân tách 2 vùng trạng thái (đã duyệt D09/D13):**
+   - **Committed Itinerary ($I_C$):** Lịch trình chính thức hiển thị tại SC-03. **Bất biến** trong suốt quá trình người dùng chỉnh sửa nháp.
+   - **Draft Itinerary ($I_D$):** Bản sao độc lập ($I_D = \text{Clone}(I_C)$) tại SC-04 và SC-05. Mọi thao tác chỉnh sửa chỉ tác động trên $I_D$.
+2. **Cơ chế Batch Confirmation (đã duyệt D09/D13):**
+   - Chỉ cập nhật committed itinerary khi người dùng chủ động bấm "Xác nhận áp dụng tất cả" tại SC-05 và thỏa mãn điều kiện theo policy đã duyệt:
+     $$I_C := \text{Commit}(I_D), \quad \text{Giải phóng } I_D, \quad \text{Render lại } SC-03$$
+   - Tuyệt đối không có transition tự động áp dụng $I_D$ khi Constraint Check thành công.
+3. **Hành vi chưa duyệt (giữ nguyên TBD):**
+   - **Hành vi với Draft sau Discard / Reject:** Discard tại SC-04 và Reject tại SC-05 đều điều hướng về SC-03; việc giữ hay xóa bản nháp dở dang thuộc OQ-05 (Pending PO Decision), không tự suy diễn thành xóa Draft.
+   - **Chặn xóa hết hoạt động trong ngày:** Thuộc OQ-06 (Pending PO Decision).
+   - **Phạm vi thao tác sửa Draft trong prototype:** Thuộc OQ-08 (Pending PO Decision), các thao tác thêm/xóa/đổi POI/đổi thứ tự là đề xuất kỹ thuật.
 
 ---
 
-### SC-04: Draft Editing
-- **Owner:** M07 (Part B) | **Route đề xuất:** `/itinerary/edit`.
-- **Mục đích:** Không gian chỉnh sửa trên Bản nháp ($I_D$) độc lập (thêm, xóa, đổi thứ tự, đổi POI); bảo vệ tuyệt đối $I_C$ (D09, D13).
-- **Dữ liệu vào (Input):** Bản sao $I_D$, `pendingChangesList = []`, danh sách POI thay thế mẫu.
-- **Dữ liệu ra (Output):** $I_D$ đã sửa, danh sách thay đổi `pendingChangesList`, yêu cầu kiểm tra sang SC-05.
-- **Thành phần UI chính:** DraftModeBanner ("Chế độ chỉnh sửa bản nháp — Thay đổi chưa áp dụng vào lịch chính thức"), DayNavigationTabs, EditableTimelineFeed (có tay nắm kéo thả, nút xóa, nút đổi POI, nút chỉnh giờ), AddActivityButton, ChangeCounterBadge ("Đã sửa N mục"), ReviewChangesButton, DiscardDraftButton.
-- **Hành vi:**
-  - Mọi thao tác thêm/xóa/đổi vị trí chỉ biến đổi trên $I_D$ và ghi vết vào `pendingChangesList`. $I_C$ không bị mutate.
-  - Nút "Xem lại & Kiểm tra" chỉ mở khóa khi có $\ge 1$ thay đổi.
-  - Bấm "Hủy bỏ bản nháp" $\to$ Hộp thoại xác nhận $\to$ Hủy $I_D$, quay về SC-03 với $I_C$ nguyên vẹn.
-- **Điều hướng:** Bấm xem lại $\to$ Chuyển `SC-05`; Bấm hủy $\to$ Về `SC-03`.
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Banner nhận diện chế độ Bản nháp hiển thị nổi bật (D09).
-  - [ ] Cho phép thực hiện nhiều thay đổi (thêm, xóa, đổi thứ tự) trên cùng bản nháp (D13).
-  - [ ] Committed Itinerary hoàn toàn không bị thay đổi trong suốt quá trình sửa nháp.
-  - [ ] Nút "Hủy bỏ bản nháp" khôi phục nguyên vẹn màn hình SC-03.
+## 9. Trạng thái Open Questions & Handoff
 
----
+### 9.1. Tổng hợp OQ cần M01 quyết định trước khi code
 
-### SC-05: Review & Confirmation
-- **Owner:** M07 (Part B) | **Route đề xuất:** `/itinerary/review`.
-- **Mục đích:** Đối soát Before/After, tính toán hệ quả và cảnh báo xung đột; chốt chặn duy nhất để thực thi Xác nhận nhóm (Batch Confirmation - D09, D13).
-- **Dữ liệu vào (Input):** $I_D, I_C$, `pendingChangesList`, kết quả kiểm tra ràng buộc mẫu (`consequences`, `conflicts`).
-- **Dữ liệu ra (Output):** Lệnh Atomic Commit cập nhật lịch chính; hoặc lệnh hủy bỏ bản nháp.
-- **Thành phần UI chính:** ReviewHeader, ConsequenceDeltaCard (chênh lệch chi phí +/- VND, chênh lệch thời gian di chuyển), ChangeComparisonList (thẻ Before/After: xóa gạch đỏ, thêm viền xanh, đổi giờ), ConflictAlertBlock (tam giác vàng cho Soft Warning, khiên đỏ cho Hard Conflict), ConfirmBatchButton ("Xác nhận áp dụng tất cả"), ContinueEditingButton, RejectAllChangesButton.
-- **Hành vi:**
-  - Chạy Mock Constraint Check hiển thị hệ quả và cảnh báo ngay khi vào màn hình.
-  - **Batch Confirmation:** Chỉ khi người dùng bấm "Xác nhận áp dụng tất cả":
-    $$I_C := \text{Commit}(I_D), \quad \text{Giải phóng } I_D, \quad \text{Chuyển về } SC-03 \text{ với lịch mới}$$
-  - Bấm "Từ chối thay đổi" $\to$ Hủy $I_D$, chuyển về SC-03 với $I_C$ cũ.
-  - Bấm "Tiếp tục sửa" $\to$ Quay lại SC-04 giữ nguyên $I_D$ đang sửa dở.
-- **Điều hướng:** Xác nhận $\to$ Về `SC-03` (lịch mới); Sửa tiếp $\to$ Về `SC-04`; Từ chối $\to$ Về `SC-03` (lịch cũ).
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Hiển thị đầy đủ danh sách so sánh Before/After các mục đã sửa (D13).
-  - [ ] Hiển thị chênh lệch chi phí và thời gian di chuyển rõ ràng.
-  - [ ] Nút "Xác nhận áp dụng tất cả" áp dụng toàn bộ nhóm thay đổi cùng lúc (D09, D13).
-  - [ ] Nếu thoát hoặc bấm từ chối, Committed Itinerary tại SC-03 giữ nguyên 100% dữ liệu gốc.
-
----
-
-### SC-06: Save & Reopen
-- **Owner:** M06 (Part A) | **Route đề xuất:** `/saved`.
-- **Mục đích:** Lưu $I_C$ vào bộ nhớ thiết bị và quản lý danh sách chuyến đi đã lưu; mở lại lịch mà không cần đăng nhập (D04).
-- **Dữ liệu vào (Input):** $I_C$ cần lưu (thao tác lưu); hoặc danh sách bản ghi tệp cục bộ `savedItinerariesList` (thao tác mở).
-- **Dữ liệu ra (Output):** Bản ghi `LocalRecord` được ghi vào máy; hoặc $I_C$ được nạp lại vào SC-03.
-- **Thành phần UI chính:** SaveActionDialog (ô nhập tên + nút "Lưu vào máy"), SavedTripsManagerSection (danh sách thẻ chuyến đi: tên, ngày, số ngày, chi phí, ngày lưu; nút "Mở lịch trình" và icon Xóa), PersistenceFeedbackBanner, EmptyStateIllustration.
-- **Hành vi:**
-  - Hoạt động hoàn toàn trên bộ nhớ thiết bị, không yêu cầu tài khoản/mật khẩu (**D04**).
-  - Lưu: Tuần tự hóa $I_C$ ghi vào Local Storage.
-  - Mở lại: Đọc storage, giải tuần tự hóa, nạp thành $I_C$ hiện hành và chuyển sang `SC-03`.
-- **Điều hướng:** Mở lại thành công $\to$ `SC-03`; Lưu xong $\to$ `SC-03`; Tạo mới $\to$ `SC-01`.
-- **Tiêu chí nghiệm thu (AC):**
-  - [ ] Lưu thành công và mở lại được lịch trình nguyên vẹn từ bộ nhớ thiết bị (D04).
-  - [ ] Không yêu cầu đăng nhập tài khoản ở bất kỳ bước nào (D04).
-  - [ ] Tắt hẳn app và mở lại vẫn giữ danh sách chuyến đi đã lưu (chứng minh lưu storage thật).
-
----
-
-## 8. Nguyên tắc cốt lõi: Draft vs Committed & Batch Confirmation (D09/D13)
-
-1. **Phân tách 2 vùng trạng thái:**
-   - **Committed Itinerary ($I_C$):** Lịch trình chính thức, hiển thị tại SC-03. **Bất biến** trong suốt quá trình người dùng chỉnh sửa.
-   - **Draft Itinerary ($I_D$):** Bản sao độc lập, hiển thị tại SC-04 và SC-05. Cho phép tự do thêm, xóa, đổi thứ tự.
-2. **Cơ chế Batch Confirmation (D09, D13):**
-   - Hệ thống chỉ đề xuất, người dùng xác nhận mới áp dụng.
-   - Người dùng có thể sửa nhiều mục trên SC-04; hệ thống gộp thành 1 nhóm thay đổi.
-   - Người dùng bấm **1 lần duy nhất** nút "Xác nhận áp dụng tất cả" tại SC-05 để cam kết toàn bộ nhóm thay đổi vào $I_C$.
-   - Tuyệt đối không tự động áp dụng từng phần khi chưa có thao tác xác nhận chủ động.
-
----
-
-## 9. Quản lý Open Questions (OQ) & Quyết định dự án
-
-### 9.1. Bảng theo dõi Open Questions (OQ-01 đến OQ-04)
-Mọi đề xuất từ báo cáo M06 chỉ là tham khảo kỹ thuật, tiếp tục giữ nguyên trạng thái chờ PO:
-
-| Mã OQ | Nội dung câu hỏi còn mở | Trạng thái | Đề xuất tham khảo từ M06 | Quyết định bắt buộc |
-|---|---|---|---|---|
-| **OQ-01** | Khoản mục ngân sách & tiền tệ | `Pending PO Decision` | Chi tại điểm đến; cố định VND. | Chờ M01 chốt chính thức. |
-| **OQ-02** | Mặc định trường tùy chọn & biên form | `Pending PO Decision` | Giữ unknown; ngày $\ge$ nay; người 1–10. D02 chốt 1–3 ngày. | Chờ M01 chốt chính thức. |
-| **OQ-03** | Phân loại xung đột & khóa nút xác nhận | `Pending PO Decision` | Hard conflict chặn xác nhận; soft warning cảnh báo. | Chờ M01 chốt chính thức. |
-| **OQ-04** | Lưu thủ công/autosave; mở local mất mạng | `Pending PO/Tech Decision` | Bấm lưu thủ công; chỉ lưu lịch chính thức. | Chờ M01/M09 chốt chính thức. |
+| Mã OQ | Nội dung câu hỏi mở | Chờ thẩm quyền | Tác động nếu thiếu quyết định |
+|---|---|---|---|
+| **OQ-01** | Currency, coverage và thành phần ngân sách | M01 (PO) | M06 không thể code validation ngân sách và currency format. |
+| **OQ-02** | Defaults trường tùy chọn, boundaries, valid-date policy | M01 (PO) | M06 không thể code biên form SC-01 và giá trị fallback. |
+| **OQ-03** | Hard/soft conflict và điều kiện `canConfirm` tại SC-05 | M01 (PO) | M07 không thể code logic mở/khóa nút xác nhận tại SC-05. |
+| **OQ-04** | Save trigger (thủ công/autosave), đặt tên, ghi đè, xóa | M01 (PO) + M09 | M06 không thể code trigger lưu, quản lý tệp tại SC-06. |
+| **OQ-05** | Draft handling sau cả Discard (SC-04) và Reject (SC-05) | M01 (PO) | M07 không thể code vòng đời state của $I_D$ khi thoát luồng sửa. |
+| **OQ-06** | Chặn xóa toàn bộ activity trong một ngày tại SC-04 | M01 (PO) | M07 không thể code guard validation xóa item tại SC-04. |
+| **OQ-07** | Ngưỡng và hành vi cảnh báo ngân sách thấp tại SC-01 | M01 (PO) | M06 không thể code warning banner tại form SC-01. |
+| **OQ-08** | Phạm vi thao tác sửa Draft trong prototype (thêm, xóa, đổi POI, đổi thứ tự) | M01 (PO) | M07 không thể chốt phạm vi tương tác UI cho SC-04. |
 
 ### 9.2. Handoff Matrix giữa các nhiệm vụ
 
-| Nhiệm vụ nhận bàn giao | Thành phần bàn giao từ M03 | Ràng buộc kỹ thuật |
+| Nhận bàn giao | Thành phần từ M03 | Căn cứ phụ thuộc |
 |---|---|---|
-| **M06 (Part A)** | Screen Contracts cho SC-01, SC-02, SC-06. | 5 trường bắt buộc, 1–3 ngày, D04 local storage không login. |
-| **M07 (Part B)** | Screen Contracts cho SC-03, SC-04, SC-05. | Timeline không bản đồ (D10), Draft độc lập, Batch Confirmation (D09/D13). |
-| **M08 (AI Review)** | Luồng hiển thị thông điệp và nhãn Mock Data tại SC-02 và SC-05. | Minh bạch thông điệp dữ liệu mô phỏng theo D05. |
-| **M09 (Tech Lead)** | Screen Navigation Flow và State Lifecycle ($I_C, I_D$). | Bảo đảm tính bất biến của $I_C$ và Atomic Commit tại SC-05. |
-| **M10 (QA)** | 7 States Matrix và Acceptance Criteria từng màn hình. | Kiểm thử tính toàn vẹn của các kịch bản ngoại lệ và nút hủy/quay lại. |
+| **M06 (Part A)** | Screen Map (SC-01, SC-02, SC-06), Navigation Flow, States Matrix. Screen Contracts nguồn chính tại [design-system.md#screens](design-system.md#screens). | Chờ chốt OQ-01, OQ-02, OQ-04, OQ-07. |
+| **M07 (Part B)** | Screen Map (SC-03, SC-04, SC-05), Navigation Flow, States Matrix. Screen Contracts nguồn chính tại [design-system.md#screens](design-system.md#screens). | Chờ chốt OQ-03, OQ-05, OQ-06, OQ-08. |
+| **M08** | Vị trí và tông nhãn mock AI (SC-02), copy cảnh báo xung đột (SC-05). | Chờ M08 review copy. |
+| **M09** | Navigation Flow, State Lifecycle ($I_C, I_D$), Route đề xuất (cần review), Accessibility notes. | Chờ M09 review routing và state orchestration. |
+| **M10** | States Matrix, Acceptance Criteria từ [design-system.md#screens](design-system.md#screens), Accessibility checklist. | Chưa có implementation để kiểm thử. |
 
 ---
 
 ## 10. Checklist nghiệm thu M03
 
-- [x] Đủ 6 Screen Contracts (SC-01 đến SC-06) với đầy đủ Input, Output, UI, Validation, Navigation, AC.
-- [x] Sơ đồ luồng tổng thể (Section 3.1) và Sơ đồ User Flow (Section 4.1) hiển thị trực quan dưới dạng hình ảnh PNG và sơ đồ ASCII box-and-arrow đơn giản, không để mã raw Mermaid.
-- [x] Tách biệt rõ ràng Draft Itinerary và Committed Itinerary; không mutate lịch chính khi sửa nháp (D09, D13).
-- [x] Cơ chế Batch Confirmation được quy định rõ tại SC-05; không tự động áp dụng thay đổi.
-- [x] Đáp ứng yêu cầu Save & Reopen trên thiết bị không cần tài khoản (D04, SC-06).
-- [x] Giữ nguyên 5 trường bắt buộc (D11), số ngày 1–3 và Đà Nẵng–Hội An (D02); không có bản đồ (D10).
-- [x] Toàn bộ OQ-01 đến OQ-04 giữ nguyên trạng thái Pending PO Decision.
-- [x] Ma trận RACI và 7 Screen States được phân tích cụ thể, giải thích rõ các trường hợp N/A.
+> [!NOTE]
+> Checklist phân biệt rõ 4 cấp độ trạng thái:
+> - **[Drafted]**: Đã được M03 biên soạn trong tài liệu.
+> - **[Reviewed / Pending]**: Đang chờ review kỹ thuật hoặc chờ quyết định PO.
+> - **[PO Approved]**: Đã được M01 phê duyệt chính thức.
+> - **[Tested]**: Đã được M10 kiểm thử thực tế trên code triển khai (hiện chưa có code nên chưa kiểm thử).
+
+| # | Hạng mục kiểm tra | Trạng thái | Ghi chú & Thẩm quyền |
+|---|---|---|---|
+| 1 | Sơ đồ Navigation Flow (ASCII + PNG) thể hiện đúng 6 màn hình và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`). | [Drafted] | Đã cập nhật đồng bộ PNG và ASCII. |
+| 2 | Sơ đồ User Flow (ASCII + PNG) thể hiện đúng 10 bước nghiệp vụ và các nhánh ngoại lệ. | [Drafted] | Đã cập nhật đồng bộ PNG và ASCII. |
+| 3 | Screen Map có route đề xuất ghi rõ cần M09 review; SC-01–06 là nhóm màn hình/trạng thái. | [Drafted] | Chờ M09 review route mapping. |
+| 4 | Nguồn chính Screen Contracts trỏ về `design-system.md#screens`; file M03 không duplicate hợp đồng. | [Drafted] | Đã loại bỏ phần trùng lặp, dùng link dẫn chiếu. |
+| 5 | D04, D05, D10 được diễn giải đúng phạm vi (không ép login ≠ cấm tài khoản; mock là Tuần 2; map hoãn Tuần 2 ≠ cấm MVP). | [Drafted] | Chờ M01 xác nhận diễn giải. |
+| 6 | Toàn bộ OQ-01 đến OQ-08 ghi Pending/TBD/Proposed nhất quán ở cả hai file; không thành AC bắt buộc. | [Drafted] | Chờ M01 quyết định các OQ. |
+| 7 | SC-05: `canConfirm` phụ thuộc OQ-03; nút không mặc định luôn bật; không tự quyết định hard/soft. | [Drafted] | Chờ M01 chốt OQ-03. |
+| 8 | SC-03: Conflict/Warning N/A với lý do đúng (xác nhận không chứng minh khả thi; không có ngữ cảnh check). | [Drafted] | Đã sửa đúng lý do trong States Matrix. |
+| 9 | Nhánh Discard và Reject đều điều hướng về SC-03; việc giữ hay xóa draft theo OQ-05 (TBD). | [Drafted] | Không tự suy diễn thành xóa Draft. |
+| 10 | Các mốc thời gian (1–2s, 100ms, 500ms–1s, storage <100ms) ghi rõ là ước lượng giả lập, không phải SLA duyệt. | [Drafted] | Delay 100ms không chứng minh giải quyết race condition. |
+| 11 | Đề xuất Hủy khi SC-02 đang loading: quay về SC-01 giữ form; kết quả trễ không tự điều hướng/ghi đè. | [Drafted] | Đề xuất chờ PO duyệt và M09 review kỹ thuật. |
+| 12 | Yêu cầu Accessibility (text/icon ngoài màu, label/role, focus lỗi, live region, text scaling, touch target) đã bổ sung. | [Drafted] | Chờ M09 và M10 xác nhận áp dụng. |
+| 13 | States Matrix bổ sung Offline State = `Hoãn D07` cho SC-06; không tự mở rộng offline. | [Drafted] | Đúng phạm vi D07. |
+| 14 | RACI ghi chú rõ ràng không thay đổi trách nhiệm đã được M01 xác nhận trong Decision Log. | [Drafted] | M01 là Approver duy nhất cho sản phẩm. |
+| 15 | Save & Reopen chức năng thực tế chưa đánh dấu đáp ứng (chưa có implementation). | [Tested: Chưa] | Chờ M10 kiểm thử sau khi M06 triển khai code. |
+| 16 | **M01 phê duyệt chính thức tài liệu M03 và Screen Contracts.** | [PO Approved: Chưa] | **Chờ M01 xem xét phê duyệt.** |
