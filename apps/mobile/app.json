@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "AI Travel",
+    "slug": "ai-travel",
+    "version": "0.0.0",
+    "scheme": "ai-travel",
+    "plugins": [
+      "expo-router"
+    ],
+    "web": {
+      "bundler": "metro"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
