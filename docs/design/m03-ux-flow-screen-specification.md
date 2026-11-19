@@ -57,8 +57,6 @@ Tài liệu đặc tả luồng người dùng (**User Flow**), bản đồ màn
 
 Sơ đồ điều hướng hiển thị trực quan các màn hình dạng hình chữ nhật với mã `SC-01` đến `SC-06`, đường nối có chú thích hành động và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`):
 
-![Sơ đồ luồng tổng thể - Screen Navigation Flow](assets/navigation-flow.png)
-
 ```text
                           ┌────────────────────────┐
                           │   SC-01: Trip Input    │◄───────────────────────────┐
@@ -123,7 +121,6 @@ Sơ đồ điều hướng hiển thị trực quan các màn hình dạng hình
 
 Sơ đồ thể hiện chuỗi 10 bước nghiệp vụ được bố trí theo chiều dọc, mỗi bước là một ô chữ nhật rõ ràng với các đường nối mang nhãn hành động và các nhánh quay lại (`Back`, `Retry`, `Discard`, `Reject`):
 
-![Sơ đồ User Flow chi tiết](assets/user-flow.png)
 
 ```text
 ┌────────────────────────────────────────────────────────┐
