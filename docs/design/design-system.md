@@ -1,12 +1,13 @@
 ---
 status: draft
-version: "0.1"
-updated: 2026-11-19
+version: "0.3"
+updated: 2026-11-20
+changelog: "v0.3 — Cập nhật Screen Contracts v0.3 theo góp ý review M08 và M01: chuẩn hóa nhãn SC-03 'Lịch trình mẫu (Ic)' (không dùng 'Lịch chính thức'), SC-02 đổi thông báo 'Đã tạo lịch trình mẫu thành công' (Mock Engine), bổ sung R2-02 (Unknown State) và R3-05 (Navigation Guard) là đề xuất hành vi UX mới chờ PO duyệt (M09 review kỹ thuật không thay thế duyệt sản phẩm), SC-04 đổi Ideal State thành 'Bản nháp đang được chỉnh sửa', SC-05 tách biệt Loading và Result state; đổi tên D-OQ-05..08 để tránh trùng namespace; dẫn chiếu đúng OQ-01–04 từ docs/research/open-questions.md; giữ đọc lịch local khi mất mạng là Pending PO Decision OQ-04; các Component Contracts và Tokens giữ draft v0.1 PENDING."
 ---
 
-# AI Travel — Design System & Contracts v0.1
+# AI Travel — Design System & Contracts v0.3
 
-Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. Mỗi contract vẫn draft v0.1, review/sign-off PENDING, giá trị chưa chọn giữ TBD.
+Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. Toàn bộ file ở phiên bản v0.3; mỗi contract bên trong vẫn là draft (Tokens v0.1, Components v0.1, Screen Contracts v0.3, Mock Schema v0.1), review/sign-off PENDING, giá trị chưa chọn giữ TBD.
 
 <a id="tokens"></a>
 
@@ -55,6 +56,14 @@ Owner M05; consumers M06/M07; tokens M04; integration M09. Nguồn: [D03/D09–D
 
 Controlled components nhận value/state từ parent và phát event; không tự lưu, gọi AI/API, navigate hoặc mutate committed itinerary. Parent xử lý orchestration trong phạm vi được duyệt. Mỗi control có label/accessibilityLabel phù hợp, disabled/busy/error khi áp dụng. Không hiển thị action có điều kiện TBD như thể đã được PO duyệt.
 
+### Yêu cầu Accessibility cho Components (Đề xuất M03 / mobile-uiux-pro-max)
+- Phân biệt trạng thái (lỗi, cảnh báo, thành công) bằng text/icon bổ sung ngoài màu sắc (không chỉ dựa màu).
+- Mỗi control có label / `accessibilityLabel` và `role` phù hợp.
+- Khi báo lỗi validation, focus tự động về trường lỗi đầu tiên và thông báo lỗi.
+- Thông báo thay đổi trạng thái qua `accessibilityLiveRegion`.
+- Hỗ trợ text scaling (layout không vỡ, không cắt text quan trọng).
+- Touch target tối thiểu 44pt/48dp cho các phần tử tương tác theo hướng dẫn skill.
+
 | Component đề xuất | Props/data chính | Events | States/ownership |
 | --- | --- | --- | --- |
 | ActionButton | label, variant, disabled, busy, accessibilityLabel | onPress | default/pressed/disabled/loading; không tự submit/apply |
@@ -88,38 +97,77 @@ M06 review form/loading/save UI; M07 review timeline/draft/review; M04 kiểm tr
 
 <a id="screens"></a>
 
-## Screen Contracts v0.1
+## Screen Contracts v0.3
 
-Owner M03; M06 Part A, M07 Part B; M08 AI review; M09 technical review; M10 QA. Đây là draft đặc tả, không phải PRD/US/FR mới. Source [Decision Log](../product/decision-log.md); data shape ở [Mock Schema](#mock).
+Owner M03; M06 Part A, M07 Part B; M08 AI review; M09 technical review; M10 QA. M01 phê duyệt hành vi sản phẩm. RACI không thay đổi trách nhiệm đã được M01 xác nhận trong Decision Log. Đây là nguồn chính thức duy nhất chứa Screen Contracts SC-01 đến SC-06; tài liệu M03 chỉ dẫn chiếu về đây. Source [Decision Log](../product/decision-log.md); data shape ở [Mock Schema](#mock).
 
-### Invariants đã có căn cứ
+### Invariants đã có căn cứ và diễn giải đúng phạm vi
 
-D02 giới hạn 1–3 ngày/Đà Nẵng–Hội An. D11 chỉ bắt buộc destination/region, ngày đi, số ngày, số người, ngân sách; trường khác tùy chọn. D09/D13: nhiều thay đổi ở draft, kiểm tra và hiện hệ quả/xung đột trước xác nhận cả nhóm; chưa xác nhận không áp dụng. D04 phải lưu trên thiết bị/mở lại, không ép đăng nhập. Chính sách chi tiết chưa chốt không được tự mặc định.
+- **D01:** Persona sinh viên/người trẻ 18–25 tuổi đi du lịch tự túc (`PER-01`).
+- **D02:** Giới hạn 1–3 ngày / khu vực Đà Nẵng–Hội An (giới hạn cứng của prototype Tuần 2, không hỗ trợ 4 ngày).
+- **D03:** Luồng chính: Nhập liệu → Sinh lịch trình mẫu → Chỉnh sửa & Lưu. Hoãn: chatbot, cộng tác, thực chi.
+- **D04:** Không bắt buộc đăng nhập (không đồng nghĩa cấm tài khoản; lưu và mở lại từ bộ nhớ thiết bị trong phạm vi Tuần 2). Cloud Sync và chia sẻ hoãn.
+- **D05:** Mock Engine & Mock Data là phạm vi prototype Tuần 2 (không phải toàn bộ nội dung D05; không gọi API LLM thật).
+- **D07:** Hoãn ngoại tuyến sau MVP; không tự mở rộng phạm vi offline cho lưu trữ hoặc AI.
+- **D09 & D13:** Nhiều thay đổi trên Draft độc lập; kiểm tra và hiển thị hệ quả/xung đột trước khi xác nhận cả nhóm (Batch Confirmation); chưa xác nhận chủ động thì không áp dụng.
+- **D10:** Timeline là bắt buộc, map không bắt buộc (Tuần 2 không triển khai map theo phạm vi kế hoạch; không phải cấm map khỏi toàn bộ MVP).
+- **D11:** 5 trường bắt buộc (điểm đến Đà Nẵng–Hội An, ngày bắt đầu, số ngày 1–3, số người ≥ 1, ngân sách > 0); các trường sở thích, phương tiện, điểm đón là tùy chọn (không tự biến thành bắt buộc).
+- **D12:** Ngân sách nhập tổng, có cơ sở tính theo người hoặc cả nhóm.
+
+### Danh mục Open Questions (OQ-01–OQ-04 và D-OQ-05–D-OQ-08)
+
+Mọi nội dung chưa có quyết định chính thức phải giữ trạng thái `Pending / TBD / Proposed`, không tự mặc định thành yêu cầu bắt buộc:
+
+| Mã OQ | Nội dung câu hỏi mở | Trạng thái | Ghi chú & Thẩm quyền |
+|---|---|---|---|
+| **OQ-01** | Currency, coverage và các thành phần ngân sách. | `Pending PO Decision` | Đề xuất chi tại điểm đến, VND cố định chỉ là tham khảo. |
+| **OQ-02** | Defaults cho trường tùy chọn, boundaries số người/ngân sách, valid-date policy. | `Pending PO Decision` | Chờ M01 chốt trước khi M06 lập trình validation. |
+| **OQ-03** | Hard/soft conflict và điều kiện `canConfirm` tại SC-05. | `Pending PO Decision` | Nút xác nhận tại SC-05 không mặc định luôn bật. |
+| **OQ-04** | Save trigger (thủ công/autosave), đặt tên, ghi đè và xóa lịch tại SC-06. | `Pending PO/Tech Decision` | Chờ M01 và M09 chốt chính thức. |
+| **D-OQ-05** | Draft handling sau cả Discard tại SC-04 và Reject tại SC-05 (xóa hay giữ nháp). | `Pending PO Decision` | Không tự suy diễn thành xóa Draft; giữ TBD. |
+| **D-OQ-06** | Có chặn xóa toàn bộ activity trong một ngày hay không tại SC-04. | `Pending PO Decision` | Đề xuất bảo vệ lịch; chưa có quyết định approved. |
+| **D-OQ-07** | Ngưỡng và hành vi cảnh báo ngân sách thấp tại SC-01. | `Pending PO Decision` | Cảnh báo đề xuất; ngưỡng và loại cảnh báo chưa chốt. |
+| **D-OQ-08** | Phạm vi thao tác chỉnh sửa Draft được phép trong prototype (thêm, xóa, đổi POI, đổi thứ tự). | `Pending PO Decision` | Các thao tác này là đề xuất kỹ thuật, không phải AC đã duyệt. |
+
+> **Lưu ý phân biệt và dẫn chiếu mã:** OQ-01 đến OQ-04 dẫn chiếu trực tiếp từ nguồn chính [`docs/research/open-questions.md`](../research/open-questions.md) (OQ-01 ngân sách, OQ-02 mặc định/validation đầu vào, OQ-03 xung đột và canConfirm, OQ-04 lưu và mở lại). Các mã **D-OQ-05 đến D-OQ-08** là câu hỏi mở đề xuất riêng cho thiết kế UX (draft handling, chặn xóa hết hoạt động, cảnh báo ngân sách thấp, phạm vi thao tác sửa draft) nhằm tránh trùng namespace với OQ-05–OQ-08 trong nguồn nghiên cứu (provider/model, chất lượng dữ liệu, ngưỡng MVP, khoảng trống nghiên cứu). Các mã D-OQ-xx là **proposed / chưa được PO duyệt**.
+
+### Bảng Screen Contracts SC-01 đến SC-06
 
 | SC / nguồn / owner | Input | Output / events | Trạng thái và phụ thuộc |
 | --- | --- | --- | --- |
-| SC-01 Trip Input; D02/D03/D11/D12; M06 | Editable input + optional fields, validation policy | request generation bằng input đã validate theo policy; giữ giá trị khi có lỗi | empty/editing/invalid/ready; OQ-01/02; region restricted, budget basis person/group |
-| SC-02 Mock Generation; D03/D05; M06 | Request snapshot, fixture/scenario ID | mock result hoặc mock error; trạng thái dẫn về form/timeline theo flow duyệt | loading/success/error/unknown; retry/cancel/back behavior TBD, không gọi backend |
-| SC-03 Timeline; D03/D10; M07 | Result/current itinerary, data status | trình bày theo ngày và entry point edit/save được duyệt | populated, no-result/unknown nếu fixture có; tối thiểu timeline, không map |
-| SC-04 Draft Editing; D09/D13; M07 | Copy of current itinerary + pending changes | updated draft, request mock constraint check; chưa đổi committed | clean/dirty/checking/conflict/check-failed; thao tác sửa cụ thể và discard behavior TBD |
-| SC-05 Review & Confirmation; D09/D13; M07 | draft, change summary, consequences, mock check result | confirm batch hoặc reject theo policy được duyệt | unreviewed/checking/ready/conflict/error; canConfirm TBD OQ-03; không auto-apply |
-| SC-06 Save & Reopen; D04/D07; M06 | Committed itinerary, local save/read status | save request/read selection/feedback theo OQ-04 | unsaved/saving/saved/read-error/write-error; draft persistence và read-offline TBD |
+| SC-01 Trip Input; D02/D03/D11/D12; M06 | Editable input + optional fields, validation policy | request generation bằng input đã validate theo policy; giữ giá trị khi có lỗi | empty/editing/invalid/ready; OQ-01/02; region restricted, budget basis person/group; cảnh báo ngân sách thấp là proposed TBD D-OQ-07; optional fields không biến thành bắt buộc |
+| SC-02 Mock Generation; D03/D05; M06 | Request snapshot, fixture/scenario ID | mock result ("Đã tạo lịch trình mẫu thành công" từ Mock Engine) hoặc mock error; trạng thái dẫn về form/timeline theo flow duyệt; đề xuất Hủy khi loading: quay lại SC-01 giữ form (chờ PO duyệt); kết quả trễ không tự điều hướng/ghi đè (M09 review) | loading/success/error/unknown; xử lý trạng thái unknown theo quy tắc R2-02 (copy: "Không thể xác định trạng thái sinh lịch trình mẫu...", cung cấp 2 nút Thử lại / Quay lại SC-01, tuyệt đối không coi là thành công, không tự chuyển SC-03; R2-02 là đề xuất hành vi UX mới chờ PO duyệt, M09 review kỹ thuật không thay thế duyệt sản phẩm; timeout/retry cần M09 review); retry/cancel/back behavior TBD, không gọi backend LLM thật; thời gian ước lượng giả lập (1–2s), không phải SLA/hiệu năng duyệt |
+| SC-03 Timeline; D03/D10; M07 | Result/current itinerary Ic, data status | trình bày theo ngày (D10: timeline bắt buộc; map không trong Tuần 2) và entry point edit/save được duyệt; nhãn hiển thị là "Lịch trình mẫu ($I_C$)" (không dùng từ ngữ mang hàm ý đã kiểm chứng/thẩm định tính khả thi) | populated, no-result/unknown nếu fixture có; tối thiểu timeline; Warning N/A vì SC-03 không có ngữ cảnh constraint check (xác nhận của người dùng không chứng minh lịch khả thi); dữ liệu thiếu giữ unknown, không tự đánh dấu verified |
+| SC-04 Draft Editing; D09/D13; M07 | Copy of current itinerary (Id = Clone(Ic)) + pending changes | updated draft, khởi động mock constraint check khi bấm "Xem lại"; chưa đổi committed Ic | clean/dirty/checking/conflict/check-failed; trạng thái khi hiển thị là "Bản nháp đang được chỉnh sửa" (chưa qua Constraint Check); phạm vi thao tác sửa được phép trong prototype (thêm, xóa, đổi POI, đổi thứ tự) là proposed TBD D-OQ-08; chặn xóa hết activity/ngày là proposed TBD D-OQ-06; hành vi với Id khi Discard TBD D-OQ-05; không cập nhật Ic trước Batch Confirmation tại SC-05 |
+| SC-05 Review & Confirmation; D09/D13; M07 | draft Id, change summary, consequences, mock check result | confirm batch (Batch Confirmation D09/D13) hoặc reject theo policy được duyệt; Navigation Guard R3-05 kích hoạt nếu người dùng rời màn hình khi chưa xác nhận | unreviewed/checking/ready/conflict/error; tách biệt Loading State ("Đang kiểm tra lịch trình... / Busy/Checking") và Result State (Before/After); canConfirm phụ thuộc kết quả review và policy OQ-03 (nút không mặc định "luôn mở"); không tự quyết định hard conflict/soft warning; không auto-apply; nhánh Reject điều hướng về SC-03, hành vi với Id TBD D-OQ-05; áp dụng Navigation Guard R3-05 (hộp thoại cảnh báo rời màn hình, 2 lựa chọn Ở lại/Rời màn hình, không auto-apply Id vào Ic, draft retention TBD D-OQ-05; R3-05 là đề xuất hành vi UX mới chờ PO duyệt, M09 review kỹ thuật không thay thế duyệt sản phẩm); chỉ cập nhật committed Ic khi người dùng chủ động bấm Batch Confirmation và đủ điều kiện theo policy đã duyệt |
+| SC-06 Save & Reopen; D04/D07; M06 | Committed itinerary Ic, local save/read status | save request/read selection/feedback theo OQ-04; hoạt động trên thiết bị không cần đăng nhập | unsaved/saving/saved/read-error/write-error; trigger lưu thủ công/autosave, đặt tên, ghi đè, xóa lịch là proposed TBD OQ-04; draft persistence sau Discard/Reject thuộc D-OQ-05; Đọc lịch đã lưu trên thiết bị khi mất mạng: Pending PO Decision — OQ-04; không bao gồm sinh/chỉnh lịch bằng AI offline; chưa code và chưa test thực tế nên không tuyên bố đã đáp ứng D04 |
 
 ### Flow draft để review
 
-Input → Mock Generation → Timeline → Draft Editing → Review → explicit batch confirmation → Timeline updated. Không có transition tự áp dụng khi check thành công. Reject không đổi committed; có giữ hay bỏ draft sau reject/discard là câu hỏi cần PO chọn. Sau committed, save/read theo OQ-04; chưa chọn manual/autosave.
+1. Input (SC-01) → Mock Generation (SC-02) → Timeline "Lịch trình mẫu" (SC-03) → Draft Editing "Bản nháp đang sửa" (SC-04) → Review (SC-05) → explicit batch confirmation (SC-05) → Timeline updated (SC-03).
+2. Không có transition tự áp dụng khi check thành công (D09/D13).
+3. Constraint Check được khởi tạo khi bấm "Xem lại" tại SC-04; tại SC-05 tách biệt Loading State ("Đang kiểm tra lịch trình...") và Result State (Before/After); M09 cần review thứ tự kỹ thuật và state lifecycle.
+4. Nhánh Discard (từ SC-04) và Reject (từ SC-05) đều điều hướng về SC-03; việc giữ hay xóa bản nháp sau Discard/Reject giữ TBD theo D-OQ-05, không tự suy diễn thành xóa Draft.
+5. Đề xuất Hủy khi SC-02 đang loading: quay lại SC-01 giữ nguyên dữ liệu form (hành vi đề xuất chờ PO duyệt); kết quả giả lập về muộn không được tự động chuyển màn hình hay ghi đè (yêu cầu kỹ thuật đề xuất để M09 review).
+6. SC-01–06 là nhóm màn hình/trạng thái, không bắt buộc sáu route riêng. Đề xuất route mapping riêng tại [Expo proposal](../planning/agent-guide.md#expo) cần M09 review.
+7. Các mốc thời gian (1–2s, 100ms, 500ms–1s, storage <100ms) chỉ là thời gian giả lập đề xuất cho prototype, không phải SLA hoặc tiêu chí nghiệm thu hiệu năng đã duyệt. Delay 100ms không chứng minh xử lý được race condition.
+8. Bổ sung quy tắc R2-02 (Unknown State tại SC-02: copy cảnh báo, 2 nút Thử lại / Quay lại, không auto-redirect) và R3-05 (Navigation Guard tại SC-05: cảnh báo khi rời màn hình chưa xác nhận, 2 lựa chọn Ở lại / Rời màn hình, bất biến không auto-apply $I_D$, draft retention TBD D-OQ-05). Cả hai quy tắc R2-02 và R3-05 là đề xuất hành vi UX mới chờ PO duyệt; M09 review khả thi kỹ thuật không thay thế quyết định phê duyệt sản phẩm của PO.
 
-SC-02/04/05 có thể là states/panels, không bắt buộc routes độc lập. Đề xuất route mapping riêng tại [Expo proposal](../planning/agent-guide.md#expo), chưa là quyết định kỹ thuật.
+### Error, quyền truy cập và accessibility
 
-### Error và quyền truy cập
+- Không xin GPS/notification/login nếu không có yêu cầu approved. Permission state = N/A trên cả 6 màn hình. D04 không ép login (không đồng nghĩa cấm tài khoản). D10 map hoãn Tuần 2.
+- Offline state: D07 hoãn offline sau MVP; không tự mở rộng offline cho sinh/chỉnh lịch bằng AI. Đọc lịch đã lưu trên thiết bị khi mất mạng: Pending PO Decision — OQ-04; không bao gồm sinh/chỉnh lịch bằng AI offline (SC-06; không gộp với draft persistence D-OQ-05).
+- Thiếu POI/giờ/giá: giữ trạng thái unknown, không báo verified/feasible.
+- Accessibility: Text/icon bổ sung ngoài màu, accessibilityLabel/role trên từng control, focus tự động về trường lỗi đầu tiên khi validate, live region cho thay đổi trạng thái, text scaling không vỡ layout, touch target tối thiểu 44pt/48dp theo hướng dẫn skill.
+- Mock failure và constraint-check scenario không chứng minh thuật toán thật. SC-06 chỉ đổi memory không đạt yêu cầu D04; cơ chế local và test reopen thật cần phê duyệt/lệnh code sau này.
 
-Không xin GPS/notification/login nếu không có yêu cầu approved. Permission state có thể N/A với lý do trong QA matrix. Mất mạng không tự mở phạm vi offline AI/map/queue. Thiếu POI/giờ/giá: giữ trạng thái unknown, không báo verified/feasible. Retry/hủy/giữ context là phương án phải review, không tự thêm action vào main flow.
+### Gate v0.3 (Screen Contracts)
 
-Mock failure và constraint-check scenario không chứng minh thuật toán thật. SC-06 chỉ đổi memory không đạt yêu cầu D04; cơ chế local và test reopen thật cần phê duyệt/lệnh code sau này.
-
-### Gate v0.1
-
-[ ] M01 trả lời OQ liên quan; [ ] M06/M07 review inputs/actions; [ ] M05 props phù hợp; [ ] M08 review AI copy; [ ] M09 data/state/navigation review; [ ] M10 bao phủ 5 kịch bản. Tất cả pending, chưa khóa interaction.
+Phân biệt rõ các mức độ: `[Drafted]` (đã soạn), `[Reviewed / Pending]` (đang review / chờ quyết định), `[PO Approved]` (PO phê duyệt), `[Tested]` (đã kiểm thử).
+- [x] Drafted: Token names/types v0.1, Component contracts v0.1, Screen contracts draft v0.3 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08).
+- [ ] Reviewed / Pending: M01 trả lời OQ-01–OQ-04 và D-OQ-05–D-OQ-08; M06/M07 review inputs/actions; M05 props phù hợp; M08 review AI copy; M09 data/state/navigation/route review (bao gồm R2-02 unknown handling và R3-05 navigation guard; M09 review kỹ thuật không thay thế phê duyệt sản phẩm của PO); M10 bao phủ kịch bản kiểm thử.
+- [ ] PO Approved: M01 phê duyệt chính thức các quyết định mở OQ-01..08 và hành vi sản phẩm.
+- [ ] Tested: M10 chạy test thực tế trên code triển khai (hiện chưa có implementation, chưa kiểm thử).
 
 <a id="mock"></a>
 
@@ -176,3 +224,4 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | Version / phạm vi | Thay đổi | Trạng thái / review |
 | --- | --- | --- |
 | v0.1 / cả bốn contracts | Gộp từ bốn draft, giữ interface và TBD; chưa tạo code/fixture | draft; PENDING |
+| v0.2 / Toàn bộ file | Cập nhật tổng thể: đồng bộ Screen Contracts và Component Contracts theo góp ý M01 (D04/D05/D10, OQ-01..08, accessibility, canConfirm TBD, Discard/Reject TBD D-OQ-05, cancel SC-02 proposed, timing giả lập); từng contract giữ draft v0.1 PENDING | draft; PENDING |
