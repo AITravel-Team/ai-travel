@@ -306,6 +306,9 @@ bổ sung theo quy tắc nhưng chưa kiểm thử thực tế).
 -   Control dùng chiều cao **tối thiểu** (`layout.controlMinHeight`, áp
     dụng bằng `minHeight`), được phép giãn khi text scaling; không đặt
     `height` cố định cho input/nút.
+-   Nhãn "verified" chỉ dùng khi dữ liệu có bằng chứng xác minh; màu token
+    `evidence.*` không cấp trạng thái xác minh cho dữ liệu. `mock` và
+    `unknown` luôn có nhãn rõ.
 -   Token `diff.*` và `evidence.*` luôn đi kèm nhãn chữ hoặc icon (bản cũ
     có thêm gạch ngang); không dùng màu làm tín hiệu duy nhất.
 -   Token ở trạng thái **proposed** chỉ chuyển sang approved khi M01 xác
@@ -378,7 +381,8 @@ D01--D13 giữ nguyên.
 | Tính contrast | Đã tính bằng script |
 | Quy tắc dùng token | Đã đề xuất |
 | Phản hồi M01 (chấp nhận draft Day 1--2, 4 mục chỉnh sửa) | Đã chỉnh trong báo cáo này |
-| Cập nhật nguồn chính `design-system.md#tokens` | Chưa thực hiện (bước tiếp theo) |
+| Cập nhật nguồn chính `design-system.md#tokens` | Đã thực hiện trong PR (commit `08cc9fc` và commit gộp `main`); M01 đồng ý merge phần tài liệu draft Tokens v0.1 (20/11/2026) |
+| Phê duyệt giá trị Proposed / triển khai `src/theme` | Chưa: M01 chỉ approve tài liệu draft, chưa duyệt palette/font/giá trị token |
 | Review từ M01/M05/M09/M10 | Chưa hoàn tất |
 | Cập nhật `apps/mobile/src/theme` | Chưa triển khai (chờ gate) |
 | Test/đo trên runtime | Chưa chạy |
@@ -389,11 +393,18 @@ D01--D13 giữ nguyên.
 2.  Gửi M05 để đối chiếu tên token và token còn thiếu (T-01, T-07).
 3.  Nhờ M09 xác nhận ánh xạ platform (T-05) và đường dẫn theme.
 4.  Nhờ M10 chuẩn bị cách đo contrast/target trên build thật.
-5.  Cập nhật nguồn chính `docs/design/design-system.md#tokens` theo yêu
-    cầu của M01: pull bản mới nhất trước khi sửa, chỉ sửa mục *Design
-    Tokens Contract*, giữ giá trị chưa được chọn ở trạng thái proposed,
-    commit riêng và báo M01.
-6.  Sau khi M01 duyệt và có lệnh triển khai (mục tiêu Day 3): thay
+5.  *(Đã xong)* Cập nhật nguồn chính `docs/design/design-system.md#tokens`
+    theo yêu cầu của M01; giá trị chưa được chọn giữ ở trạng thái
+    proposed.
+6.  Phối hợp M05/M09 thống nhất tên token, alias và cấu trúc truy cập
+    (một chuẩn duy nhất, không để dot notation và kebab-case song song
+    trong code) -- T-01.
+7.  M05/M07 xác nhận token diff/evidence đáp ứng nhu cầu thực tế; thiếu
+    token thì gửi M04 bổ sung, không tự thêm màu ngoài theme -- T-07.
+8.  Chờ M01 chọn T-02/T-03/T-04; M04 tổng hợp xác nhận của consumers và
+    technical review vào contract.
+9.  Sau khi giá trị cần dùng được duyệt và có task triển khai cụ thể
+    (mục tiêu Day 3): thay
     `apps/mobile/src/theme/index.ts` bằng theme theo contract, chạy
     typecheck, rồi bàn giao cho M05/M06/M07.
 
@@ -411,3 +422,4 @@ các điểm T-01 đến T-08 vẫn cần xác nhận trước khi chuyển sang
 | --- | --- |
 | 20/11/2026 | v0.1 draft Day 1--2 gửi M01. |
 | 20/11/2026 | Chỉnh theo phản hồi M01: (1) bỏ ghi chú "v0.2", thống nhất v0.1 và sửa ghi chú đối chiếu M07 thành đối chiếu một phần; (2) đổi `layout.controlHeight` thành `layout.controlMinHeight` (tối thiểu, giãn khi text scaling); (3) bổ sung token `diff.*`, `evidence.*` (mục 3.2.1) và bảng contrast tương ứng; (4) đánh dấu giá trị là proposed. Sửa số contrast vàng nghệ `#E0A030` trên trắng từ 2.13:1 thành 2.27:1 (tính lại bằng script). |
+| 20/11/2026 | Theo phản hồi M01 khi chấp nhận merge: cập nhật bảng trạng thái (mục 10), kế hoạch tiếp theo (mục 11) và thêm quy tắc nhãn `verified`. |

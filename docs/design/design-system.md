@@ -53,6 +53,8 @@ Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD và P
 - Control dùng chiều cao tối thiểu (`layout.controlMinHeight`), không `height` cố định; khối chữ và tên địa điểm dài phải xuống dòng được khi text scaling (M10 thử tới 200%).
 - Token `diff.*`/`evidence.*` luôn đi kèm nhãn chữ hoặc icon, không dùng màu làm tín hiệu duy nhất. `mock` và `unknown` đang cùng màu `info`, chỉ khác nhãn; có cần màu riêng cho `unknown` là câu hỏi mở (T-07).
 - Đối chiếu consumer: M05 (đã đọc báo cáo) và M06 (`28e98c3`) đã đối chiếu; M10 đã đối chiếu tài liệu (`81babc0`); M07 mới đối chiếu một phần (4/10 file của `ddcebe8`; chưa xem `SharedComponentsMock.tsx`, `mockData.ts`, `types.ts` và báo cáo M07). M07 hiện dùng literal HEX/pixel; chuyển sang token sau khi M01 duyệt.
+- Nhãn `verified` chỉ dùng khi dữ liệu có bằng chứng xác minh; màu token `evidence.*` không cấp trạng thái xác minh cho dữ liệu. `mock` và `unknown` luôn có nhãn rõ.
+- Thống nhất một chuẩn tên token và cách truy cập giữa M04/M05/M09 (T-01); không để dot notation và kebab-case song song trong code. Thiếu token thì gửi M04 bổ sung, không tự thêm màu ngoài theme.
 - Duyệt một theme không suy ra dark mode/brand đã được duyệt cho production.
 - Câu hỏi mở (chưa phải quyết định): T-01 dạng tên token; T-02 hướng visual/palette; T-03 font + tabular numbers; T-04 scale spacing/radius; T-05 ánh xạ elevation; T-06 `controlMinTarget`/`controlMinHeight`; T-07 token diff/evidence/border.subtle sau consumer review; T-08 high-contrast/dark theme.
 
@@ -240,3 +242,4 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | v0.1 / cả bốn contracts | Gộp từ bốn draft, giữ interface và TBD; chưa tạo code/fixture | draft; PENDING |
 | v0.2 / Toàn bộ file | Cập nhật tổng thể: đồng bộ Screen Contracts và Component Contracts theo góp ý M01 (D04/D05/D10, OQ-01..08, accessibility, canConfirm TBD, Discard/Reject TBD D-OQ-05, cancel SC-02 proposed, timing giả lập); từng contract giữ draft v0.1 PENDING | draft; PENDING |
 | v0.1 / Tokens (20/11/2026, trong file v0.3) | Theo phản hồi M01: thêm giá trị Proposed, `layout.controlMinHeight`, token `diff.*`/`evidence.*`/`border.*`, chi tiết hóa `onFeedback`, ghi đối chiếu M07 một phần; chưa tạo code | draft; PENDING (M01 chọn T-02/T-03/T-04) |
+| v0.1 / Tokens (20/11/2026, theo phản hồi M01 khi approve) | Thêm quy tắc nhãn `verified`/`mock`/`unknown` và thống nhất chuẩn tên token (T-01); chưa duyệt giá trị Proposed | draft; PENDING |
