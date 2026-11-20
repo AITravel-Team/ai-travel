@@ -1,7 +1,8 @@
 import { Itinerary } from './types';
 
 /**
- * Fixture mẫu: Đà Nẵng - Hội An 3 ngày (Tuân thủ D02, D11)
+ * Fixture mẫu: Đà Nẵng - Hội An 3 ngày (Tuân thủ D02, D11).
+ * Lưu ý: Toàn bộ dữ liệu gắn nhãn 'mock' vì chưa có bằng chứng thực địa (tuân thủ D05).
  */
 export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
   id: 'itin-dn-ha-001',
@@ -24,7 +25,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 120,
           travelEstimate: '15 phút đi xe từ trung tâm',
           priceEstimate: 'Miễn phí vé vào cửa',
-          evidence: 'verified',
+          evidence: 'mock',
         },
         {
           id: 'act-102',
@@ -36,7 +37,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 120,
           travelEstimate: '10 phút di chuyển',
           priceEstimate: '50.000 VND (thuê ghế/nước)',
-          evidence: 'verified',
+          evidence: 'mock',
         },
         {
           id: 'act-103',
@@ -48,7 +49,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 90,
           travelEstimate: '5 phút đi bộ',
           priceEstimate: 'Miễn phí',
-          evidence: 'verified',
+          evidence: 'mock',
         },
       ],
     },
@@ -67,7 +68,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 150,
           travelEstimate: '20 phút di chuyển',
           priceEstimate: '40.000 VND vé tham quan',
-          evidence: 'verified',
+          evidence: 'mock',
         },
         {
           id: 'act-202',
@@ -79,7 +80,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 240,
           travelEstimate: '35 phút xe máy / taxi',
           priceEstimate: '80.000 VND vé phố cổ',
-          evidence: 'verified',
+          evidence: 'mock',
         },
       ],
     },
@@ -98,7 +99,7 @@ export const MOCK_DANANG_HOIAN_ITINERARY: Itinerary = {
           durationMinutes: 150,
           travelEstimate: '15 phút từ phố cổ',
           priceEstimate: '150.000 VND / vé thuyền',
-          evidence: 'verified',
+          evidence: 'mock',
         },
       ],
     },

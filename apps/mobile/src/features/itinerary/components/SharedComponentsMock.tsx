@@ -3,7 +3,8 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 /**
  * Giả lập các Component chuẩn Contract v0.1 của M05
- * Giúp M07 có thể chạy độc lập trước khi M05 bàn giao
+ * Dùng tạm trên nhánh thử nghiệm, chờ component chính thức từ M05.
+ * Quy tắc: unknown không dùng style của success (Design System v0.1).
  */
 
 export const DayHeader: React.FC<{
@@ -33,13 +34,14 @@ export const ActionButton: React.FC<{
   disabled?: boolean;
 }> = ({ label, onPress, variant = 'primary', disabled = false }) => {
   const getBgColor = () => {
-    if (disabled) return '#A0AEC0';
-    if (variant === 'secondary') return '#E2E8F0';
+    if (disabled) return '#CBD5E0';
+    if (variant === 'secondary') return '#EDF2F7';
     if (variant === 'danger') return '#E53E3E';
     return '#3182CE';
   };
 
   const getTextColor = () => {
+    if (disabled) return '#718096';
     if (variant === 'secondary') return '#2D3748';
     return '#FFFFFF';
   };
@@ -60,11 +62,25 @@ export const FeedbackBanner: React.FC<{
   message: string;
   detail?: string;
 }> = ({ severity, message, detail }) => {
-  const bg = severity === 'error' ? '#FED7D7' : severity === 'warning' ? '#FEEBC8' : '#C6F6D5';
-  const color = severity === 'error' ? '#9B2C2C' : severity === 'warning' ? '#7B341E' : '#22543D';
+  // Sửa lỗi: unknown có style trung tính riêng, tuyệt đối không dùng màu success
+  const getBannerStyle = () => {
+    switch (severity) {
+      case 'error':
+        return { bg: '#FED7D7', color: '#9B2C2C', border: '#FEB2B2' };
+      case 'warning':
+        return { bg: '#FEEBC8', color: '#7B341E', border: '#FBD38D' };
+      case 'success':
+        return { bg: '#C6F6D5', color: '#22543D', border: '#9AE6B4' };
+      case 'unknown':
+      default:
+        return { bg: '#EDF2F7', color: '#4A5568', border: '#CBD5E0' };
+    }
+  };
+
+  const { bg, color, border } = getBannerStyle();
 
   return (
-    <View style={[styles.banner, { backgroundColor: bg }]}>
+    <View style={[styles.banner, { backgroundColor: bg, borderColor: border }]}>
       <Text style={[styles.bannerTitle, { color }]}>{message}</Text>
       {detail ? <Text style={[styles.bannerDetail, { color }]}>{detail}</Text> : null}
     </View>
@@ -79,7 +95,7 @@ const styles = StyleSheet.create({
   dayTabTextActive: { color: '#3182CE' },
   btn: { paddingVertical: 12, paddingHorizontal: 16, borderRadius: 8, alignItems: 'center', marginVertical: 4 },
   btnText: { fontSize: 15, fontWeight: 'bold' },
-  banner: { padding: 12, borderRadius: 8, marginVertical: 8 },
+  banner: { padding: 12, borderRadius: 8, marginVertical: 8, borderWidth: 1 },
   bannerTitle: { fontWeight: 'bold', fontSize: 14 },
   bannerDetail: { fontSize: 13, marginTop: 2 },
 });

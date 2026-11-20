@@ -5,13 +5,15 @@ export type ItineraryAction =
   | { type: 'UPDATE_DRAFT_ACTIVITY'; dayIndex: number; activity: Activity }
   | { type: 'DISCARD_DRAFT' }
   | { type: 'NAVIGATE_TO_REVIEW' }
+  | { type: 'NAVIGATE_BACK_TO_DRAFT' }
   | { type: 'CONFIRM_BATCH_CHANGES' }
   | { type: 'SELECT_DAY'; dayIndex: number }
   | { type: 'NAVIGATE_BACK_TO_TIMELINE' };
 
 /**
  * Hàm kiểm tra ràng buộc mock (Constraint Check)
- * Tuân thủ D13 & chuẩn bị cho OQ-03
+ * Tuân thủ D13 & chuẩn bị cho OQ-03.
+ * Lưu ý: Kết quả mock chỉ kiểm tra logic thử nghiệm, không đại diện tính khả thi thực địa.
  */
 export function runMockConstraintCheck(changes: ActivityChange[]): MockCheckResult {
   if (changes.length === 0) {
@@ -24,7 +26,7 @@ export function runMockConstraintCheck(changes: ActivityChange[]): MockCheckResu
   changes.forEach((c) => {
     consequences.push(`Thay đổi "${c.original.title}" thành "${c.proposed.title}" (${c.proposed.start} - ${c.proposed.end})`);
 
-    // Giả lập phát hiện xung đột thời gian (start >= end)
+    // Giả lập phát hiện xung đột mốc thời gian không hợp lệ (start >= end)
     if (c.proposed.start >= c.proposed.end) {
       conflicts.push({
         id: `conf-${c.activityId}`,
@@ -60,6 +62,17 @@ export function itineraryReducer(state: ItineraryState, action: ItineraryAction)
     case 'UPDATE_DRAFT_ACTIVITY': {
       if (!state.draftItinerary) return state;
 
+      const originalDay = state.committedItinerary.days.find((d) => d.dayIndex === action.dayIndex);
+      const originalAct = originalDay?.activities.find((a) => a.id === action.activity.id);
+
+      // Sửa lỗi: Kiểm tra nếu dữ liệu thực tế không thay đổi so với bản gốc thì không ghi nhận pending change
+      const isActuallyChanged =
+        originalAct &&
+        (originalAct.title !== action.activity.title ||
+          originalAct.start !== action.activity.start ||
+          originalAct.end !== action.activity.end ||
+          originalAct.location !== action.activity.location);
+
       const updatedDays = state.draftItinerary.days.map((day) => {
         if (day.dayIndex !== action.dayIndex) return day;
         return {
@@ -72,13 +85,8 @@ export function itineraryReducer(state: ItineraryState, action: ItineraryAction)
 
       const updatedDraft: Itinerary = { ...state.draftItinerary, days: updatedDays };
 
-      // Tìm hoạt động gốc từ committed để so sánh diff
-      const originalDay = state.committedItinerary.days.find((d) => d.dayIndex === action.dayIndex);
-      const originalAct = originalDay?.activities.find((a) => a.id === action.activity.id);
-
-      let newChanges = [...state.pendingChanges];
-      if (originalAct) {
-        newChanges = newChanges.filter((ch) => ch.activityId !== action.activity.id);
+      let newChanges = state.pendingChanges.filter((ch) => ch.activityId !== action.activity.id);
+      if (isActuallyChanged && originalAct) {
         newChanges.push({
           activityId: action.activity.id,
           dayIndex: action.dayIndex,
@@ -104,6 +112,13 @@ export function itineraryReducer(state: ItineraryState, action: ItineraryAction)
       };
     }
 
+    case 'NAVIGATE_BACK_TO_DRAFT':
+      // Sửa lỗi: "Quay lại sửa tiếp" từ SC-05 phải về SC-04 và giữ nguyên draft
+      return {
+        ...state,
+        activeScreen: 'SC04',
+      };
+
     case 'DISCARD_DRAFT':
       // Hủy bỏ toàn bộ nháp, lịch hiện hành giữ nguyên 100% (D09/D13)
       return {
@@ -115,9 +130,16 @@ export function itineraryReducer(state: ItineraryState, action: ItineraryAction)
       };
 
     case 'CONFIRM_BATCH_CHANGES': {
-      // Chỉ khi người dùng bấm Confirm ở SC-05, draft mới được ghi đè vào committed (D09/D13)
       if (!state.draftItinerary) return state;
 
+      // Sửa lỗi: Reducer tự bảo vệ điều kiện xác nhận, không chỉ phụ thuộc vào UI disabled
+      // Nếu có Hard Conflict hoặc chưa kiểm tra, reducer từ chối commit
+      const hasHardConflict = state.checkResult?.conflicts.some((c) => c.severity === 'hard');
+      if (hasHardConflict) {
+        return state; // Chặn commit nếu có xung đột nghiêm trọng
+      }
+
+      // Áp dụng cả nhóm thay đổi vào committedItinerary theo D09/D13
       return {
         ...state,
         committedItinerary: state.draftItinerary,

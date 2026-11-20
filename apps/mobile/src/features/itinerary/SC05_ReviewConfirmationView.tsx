@@ -20,6 +20,35 @@ export const SC05_ReviewConfirmationView: React.FC<SC05Props> = ({
 }) => {
   const hasHardConflict = checkResult?.conflicts.some((c) => c.severity === 'hard');
 
+  // Sửa lỗi: Không báo "Lịch trình khả thi"; null/error/unknown không được xem là success
+  const renderBanner = () => {
+    if (!checkResult || checkResult.status === 'error') {
+      return (
+        <FeedbackBanner
+          severity="unknown"
+          message="Trạng thái kiểm tra chưa xác định"
+          detail="Hệ thống thử nghiệm chưa hoàn tất kiểm tra ràng buộc. Vui lòng rà soát cẩn thận."
+        />
+      );
+    }
+    if (hasHardConflict) {
+      return (
+        <FeedbackBanner
+          severity="error"
+          message="Phát hiện xung đột mốc thời gian"
+          detail="Cần quay lại màn hình Draft để sửa giờ bắt đầu và kết thúc trước khi xác nhận."
+        />
+      );
+    }
+    return (
+      <FeedbackBanner
+        severity="warning"
+        message="Không phát hiện xung đột thời gian trong bộ kiểm tra thử nghiệm"
+        detail="Lưu ý: Kết quả mock không chứng minh tính khả thi thực tế ngoài đời. Người dùng cần tự kiểm tra."
+      />
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -28,41 +57,32 @@ export const SC05_ReviewConfirmationView: React.FC<SC05Props> = ({
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll}>
-        {/* Banner kiểm tra xung đột */}
-        {hasHardConflict ? (
-          <FeedbackBanner
-            severity="error"
-            message="Xung đột nghiêm trọng (Hard Conflict)"
-            detail="Bạn cần điều chỉnh lại thời gian ở màn hình Draft trước khi xác nhận."
-          />
-        ) : (
-          <FeedbackBanner
-            severity="success"
-            message="Không có xung đột chặn"
-            detail="Lịch trình khả thi, bạn có thể áp dụng cả nhóm thay đổi."
-          />
-        )}
+        {renderBanner()}
 
         {/* Danh sách thay đổi (Diff) */}
         <Text style={styles.sectionTitle}>1. Danh sách thay đổi ({pendingChanges.length})</Text>
-        {pendingChanges.map((ch, idx) => (
-          <View key={idx} style={styles.diffCard}>
-            <Text style={styles.dayBadge}>Ngày {ch.dayIndex}</Text>
-            <View style={styles.diffRow}>
-              <Text style={styles.diffLabel}>Cũ:</Text>
-              <Text style={styles.diffOld}>{ch.original.title} ({ch.original.start} - {ch.original.end})</Text>
+        {pendingChanges.length === 0 ? (
+          <Text style={styles.emptyNotice}>Chưa có thay đổi nào được ghi nhận so với lịch gốc.</Text>
+        ) : (
+          pendingChanges.map((ch, idx) => (
+            <View key={idx} style={styles.diffCard}>
+              <Text style={styles.dayBadge}>Ngày {ch.dayIndex}</Text>
+              <View style={styles.diffRow}>
+                <Text style={styles.diffLabel}>Cũ:</Text>
+                <Text style={styles.diffOld}>{ch.original.title} ({ch.original.start} - {ch.original.end})</Text>
+              </View>
+              <View style={styles.diffRow}>
+                <Text style={styles.diffLabel}>Mới:</Text>
+                <Text style={styles.diffNew}>{ch.proposed.title} ({ch.proposed.start} - {ch.proposed.end})</Text>
+              </View>
             </View>
-            <View style={styles.diffRow}>
-              <Text style={styles.diffLabel}>Mới:</Text>
-              <Text style={styles.diffNew}>{ch.proposed.title} ({ch.proposed.start} - {ch.proposed.end})</Text>
-            </View>
-          </View>
-        ))}
+          ))
+        )}
 
         {/* Danh sách xung đột chi tiết */}
         {checkResult && checkResult.conflicts.length > 0 ? (
           <View style={styles.conflictSection}>
-            <Text style={styles.sectionTitle}>2. Cảnh báo / Xung đột</Text>
+            <Text style={styles.sectionTitle}>2. Cảnh báo / Xung đột phát hiện</Text>
             {checkResult.conflicts.map((c) => (
               <View key={c.id} style={styles.conflictItem}>
                 <Text style={styles.conflictMsg}>⚠️ {c.message}</Text>
@@ -78,11 +98,12 @@ export const SC05_ReviewConfirmationView: React.FC<SC05Props> = ({
         <ActionButton
           label="✅ Xác nhận áp dụng toàn bộ (Batch Confirm)"
           onPress={onConfirmBatch}
-          disabled={hasHardConflict}
+          disabled={hasHardConflict || pendingChanges.length === 0}
           variant="primary"
         />
+        {/* Sửa lỗi: onBackToEdit phải đưa người dùng về SC-04 và giữ draft */}
         <ActionButton
-          label="✏️ Quay lại sửa tiếp"
+          label="✏️ Quay lại sửa tiếp (Về Draft)"
           onPress={onBackToEdit}
           variant="secondary"
         />
@@ -103,6 +124,7 @@ const styles = StyleSheet.create({
   subTitle: { fontSize: 13, color: '#718096', marginTop: 2 },
   scroll: { padding: 16 },
   sectionTitle: { fontSize: 15, fontWeight: 'bold', color: '#2D3748', marginVertical: 8 },
+  emptyNotice: { fontSize: 13, color: '#718096', fontStyle: 'italic', paddingVertical: 8 },
   diffCard: { backgroundColor: '#FFFFFF', padding: 12, borderRadius: 8, marginBottom: 10, elevation: 1 },
   dayBadge: { fontSize: 12, fontWeight: 'bold', color: '#3182CE', marginBottom: 4 },
   diffRow: { flexDirection: 'row', marginTop: 4 },

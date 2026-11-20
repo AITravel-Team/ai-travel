@@ -47,7 +47,7 @@ export const ItineraryModule: React.FC = () => {
           checkResult={state.checkResult}
           onConfirmBatch={() => dispatch({ type: 'CONFIRM_BATCH_CHANGES' })}
           onReject={() => dispatch({ type: 'DISCARD_DRAFT' })}
-          onBackToEdit={() => dispatch({ type: 'NAVIGATE_BACK_TO_TIMELINE' })}
+          onBackToEdit={() => dispatch({ type: 'NAVIGATE_BACK_TO_DRAFT' })}
         />
       )}
     </View>
