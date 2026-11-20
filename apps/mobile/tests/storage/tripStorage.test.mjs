@@ -60,13 +60,46 @@ test('rejects invalid records and unsupported schema versions', async (t) => {
   const trips = createTripStorage(storage);
 
   await t.test('rejects invalid record schema', async () => {
-    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ schemaVersion: SCHEMA_VERSION, itinerary: {}, savedAt: 12 }]));
+    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
+      schemaVersion: SCHEMA_VERSION,
+      itinerary: {},
+      savedAt: '2026-11-20T00:00:00.000Z',
+      saveStatus: 'saved',
+    }]));
     await assert.rejects(trips.list(), /record 0.*schema không khớp/);
   });
 
   await t.test('rejects unsupported schema version', async () => {
-    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ schemaVersion: SCHEMA_VERSION + 1 }]));
+    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
+      schemaVersion: '0.2',
+      itinerary: {},
+      savedAt: '2026-11-20T00:00:00.000Z',
+      saveStatus: 'saved',
+    }]));
     await assert.rejects(trips.list(), /schemaVersion/);
+  });
+
+  await t.test('rejects numeric schema version', async () => {
+    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
+      schemaVersion: 1,
+      itinerary: {},
+      savedAt: '2026-11-20T00:00:00.000Z',
+      saveStatus: 'saved',
+    }]));
+    await assert.rejects(trips.list(), /schemaVersion/);
+  });
+
+  await t.test('rejects missing or invalid save status', async () => {
+    const validFields = {
+      schemaVersion: SCHEMA_VERSION,
+      itinerary: itinerary('trip-a'),
+      savedAt: '2026-11-20T00:00:00.000Z',
+    };
+    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ ...validFields }]));
+    await assert.rejects(trips.list(), /schema không khớp/);
+
+    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ ...validFields, saveStatus: 'unknown' }]));
+    await assert.rejects(trips.list(), /schema không khớp/);
   });
 });
 
@@ -76,10 +109,13 @@ test('preserves both records when two saves run concurrently', async () => {
 
   await Promise.all([trips.save(itinerary('trip-a')), trips.save(itinerary('trip-b'))]);
 
+  const records = await trips.list();
   assert.deepEqual(
-    (await trips.list()).map((record) => record.itinerary.id).sort(),
+    records.map((record) => record.itinerary.id).sort(),
     ['trip-a', 'trip-b'],
   );
+  assert.ok(records.every((record) => record.schemaVersion === '0.1'));
+  assert.ok(records.every((record) => record.saveStatus === 'saved'));
 });
 
 test('continues processing queued operations after a write failure', async () => {

@@ -6,11 +6,12 @@ import type {
   MoneyInput,
   Poi,
   PoiEvidence,
+  SaveStatus,
   TripInput,
 } from '@/contracts/types';
 
 export const SAVED_TRIPS_KEY = '@ai_travel_saved_trips';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = '0.1';
 
 export interface AsyncKeyValueStorage {
   getItem(key: string): Promise<string | null>;
@@ -36,6 +37,14 @@ function isNullableNumber(value: unknown): value is number | null {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
+}
+
+function isSaveStatus(value: unknown): value is SaveStatus {
+  return value === 'unsaved'
+    || value === 'saving'
+    || value === 'saved'
+    || value === 'read-error'
+    || value === 'write-error';
 }
 
 function isMoneyInput(value: unknown): value is MoneyInput {
@@ -64,6 +73,23 @@ function isPoiEvidence(value: unknown): value is PoiEvidence {
   return (value.status === 'mock' || value.status === 'verified' || value.status === 'unknown')
     && (value.source === undefined || isString(value.source))
     && (value.checkedAt === undefined || isString(value.checkedAt));
+}
+
+function isPoi(value: unknown): value is Poi {
+  if (!isObject(value)) return false;
+  return isString(value.id)
+    && isString(value.name)
+    && isString(value.region)
+    && isStringArray(value.tags)
+    && (value.coordinates === null || (isObject(value.coordinates)
+      && typeof value.coordinates.lat === 'number'
+      && Number.isFinite(value.coordinates.lat)
+      && typeof value.coordinates.lng === 'number'
+      && Number.isFinite(value.coordinates.lng)))
+    && isNullableString(value.openingHours)
+    && isNullableNumber(value.visitDuration)
+    && isNullableNumber(value.estimatedPrice)
+    && isPoiEvidence(value.evidence);
 }
 
 function isActivity(value: unknown): value is Activity {
@@ -96,9 +122,11 @@ function isItinerary(value: unknown): value is Itinerary {
 
 export function isLocalRecord(value: unknown): value is LocalRecord {
   if (!isObject(value)) return false;
-  return value.schemaVersion === SCHEMA_VERSION
+  return isString(value.schemaVersion)
+    && value.schemaVersion === SCHEMA_VERSION
     && isItinerary(value.itinerary)
-    && isString(value.savedAt);
+    && isString(value.savedAt)
+    && isSaveStatus(value.saveStatus);
 }
 
 export function createTripStorage(storage: AsyncKeyValueStorage) {
@@ -162,6 +190,7 @@ export function createTripStorage(storage: AsyncKeyValueStorage) {
         schemaVersion: SCHEMA_VERSION,
         itinerary,
         savedAt: new Date().toISOString(),
+        saveStatus: 'saved',
       };
       const existingIndex = records.findIndex((item) => item.itinerary.id === itinerary.id);
       if (existingIndex >= 0) records[existingIndex] = record;

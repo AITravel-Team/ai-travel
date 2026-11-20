@@ -91,7 +91,8 @@ export interface MockGeneration {
 }
 
 export interface LocalRecord {
-  schemaVersion: number;
+  schemaVersion: string;
   itinerary: Itinerary;
   savedAt: string;
+  saveStatus: SaveStatus;
 }
