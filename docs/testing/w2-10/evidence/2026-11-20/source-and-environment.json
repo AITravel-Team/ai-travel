@@ -1,0 +1,231 @@
+{
+  "review_date": "2026-11-20",
+  "report_timezone": "Asia/Bangkok",
+  "captured_at_utc": "2026-11-20T08:44:54.556690+00:00",
+  "kind": "source_and_tooling_review",
+  "task": "W2-10",
+  "source_commit": "01d66e89cf7eefef74c4e9c97f2a7ab40da5862d",
+  "previous_source_commit": "fe24f9baa7d534b6e63c4cc5c676f2782410d6cc",
+  "environment": {
+    "host_os": "Windows",
+    "python_version": "3.12.10",
+    "context": "Codex execution process",
+    "target": "Android emulator; application not started"
+  },
+  "commands": {
+    "source_diff": {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "fe24f9b..HEAD",
+        "--",
+        "apps",
+        "package.json",
+        "pnpm-lock.yaml",
+        "docs/product/decision-log.md",
+        "docs/research/open-questions.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mobile_inventory": {
+      "command": [
+        "git",
+        "ls-files",
+        "apps/mobile/src",
+        "apps/api"
+      ],
+      "exit_code": 0,
+      "stdout": "apps/api/AGENTS.md\napps/api/README.md\napps/mobile/src/app/_layout.tsx\napps/mobile/src/app/index.tsx\napps/mobile/src/components/ui/Screen.tsx\napps/mobile/src/features/foundation/FoundationScreen.tsx\napps/mobile/src/mocks/.gitkeep\napps/mobile/src/prototype/.gitkeep\napps/mobile/src/theme/index.ts",
+      "stderr": ""
+    },
+    "all_changes": {
+      "command": [
+        "git",
+        "diff",
+        "--name-status",
+        "fe24f9b..HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "A\tM05_Week2_UI_Component_Library_Report.md\nM\tdocs/design/README.md\nA\tdocs/design/assets/navigation-flow.png\nA\tdocs/design/assets/user-flow.png\nM\tdocs/design/design-system.md\nA\tdocs/design/m03-ux-flow-screen-specification.md\nA\tdocs/testing/w2-10/w2-10-qa-readiness-review.md\nA\tdocs/testing/w2-10/w2-10-qa-usability.md",
+      "stderr": ""
+    },
+    "node_version": {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v24.21.0",
+      "stderr": ""
+    },
+    "adb_version": {
+      "command": [
+        "adb",
+        "version"
+      ],
+      "exit_code": 3221226505,
+      "stdout": "",
+      "stderr": "11-20 15:44:55.560 22792 23760 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied"
+    },
+    "avd_list": {
+      "command": [
+        "emulator",
+        "-list-avds"
+      ],
+      "exit_code": 0,
+      "stdout": "Medium_Phone_API_37.0",
+      "stderr": ""
+    },
+    "pnpm_lookup": {
+      "command": [
+        "where.exe",
+        "pnpm"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "INFO: Could not find files for the given pattern(s)."
+    }
+  },
+  "sources": [
+    {
+      "path": "docs/product/decision-log.md",
+      "sha256": "90d5d81177cf41d01193c7c3af2d1a7a1ed52867e677fce7157e40e709c4ce60",
+      "excerpts": [
+        {
+          "line": 210,
+          "text": "## D11 — Đầu vào bắt buộc và tùy chọn"
+        },
+        {
+          "line": 218,
+          "text": "- Còn mở: giá trị mặc định/luồng hỏi lại khi thiếu trường tùy chọn, kiểm tra ngày/số người/ngân sách, cách tính ngày và phạm vi tiền tệ. Chưa chọn schema."
+        }
+      ]
+    },
+    {
+      "path": "docs/research/open-questions.md",
+      "sha256": "81b85230122c17af90769f604bdd959ec0c0533b1ad0479317bb58d45452338b",
+      "excerpts": [
+        {
+          "line": 51,
+          "text": "| OQ-02 | Thiếu phương tiện/điểm xuất phát/sở thích thì dùng mặc định gì; xử lý đầu vào sai thế nào? | PO duyệt mặc định, giới hạn và cách hỏi lại; không tự bắt buộc trường tùy chọn | D11 |"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/design-system.md",
+      "sha256": "97aa003fbc1b0a6cfdeb55d8b8c7dccbd1cab7dc6f8619d7d441e8cc1f13e4d7",
+      "excerpts": [
+        {
+          "line": 5,
+          "text": "changelog: \"v0.3 — Cập nhật Screen Contracts v0.3 theo góp ý review M08 và M01: chuẩn hóa nhãn SC-03 'Lịch trình mẫu (Ic)' (không dùng 'Lịch chính thức'), SC-02 đổi thông báo 'Đã tạo lịch trình mẫu thành công' (Mock Engine), bổ sung R2-02 (Unknown State) và R3-05 (Navigation Guard) là đề xuất hành vi UX mới chờ PO duyệt (M09 review kỹ thuật không thay thế duyệt sản phẩm), SC-04 đổi Ideal State thành 'Bản nháp đang được chỉnh sửa', SC-05 tách biệt Loading và Result state; đổi tên D-OQ-05..08 để tránh trùng namespace; dẫn chiếu đúng OQ-01–04 từ docs/research/open-questions.md; giữ đọc lịch local khi mất mạng là Pending PO Decision OQ-04; các Component Contracts và Tokens giữ draft v0.1 PENDING.\""
+        },
+        {
+          "line": 69,
+          "text": "| ActionButton | label, variant, disabled, busy, accessibilityLabel | onPress | default/pressed/disabled/loading; không tự submit/apply |"
+        },
+        {
+          "line": 114,
+          "text": "- **D11:** 5 trường bắt buộc (điểm đến Đà Nẵng–Hội An, ngày bắt đầu, số ngày 1–3, số người ≥ 1, ngân sách > 0); các trường sở thích, phương tiện, điểm đón là tùy chọn (không tự biến thành bắt buộc)."
+        },
+        {
+          "line": 124,
+          "text": "| **OQ-02** | Defaults cho trường tùy chọn, boundaries số người/ngân sách, valid-date policy. | `Pending PO Decision` | Chờ M01 chốt trước khi M06 lập trình validation. |"
+        },
+        {
+          "line": 139,
+          "text": "| SC-02 Mock Generation; D03/D05; M06 | Request snapshot, fixture/scenario ID | mock result (\"Đã tạo lịch trình mẫu thành công\" từ Mock Engine) hoặc mock error; trạng thái dẫn về form/timeline theo flow duyệt; đề xuất Hủy khi loading: quay lại SC-01 giữ form (chờ PO duyệt); kết quả trễ không tự điều hướng/ghi đè (M09 review) | loading/success/error/unknown; xử lý trạng thái unknown theo quy tắc R2-02 (copy: \"Không thể xác định trạng thái sinh lịch trình mẫu...\", cung cấp 2 nút Thử lại / Quay lại SC-01, tuyệt đối không coi là thành công, không tự chuyển SC-03; R2-02 là đề xuất hành vi UX mới chờ PO duyệt, M09 review kỹ thuật không thay thế duyệt sản phẩm; timeout/retry cần M09 review); retry/cancel/back behavior TBD, không gọi backend LLM thật; thời gian ước lượng giả lập (1–2s), không phải SLA/hiệu năng duyệt |"
+        },
+        {
+          "line": 154,
+          "text": "8. Bổ sung quy tắc R2-02 (Unknown State tại SC-02: copy cảnh báo, 2 nút Thử lại / Quay lại, không auto-redirect) và R3-05 (Navigation Guard tại SC-05: cảnh báo khi rời màn hình chưa xác nhận, 2 lựa chọn Ở lại / Rời màn hình, bất biến không auto-apply $I_D$, draft retention TBD D-OQ-05). Cả hai quy tắc R2-02 và R3-05 là đề xuất hành vi UX mới chờ PO duyệt; M09 review khả thi kỹ thuật không thay thế quyết định phê duyệt sản phẩm của PO."
+        },
+        {
+          "line": 167,
+          "text": "- [x] Drafted: Token names/types v0.1, Component contracts v0.1, Screen contracts draft v0.3 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08)."
+        },
+        {
+          "line": 168,
+          "text": "- [ ] Reviewed / Pending: M01 trả lời OQ-01–OQ-04 và D-OQ-05–D-OQ-08; M06/M07 review inputs/actions; M05 props phù hợp; M08 review AI copy; M09 data/state/navigation/route review (bao gồm R2-02 unknown handling và R3-05 navigation guard; M09 review kỹ thuật không thay thế phê duyệt sản phẩm của PO); M10 bao phủ kịch bản kiểm thử."
+        },
+        {
+          "line": 190,
+          "text": "| MoneyInput.rawAmount/basis/currency/coverage | raw numeric text; person hoặc group; currency/coverage reference | Không tự đổi raw invalid thành 0; normalized amount/precision chỉ sau policy OQ-01/02 |"
+        },
+        {
+          "line": 199,
+          "text": "| MockGeneration.scenarioId/status/result/error | ID; idle/loading/success/error; result hoặc error | Scenario chọn rõ để test, không ngẫu nhiên làm mất khả năng tái hiện |"
+        }
+      ]
+    },
+    {
+      "path": "docs/design/m03-ux-flow-screen-specification.md",
+      "sha256": "bb2bdb453b1e2f3738b7bf5f86b101cce43e9718c6cc3ab9a3521ae4441a99ec",
+      "excerpts": [
+        {
+          "line": 58,
+          "text": "| **D12** | Ngân sách: nhập tổng, chọn cơ sở theo người hoặc cả nhóm. | SC-01 có toggle basis `per_person` / `per_group`. | Khoản mục/tiền tệ chờ OQ-01. |"
+        },
+        {
+          "line": 443,
+          "text": "| 22 | **M01 phê duyệt chính thức tài liệu M03 v0.3 và Screen Contracts v0.3.** | [PO Approved: Chưa] | **Chờ M01 xem xét phê duyệt.** |"
+        }
+      ]
+    },
+    {
+      "path": "M05_Week2_UI_Component_Library_Report.md",
+      "sha256": "50284488f99edc26b5d0f4082dc64f79e9a23498a62fcfa36e108871bc432679",
+      "excerpts": [
+        {
+          "line": 10,
+          "text": "**Trạng thái:** Hoàn thành phân tích và đề xuất tài liệu; chưa triển"
+        },
+        {
+          "line": 113,
+          "text": "  title: string;"
+        },
+        {
+          "line": 117,
+          "text": "  loading?: boolean;"
+        },
+        {
+          "line": 123,
+          "text": "xuất thống nhất tên `loading` thay vì `busy` hoặc `isLoading`."
+        },
+        {
+          "line": 255,
+          "text": "  title: string;"
+        },
+        {
+          "line": 273,
+          "text": "  title: string;"
+        },
+        {
+          "line": 290,
+          "text": "  title: string;"
+        },
+        {
+          "line": 415,
+          "text": "  CT-01             `ActionButton`       Variant, size,    NOT RUN"
+        },
+        {
+          "line": 454,
+          "text": "  CT-11             `SavedTripCard`      Thông tin chuyến  NOT RUN"
+        }
+      ]
+    }
+  ],
+  "application_execution": {
+    "cases_executed": 0,
+    "pass": 0,
+    "fail": 0,
+    "retest_executed": 0,
+    "build_id": null
+  },
+  "dependency_paths": {
+    "node_modules": false,
+    "apps/mobile/node_modules": false
+  }
+}
