@@ -1,18 +1,155 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Itinerary, LocalRecord } from '@/contracts/types';
+import type {
+  Activity,
+  Day,
+  Itinerary,
+  LocalRecord,
+  MoneyInput,
+  Poi,
+  PoiEvidence,
+  TripInput,
+} from '@/contracts/types';
 
 export const SAVED_TRIPS_KEY = '@ai_travel_saved_trips';
-const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 1;
 
-// Lỗi đọc/ghi được ném ra để SC-06 hiện read-error / write-error thật
+let operationQueue: Promise<void> = Promise.resolve();
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isString(value: unknown): value is string {
+  return typeof value === 'string';
+}
+
+function isNullableString(value: unknown): value is string | null {
+  return value === null || isString(value);
+}
+
+function isNullableNumber(value: unknown): value is number | null {
+  return value === null || (typeof value === 'number' && Number.isFinite(value));
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isString);
+}
+
+function isMoneyInput(value: unknown): value is MoneyInput {
+  if (!isObject(value)) return false;
+  return isString(value.rawAmount)
+    && (value.basis === 'person' || value.basis === 'group')
+    && (value.currency === undefined || isString(value.currency))
+    && (value.coverage === undefined || isString(value.coverage));
+}
+
+function isTripInput(value: unknown): value is TripInput {
+  if (!isObject(value)) return false;
+  return isString(value.region)
+    && isString(value.startDate)
+    && (value.numberOfDays === 1 || value.numberOfDays === 2 || value.numberOfDays === 3)
+    && typeof value.travelerCount === 'number'
+    && Number.isFinite(value.travelerCount)
+    && isMoneyInput(value.budget)
+    && (value.optionalPreferences === undefined || isStringArray(value.optionalPreferences))
+    && (value.transport === undefined || isString(value.transport))
+    && (value.startAnchor === undefined || isString(value.startAnchor));
+}
+
+function isPoiEvidence(value: unknown): value is PoiEvidence {
+  if (!isObject(value)) return false;
+  return (value.status === 'mock' || value.status === 'verified' || value.status === 'unknown')
+    && (value.source === undefined || isString(value.source))
+    && (value.checkedAt === undefined || isString(value.checkedAt));
+}
+
+function isPoi(value: unknown): value is Poi {
+  if (!isObject(value)) return false;
+  return isString(value.id)
+    && isString(value.name)
+    && isString(value.region)
+    && isStringArray(value.tags)
+    && (value.coordinates === null
+      || (isObject(value.coordinates)
+        && typeof value.coordinates.lat === 'number'
+        && Number.isFinite(value.coordinates.lat)
+        && typeof value.coordinates.lng === 'number'
+        && Number.isFinite(value.coordinates.lng)))
+    && isNullableString(value.openingHours)
+    && isNullableNumber(value.visitDuration)
+    && isNullableNumber(value.estimatedPrice)
+    && isPoiEvidence(value.evidence);
+}
+
+function isActivity(value: unknown): value is Activity {
+  if (!isObject(value)) return false;
+  return isString(value.id)
+    && isString(value.poiId)
+    && isNullableString(value.start)
+    && isNullableString(value.end)
+    && isNullableNumber(value.duration)
+    && isNullableNumber(value.travelEstimate)
+    && isNullableNumber(value.priceEstimate);
+}
+
+function isDay(value: unknown): value is Day {
+  if (!isObject(value)) return false;
+  return typeof value.dayIndex === 'number'
+    && Number.isFinite(value.dayIndex)
+    && isString(value.date)
+    && Array.isArray(value.activities)
+    && value.activities.every(isActivity);
+}
+
+function isItinerary(value: unknown): value is Itinerary {
+  if (!isObject(value)) return false;
+  return isString(value.id)
+    && isTripInput(value.inputSnapshot)
+    && Array.isArray(value.days)
+    && value.days.every(isDay);
+}
+
+export function isLocalRecord(value: unknown): value is LocalRecord {
+  if (!isObject(value)) return false;
+  return value.schemaVersion === SCHEMA_VERSION
+    && isItinerary(value.itinerary)
+    && isString(value.savedAt);
+}
+
+function enqueue<T>(operation: () => Promise<T>): Promise<T> {
+  const result = operationQueue.then(operation, operation);
+  operationQueue = result.then(() => undefined, () => undefined);
+  return result;
+}
+
 async function readAll(): Promise<LocalRecord[]> {
   const raw = await AsyncStorage.getItem(SAVED_TRIPS_KEY);
   if (raw === null) return [];
-  const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed)) {
-    throw new Error('Dữ liệu đã lưu không đúng định dạng');
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`Dữ liệu đã lưu không phải JSON hợp lệ: ${error instanceof Error ? error.message : 'JSON parse error'}`);
   }
-  return parsed as LocalRecord[];
+
+  if (!Array.isArray(parsed)) {
+    throw new Error('Dữ liệu đã lưu không đúng định dạng: giá trị gốc phải là một mảng');
+  }
+
+  parsed.forEach((record, index) => {
+    if (!isObject(record)) {
+      throw new Error(`Dữ liệu đã lưu không hợp lệ tại record ${index}: record phải là object`);
+    }
+    if (record.schemaVersion !== SCHEMA_VERSION) {
+      throw new Error(`Dữ liệu đã lưu không hỗ trợ tại record ${index}: schemaVersion=${String(record.schemaVersion)}`);
+    }
+    if (!isLocalRecord(record)) {
+      throw new Error(`Dữ liệu đã lưu không hợp lệ tại record ${index}: schema không khớp`);
+    }
+  });
+
+  return parsed;
 }
 
 async function writeAll(records: LocalRecord[]): Promise<void> {
@@ -20,29 +157,31 @@ async function writeAll(records: LocalRecord[]): Promise<void> {
 }
 
 export const tripStorage = {
-  list: readAll,
+  list: (): Promise<LocalRecord[]> => enqueue(readAll),
 
-  get: async (itineraryId: string): Promise<LocalRecord | null> => {
+  get: (itineraryId: string): Promise<LocalRecord | null> => enqueue(async () => {
     const records = await readAll();
-    return records.find((r) => r.itinerary.id === itineraryId) ?? null;
-  },
+    return records.find((record) => record.itinerary.id === itineraryId) ?? null;
+  }),
 
-  // Chỉ nhận lịch đã xác nhận (committed). Bản nháp có lưu hay không: OQ-04, chưa chốt.
-  save: async (itinerary: Itinerary): Promise<void> => {
+  save: (itinerary: Itinerary): Promise<void> => enqueue(async () => {
+    if (!isItinerary(itinerary)) {
+      throw new Error('Không thể lưu: itinerary không khớp schema hiện tại');
+    }
+
     const records = await readAll();
     const record: LocalRecord = {
       schemaVersion: SCHEMA_VERSION,
       itinerary,
       savedAt: new Date().toISOString(),
     };
-    const i = records.findIndex((r) => r.itinerary.id === itinerary.id);
-    if (i >= 0) records[i] = record;
+    const existingIndex = records.findIndex((item) => item.itinerary.id === itinerary.id);
+    if (existingIndex >= 0) records[existingIndex] = record;
     else records.unshift(record);
     await writeAll(records);
-  },
+  }),
 
-  // Chỉ dùng khi dev/test. Xóa/khôi phục chưa được chốt ở D04.
-  clear: async (): Promise<void> => {
+  clear: (): Promise<void> => enqueue(async () => {
     await AsyncStorage.removeItem(SAVED_TRIPS_KEY);
-  },
+  }),
 };
