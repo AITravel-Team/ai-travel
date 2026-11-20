@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-18
+updated: 2026-11-20
 ---
 
 # Decision Log — AI Travel
@@ -248,3 +248,92 @@ Giữ D01–D08 theo [Summary](../research/summary.md), mục “Sổ quyết đ
 ## Những phần chưa được phê duyệt
 
 Các chi tiết còn mở trong D04–D07 và D11–D13; dữ liệu khảo sát gốc, baseline và kết quả validation; lịch review; PRD/backlog. File vẫn status draft, không đồng nghĩa toàn bộ problem statement hoặc validation plan đã được duyệt. Danh sách theo dõi tại [Open Questions](../research/open-questions.md).
+
+<a id="m01-week2-proposals"></a>
+<a id="po-2026-11-20-01"></a>
+
+## M01 — Quyết định bổ sung Tuần 2 ngày 20/11/2026
+
+- record: PO-2026-11-20-01
+- status: draft
+- approval: approved by PO chỉ cho các mục approved trong bảng; các chi tiết pending chưa được duyệt
+- execution_authorized: false
+- Người duyệt: M01 — PO/Team Leader; ngày 20/11/2026.
+- Nguồn trực tiếp: tin nhắn người dùng bắt đầu “Tôi là M01 – PO/Team Leader của AI Travel”, gồm năm nhóm quyết định và sáu yêu cầu đồng bộ.
+- Phạm vi: prototype Tuần 2. Không suy ra phê duyệt production, thuật toán thật, toàn bộ contract hoặc lệnh code.
+
+### Đối chiếu D01–D13
+
+Không phát hiện mâu thuẫn với D01–D13 trong phạm vi nội dung được xác nhận. Giữ nguyên văn các mục D01–D13 và lịch sử phê duyệt trước đó; bản ghi này bổ sung chi tiết Tuần 2, không tạo mã D14 hoặc đổi nghĩa mã gốc. D07 tiếp tục hoãn offline đầy đủ/AI offline; yêu cầu đọc lịch đã lưu khi mất mạng là phần làm rõ D04/D07, không mở toàn bộ luồng offline. Giới hạn sửa giờ/tên là giới hạn prototype, không đổi định hướng MVP D03/D13.
+
+Những câu “còn mở” trong các bản ghi ngày 18/11 là trạng thái tại thời điểm đó; từ 20/11 áp dụng bảng bổ sung dưới đây cho đúng phần đã được duyệt. Open Questions trong Research giữ làm nguồn lịch sử, không bị sửa trong lần đồng bộ này.
+
+### Nội dung được PO xác nhận — nguồn ưu tiên hiện hành cho Tuần 2
+
+| Nhóm / mã liên quan | status / approval | Kết quả được xác nhận | Giới hạn / review còn cần |
+| --- | --- | --- | --- |
+| Visual T-02 — D03/D10 | approved / approved by PO | Hướng chàm–vàng nghệ, nền trắng. | Duyệt hướng visual; không mặc định phê duyệt mọi HEX/alias/state trong toàn bộ token table, không duyệt brand production. |
+| Font T-03 | approved / approved by PO | Sử dụng font hệ thống. | Family mapping/weight/tabular numbers và platform implementation chờ M09 review. |
+| Spacing/radius T-04 | approved / approved by PO, có điều kiện | Theo M04: spacing 4/8/16/24/32; radius control/card/panel/pill 12/16/20/999; phải đáp ứng khả năng đọc và tương tác mobile. | M05 consumer review, M10 kiểm tra layout/text scaling; không ghi điều kiện đã đạt khi chưa kiểm thử. ScreenInset, target, elevation và các token khác không tự được duyệt theo T-04. |
+| OQ-01 — D12 | approved / approved by PO trong phạm vi nêu | VND; giữ lựa chọn ngân sách theo người hoặc cả nhóm. Phải hiển thị rõ khoản được tính và khoản không bao gồm. | Danh sách khoản bao gồm/loại trừ cụ thể, phép quy đổi, precision/rounding và giới hạn tiền vẫn pending. Không tự áp ngưỡng 1 triệu/người. |
+| OQ-02 — D02/D11 | approved / approved by PO trong phạm vi nêu | Số người 1–10; giữ đúng 5 trường bắt buộc, trường khác tùy chọn. PO đồng ý validation ngày đi và đầu vào từ phương án đã trình nếu không mâu thuẫn D01–D13: ngày lịch hợp lệ, không trước ngày hiện tại tại điểm đến; số ngày chỉ 1/2/3; số người là số nguyên 1–10; Ready khi đủ và hợp lệ. | Quy tắc chưa có giá trị cụ thể phải báo M01. Không suy ra trần tiền, tuổi trẻ em, hoặc numeric policy kinh tế. Format/timezone/mapping kỹ thuật cần M09 review; default tùy chọn chưa được tự chọn. |
+| OQ-03a — D06/D09/D13 | approved / approved by PO một phần | Hard conflict chặn xác nhận. Chỉ cập nhật lịch sau khi người dùng xác nhận rõ ràng. | Danh mục hard/soft, thresholds, soft warning có cho xác nhận không và cách biểu diễn còn pending; không suy ra lịch không hard conflict là đã khả thi. |
+| OQ-03b — D06/D13 | approved / approved by PO | Kiểm tra lỗi hoặc dữ liệu unknown: giữ draft, không áp dụng vào lịch hiện hành. | Danh mục dữ liệu cần kiểm tra và cách xử lý thiếu optional data cần làm rõ, không tự biến mọi trường tùy chọn thành bắt buộc. |
+| OQ-04a/c — D04/D07 | approved / approved by PO | Lưu thủ công từ Timeline SC-03; lịch đã lưu phải mở lại từ thiết bị được kể cả không mạng. | Không AI/map offline. Cách chọn record, đặt tên, cập nhật/ghi đè/xóa, recovery và thư viện storage còn pending kỹ thuật/sản phẩm tương ứng. |
+| OQ-04b, D-OQ-05 — D09/D13 | approved / approved by PO một phần | Không yêu cầu lưu draft lâu dài trong Tuần 2; draft trong phiên tách biệt với current. Hủy/Từ chối không làm đổi current. | Không suy ra bắt buộc xóa draft, mất draft khi background/thoát app, hoặc giữ draft sau Reject/Discard. Lifecycle, hộp thoại và điều hướng chi tiết còn pending. |
+| D-OQ-08 — D03/D13 | approved / approved by PO cho Tuần 2 | Chỉ sửa giờ và tên của nhiều hoạt động; hoãn thêm/xóa hoạt động, đổi POI, kéo thả; vẫn review tổng hợp rồi xác nhận mới áp dụng. | Sửa tên không phê duyệt đổi danh tính POI/metadata ngầm. M09/M03 làm rõ dữ liệu dẫn xuất và state/interface trước code. |
+
+### Chi tiết vẫn pending — không được dùng như yêu cầu đã duyệt
+
+| Mã | Nội dung còn mở | Người cần chuẩn bị / quyết định |
+| --- | --- | --- |
+| OQ-01 | Coverage cụ thể: ăn uống/di chuyển/vé/lưu trú/đến-rời điểm đến/mua sắm/dự phòng; amount nguyên/thập phân, min/max, format/rounding và chuyển basis/ngân sách trẻ em. Phương án chi tại điểm đến chỉ là đề xuất, chưa được tự coi approved. | M02/M06/M09 chuẩn bị; M01 quyết định nội dung/giới hạn kinh tế. |
+| OQ-02 | Defaults tùy chọn; các giá trị validation chưa nêu; timezone/representation và bounds kỹ thuật. Không tự thêm rule chỉ vì hợp lý về kỹ thuật. | M03/M06/M09; M01 xác nhận phần hành vi chưa có giá trị. |
+| OQ-03 | Danh mục hard/soft, ngưỡng, quyền xác nhận khi chỉ có soft warning, dữ liệu required-for-check và retry/recovery. | M03/M08/M09/M10 chuẩn bị; M01 quyết định. |
+| OQ-04, D-OQ-05 | Record ID/naming, lưu thêm/ghi đè/xóa, lỗi đọc/ghi, draft sau Discard/Reject/rời màn hình/background/đóng app; có dialog hay không. Không đồng nhất lưu draft lâu dài với giữ draft trong phiên. | M03/M06/M07/M09; M01 duyệt hành vi, M09 review storage. |
+| R2-02 / Hủy SC-02, R3-05 | Nút Retry/Back/Hủy, giữ form, navigation guard và copy cụ thể chưa được PO duyệt riêng. Chưa xác nhận không áp dụng là invariant đã approved, không có nghĩa mọi modal/exit path cũng approved. | M02/M03/M08 đề xuất; M01 duyệt sản phẩm, M09 review kỹ thuật. |
+| D-OQ-06/07 | Xóa toàn bộ activity không thuộc thao tác triển khai đợt này vì thêm/xóa đã hoãn; không cần code guard xóa. Cảnh báo ngân sách thấp/ngưỡng chưa được duyệt; không tự thêm để mở rộng scope. | M01 khi có nhu cầu; M07 không code nhánh xóa ngoài phạm vi. |
+| T-01/03/05/06/07/08 | Naming/alias, tabular numbers, elevation, target/minHeight, diff/evidence và theme ngoài phạm vi hiện tại; hướng visual/font/spacing-radius đã duyệt không đồng nghĩa tất cả token approved. | M04/M05/M07/M09 review chuyên môn; M10 đo; M01 duyệt thay đổi visual/phạm vi nếu cần. |
+
+OQ-01–04 chỉ được trả lời từng phần như trên, không đóng toàn bộ. OQ-05–10 giữ nguyên. D-OQ là câu hỏi UX, không phải mã quyết định Dxx.
+
+### Bàn giao và điều kiện triển khai
+
+Nguồn tham chiếu: [Kế hoạch Tuần 2](../planning/week-02-plan.md#m01-handoff), [Design System](../design/design-system.md), [báo cáo M04](../planning/M04_Week2_Design_System_Report.md), [bốn SPEC của M10](../testing/w2-10/w2-10-review-2026-11-20.md#issues).
+
+M03 đồng bộ flow/state trong phạm vi được duyệt; M04/M05 đồng bộ visual/consumers; M02/M09 schema; M06/M07 đề xuất task nhỏ với D nguồn, files, dependencies, AC và tests. M10 cập nhật expected dựa trên nguồn PO và fix thực tế, không tự đóng SPEC bằng việc có văn bản này. Chưa có source mới hoặc kết quả test mới.
+
+M01 đã duyệt sản phẩm theo bảng nhưng **chưa cho phép code/cài dependency**. M09 vẫn phải review kỹ thuật và allowlist; cần lệnh triển khai riêng cho từng task. Không commit, push hoặc tạo PR trong tác vụ đồng bộ này.
+
+<a id="po-2026-11-20-02"></a>
+
+## M01 — Làm rõ tám phương án sản phẩm Tuần 2 ngày 20/11/2026
+
+- record: PO-2026-11-20-02
+- status: draft
+- approval: approved by PO chỉ cho kết quả xác nhận trong bảng; chi tiết pending chưa được duyệt
+- execution_authorized: false
+- Người duyệt: M01 — PO/Team Leader; ngày 20/11/2026.
+- Nguồn: tin nhắn PO bắt đầu “Tôi đồng ý về nguyên tắc với 8 phương án sản phẩm trong mục 3”, kèm tám điều kiện cụ thể. Không coi các chi tiết khác trong phương án trước là được duyệt ngầm.
+- Phạm vi: prototype Tuần 2; bổ sung PO-2026-11-20-01 và ưu tiên bản ghi này tại phần được làm rõ. Những phần pending ở bản ghi trước là lịch sử tại thời điểm ghi, không thay thế bảng hiện hành dưới đây. D01–D13 giữ nguyên.
+
+### Kết quả được xác nhận
+
+| Mục / truy vết | status / approval | Nội dung được duyệt | Chi tiết vẫn PENDING |
+| --- | --- | --- | --- |
+| 1. Coverage — OQ-01, D12 | approved / approved by PO | Tính ăn uống, di chuyển nội vùng, vé tham quan. Loại trừ lưu trú, chi phí đi/đến khu vực và chi cá nhân. Hiển thị rõ phạm vi này cho người dùng. | Mapping từng khoản fixture, độ tin cậy giá và cách phân bổ chi phí chung cần owner/M09 review. |
+| 2. Money — OQ-01/02, D11/D12 | approved / approved by PO trong phạm vi nêu | VND nguyên, lớn hơn 0; hỗ trợ theo người/cả nhóm. Chuyển cơ sở phải giữ tổng ngân sách nhóm. | Precision khi chia không hết do M09 đề xuất; format, rounding, bounds kỹ thuật và trần kinh tế chưa chốt. Không tự thêm min 100.000 hoặc 1.000.000 VND. |
+| 3. Optional — OQ-02, D11 | approved / approved by PO | Không tự gán giá trị cho sở thích/phương tiện tùy chọn. | Representation absent/null và cách xử lý thiếu dữ liệu cần cho check do M09/owners review; không biến optional thành bắt buộc. |
+| 4. Hard conflict — OQ-03, D09/D13 | approved / approved by PO trong phạm vi nêu | Hard gồm thời gian không hợp lệ và hoạt động chồng giờ. Kiểm tra khác chỉ thực hiện khi đủ dữ liệu. Hard chặn xác nhận theo bản ghi trước. | Định nghĩa biên giờ/ngày, adjacency, khoảng thời gian và dữ liệu required-for-check cần M03/M08/M09/M10 rà; taxonomy khác chưa được duyệt. |
+| 5. Soft warning — OQ-03, D06/D13 | approved / approved by PO trong phạm vi nêu | Cho xác nhận khi chỉ có soft warning nếu không có hard conflict, error hoặc unknown. | Danh mục/thresholds soft warning còn chờ owner rà soát; vị trí/copy cảnh báo sau xác nhận chưa chốt. Không coi thiếu dữ liệu là soft để vượt chặn unknown, không báo đã khả thi thực địa. |
+| 6. Draft — D-OQ-05/R3-05, D09/D13 | approved / approved by PO trong phạm vi nêu | Sửa tiếp giữ draft. Hủy/Từ chối yêu cầu xác nhận bỏ thay đổi; không ảnh hưởng lịch trình hiện hành. Chỉ bỏ thay đổi sau khi người dùng xác nhận. | Copy/nút/đích điều hướng, Back/gesture/rời màn hình khác, background/đóng app và lifecycle kỹ thuật còn pending. Không tự duyệt toàn bộ R3-05. |
+| 7. Generation — R2-02, D03/D11 | approved / approved by PO trong phạm vi nêu | Sinh lịch lỗi cho phép thử lại hoặc về form, giữ dữ liệu đã nhập. Kết quả đến trễ không tự chuyển màn hình. | Timeout, số lần retry, request identity và xử lý late result do M09 đề xuất; unknown/copy và Hủy khi đang loading chưa được duyệt toàn bộ. |
+| 8. Save — OQ-04, D04/D07 | approved / approved by PO trong phạm vi nêu | Chuyến mới tạo record mới; lưu chuyến đã mở cập nhật đúng record tương ứng. Lỗi lưu giữ dữ liệu hiện tại và cho thử lại. Lưu thủ công Timeline/reopen local không mạng tiếp tục áp dụng. | ID/schema/version, tên, xóa, chống ghi trùng/ghi lỗi, storage library và lỗi đọc/phục hồi cần review. |
+
+### Pending hiện hành và quyền triển khai
+
+- M01: trần tiền nếu cần, hành vi chưa xác nhận trong R2-02/R3-05, tên/xóa/lỗi đọc và copy/điều hướng chưa chốt. Không cần thêm nhánh xóa hoạt động hoặc cảnh báo ngân sách thấp trong Tuần 2.
+- M09 đề xuất: precision giữ tổng nhóm, schema/enum, state/revision check, late result, storage/record/update/recovery, routes, dependencies, file allowlist và môi trường.
+- Owners: M03/M08/M09/M10 rà biên hard conflict và danh mục soft; M02/M09 đối chiếu coverage/fixture; M04/M05/M09 rà token/props/a11y. Review kỹ thuật không thay thế duyệt sản phẩm.
+- OQ-01–04 chỉ đóng đúng phần đã trả lời; OQ-05–10 không đổi. Đọc lịch local khi mất mạng đã approved; offline đầy đủ/AI offline vẫn hoãn. Không đổi Research hoặc tự phê duyệt taxonomy còn thiếu.
+- Đủ căn cứ sản phẩm để chuẩn bị task nhỏ: form theo policy đã chốt, Timeline chỉ đọc, draft sửa giờ/tên và màn review. Chưa task code nào được mở: cần owner/consumer review contract, M09 xác nhận kỹ thuật/allowlist và lệnh code riêng. Luồng quy đổi lẻ, check chi tiết, save thực tế và navigation còn phụ thuộc phần pending tương ứng.
