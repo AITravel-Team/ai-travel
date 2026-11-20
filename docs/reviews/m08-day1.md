@@ -23,7 +23,7 @@ Mọi mục chưa đủ bằng chứng được ghi **TBD**. Không gán PASS ch
 
 ---
 
-## Điểm lệch hiệu trạng thái Expo (ghi nhận, không tự sửa)
+## Điểm lệch hiện trạng Expo (ghi nhận, không tự sửa)
 
 | Vị trí | Nội dung lệch | Ghi nhận |
 |--------|--------------|----------|
@@ -120,38 +120,3 @@ Review này dựa hoàn toàn vào tài liệu và mã nguồn khung foundation.
 
 Bước tiếp theo của M08: sau khi M02 cung cấp fixture v0.1 và copy draft, thực hiện review nội dung thật (W2-08-D2) và đối chiếu với QA-W2-02/W2-03/W2-04.
 
----
-
-## Nhật ký chỉnh sửa (cập nhật 2026-11-20)
-
-### (a) Các mục đã sửa
-
-| Mục | Nội dung thay đổi |
-|-----|------------------|
-| Phần "Căn cứ và phạm vi" | Thêm khung ghi rõ tên file thật đã xác minh: `docs/planning/week-02-plan.md` và `docs/design/design-system.md`; bổ sung chú thích về bảng ánh xạ file cũ → section mới. |
-| Bảng "Điểm lệch Expo" hàng 1 | Bổ sung "(dòng 27)" vào vị trí baseline trong `week-02-plan.md`. |
-| Bảng "Điểm lệch Expo" hàng 3 | Bổ sung "(dòng 87)" và cột "Cách kiểm tra lại" vào mục Gate v0.1. |
-| R1-01 đến R1-05 | Thay `design-system.md` → đường dẫn đầy đủ `docs/design/design-system.md` + tên section + số dòng. Cập nhật chính xác trích dẫn từ dòng thực trong file (R1-01: *"chỉ verified khi có bằng chứng thật, không tự điền checkedAt"*). |
-| R2-01 đến R2-05 | Thay `design-system.md` → đường dẫn đầy đủ + tên section + số dòng. R2-03: nguồn trích dẫn `MockCheck.ready` đã sửa thành đúng section Mock Data Schema dòng 150 (không phải SC-04/SC-05). |
-| R2-06 | Bổ sung số dòng `(dòng 9–11)` vào vị trí `FoundationScreen.tsx`. |
-| R3-01 | Bổ sung số dòng (69, 77). **Sửa câu "phải lấy từ MockCheck.status"** thành: *"Nguồn của `canConfirm` cần M09/PO xác nhận; phụ thuộc OQ-03a/03b, chưa chốt."* |
-| R3-02 | Sửa vị trí: trích dẫn "Reject không đổi committed" nằm ở **Flow draft dòng 110**, không phải trong bảng SC-04/SC-05 (R3-02 cũ ghi sai section). |
-| R3-03 | Bổ sung số dòng (104) vào vị trí SC-04. |
-| R3-04 | Bổ sung số dòng (65) và ghi rõ cả `interactionMode` lẫn `onEditRequested` trong cùng dòng. |
-| R3-05 | Bổ sung số dòng (97 và 105) cho Invariants và SC-05. |
-| R4-01 | Bổ sung số dòng (28). Ghi rõ WCAG 2.2 là **nguồn tham chiếu bên ngoài repo**, không phải yêu cầu đã duyệt của dự án. |
-| R4-02 | Bổ sung số dòng (152). Thêm chữ **"ví dụ minh họa, không phải giá trị đã duyệt"** trước timestamp mẫu. |
-| R4-03 | Bổ sung số dòng (151). Sửa trích dẫn theo đúng nguyên văn trong file: *"Scenario chọn rõ để test, không ngẫu nhiên làm mất khả năng tái hiện"*. |
-| R4-04 | Bổ sung số dòng (174) cho `week-02-plan.md` và bổ sung cross-reference dòng 154 `design-system.md` cho cụm "fixture set chưa được tạo". |
-
-### (b) Các mục đã xóa và lý do
-
-Không có mục nào bị xóa trong lần sửa này. Tất cả trích dẫn đã được xác minh có mặt trong file nguồn thật với nghĩa tương đương hoặc đã được sửa cho đúng vị trí/section.
-
-### (c) Các mục không xác minh được hoàn toàn
-
-| Mục | Lý do chưa xác minh đầy đủ |
-|-----|---------------------------|
-| R2-03 — vị trí "MockCheck.ready" trong SC-04/SC-05 | `MockCheck.status` nằm trong Mock Data Schema (dòng 150), không trong bảng SC-04/SC-05. SC-05 (dòng 105) chỉ dùng `canConfirm TBD OQ-03`. Review đã sửa vị trí sang đúng section Mock Schema. Rủi ro copy vẫn còn thực nhưng nguồn chính xác hơn. |
-| R3-02 — "Reject không đổi committed" trong SC-04/SC-05 | Cụm này nằm ở **dòng 110, section Flow draft**, không phải trong bảng SC-04 hay SC-05. Đây là điểm vị trí sai trong review gốc; đã sửa. |
-| Toàn bộ UI copy tiếng Việt (R1-04, R2-02, R2-03, R3-02) | Copy chưa tồn tại trong bất kỳ file tài liệu nào. Không thể xác minh hay bác bỏ nội dung copy cụ thể; các mục này là rủi ro dự phòng, ghi **TBD** đúng quy tắc. |
