@@ -6,10 +6,10 @@
 **Tuần:** Week 2\
 **Vai trò:** M04 -- Design System (task W2-04)\
 **Ngày báo cáo:** 20/11/2026\
-**Phiên bản:** v0.1 -- Draft, chờ review\
+**Phiên bản:** v0.1 -- Draft, chờ review (đã chỉnh theo phản hồi của M01 ngày 20/11/2026)\
 **Trạng thái:** Hoàn thành phân tích và đề xuất tài liệu; chưa cập nhật
 `apps/mobile/src/theme`, chưa chạy test trên runtime. Mọi giá trị màu/font
-bên dưới là **đề xuất để M01 chọn**, chưa phải theme đã duyệt.
+bên dưới ở trạng thái **proposed** (đề xuất để M01 chọn), chưa phải theme đã duyệt.
 
 ------------------------------------------------------------------------
 
@@ -56,13 +56,14 @@ trong bảng 3.2. Các nhu cầu giao diện khác của M06 (viền đỏ kèm 
 khóa input khi loading, spinner, toast lỗi, card danh sách, trạng thái
 rỗng) đều dùng được token hiện có, chưa phát sinh token mới. Việc đổi tên
 prop `loading`/`busy` là của M05/M06, không thuộc token. Báo cáo M07 chưa
-được đối chiếu.
+được đối chiếu (xem phần đối chiếu một phần commit M07 bên dưới).
 
-**Đã đối chiếu commit M07** (`ddcebe8`, SC-03/04/05 trong
-`apps/mobile/src/features/itinerary/`). Trang đã lưu chỉ hiển thị 4/10
-file (`ItineraryModule`, `SC03`, `SC04`, `SC05`); chưa xem được
+**Đối chiếu một phần commit M07** (`ddcebe8`, SC-03/04/05 trong
+`apps/mobile/src/features/itinerary/`). Mới xem 4/10 file
+(`ItineraryModule`, `SC03`, `SC04`, `SC05`); **chưa đối chiếu**
 `SharedComponentsMock.tsx`, `mockData.ts`, `types.ts` và báo cáo
-`m07-day1-day2-report.md`. Nhận xét về token, dựa trên 4 file đã xem:
+`m07-day1-day2-report.md`. Nhận xét về token dưới đây chỉ áp dụng cho 4
+file đã xem và cần đối chiếu lại khi xem đủ file và báo cáo M07:
 
 -   M07 đang dùng **16 mã HEX khác nhau viết thẳng trong `StyleSheet`**
     (ví dụ `#2D3748`, `#718096`, `#E53E3E`, `#38A169`) và số pixel rời,
@@ -80,11 +81,14 @@ file (`ItineraryModule`, `SC03`, `SC04`, `SC05`); chưa xem được
     / xanh phân biệt "Cũ/Mới" đã có nhãn chữ và gạch ngang kèm theo.
 -   Nhu cầu token mới từ M07: màu diff cũ/mới (`color.diff.removed`,
     `color.diff.added`, đều cần chữ ≥ 4.5:1) và `color.border.subtle` cho
-    đường kẻ phân cách. Ghi vào T-07 để M01/M05 xác nhận.
+    đường kẻ phân cách. Đã bổ sung đầy đủ ở mục 3.2 và 3.2.1 (trạng thái
+    proposed); M05/M07 xác nhận sau consumer review (T-07).
 -   Ghi chú để M01/M09 xem: kế hoạch ghi nguồn code của feature chỉ sau
     gate (Day 3, `execution_authorized: false`), nhưng commit M07 đã có
     source UI. Mục này không thuộc quyền của M04, chỉ nêu để nhóm thống
     nhất.
+
+**Nhu cầu giao diện theo màn hình (SC-01 → SC-06)**, đều dùng được token ở mục 3:
 
 -   Form SC-01: viền lỗi + chữ lỗi, trạng thái disabled khi đang tải.
 -   SC-02: loading, banner/toast lỗi có Retry.
@@ -151,9 +155,9 @@ primitive hay literal. Giá trị bên dưới là đề xuất kỹ thuật, k�
 | `palette.blue700` | `#1F6FB5` | Focus ring |
 | `palette.blue900` / `blue50` | `#1D4E6B` / `#E6F0F5` | Thông tin / unknown / mock |
 
-Hướng màu v0.2: **chàm (indigo) + vàng nghệ trên nền trắng**, gợi nhớ vải
+Hướng màu đề xuất (proposed): **chàm (indigo) + vàng nghệ trên nền trắng**, gợi nhớ vải
 nhuộm chàm và tường vàng Hội An, tránh bộ teal/xám xanh quen thuộc. Vàng
-nghệ (`palette.ochre400` = `#E0A030`, contrast 2.13:1 trên nền trắng) chỉ
+nghệ (`palette.ochre400` = `#E0A030`, contrast 2.27:1 trên nền trắng) chỉ
 dùng **trang trí** (gạch chân tiêu đề, chấm timeline), không mang nghĩa
 một mình và không dùng cho chữ. Chữ dùng `palette.ochre900` (`#7A4E00`) trên
 `palette.ochre50` (`#FCEFD0`). Không có quyết định thương hiệu nào đã duyệt;
@@ -163,32 +167,52 @@ M01 có thể chọn hướng khác (T-02).
 
 | Token | Alias primitive | Consumer | Tình trạng |
 | --- | --- | --- | --- |
-| `color.surface.canvas` | white | Nền màn hình (**M04 chốt đề xuất: nền trắng**, chờ M01) | Đề xuất |
-| `color.surface.default` | white | Card/Input/Panel | Đề xuất |
-| `color.surface.raised` | white (+ elevation.card) | Card nổi | Đề xuất |
-| `color.text.primary` | ink | Mọi text chính | Đề xuất |
-| `color.text.secondary` | slate700 | Helper, mô tả | Đề xuất |
-| `color.text.inverse` | white | Chữ trên nền tối | Đề xuất |
-| `color.text.link` | indigo700 | Link/Retry dạng text | Đề xuất |
-| `color.action.primary` | indigo700 | ActionButton primary | Đề xuất |
-| `color.action.primaryPressed` | indigo900 | Trạng thái pressed | Đề xuất |
-| `color.action.onPrimary` | white | Chữ trên primary | Đề xuất |
-| `color.action.disabled` | stone200 | Nền disabled | Đề xuất |
-| `color.action.onDisabled` | slate600 | Chữ disabled | Đề xuất |
-| `color.action.selectedSurface` | indigo100 | AppChip/Choice được chọn | Đề xuất |
-| `color.action.selectedText` | indigo900 | Chữ khi được chọn | Đề xuất |
-| `color.border.default` | stone500 | Viền input/choice | Đề xuất |
-| `color.border.subtle` | stone200 | Viền mảnh của card, đường nối timeline (do canvas và card cùng nền trắng) | Đề xuất |
-| `color.border.error` | red700 | Viền lỗi (M05 yêu cầu) | Đề xuất |
-| `color.border.focus` | blue700 | Focus ring | Đề xuất |
-| `color.feedback.error` / `onError` / `errorSurface` | red700 / red900 / red50 | Banner, validation, toast | Đề xuất |
-| `color.feedback.warning` (+ `onWarning`, `warningSurface`) | amber900 trên amber50 | Draft warning, conflict mềm | Đề xuất |
-| `color.feedback.success` (+ `onSuccess`, `successSurface`) | green900 trên green50 | Lưu thành công | Đề xuất |
-| `color.feedback.info` (+ `onInfo`, `infoSurface`) | blue900 trên blue50 | Mock / unknown / thông tin | Đề xuất |
+| `color.surface.canvas` | white | Nền màn hình (**M04 chốt đề xuất: nền trắng**, chờ M01) | Proposed |
+| `color.surface.default` | white | Card/Input/Panel | Proposed |
+| `color.surface.raised` | white (+ elevation.card) | Card nổi | Proposed |
+| `color.text.primary` | ink | Mọi text chính | Proposed |
+| `color.text.secondary` | slate700 | Helper, mô tả | Proposed |
+| `color.text.inverse` | white | Chữ trên nền tối | Proposed |
+| `color.text.link` | indigo700 | Link/Retry dạng text | Proposed |
+| `color.action.primary` | indigo700 | ActionButton primary | Proposed |
+| `color.action.primaryPressed` | indigo900 | Trạng thái pressed | Proposed |
+| `color.action.onPrimary` | white | Chữ trên primary | Proposed |
+| `color.action.disabled` | stone200 | Nền disabled | Proposed |
+| `color.action.onDisabled` | slate600 | Chữ disabled | Proposed |
+| `color.action.selectedSurface` | indigo100 | AppChip/Choice được chọn | Proposed |
+| `color.action.selectedText` | indigo900 | Chữ khi được chọn | Proposed |
+| `color.border.default` | stone500 | Viền input/choice | Proposed |
+| `color.border.subtle` | stone200 | Viền mảnh của card, đường nối timeline (do canvas và card cùng nền trắng) | Proposed |
+| `color.border.error` | red700 | Viền lỗi (M05 yêu cầu) | Proposed |
+| `color.border.focus` | blue700 | Focus ring | Proposed |
+| `color.feedback.error` / `onError` / `errorSurface` | red700 / red900 / red50 | Banner, validation, toast | Proposed |
+| `color.feedback.warning` (+ `onWarning`, `warningSurface`) | amber900 trên amber50 | Draft warning, conflict mềm | Proposed |
+| `color.feedback.success` (+ `onSuccess`, `successSurface`) | green900 trên green50 | Lưu thành công | Proposed |
+| `color.feedback.info` (+ `onInfo`, `infoSurface`) | blue900 trên blue50 | Mock / unknown / thông tin | Proposed |
 
 Ràng buộc đã ghi trong contract: **mọi `feedback.*` phải đi kèm chữ hoặc
 icon**, không chỉ màu. `unknown` **không** dùng style success (khớp
 FeedbackBanner của M05).
+
+### 3.2.1. Semantic -- Diff và evidence (bổ sung theo consumer review)
+
+Các token này **dùng lại primitive/alias sẵn có**, không thêm màu mới, nên
+contrast kế thừa từ bảng mục 4. Tình trạng: **Proposed**.
+
+| Token (chữ / nền) | Alias primitive | Consumer | Nhãn bắt buộc đi kèm |
+| --- | --- | --- | --- |
+| `color.diff.removed` / `color.diff.removedSurface` | red900 / red50 | Bản cũ trong so sánh (M07 SC-04/05) | Nhãn "Cũ" + gạch ngang |
+| `color.diff.added` / `color.diff.addedSurface` | green900 / green50 | Bản mới trong so sánh | Nhãn "Mới" |
+| `color.evidence.verified` / `...Surface` | green900 / green50 | Dữ liệu đã xác minh | Chữ/icon "Đã xác minh" |
+| `color.evidence.mock` / `...Surface` | blue900 / blue50 | Dữ liệu mock | Chữ/icon "Mock" |
+| `color.evidence.unknown` / `...Surface` | blue900 / blue50 | Chưa rõ nguồn; **không** dùng style success | Chữ/icon "Chưa rõ" |
+| `color.evidence.pending` / `...Surface` | amber900 / amber50 | Chờ xác nhận | Chữ/icon "Chờ xác nhận" |
+| `color.evidence.unverified` / `...Surface` | amber900 / amber50 | Chưa kiểm chứng | Chữ/icon "Chưa kiểm chứng" |
+| `color.evidence.conflict` / `...Surface` | red900 / red50 | Xung đột dữ liệu | Chữ/icon "Xung đột" |
+
+Lưu ý: `mock` và `unknown` đang cùng alias `info`, chỉ phân biệt bằng
+nhãn chữ/icon; có cần màu riêng cho `unknown` hay không là câu hỏi mở
+trong T-07. `color.border.subtle` đã có ở mục 3.2 cho đường kẻ phân cách.
 
 ### 3.3. Semantic -- Typography
 
@@ -219,14 +243,14 @@ scaling), không đặt chiều cao cố định cho khối chữ.
 | `layout.screenInset` | 24 | Lề màn hình, cộng safe area theo nền tảng |
 | `layout.contentGap` | 16 | Khoảng cách giữa khối |
 | `layout.controlMinTarget` | 48 | Vùng chạm tối thiểu (đáp ứng cả iOS 44 và Android 48) |
-| `layout.controlHeight` | 48 | Chiều cao input/nút (M05 yêu cầu "chiều cao component") |
+| `layout.controlMinHeight` | 48 | Chiều cao **tối thiểu** của input/nút (M05 yêu cầu "chiều cao component"); dùng `minHeight`, được phép giãn khi text scaling hoặc chữ xuống dòng |
 
 Số `elevation` chưa có giá trị chi tiết: để M09 ánh xạ theo nền tảng
 (T-05).
 
 ## 4. Kiểm tra contrast (đã tính, chưa đo trên thiết bị)
 
-Bảng tính lại cho bộ màu v0.2 (chàm + vàng nghệ), tính bằng công thức WCAG 2.x bằng script Python, ngưỡng theo tài liệu
+Bảng tính cho bộ màu đề xuất (chàm + vàng nghệ), tính bằng công thức WCAG 2.x bằng script Python, ngưỡng theo tài liệu
 skill: 4.5:1 cho text thường, 3:1 cho UI/text lớn. Đây là **tính toán lý
 thuyết từ mã màu**, không thay cho đo trên build thật.
 
@@ -252,6 +276,15 @@ thuyết từ mã màu**, không thay cho đo trên build thật.
 | `ochre900` / `ochre50` | 6.31:1 | 4.5 | Đạt |
 | `selectedText` / `selectedSurface` | 10.64:1 | 4.5 | Đạt |
 | `border.focus` / `surface.default` | 5.25:1 | 3.0 | Đạt |
+| `diff.removed` / `surface.default` | 9.11:1 | 4.5 | Đạt |
+| `diff.added` / `surface.default` | 9.11:1 | 4.5 | Đạt |
+| `diff.removed` / `diff.removedSurface` (= `onError` / `errorSurface`) | 7.97:1 | 4.5 | Đạt |
+| `diff.added` / `diff.addedSurface` (= `onSuccess` / `successSurface`) | 8.02:1 | 4.5 | Đạt |
+| `evidence.verified` / `Surface` | 8.02:1 | 4.5 | Đạt |
+| `evidence.mock`, `evidence.unknown` / `Surface` | 7.71:1 | 4.5 | Đạt |
+| `evidence.pending`, `evidence.unverified` / `Surface` | 7.72:1 | 4.5 | Đạt |
+| `evidence.conflict` / `Surface` | 7.97:1 | 4.5 | Đạt |
+| `border.subtle` / `surface.default` | 1.29:1 | -- | Không áp dụng ngưỡng 3:1: chỉ là đường kẻ trang trí, không mang nghĩa một mình |
 
 Chưa kiểm tra: màu trên ảnh/nền động, trạng thái pressed của các
 feedback, hiển thị trên màn hình ngoài trời, người mù màu (đã có chữ/icon
@@ -270,6 +303,13 @@ bổ sung theo quy tắc nhưng chưa kiểm thử thực tế).
     hay brand đã duyệt cho production.
 -   Kích thước chữ có thể co giãn theo cài đặt hệ thống; layout không đặt
     chiều cao cố định cho khối chữ, tên địa điểm dài phải xuống dòng được.
+-   Control dùng chiều cao **tối thiểu** (`layout.controlMinHeight`, áp
+    dụng bằng `minHeight`), được phép giãn khi text scaling; không đặt
+    `height` cố định cho input/nút.
+-   Token `diff.*` và `evidence.*` luôn đi kèm nhãn chữ hoặc icon (bản cũ
+    có thêm gạch ngang); không dùng màu làm tín hiệu duy nhất.
+-   Token ở trạng thái **proposed** chỉ chuyển sang approved khi M01 xác
+    nhận; chưa được xem là giá trị đã chọn.
 
 ## 6. Hình dạng code đề xuất (chưa được tạo)
 
@@ -285,6 +325,9 @@ theme.typography.body           // { fontSize: 16, lineHeight: 24, fontWeight: '
 theme.spacing.md                // 16
 theme.radius.card               // 16
 theme.layout.controlMinTarget   // 48
+theme.layout.controlMinHeight   // 48, dùng làm minHeight
+theme.color.diff.removed        // semantic, alias -> palette.red900
+theme.color.evidence.verified   // semantic, alias -> palette.green900
 ```
 
 ## 7. Phân định trách nhiệm
@@ -307,8 +350,8 @@ theme.layout.controlMinTarget   // 48
 | T-03 | Dùng font hệ thống hay font tùy chỉnh; có bật tabular numbers cho giờ | M01, M09 |
 | T-04 | Scale spacing 4/8/16/24/32 và radius 12/16/20 | M01, M05 |
 | T-05 | Ánh xạ `elevation.card/overlay` theo iOS/Android | M09 |
-| T-06 | `controlMinTarget`/`controlHeight` = 48 | M05, M10 |
-| T-07 | Cần thêm token cho toast/timeline line/evidence badge, `color.diff.removed/added`, `color.border.subtle` hay dùng lại token hiện có | M05, M07 |
+| T-06 | `controlMinTarget` = 48 và `controlMinHeight` = 48 (tối thiểu, giãn khi text scaling) | M05, M10 |
+| T-07 | Đã bổ sung (proposed) `color.diff.*`, `color.evidence.*`, `color.border.subtle`; cần M05/M07 xác nhận sau consumer review, và quyết định `unknown` có cần màu riêng khác `mock` hay không | M05, M07 |
 | T-08 | Có cần high-contrast hay dark theme (ngoài phạm vi tuần 2 hiện tại) | M01 |
 
 Các mục trên là câu hỏi mở, **không phải quyết định đã được phê duyệt**.
@@ -334,6 +377,8 @@ D01--D13 giữ nguyên.
 | Giá trị đề xuất | Đã đề xuất, **chờ M01 chọn** |
 | Tính contrast | Đã tính bằng script |
 | Quy tắc dùng token | Đã đề xuất |
+| Phản hồi M01 (chấp nhận draft Day 1--2, 4 mục chỉnh sửa) | Đã chỉnh trong báo cáo này |
+| Cập nhật nguồn chính `design-system.md#tokens` | Chưa thực hiện (bước tiếp theo) |
 | Review từ M01/M05/M09/M10 | Chưa hoàn tất |
 | Cập nhật `apps/mobile/src/theme` | Chưa triển khai (chờ gate) |
 | Test/đo trên runtime | Chưa chạy |
@@ -344,9 +389,10 @@ D01--D13 giữ nguyên.
 2.  Gửi M05 để đối chiếu tên token và token còn thiếu (T-01, T-07).
 3.  Nhờ M09 xác nhận ánh xạ platform (T-05) và đường dẫn theme.
 4.  Nhờ M10 chuẩn bị cách đo contrast/target trên build thật.
-5.  Gửi patch cho mục *Design Tokens Contract* trong
-    `docs/design/design-system.md` theo quy tắc đồng bộ (M01 điều phối
-    lượt sửa; M04 không sửa trực tiếp khi người khác đang ghi file).
+5.  Cập nhật nguồn chính `docs/design/design-system.md#tokens` theo yêu
+    cầu của M01: pull bản mới nhất trước khi sửa, chỉ sửa mục *Design
+    Tokens Contract*, giữ giá trị chưa được chọn ở trạng thái proposed,
+    commit riêng và báo M01.
 6.  Sau khi M01 duyệt và có lệnh triển khai (mục tiêu Day 3): thay
     `apps/mobile/src/theme/index.ts` bằng theme theo contract, chạy
     typecheck, rồi bàn giao cho M05/M06/M07.
@@ -358,3 +404,10 @@ token semantic, giá trị đề xuất, bảng contrast đã tính và quy tắ
 token để M05/M06/M07 tham chiếu. Đây là tài liệu đề xuất: palette và font
 chưa được M01 chọn, source theme chưa được cập nhật, test chưa chạy và
 các điểm T-01 đến T-08 vẫn cần xác nhận trước khi chuyển sang triển khai.
+
+## 13. Lịch sử thay đổi
+
+| Ngày | Thay đổi |
+| --- | --- |
+| 20/11/2026 | v0.1 draft Day 1--2 gửi M01. |
+| 20/11/2026 | Chỉnh theo phản hồi M01: (1) bỏ ghi chú "v0.2", thống nhất v0.1 và sửa ghi chú đối chiếu M07 thành đối chiếu một phần; (2) đổi `layout.controlHeight` thành `layout.controlMinHeight` (tối thiểu, giãn khi text scaling); (3) bổ sung token `diff.*`, `evidence.*` (mục 3.2.1) và bảng contrast tương ứng; (4) đánh dấu giá trị là proposed. Sửa số contrast vàng nghệ `#E0A030` trên trắng từ 2.13:1 thành 2.27:1 (tính lại bằng script). |

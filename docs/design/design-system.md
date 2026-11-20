@@ -1,7 +1,7 @@
 ---
 status: draft
 version: "0.1"
-updated: 2026-11-19
+updated: 2026-11-20
 ---
 
 # AI Travel — Design System & Contracts v0.1
@@ -12,38 +12,52 @@ Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; kh�
 
 ## Design Tokens Contract v0.1
 
-Owner M04; consumer M05/M06/M07; technical review M09; visual/product review M01. Đây là draft interface để review, chưa là theme approved hoặc source code.
+Owner M04; consumer M05/M06/M07; technical review M09; visual/product review M01. Đây là draft interface để review, chưa là theme approved hoặc source code. M01 đã chấp nhận tài liệu draft Day 1–2 của M04 (20/11/2026); phạm vi chấp nhận hiện tại chỉ là tài liệu draft, chưa duyệt palette/font hay toàn bộ giá trị token. M01 sẽ phản hồi T-02/T-03/T-04.
 
 Nguồn: [D03/D10/D11](../product/decision-log.md), [baseline](../planning/week-02-plan.md#baseline), [token reference của skill](../../.agents/skills/mobile-uiux-pro-max/design-system/token-spec.md).
 
+Trạng thái giá trị: **Proposed** = M04 đề xuất, M01 chưa chọn/duyệt; **TBD** = chưa có giá trị. Cả hai đều chưa được dùng như token hợp lệ trong code.
+
 ### Shape và phạm vi đề xuất
 
-Một theme trong prototype; đề xuất primitive → semantic → component. Component chỉ tham chiếu semantic/component alias, không dùng giá trị rải rác. Quy tắc này là đề xuất kỹ thuật để M01/M09 review, không đổi quyết định sản phẩm. Không cài token generator hoặc tạo JSON/TypeScript trong nhiệm vụ này.
+Một theme trong prototype; đề xuất primitive → semantic → component. Component chỉ tham chiếu semantic/component alias, không dùng giá trị rải rác. Quy tắc này là đề xuất kỹ thuật để M01/M09 review, không đổi quyết định sản phẩm. Không cài token generator hoặc tạo JSON/TypeScript trong nhiệm vụ này. Truy cập trong code đề xuất dạng chấm (`theme.color.border.error`); dạng tên kebab-case của M05 chờ xác nhận (T-01).
 
 | Namespace / ví dụ token | Type đề xuất | Consumer | Giá trị / tình trạng |
 | --- | --- | --- | --- |
-| color.surface.default/raised | color | Screen/Card/Panel | TBD — M01 chọn hướng visual |
-| color.text.primary/secondary/inverse | color | Typography/Input/Button | TBD |
-| color.action.primary/onPrimary/disabled | color | Button/Choice | TBD |
-| color.feedback.error/warning/success/onFeedback | color | Banner/Validation/Review | TBD; phải có text/icon bổ sung, không chỉ màu |
-| typography.body/label/title/day/time | font family, size, weight, line height | Mọi text | Font hệ thống là một lựa chọn đề xuất; chưa chọn font hay giá trị |
-| spacing.xs/sm/md/lg/xl | dimension | Layout/components | 4/8-unit rhythm là ứng viên từ skill, chưa khóa scale |
-| radius.control/card/panel | dimension | Input/Card/Panel | TBD |
-| elevation.card/overlay | shadow/elevation | Card/Panel | Platform mapping TBD, không ép giống tuyệt đối iOS/Android |
-| layout.screenInset/contentGap/controlMinTarget | dimension | Screens/controls | Safe area theo nền tảng; kiểm tra target theo skill, số liệu app chưa chốt |
+| color.surface.canvas/default/raised | color | Screen/Card/Panel | Proposed: trắng `#FFFFFF`; raised kèm elevation.card; chờ M01 chọn hướng visual (T-02) |
+| color.text.primary/secondary/inverse/link | color | Typography/Input/Button | Proposed: `#17202A` / `#414D5C` / `#FFFFFF` / chàm `#2B3F7A` |
+| color.action.primary/primaryPressed/onPrimary | color | Button/Choice | Proposed: chàm `#2B3F7A` / `#1E2E63` / `#FFFFFF` |
+| color.action.disabled/onDisabled | color | Button/Choice | Proposed: `#E6E2D9` / `#5B6674` |
+| color.action.selectedSurface/selectedText | color | AppChip/Choice được chọn | Proposed: `#E4E9F7` / `#1E2E63` |
+| color.border.default/subtle/error/focus | color | Input/Choice/Card/Timeline | Proposed: `#857D70` / `#E6E2D9` / `#B3261E` / `#1F6FB5`; `subtle` chỉ là đường kẻ trang trí, không mang nghĩa một mình |
+| color.feedback.error/warning/success/info (+ onX, XSurface) | color | Banner/Validation/Review | Proposed (chữ trên nền): error `#8C1D18`/`#FDECEA` (viền/nhấn `#B3261E`), warning `#6B4300`/`#FFF1D0`, success `#14532D`/`#E6F4EA`, info `#1D4E6B`/`#E6F0F5`; phải có text/icon bổ sung, không chỉ màu |
+| color.diff.removed/removedSurface | color | M07 SC-04/05 (bản cũ) | Proposed: `#8C1D18` / `#FDECEA`; kèm nhãn "Cũ" + gạch ngang |
+| color.diff.added/addedSurface | color | M07 SC-04/05 (bản mới) | Proposed: `#14532D` / `#E6F4EA`; kèm nhãn "Mới" |
+| color.evidence.verified/mock/unknown/pending/unverified/conflict (+ XSurface) | color | M07 SC-03/04/05, M05 FeedbackBanner | Proposed, dùng lại alias feedback: verified→success; mock, unknown→info; pending, unverified→warning; conflict→error. Phải có text/icon; unknown không dùng style success |
+| typography.title/day/body/label/time/caption | font family, size/line height, weight | Mọi text | Proposed: font hệ thống (T-03); 28/36 w700, 22/28 w600, 16/24 w400, 14/20 w600, 14/20 w600, 12/16 w400 (không dưới 12); tabular numbers cho `time` chờ M09 |
+| spacing.xs/sm/md/lg/xl | dimension | Layout/components | Proposed: 4/8/16/24/32 (T-04) |
+| radius.control/card/panel/pill | dimension | Input/Card/Panel/Chip | Proposed: 12/16/20/999 (T-04) |
+| elevation.card/overlay | shadow/elevation | Card/Panel | Platform mapping TBD (M09, T-05), không ép giống tuyệt đối iOS/Android |
+| layout.screenInset/contentGap | dimension | Screens | Proposed: 24/16; cộng safe area theo nền tảng |
+| layout.controlMinTarget | dimension | Controls | Proposed: 48 (vùng chạm tối thiểu, đáp ứng iOS 44 và Android 48); M10 đo trên build (T-06) |
+| layout.controlMinHeight | dimension | Input/Button | Proposed: 48 là chiều cao **tối thiểu** (dùng `minHeight`); được phép giãn khi text scaling hoặc chữ xuống dòng, không đặt `height` cố định |
 
-Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD không được dùng như token hợp lệ trong code. Đề xuất kích thước logic phù hợp React Native, không chép CSS px tùy ý. Không áp đặt brand palette từ ví dụ upstream.
+Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD và Proposed không được dùng như token hợp lệ trong code trước khi M01 duyệt. Đề xuất kích thước logic phù hợp React Native, không chép CSS px tùy ý. Không áp đặt brand palette từ ví dụ upstream. Mã màu Proposed chỉ là đề xuất kỹ thuật để M01 chọn; M01 có thể chọn hướng khác. `onFeedback` trong bản trước được chi tiết hóa thành `onError/onWarning/onSuccess/onInfo` + `…Surface`; M05 cần xác nhận.
 
 ### Contract behavior / review
 
 - M04 công bố tên/type trước khi consumer code. Rename/remove/type change là breaking change cần M05/M06/M07 review.
 - M05 báo token thiếu thay vì thêm literal; M04 sở hữu sửa theme/token.
-- M10 review contrast cặp fg/bg thực dùng; tham chiếu skill 4.5:1 text thường và 3:1 cho large text/UI khi áp dụng. Chưa đo ratio vì chưa có màu cuối.
+- M10 review contrast cặp fg/bg thực dùng; tham chiếu skill 4.5:1 text thường và 3:1 cho large text/UI khi áp dụng. M04 đã tính trước bằng script (công thức WCAG 2.x) trên giá trị Proposed, chưa đo trên thiết bị: các cặp chữ ≥ 4.5:1 (thấp nhất `action.onDisabled`/`action.disabled` 4.52:1), border/UI ≥ 3:1 (thấp nhất `border.default` 4.07:1); `border.subtle` 1.29:1 chỉ là đường kẻ trang trí. Nếu M01 đổi palette phải tính lại.
+- Control dùng chiều cao tối thiểu (`layout.controlMinHeight`), không `height` cố định; khối chữ và tên địa điểm dài phải xuống dòng được khi text scaling (M10 thử tới 200%).
+- Token `diff.*`/`evidence.*` luôn đi kèm nhãn chữ hoặc icon, không dùng màu làm tín hiệu duy nhất. `mock` và `unknown` đang cùng màu `info`, chỉ khác nhãn; có cần màu riêng cho `unknown` là câu hỏi mở (T-07).
+- Đối chiếu consumer: M05 (đã đọc báo cáo) và M06 (`28e98c3`) đã đối chiếu; M10 đã đối chiếu tài liệu (`81babc0`); M07 mới đối chiếu một phần (4/10 file của `ddcebe8`; chưa xem `SharedComponentsMock.tsx`, `mockData.ts`, `types.ts` và báo cáo M07). M07 hiện dùng literal HEX/pixel; chuyển sang token sau khi M01 duyệt.
 - Duyệt một theme không suy ra dark mode/brand đã được duyệt cho production.
+- Câu hỏi mở (chưa phải quyết định): T-01 dạng tên token; T-02 hướng visual/palette; T-03 font + tabular numbers; T-04 scale spacing/radius; T-05 ánh xạ elevation; T-06 `controlMinTarget`/`controlMinHeight`; T-07 token diff/evidence/border.subtle sau consumer review; T-08 high-contrast/dark theme.
 
 ### Gate v0.1
 
-[ ] M01 chọn hướng visual; [ ] M04 cung cấp values/aliases; [ ] M05 xác nhận component sử dụng; [ ] M09 rà mapping platform; [ ] M10 có cách đo contrast/target. Tất cả đang PENDING. Draft này đủ để thảo luận tên và type, chưa đủ để code UI cuối cùng.
+[ ] M01 chọn hướng visual (T-02/T-03/T-04); [ ] M04 cung cấp values/aliases (đã đề xuất ở trạng thái Proposed, chờ M01 chọn); [ ] M05 xác nhận component sử dụng, gồm token diff/evidence; [ ] M09 rà mapping platform; [ ] M10 có cách đo contrast/target trên build. Tất cả đang PENDING. M01 đã chấp nhận draft Day 1–2 ở phạm vi tài liệu. Draft này đủ để thảo luận tên, type và giá trị đề xuất, chưa đủ để code UI cuối cùng.
 
 <a id="components"></a>
 
@@ -176,3 +190,4 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | Version / phạm vi | Thay đổi | Trạng thái / review |
 | --- | --- | --- |
 | v0.1 / cả bốn contracts | Gộp từ bốn draft, giữ interface và TBD; chưa tạo code/fixture | draft; PENDING |
+| v0.1 / Tokens (20/11/2026) | Theo phản hồi M01: thêm giá trị Proposed, `layout.controlMinHeight`, token `diff.*`/`evidence.*`/`border.*`, chi tiết hóa `onFeedback`, ghi đối chiếu M07 một phần; chưa tạo code | draft; PENDING (M01 chọn T-02/T-03/T-04) |
