@@ -1,14 +1,14 @@
 ---
 status: draft
 version: "0.1"
-updated: 2026-11-19
+updated: 2026-11-20
 architecture_status: proposed
 execution_authorized: false
 ---
 
 # Tuần 2 — Agent Guide
 
-Đọc [AI Context](../product/ai-context.md), [Decision Log](../product/decision-log.md), root/mobile AGENTS, rồi [kế hoạch/task/gate](week-02-plan.md) và [contract liên quan](../design/design-system.md). Đây là hướng dẫn dùng nhiều AI Agent, không tạo Agent hoặc Skill mới. Phương pháp Prompt + Codex + mobile-uiux-pro-max được chấp thuận có điều kiện; đề xuất kỹ thuật dưới đây vẫn **proposed**, chưa cho phép code/install/Git.
+Đọc [AI Context](../product/ai-context.md), [Decision Log](../product/decision-log.md), root/mobile AGENTS, rồi [kế hoạch/task/gate](week-02-plan.md) và [contract liên quan](../design/design-system.md). Đây là hướng dẫn dùng nhiều AI Agent, không tạo Agent hoặc Skill mới. Phương pháp Prompt + Codex + mobile-uiux-pro-max được chấp thuận có điều kiện; đề xuất kỹ thuật dưới đây vẫn **proposed**, phần sản phẩm mới approved theo PO-2026-11-20-01 không tự cho phép code/install/Git.
 
 <a id="prompt"></a>
 
@@ -56,7 +56,7 @@ Một owner cho mỗi shared file; M06/M07 dùng contract của M05, không tự
 
 ## Ví dụ task review được phép ở Day 2
 
-W2-06-D2, owner M06, docs-only/read-only review; nguồn D11/D12; input Component/Screen/Mock contracts v0.1. Output: danh sách props/fields thiếu và AC form đề nghị. File edit allowlist: none; gửi nhận xét cho M03/M05/M02 tích hợp. Không viết TripInputScreen hoặc tự chọn currency/default.
+W2-06-D2, owner M06, docs-only/read-only review; nguồn D11/D12; input Component/Screen/Mock contracts v0.1. Output: danh sách props/fields thiếu và AC form đề nghị. File edit allowlist: none; gửi nhận xét cho M03/M05/M02 tích hợp. Không viết TripInputScreen; currency VND đã được PO duyệt ngày 20/11, default và chi tiết chưa chốt không tự chọn.
 
 ## Task và quyền trước khi giao Agent
 
@@ -91,7 +91,7 @@ Owner M09; M01 duyệt phạm vi; M03/M04/M05/M06/M07 review consumers. **Propos
 
 ### 1. Những gì đã và chưa được chọn
 
-Expo + React Native + TypeScript và mock-only là định hướng đã được người dùng chấp thuận có điều kiện. Router, version SDK/RN, UI/storage package, platform đầu tiên và state implementation chưa được chọn. Không sao chép version cũ từ framework pack của skill hoặc chạy generator vào apps/mobile đang có README/AGENTS.
+Expo + React Native + TypeScript và mock-only là định hướng đã được người dùng chấp thuận có điều kiện. Shell hiện có từ fe24f9b dùng Expo Router, Expo 58.0.26, React Native 0.88.1, React 19.3.0 và TypeScript theo manifest. UI/storage package mới, platform chạy kiểm thử và state implementation cần task/review riêng; không khởi tạo lại shell. Không sao chép version cũ từ framework pack của skill hoặc chạy generator vào apps/mobile đang có README/AGENTS.
 
 M09 cần kiểm tra version tương thích ở thời điểm được phép triển khai, trình package delta cụ thể; chưa có lệnh cài dependency. Không thay đổi pnpm/Turbo hoặc tạo shared package nếu chưa có nhu cầu và quyền phù hợp.
 
@@ -99,7 +99,7 @@ M09 cần kiểm tra version tương thích ở thời điểm được phép tr
 
 | Phương án | Lợi ích và đánh đổi | Review |
 | --- | --- | --- |
-| A: Expo Router, file-based, route mỏng trong src/app | Dễ kiểm kê route và giao owner; cần giữ presentation/module ngoài app để không tạo route ngoài ý muốn | Đề xuất ưu tiên để M01/M09 xem xét; chưa selected |
+| A: Expo Router, file-based, route mỏng trong src/app | Dễ kiểm kê route và giao owner; cần giữ presentation/module ngoài app để không tạo route ngoài ý muốn | Shell hiện có đã dùng Expo Router; route/state mapping nghiệp vụ chờ M01/M09 review |
 | B: navigation stack khai báo tập trung với thư viện được review riêng | Route/state orchestration tập trung; cần chốt dependency và cấu hình thêm | Phương án thay thế, chưa selected |
 
 Không cài cả hai giải pháp cạnh tranh để giữ lựa chọn mở. Không tự thêm bottom tabs, login, map hay deep-link sharing như tính năng MVP.
@@ -108,7 +108,7 @@ Nguồn chính thức đã đọc ngày 19/11/2026: [Expo Router introduction](h
 
 ### 3. Cây cấu trúc đề xuất cho phương án A
 
-Đây là sơ đồ tài liệu, không có file source nào dưới đây được tạo. Paths cuối phải được M01/M09 duyệt và đưa vào allowlist task.
+Đây là cây đề xuất cho module sản phẩm. package/app/tsconfig, src/app wrappers, Screen, theme tạm và FoundationScreen đã tồn tại; các routes/features nghiệp vụ còn đề xuất. Không ghi đè shell hoặc suy ra đã có SC-01–06. Paths cuối phải được M01/M09 duyệt và đưa vào allowlist task.
 
 ```text
 apps/mobile/
@@ -144,24 +144,43 @@ SC-02 có thể là state của entry route; SC-04/05 có thể là mode/panel c
 | features Part A | M06 | M03/M08/M10 | Không sửa provider/config/shared components |
 | features Part B | M07 | M03/M08/M10 | Không mutate committed trước confirm |
 | mocks content | M02 | M08 nội dung, M09 shape | Một source fixture; không coi mock là POI verified |
-| prototype state/mock gateway/storage | M09 | M06/M07 consumers, M10 cases | Không gọi real Gemini/AI/NestJS/MySQL; local persistence là quyết định riêng |
+| prototype state/mock gateway/storage | M09 | M06/M07 consumers, M10 cases | Không gọi real Gemini/AI/NestJS/MySQL; manual save/reopen local offline đã được PO duyệt; library/schema/record policy còn pending |
 
 State proposal: một owner current itinerary, một draft tách biệt, một review/check result gắn draft; UI phát events qua contracts. Cách dùng Context/reducer hay state library chưa selected; không thêm state dependency nếu chưa có review. Component không làm side effects apply/save/navigation.
 
 ### 5. Monorepo và môi trường
 
-Giữ apps/*, packages/*, package TypeScript hiện có và .agents vendor. Tài liệu [Expo monorepos](https://docs.expo.dev/guides/monorepos/) xác nhận hỗ trợ workspace và cấu hình Metro tự động với expo/metro-config; không thêm cấu hình Metro thủ công trước khi có bằng chứng cần thiết. Phải kiểm tra phiên bản được chọn và pnpm hiện tại trước khi khởi tạo; không suy ra cấu hình đã chạy chỉ từ tài liệu.
+Giữ apps/*, packages/*, package TypeScript hiện có và .agents vendor. Tài liệu [Expo monorepos](https://docs.expo.dev/guides/monorepos/) xác nhận hỗ trợ workspace và cấu hình Metro tự động với expo/metro-config; không thêm cấu hình Metro thủ công trước khi có bằng chứng cần thiết. Phải kiểm tra manifest/lockfile và pnpm hiện tại trước task trên shell đã có; không suy ra cấu hình đã chạy chỉ từ tài liệu.
 
 Dùng mock adapter nội bộ, không API keys/real endpoints/DB connection. Các env/feature flags có thể cần sau này phải có mục đích và được review; không tự tạo .env. Android/iOS/web là lựa chọn môi trường đánh giá, phải ghi rõ nền tảng thực đã thử, không suy ra web PASS là mobile PASS.
 
 ### 6. Đề nghị M01/M09 duyệt
 
-[ ] A hoặc B cho navigation; [ ] route/state mapping; [ ] cây source và ownership; [ ] local storage policy theo OQ-04; [ ] mock shape/state boundaries; [ ] target device/platform; [ ] version/SDK/package delta khi được phép; [ ] task nền Expo riêng và file allowlist. Tất cả pending.
+[ ] xác nhận route mapping trên Expo Router hiện có; thay router cần quyết định riêng; [ ] route/state mapping; [ ] cây source và ownership; [ ] cơ chế storage/record/recovery theo phần OQ-04 còn pending; [ ] mock shape/state boundaries; [ ] target device/platform; [ ] version/SDK/package delta khi được phép; [ ] task nền Expo riêng và file allowlist. Các mục kỹ thuật chưa review vẫn pending; sản phẩm đã approved đúng phần PO-2026-11-20-01, không mặc định đã hoàn thành các checkbox.
 
-Day 3 foundation task đề nghị chỉ khởi tạo app/presentation shell sau lệnh rõ ràng; không tự triển khai business behavior còn TBD. Hiện chưa khởi tạo, cài đặt hoặc chạy bất kỳ source nào.
+Day 3 task đề nghị chỉ bổ sung phần presentation/routing còn thiếu trên shell hiện có sau lệnh rõ ràng; không tự triển khai business behavior còn TBD. Shell đã được khởi tạo theo quyền riêng trước đó; tác vụ đồng bộ hiện tại không cài dependency, chạy app hoặc viết source mới.
 
 ## Ownership tài liệu sau tinh gọn
 
-M01 điều phối `week-02-plan.md` (M10 sở hữu nội dung QA); owner bốn section `design-system.md` theo [quy tắc đồng bộ](../design/design-system.md#sync); M09 điều phối `agent-guide.md`, các owner review phần liên quan. Một lượt ghi một file; dùng patch/nhận xét để tổng hợp, không để hai Agent sửa cùng file kể cả khác section. Ownership code chỉ là đề xuất ở trên, chưa có source.
+M01 điều phối `week-02-plan.md` (M10 sở hữu nội dung QA); owner bốn section `design-system.md` theo [quy tắc đồng bộ](../design/design-system.md#sync); M09 điều phối `agent-guide.md`, các owner review phần liên quan. Một lượt ghi một file; dùng patch/nhận xét để tổng hợp, không để hai Agent sửa cùng file kể cả khác section. Ownership nghiệp vụ vẫn là đề xuất; shell đã có source nhưng SC-01–06 chưa được triển khai/nghiệm thu.
 
 Trạng thái và gate có một nguồn chính tại [kế hoạch](week-02-plan.md#day3); không sao chép thành một gate riêng ở Agent Guide. Chỉ tiến Day 3 khi có bằng chứng và lệnh triển khai rõ ràng.
+
+
+<a id="po-week2-boundaries"></a>
+
+## Áp dụng PO-2026-11-20-01 trong task Agent
+
+Nguồn duy nhất: [bản ghi PO](../product/decision-log.md#po-2026-11-20-01). Ghi approved cụ thể vào prompt, kèm phần pending; không dùng thông điệp “PO đã duyệt” để triển khai mọi nhánh.
+
+- M04/M05: hướng chàm–vàng nghệ/nền trắng, font hệ thống, scale spacing/radius được duyệt có điều kiện; chưa suy ra mọi HEX/alias/target/elevation hoặc props interface approved.
+- M06: coverage ăn uống/di chuyển nội vùng/vé, loại trừ lưu trú/đi-đến khu vực/chi cá nhân; VND nguyên >0, người 1–10, giữ tổng nhóm khi đổi basis; precision chia lẻ chờ M09. Không gán sở thích/phương tiện. Sinh lịch lỗi retry/về form giữ input, late result không tự chuyển. Lưu manual Timeline, record mới/cập nhật đúng record đã mở, lỗi lưu giữ dữ liệu/cho retry; library/schema/lỗi đọc vẫn pending.
+- M07: chỉ sửa giờ/tên; hard thời gian không hợp lệ/chồng giờ chặn, error/unknown không apply; soft-only được confirm nếu không hard/error/unknown. Biên/taxonomy chi tiết còn pending. Sửa tiếp giữ draft; Hủy/Từ chối xác nhận bỏ thay đổi, không đổi current; navigation/background khác chưa duyệt.
+- M09: review naming/enum/mapping, state ownership, storage/schema/record policy và file allowlist. Không tự chốt giá trị sản phẩm chưa có căn cứ; báo M01. Review này không cấp quyền install/code.
+- M10: đối chiếu quyết định mới để chuẩn bị expected; không sửa hoặc coi evidence baseline cũ thành kết quả kiểm tra mới. Điều kiện a11y/readability cần kiểm tra thực tế, không gán PASS từ phê duyệt sản phẩm.
+
+Status file/kiến trúc vẫn draft/proposed, execution_authorized false. Cần lệnh riêng trước khi code; không commit/push/tạo PR trong lượt đồng bộ hiện tại.
+
+### Áp dụng làm rõ PO-2026-11-20-02
+
+[Bản ghi mới](../product/decision-log.md#po-2026-11-20-02) ưu tiên tại phần được làm rõ; không dùng pending cũ để phủ nhận quyết định mới hoặc tự duyệt toàn bộ R2-02/R3-05. M09 trình precision giữ tổng nhóm, enum/shape, state/check revision, request identity, storage/new-update/recovery và file allowlist; owner rà soft taxonomy/biên hard. Không tự cài package, đổi router, code hoặc coi mock là kiểm chứng thực địa. Chưa task code nào được mở chỉ bởi phê duyệt sản phẩm.
