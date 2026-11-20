@@ -1,0 +1,31 @@
+{
+  "review_date": "2026-11-20",
+  "source_commit": "01d66e89cf7eefef74c4e9c97f2a7ab40da5862d",
+  "validated_at_utc": "2026-11-20T08:49:34.707353+00:00",
+  "kind": "documentation_validation_only",
+  "checks": {
+    "original_qa_documents_unchanged": "PASS",
+    "tracked_files_and_index_unchanged": "PASS",
+    "case_ids_gwt_variants": "PASS",
+    "markdown_links_tables_utf8_whitespace": "PASS",
+    "evidence_source_hashes_excerpts": "PASS"
+  },
+  "counts": {
+    "base_cases": 16,
+    "base_variants": 30,
+    "supplement_cases": 6,
+    "supplement_variants": 15,
+    "total_cases": 22,
+    "total_variants": 45,
+    "local_links": 93,
+    "markdown_tables": 25
+  },
+  "known_findings_reproduced": [
+    "QA-W2-SPEC-001",
+    "QA-W2-SPEC-002",
+    "QA-W2-SPEC-003",
+    "QA-W2-SPEC-004"
+  ],
+  "application_tests": "NOT RUN",
+  "application_cases_executed": 0
+}
