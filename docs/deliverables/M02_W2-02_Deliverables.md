@@ -1,4 +1,4 @@
-﻿# BÁO CÁO TUẦN 2 — VAI TRÒ M02 (UX CONTENT & SCENARIOS)
+# BÁO CÁO TUẦN 2 — VAI TRÒ M02 (UX CONTENT & SCENARIOS)
 
 **Dự án:** AI Travel
 **Tuần:** Week 2
@@ -109,26 +109,31 @@ Các trường bắt buộc và tùy chọn phải tuân theo D11. Không tự c
 
 | Trạng thái | Nội dung đề xuất |
 |---|---|
-| Loading | Đang phân tích và tạo lịch trình... |
-| Success | Đã tạo lịch trình thành công |
-| Error | Chưa thể tạo lịch trình. Vui lòng thử lại. |
+| Loading | Đang tạo lịch trình mẫu... |
+| Ghi chú dữ liệu | Kết quả hiển thị là dữ liệu mẫu, chưa phải kết quả AI thực tế. |
+| Success | Đã tạo lịch trình mẫu thành công (Mock Engine). |
+| Error | Chưa thể tạo lịch trình mẫu. Vui lòng thử lại. |
+| Unknown | Chưa xác định được kết quả tạo lịch trình mẫu. Vui lòng thử lại hoặc quay lại. |
 | Retry | Thử lại |
+| Back | Quay lại |
 
-Nội dung success chỉ được sử dụng khi luồng tạo mock thực sự trả về thành công. Không mô tả mock generation là AI thật.
+Nội dung success chỉ được sử dụng khi luồng tạo mock thực sự trả về thành công. Không mô tả mock generation là AI thật. Trạng thái unknown không được xem là thành công hoặc thất bại đã xác định.
 
 ### 3.3. UI Copy cho SC-03 đến SC-05
 
 | Màn hình | Thành phần | Nội dung đề xuất |
 |---|---|---|
-| SC-03 | Tiêu đề | Lịch trình chuyến đi |
+| SC-03 | Tiêu đề | Lịch trình mẫu |
 | SC-03 | Chỉnh sửa | Chỉnh sửa lịch trình |
-| SC-04 | Tiêu đề | Các thay đổi đang chờ xác nhận |
+| SC-04 | Tiêu đề | Bản nháp đang được chỉnh sửa |
 | SC-04 | Kiểm tra | Kiểm tra thay đổi |
 | SC-05 | Tiêu đề | Xem lại thay đổi |
-| SC-05 | Xác nhận | Xác nhận tất cả thay đổi |
-| SC-05 | Từ chối | Không áp dụng thay đổi |
+| SC-05 | Loading | Đang kiểm tra các thay đổi trong dữ liệu mẫu... |
+| SC-05 | Không có xung đột | Không phát hiện xung đột trong dữ liệu kiểm tra. |
+| SC-05 | Xác nhận | Xác nhận áp dụng tất cả |
+| SC-05 | Từ chối | Giữ nguyên lịch trình hiện tại |
 
-Việc xác nhận phải áp dụng cho toàn bộ nhóm thay đổi theo D13. Không hiển thị trạng thái đã cập nhật trước khi người dùng xác nhận.
+Việc xác nhận phải áp dụng cho toàn bộ nhóm thay đổi theo D13. Không hiển thị trạng thái đã cập nhật trước khi người dùng xác nhận. Trạng thái không có xung đột trong dữ liệu mẫu không đồng nghĩa với lịch trình đã được xác minh thực tế.
 
 ### 3.4. UI Copy cho SC-06 — Save/Reopen
 
@@ -443,7 +448,7 @@ M02 đối chiếu các entity trong báo cáo với Mock Data Schema v0.1 tại
 | MockCheck.status | Proposed status enum | Required khi có kết quả kiểm tra | notChecked/checking/ready/conflict/error/unknown |
 | MockCheck.conflicts | List | Có thể rỗng | Chính sách hard/soft conflict TBD theo OQ-03 |
 | MockCheck.consequences | List | Có thể rỗng | Nội dung tác động cần mô tả rõ |
-| MockGeneration.scenarioId | String ID | Required cho fixture có kịch bản | ID ổn định, tái hiện được |
+| MockGeneration.scenarioId | String ID | Required cho fixture có kịch bản | Dùng mã FX-01 đến FX-05; không dùng mã màn hình SC-01 đến SC-06 |
 | MockGeneration.status | Proposed status enum | Required | idle/loading/success/error |
 | MockGeneration.result / error | Result hoặc error object | Phụ thuộc status | Không đồng thời giả định thành công và lỗi |
 | LocalRecord.schemaVersion | Version string | Required | Phiên bản schema |
