@@ -41,9 +41,12 @@ function itinerary(id) {
       startDate: '2026-12-01',
       numberOfDays: 1,
       travelerCount: 1,
-      budget: { rawAmount: '1000000', basis: 'group' },
+      budget: { rawAmount: '1000000', basis: 'group', currency: 'VND', groupTotalVnd: 1000000 },
     },
-    days: [{ dayIndex: 1, date: '2026-12-01', activities: [] }],
+    days: [{ dayIndex: 1, date: '2026-12-01', activities: [{
+      id: `${id}-activity`, name: 'Hoạt động mẫu', poiId: 'POI-01',
+      start: '08:00', end: '09:00', duration: 60, travelEstimate: null, priceEstimate: null,
+    }] }],
   };
 }
 
@@ -71,7 +74,7 @@ test('rejects invalid records and unsupported schema versions', async (t) => {
 
   await t.test('rejects unsupported schema version', async () => {
     storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
-      schemaVersion: '0.2',
+      schemaVersion: 'unsupported-version',
       itinerary: {},
       savedAt: '2026-11-20T00:00:00.000Z',
       saveStatus: 'saved',
@@ -114,7 +117,7 @@ test('preserves both records when two saves run concurrently', async () => {
     records.map((record) => record.itinerary.id).sort(),
     ['trip-a', 'trip-b'],
   );
-  assert.ok(records.every((record) => record.schemaVersion === '0.1'));
+  assert.ok(records.every((record) => record.schemaVersion === SCHEMA_VERSION));
   assert.ok(records.every((record) => record.saveStatus === 'saved'));
 });
 
@@ -127,4 +130,53 @@ test('continues processing queued operations after a write failure', async () =>
   await trips.save(itinerary('next-trip'));
 
   assert.deepEqual((await trips.list()).map((record) => record.itinerary.id), ['next-trip']);
+});
+
+test('rejects a record without activity name and preserves stored data', async () => {
+  const storage = createMemoryStorage();
+  const trip = itinerary('missing-name');
+  delete trip.days[0].activities[0].name;
+  const raw = JSON.stringify([{ schemaVersion: SCHEMA_VERSION, itinerary: trip,
+    savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' }]);
+  storage.seed(SAVED_TRIPS_KEY, raw);
+  await assert.rejects(createTripStorage(storage).list(), /schema không khớp/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), raw);
+});
+
+test('rejects legacy schema without deleting or overwriting records', async () => {
+  const storage = createMemoryStorage();
+  const raw = JSON.stringify([{ schemaVersion: '0.1', itinerary: itinerary('legacy'),
+    savedAt: '2026-11-20T00:00:00.000Z', saveStatus: 'saved' }]);
+  storage.seed(SAVED_TRIPS_KEY, raw);
+  const trips = createTripStorage(storage);
+  await assert.rejects(trips.save(itinerary('new')), /schemaVersion/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), raw);
+});
+
+test('updates activity label without changing POI and retains exact group total', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  const trip = itinerary('label-edit');
+  trip.inputSnapshot.travelerCount = 3;
+  await trips.save(trip);
+  trip.days[0].activities[0].name = 'Tên hoạt động mới';
+  trip.inputSnapshot.budget.basis = 'person';
+  trip.inputSnapshot.budget.rawAmount = '333333'; // Approximate display, not a new input event.
+  await trips.save(trip);
+  const saved = await trips.get(trip.id);
+  assert.equal((await trips.list()).length, 1);
+  assert.equal(saved.itinerary.days[0].activities[0].name, 'Tên hoạt động mới');
+  assert.equal(saved.itinerary.days[0].activities[0].poiId, 'POI-01');
+  assert.equal(saved.itinerary.inputSnapshot.budget.groupTotalVnd, 1000000);
+});
+
+test('rejects missing, fractional, non-positive or unsafe canonical totals before writing', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  for (const total of [undefined, 0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+    const trip = itinerary('invalid-money');
+    trip.inputSnapshot.budget.groupTotalVnd = total;
+    await assert.rejects(trips.save(trip), /schema hiện tại/);
+  }
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), null);
 });

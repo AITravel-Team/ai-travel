@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-20
+updated: 2026-11-21
 approval: conditionally approved by PO
 approval_scope: method, role directions and conditional planning baseline
 execution_authorized: false
@@ -133,7 +133,7 @@ Các phương án A/B dưới đây giữ để đối chiếu; cột PO chọn 
 | --- | --- | --- | --- | --- |
 | OQ-01a: khoản ngân sách | A: chi tại điểm đến, ghi rõ khoản loại trừ. B: thêm lưu trú/đi lại tới điểm đến | A ít dữ liệu hơn nhưng phải giải thích phạm vi; B phản ánh tổng chi rộng hơn, cần giá/đơn vị phòng/xe và tránh cộng trùng | M02/M09 | Approved: ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân |
 | OQ-01b: tiền tệ prototype | A: một currency VND được ghi rõ. B: currency khác do PO chỉ định cho fixture | Chưa duyệt đa tiền tệ hay quy đổi tỷ giá; đơn vị/cách làm tròn phải ghi rõ sau chọn | M09 | Approved: VND nguyên > 0; format/bounds kỹ thuật còn pending |
-| OQ-01c: cơ sở nhóm/người | Giữ D12 cho phép cả hai. PO chọn cách tính trẻ em, thành viên và khoản tính chung | Không tự dùng age multiplier; cần thống nhất hiển thị tổng và ngân sách nhập | M02/M09 | Approved: người/nhóm, chuyển giữ tổng nhóm; precision chia lẻ chờ M09 |
+| OQ-01c: cơ sở nhóm/người | Giữ D12 cho phép cả hai. PO chọn cách tính trẻ em, thành viên và khoản tính chung | Không tự dùng age multiplier; cần thống nhất hiển thị tổng và ngân sách nhập | M02/M09 | Approved: người/nhóm, chuyển giữ tổng nhóm; precision giữ tổng nhóm/chia lẻ xấp xỉ đã approved PO-2026-11-21-01; format hiển thị còn pending |
 | OQ-02a: thiếu trường tùy chọn | A: không âm thầm mặc định, giữ unknown và nêu giới hạn. B: hiển thị đề xuất mặc định để người dùng xem/chấp nhận | A minh bạch nhưng kiểm tra khả thi có thể chưa đủ; B thuận tiện nhưng cần giá trị/default được duyệt | M03/M09 | Approved: không tự gán sở thích/phương tiện; representation và fields khác còn review |
 | OQ-02b: input không hợp lệ | PO xác nhận điều kiện ngày, số người, số tiền và thông báo; số ngày vẫn chỉ 1–3 theo D02 | Bounds ngoài 1–3, cách tính ngày, currency precision và giới hạn nhóm chưa được tự đặt | M03/M09 | Approved phần rõ: ngày hợp lệ/không quá khứ, days 1/2/3, người nguyên 1–10; giới hạn tiền và rule chưa có giá trị pending |
 | OQ-03a: xác nhận khi xung đột | A: chặn hard conflict, cho soft warning với giải thích. B: cảnh báo và cho xác nhận cả hard/soft nếu PO chấp thuận giới hạn | A bảo vệ tính khả thi, cần danh mục hard/soft; B giữ quyền chọn nhưng không được gọi lịch còn conflict là đã khả thi. D09/D13 vẫn cấm tự áp dụng | M08/M09/M10 | Approved: hard giờ không hợp lệ/chồng giờ chặn; soft-only được confirm nếu không hard/error/unknown; taxonomy chi tiết pending |
@@ -362,7 +362,7 @@ Nguồn hiện hành: [tám quyết định và phần pending](../product/decis
 | Task / nguồn | Đủ căn cứ sản phẩm để chuẩn bị mở | Dependency còn chặn code |
 | --- | --- | --- |
 | M04/M05 — D03/D10/D11 | Theme và components theo hướng đã duyệt | Values/props/platform mappings cần owners/M09 review; lệnh code riêng |
-| M06 — D02/D11/D12 | Form 5 trường; VND nguyên >0; người 1–10; coverage đã chốt; không gán sở thích/phương tiện | Props/schema/date representation; chuyển basis có chia lẻ chờ precision M09; lệnh code riêng |
+| M06 — D02/D11/D12 | Form 5 trường; VND nguyên >0; người 1–10; coverage đã chốt; không gán sở thích/phương tiện | Props/schema/date representation; precision giữ tổng nhóm đã duyệt; rounding hiển thị và xử lý đổi số người chưa nhập mới còn pending; lệnh code riêng |
 | M07 — D10 | Timeline theo ngày với mock label | Schema/fixture/component và file allowlist được review; lệnh code riêng |
 | M07 — D09/D13 | Draft sửa giờ/tên, review nhóm; Sửa tiếp giữ; Hủy/Từ chối xác nhận bỏ | State revision, biên hard, taxonomy soft và route lifecycle cần review; không dùng policy pending |
 | M06/M09 — D03/D11 | Lỗi generation retry/về form giữ input; late result không tự chuyển | Request identity/timeout/retry; unknown/Hủy loading còn pending |
@@ -370,4 +370,15 @@ Nguồn hiện hành: [tám quyết định và phần pending](../product/decis
 
 Tất cả task hiện **chưa mở code**. Những phần độc lập có thể giao song song sau khi dependencies riêng đã được review và M01 có lệnh triển khai. M02/M03/M04/M05/M08/M09/M10 có thể chuẩn bị/review contracts, fixture và expected song song; mỗi file chung chỉ một người tích hợp một lượt.
 
-QA expected bổ sung: coverage đúng; đổi basis không đổi tổng nhóm (case chia lẻ còn pending); optional không được gán; hard/error/unknown không commit; soft-only theo taxonomy duyệt; Sửa tiếp giữ draft; Hủy/Từ chối chưa xác nhận không mất thay đổi; xác nhận bỏ không đổi current; retry/back giữ form; late result không điều hướng; save mới/cập nhật đúng record; lỗi lưu không mất dữ liệu. Các case runtime vẫn NOT RUN.
+QA expected bổ sung: coverage đúng; đổi basis không đổi tổng nhóm (case chia lẻ giữ tổng exact, hiển thị/người xấp xỉ; format cụ thể pending); optional không được gán; hard/error/unknown không commit; soft-only theo taxonomy duyệt; Sửa tiếp giữ draft; Hủy/Từ chối chưa xác nhận không mất thay đổi; xác nhận bỏ không đổi current; retry/back giữ form; late result không điều hướng; save mới/cập nhật đúng record; lỗi lưu không mất dữ liệu. Các case runtime vẫn NOT RUN.
+
+
+### Phạm vi đồng bộ bốn baseline — PO-2026-11-21-01
+
+[Decision Log](../product/decision-log.md#po-2026-11-21-01) duyệt Activity.name, structured Conflict/Generation Unknown, revision check, ActionButton label/busy và canonical groupTotalVnd. Chỉ task đồng bộ contracts/validator/fixture tests/tài liệu được cấp quyền trong lần này; mọi task UI/reducer/check engine khác vẫn chờ giao cụ thể.
+
+- M02/M09: dùng types chung; Activity.name và groupTotalVnd phải được storage bảo toàn. Không có schema/fixture thứ hai.
+- M05/M06/M07: dùng ActionButton props baseline, giữ variants; source component chưa triển khai trong task này.
+- M07/M09: runtime sau này phải chặn kết quả sai draft/revision và vô hiệu sau sửa; không dùng status ready cũ để confirm.
+- M10: chuẩn bị cases stale/review/hard/soft/unknown, sửa name không đổi POI, basis switch không đổi tổng; không gán PASS UI. Storage tests được chạy riêng, không thay thế 22 case runtime.
+- Pending: taxonomy/biên, rounding display, đổi số người chưa nhập mới, migration dữ liệu "0.1", UI state/route và nhiệm vụ ngoài allowlist. Không chờ toàn bộ dự án mới giao phần độc lập nhưng không tự mở toàn bộ Day 3.

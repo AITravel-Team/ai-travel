@@ -554,3 +554,12 @@ Trong Week 2, M02 đã chuẩn bị bản tổng hợp nghiên cứu, đề xu�
 Các nội dung trên là tài liệu draft phục vụ phối hợp giữa các vai trò. Chúng chưa được xem là deliverables đã hoàn tất sau review. Các vấn đề liên quan đến ngân sách, validation, xung đột, lưu cục bộ và dữ liệu thực tế vẫn cần được xác nhận theo các quyết định sản phẩm và câu hỏi mở tương ứng.
 
 **Trạng thái cuối báo cáo:** Draft — Pending review; chưa chạy QA, chưa triển khai source code và chưa tích hợp vào tài liệu dùng chung.
+
+
+## Đồng bộ baseline kỹ thuật ngày 21/11/2026
+
+Nguồn hiện hành: [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01) và [Mock Schema v0.3](../design/design-system.md#mock); types duy nhất tại apps/mobile/src/contracts/types.ts. Các bảng v0.1 phía trên giữ lịch sử; không dùng làm schema song song.
+
+Fixture tích hợp phải có Activity.name riêng poiId/tên POI; budget.currency VND và groupTotalVnd chuẩn nguyên VND. Conflict dùng code/severity/message/activityIds; GenerationStatus có unknown, tách check; check gắn draftId/draftRevision. Fixture storage test đã cập nhật; FX-01–05 trong báo cáo vẫn là draft minh họa, chưa tuyên bố bộ fixture ứng dụng đã tích hợp/kiểm thử.
+
+M02 bổ sung fixture cho check stale sau sửa, generation unknown, hard/soft theo taxonomy được PO duyệt; không bịa code taxonomy soft. Storage schema "0.2" khác version tài liệu; dữ liệu "0.1" không được migrate hay xóa ngầm.
