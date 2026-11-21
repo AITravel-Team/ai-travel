@@ -1,0 +1,7 @@
+# Keep QA documents consistent across Windows and Unix.
+*.md text eol=lf
+.gitattributes text eol=lf
+
+# Evidence is captured data: preserve bytes, including original line endings.
+# Trailing spaces and final blank lines can be part of the captured source/output.
+evidence/** -text -eol whitespace=-blank-at-eol,-blank-at-eof

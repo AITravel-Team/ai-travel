@@ -1,0 +1,93 @@
+{
+  "captured_at": "2026-11-21T14:00:20+07:00",
+  "head": {
+    "command": "git rev-parse HEAD",
+    "exit_code": 0,
+    "stdout": "281632c0e8c8761fba6146c3ca3460734340f2b3\n",
+    "stderr": ""
+  },
+  "branch": {
+    "command": "git branch --show-current",
+    "exit_code": 0,
+    "stdout": "M10-w2-10-issue-22\n",
+    "stderr": ""
+  },
+  "status": {
+    "command": "git status --short",
+    "exit_code": 0,
+    "stdout": " M docs/testing/w2-10/w2-10-qa-readiness-review.md\n M docs/testing/w2-10/w2-10-qa-usability.md\n?? .agents/skills/verification-before-completion/\n?? docs/testing/issue10\n?? docs/testing/w2-10/issue-22/\n?? package-lock.json\n",
+    "stderr": ""
+  },
+  "index": {
+    "command": "git diff --cached --binary",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "outside_docs_sha256": "17f4f25d159ab12fd697941b6fb62cccc4fd89c5439c72630a77a5124fb90615",
+  "outside_docs_count": 1797,
+  "docs_files_sha256": {
+    "docs/testing/issue10": "2d2c7096d7ee52d89720ac668f55bf06e22c5c8a90f729e571672942749c20e5",
+    "docs/testing/w2-10/README.md": "4a3680a21dd495c395ef3211271783f5c8027d778d2fc188b172351f5e32246d",
+    "docs/testing/w2-10/w2-10-qa-readiness-review.md": "287e93a3a0285e34cfdf77ef9775de990658726181eca57261d9e977a9285914",
+    "docs/testing/w2-10/w2-10-qa-usability.md": "effe824cbab7307389a2a80660e3df282699a1ae83afa556d107bedece86dcf7",
+    "docs/testing/w2-10/w2-10-review-2026-11-20.md": "f14ece81d990d0d2ef247739b072b4e5c8de8f1607a86968baf32d5d90d9d945",
+    "docs/testing/w2-10/w2-10-screen-contract-v03-tests.md": "c1555495a529e6a5d85597a3908dd6bcd48f89bf3e9bcabf3b0960955f571aba",
+    "docs/testing/w2-10/issue-22/demo-checklist.md": "3eb0e4cc05293792cf6544e32c9497e1370f590adb0e1c4b11a4cfa657bc7db9",
+    "docs/testing/w2-10/issue-22/handoff.md": "302e9f09e9be5b25b685801e7ba494591185b4392cd0efb5bb7ceaa5b10f3a72",
+    "docs/testing/w2-10/issue-22/issues.md": "1af5d92283d166c8d115fef77336ab6227350d8961b963eeba82b371758b9ce3",
+    "docs/testing/w2-10/issue-22/pr-description.md": "f748b6d627c2a5efec9b7cdb4f5159e3326c7624be3e8447be58319774f4dd0c",
+    "docs/testing/w2-10/issue-22/pr-handoff.md": "01d75ec11027996f5e203c9285c53618312066615e8622dd29a7b12cb2be0a27",
+    "docs/testing/w2-10/issue-22/qa-report.md": "65f42659fe1ccaa40a8afad47d5a386645ab586c0db7153e22370891edccb520",
+    "docs/testing/w2-10/issue-22/README.md": "172f5078435680aabe947ebf657274235d8fe974f8aac3d4bffec7ffff42cc16",
+    "docs/testing/w2-10/issue-22/test-matrix.md": "75efd61b611f0f43c0c8658af064bfd4c11651dd7ff18a4ee1b3b07765ba48be",
+    "docs/testing/w2-10/evidence/2026-11-20/document-validation.json": "640a5dc14ce89d507b7881fec55f540fc9ae117748300b3fdf434330e5f7c62a",
+    "docs/testing/w2-10/evidence/2026-11-20/source-and-environment.json": "b955cec11e2e9f5e25705f11af10d18e2aa50699c0f0b625cf0ea41aac179a57",
+    "docs/testing/w2-10/issue-22/executions/I22-20261121-001.md": "73d1f5ca165532f446126f0f97fb3a6730fe888682208ece4fe957e80b28f719",
+    "docs/testing/w2-10/issue-22/executions/I22-20261121-002.md": "e6653163cf0eaeaa9ad61f2683635a99e0b1dfed4540d7cbaf14e0d47e5c4dae",
+    "docs/testing/w2-10/issue-22/executions/I22-20261121-003.md": "974d4089668c259e9050e5ebd6fb444a37985f89162958cb478c2b8222fffba7",
+    "docs/testing/w2-10/issue-22/executions/I22-20261121-004.md": "71feb6131620a62cc166641902efc3ec21eba9580047567d00e3b56f293b23a8",
+    "docs/testing/w2-10/issue-22/executions/README.md": "f6cea75c0324bfb789e5f2dcc6cbfa27a1d96e49b021761831491b8c416f93a8",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-001/issue-22-source.md": "2d2c7096d7ee52d89720ac668f55bf06e22c5c8a90f729e571672942749c20e5",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-001/preflight.json": "3e1590764c049521252860a525f721ef716c24aa50a4d453a92c8135e31b8301",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-002/storage-command.json": "2238ef6f9f110f0310e690e95f7f457c499734515fa5847af557ce1eb78df011",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-command.json": "cbc16285a7bd49b2024bed6675631d8c3a2494ae67ac176ae579423413c48afa",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stdout.raw.txt": "e14a1033f2cd4822ffff4a66383338f4ec8f8edb493e934573493e0356e96967",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stdout.txt": "6facb75d18c4b3a0b2e3dd8e86388e4375a10404c0be4469a04f21bb6bbee200",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-004/attempt-1.json": "2e07c5cf9c06c6b4df34bae7b034ab0550ca4e8b8ba77869b1802cbc952fbad1",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-004/attempt-2.json": "43e3ad805c7aea3a75793230d5bd17d2a519936db6e171a9e48b4bf4b1a50adf",
+    "docs/testing/w2-10/issue-22/evidence/I22-20261121-004/document-check.json": "43e3ad805c7aea3a75793230d5bd17d2a519936db6e171a9e48b4bf4b1a50adf"
+  },
+  "environment": {
+    "probes": [
+      {
+        "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --version",
+        "exit_code": 0,
+        "stdout": "v24.21.0\r\n",
+        "stderr": ""
+      },
+      {
+        "command": "pnpm --version",
+        "executed": false,
+        "reason": "not found on PATH"
+      },
+      {
+        "command": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.EXE version",
+        "exit_code": 3221226505,
+        "stdout": "",
+        "stderr": "11-21 14:00:20.615 16812  7380 F adb.EXE : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+      },
+      {
+        "command": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.EXE -list-avds",
+        "exit_code": 0,
+        "stdout": "Medium_Phone_API_37.0\r\n",
+        "stderr": ""
+      }
+    ],
+    "node_modules": {
+      "node_modules": true,
+      "apps/mobile/node_modules": false
+    }
+  }
+}

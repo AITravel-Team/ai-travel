@@ -1,0 +1,290 @@
+{
+  "readiness": 0,
+  "counts": {
+    "error": 3,
+    "warning": 23,
+    "suggestion": 9
+  },
+  "findings": [
+    {
+      "validator": "token_lint",
+      "rule_id": "COL-TOK",
+      "severity": "error",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 3,
+      "message": "Hardcoded color '#FFFFFF' \u2014 reference a semantic color token instead."
+    },
+    {
+      "validator": "token_lint",
+      "rule_id": "COL-TOK",
+      "severity": "error",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 4,
+      "message": "Hardcoded color '#17202A' \u2014 reference a semantic color token instead."
+    },
+    {
+      "validator": "token_lint",
+      "rule_id": "COL-TOK",
+      "severity": "error",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 5,
+      "message": "Hardcoded color '#414D5C' \u2014 reference a semantic color token instead."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\_layout.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\_layout.tsx",
+      "line": 0,
+      "message": "No 'empty' state detected. Design the empty state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\_layout.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\_layout.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\index.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\index.tsx",
+      "line": 0,
+      "message": "No 'empty' state detected. Design the empty state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\index.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\index.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\saved-trips.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\saved-trips.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\saved-trips.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\timeline.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\timeline.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\timeline.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\trip-input.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\trip-input.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\app\\trip-input.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\PlaceholderScreen.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\PlaceholderScreen.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\PlaceholderScreen.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\ui\\Screen.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\ui\\Screen.tsx",
+      "line": 0,
+      "message": "No 'empty' state detected. Design the empty state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\ui\\Screen.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\components\\ui\\Screen.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\features\\foundation\\FoundationScreen.tsx",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\features\\foundation\\FoundationScreen.tsx",
+      "line": 0,
+      "message": "No 'empty' state detected. Design the empty state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\features\\foundation\\FoundationScreen.tsx",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\features\\foundation\\FoundationScreen.tsx",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 0,
+      "message": "No 'loading' state detected. Design the loading state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 0,
+      "message": "No 'empty' state detected. Design the empty state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "warning",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 0,
+      "message": "No 'error' state detected. Design the error state (see rules/interaction/states.md)."
+    },
+    {
+      "validator": "state_coverage",
+      "rule_id": "STATE-COV",
+      "severity": "suggestion",
+      "file": "D:\\cd3\\ai-travel\\apps\\mobile\\src\\theme\\index.ts",
+      "line": 0,
+      "message": "No 'offline' state detected. Design the offline state (see rules/interaction/states.md)."
+    }
+  ]
+}

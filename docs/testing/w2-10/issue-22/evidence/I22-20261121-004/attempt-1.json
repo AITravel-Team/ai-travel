@@ -1,0 +1,1868 @@
+{
+  "execution_id": "I22-20261121-004",
+  "attempt": 1,
+  "started": "2026-11-21T13:41:49+07:00",
+  "finished": "2026-11-21T13:41:49+07:00",
+  "timezone": "Asia/Bangkok UTC+07:00",
+  "performer": "Codex for M10",
+  "source_commit": "281632c0e8c8761fba6146c3ca3460734340f2b3",
+  "method": "Python 3.12.10 inline stdlib validation; no test source saved. Parse case cards/old mapping, local links/anchors, Markdown formatting, captured outputs, file hashes and Git state.",
+  "command": "python - (inline document checks); Git commands captured below",
+  "cwd": "D:\\cd3\\ai-travel",
+  "result": "FAIL",
+  "exit_code": 1,
+  "counts": {
+    "checks": 178,
+    "failed": 1,
+    "cases": 40,
+    "variants": 99,
+    "historical_cases": 22,
+    "historical_variants": 45,
+    "local_links": 231
+  },
+  "checks": [
+    {
+      "check": "case_fields:QA-W2-01.1",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-01.1",
+      "result": "PASS",
+      "detail": [
+        [
+          "HAPPY_PATH",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-01.1",
+      "result": "PASS",
+      "detail": [
+        "HAPPY_PATH"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-01.1",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D02/D03/D04/D10/D11; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-01.5",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-01.5",
+      "result": "PASS",
+      "detail": [
+        [
+          "BASIS_PERSON",
+          "NOT RUN"
+        ],
+        [
+          "BASIS_GROUP",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-01.5",
+      "result": "PASS",
+      "detail": [
+        "BASIS_PERSON",
+        "BASIS_GROUP"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-01.5",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D12; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-02.1",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-02.1",
+      "result": "PASS",
+      "detail": [
+        [
+          "EDIT_TWO_ITEMS",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-02.1",
+      "result": "PASS",
+      "detail": [
+        "EDIT_TWO_ITEMS"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-02.1",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-02.2",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-02.2",
+      "result": "PASS",
+      "detail": [
+        [
+          "REVIEW_CHANGES",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-02.2",
+      "result": "PASS",
+      "detail": [
+        "REVIEW_CHANGES"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-02.2",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D06/D13; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-02.3",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-02.3",
+      "result": "PASS",
+      "detail": [
+        [
+          "CONFIRM_BATCH",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-02.3",
+      "result": "PASS",
+      "detail": [
+        "CONFIRM_BATCH"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-02.3",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-05.1",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-05.1",
+      "result": "PASS",
+      "detail": [
+        [
+          "REOPEN_SAVED_CURRENT",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-05.1",
+      "result": "PASS",
+      "detail": [
+        "REOPEN_SAVED_CURRENT"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-05.1",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04/D07; PO20-01/02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S01",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S01",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC02_SUCCESS_LABEL",
+          "NOT RUN"
+        ],
+        [
+          "SC03_CURRENT_LABEL",
+          "NOT RUN"
+        ],
+        [
+          "SC04_DRAFT_LABEL",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S01",
+      "result": "PASS",
+      "detail": [
+        "SC02_SUCCESS_LABEL",
+        "SC03_CURRENT_LABEL",
+        "SC04_DRAFT_LABEL"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S01",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D06/D09/D13; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-004",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA22-004",
+      "result": "PASS",
+      "detail": [
+        [
+          "COVERAGE_INCLUDED",
+          "NOT RUN"
+        ],
+        [
+          "COVERAGE_EXCLUDED",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-004",
+      "result": "PASS",
+      "detail": [
+        "COVERAGE_INCLUDED",
+        "COVERAGE_EXCLUDED"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-004",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D12; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-006",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA22-006",
+      "result": "PASS",
+      "detail": [
+        [
+          "RENAME_WITHOUT_POI_CHANGE",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-006",
+      "result": "PASS",
+      "detail": [
+        "RENAME_WITHOUT_POI_CHANGE"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-006",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D13; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-013",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA22-013",
+      "result": "PASS",
+      "detail": [
+        [
+          "NEW_RECORD",
+          "NOT RUN"
+        ],
+        [
+          "UPDATE_OPENED_RECORD",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-013",
+      "result": "PASS",
+      "detail": [
+        "NEW_RECORD",
+        "UPDATE_OPENED_RECORD"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-013",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-01.3",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-01.3",
+      "result": "PASS",
+      "detail": [
+        [
+          "NO_PREFERENCES",
+          "NOT RUN"
+        ],
+        [
+          "NO_TRANSPORT",
+          "NOT RUN"
+        ],
+        [
+          "NO_START_ANCHOR",
+          "NOT RUN"
+        ],
+        [
+          "ALL_OPTIONAL_EMPTY",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-01.3",
+      "result": "PASS",
+      "detail": [
+        "NO_PREFERENCES",
+        "NO_TRANSPORT",
+        "NO_START_ANCHOR",
+        "ALL_OPTIONAL_EMPTY"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-01.3",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D11; PO20-01/02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-01.4",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-01.4",
+      "result": "PASS",
+      "detail": [
+        [
+          "DAYS_1",
+          "NOT RUN"
+        ],
+        [
+          "DAYS_3",
+          "NOT RUN"
+        ],
+        [
+          "DAYS_0",
+          "NOT RUN"
+        ],
+        [
+          "DAYS_4",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-01.4",
+      "result": "PASS",
+      "detail": [
+        "DAYS_1",
+        "DAYS_3",
+        "DAYS_0",
+        "DAYS_4"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-01.4",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D02/D11; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-03.1",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-03.1",
+      "result": "PASS",
+      "detail": [
+        [
+          "LEAVE_UNCONFIRMED",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-03.1",
+      "result": "PASS",
+      "detail": [
+        "LEAVE_UNCONFIRMED"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-03.1",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-03.2",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-03.2",
+      "result": "PASS",
+      "detail": [
+        [
+          "REJECT_BATCH",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-03.2",
+      "result": "PASS",
+      "detail": [
+        "REJECT_BATCH"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-03.2",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S04",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S04",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC02_CANCEL",
+          "NOT RUN"
+        ],
+        [
+          "SC02_LATE_RESULT",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S04",
+      "result": "PASS",
+      "detail": [
+        "SC02_CANCEL",
+        "SC02_LATE_RESULT"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S04",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D09; PO20-02; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S05",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S05",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC05_HEADER_STAY",
+          "NOT RUN"
+        ],
+        [
+          "SC05_HEADER_LEAVE",
+          "NOT RUN"
+        ],
+        [
+          "SC05_ANDROID_BACK_STAY",
+          "NOT RUN"
+        ],
+        [
+          "SC05_ANDROID_BACK_LEAVE",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S05",
+      "result": "PASS",
+      "detail": [
+        "SC05_HEADER_STAY",
+        "SC05_HEADER_LEAVE",
+        "SC05_ANDROID_BACK_STAY",
+        "SC05_ANDROID_BACK_LEAVE"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S05",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S06",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S06",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC04_DISCARD",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S06",
+      "result": "PASS",
+      "detail": [
+        "SC04_DISCARD"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S06",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-001",
+      "result": "PASS",
+      "detail": {
+        "variants": 5
+      }
+    },
+    {
+      "check": "variant_status:QA22-001",
+      "result": "PASS",
+      "detail": [
+        [
+          "TRAVELERS_0",
+          "NOT RUN"
+        ],
+        [
+          "TRAVELERS_1",
+          "NOT RUN"
+        ],
+        [
+          "TRAVELERS_10",
+          "NOT RUN"
+        ],
+        [
+          "TRAVELERS_11",
+          "NOT RUN"
+        ],
+        [
+          "TRAVELERS_FRACTION",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-001",
+      "result": "PASS",
+      "detail": [
+        "TRAVELERS_0",
+        "TRAVELERS_1",
+        "TRAVELERS_10",
+        "TRAVELERS_11",
+        "TRAVELERS_FRACTION"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-001",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D11; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-002",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA22-002",
+      "result": "PASS",
+      "detail": [
+        [
+          "VND_ZERO",
+          "NOT RUN"
+        ],
+        [
+          "VND_NEGATIVE",
+          "NOT RUN"
+        ],
+        [
+          "VND_ONE",
+          "NOT RUN"
+        ],
+        [
+          "VND_FRACTION",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-002",
+      "result": "PASS",
+      "detail": [
+        "VND_ZERO",
+        "VND_NEGATIVE",
+        "VND_ONE",
+        "VND_FRACTION"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-002",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D12; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-003",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA22-003",
+      "result": "PASS",
+      "detail": [
+        [
+          "TODAY_DEST",
+          "NOT RUN"
+        ],
+        [
+          "PAST_DEST",
+          "NOT RUN"
+        ],
+        [
+          "INVALID_CALENDAR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-003",
+      "result": "PASS",
+      "detail": [
+        "TODAY_DEST",
+        "PAST_DEST",
+        "INVALID_CALENDAR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-003",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D02/D11; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-005",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA22-005",
+      "result": "PASS",
+      "detail": [
+        [
+          "GROUP_TO_PERSON_TO_GROUP",
+          "NOT RUN"
+        ],
+        [
+          "PERSON_INPUT_TIMES_TRAVELERS",
+          "NOT RUN"
+        ],
+        [
+          "NEW_INPUT_RECALC",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-005",
+      "result": "PASS",
+      "detail": [
+        "GROUP_TO_PERSON_TO_GROUP",
+        "PERSON_INPUT_TIMES_TRAVELERS",
+        "NEW_INPUT_RECALC"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-005",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D12; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-007",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA22-007",
+      "result": "PASS",
+      "detail": [
+        [
+          "WRONG_DRAFT",
+          "NOT RUN"
+        ],
+        [
+          "OLD_REVISION",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-007",
+      "result": "PASS",
+      "detail": [
+        "WRONG_DRAFT",
+        "OLD_REVISION"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-007",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-008",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA22-008",
+      "result": "PASS",
+      "detail": [
+        [
+          "EDIT_AFTER_READY",
+          "NOT RUN"
+        ],
+        [
+          "RESULT_ARRIVES_AFTER_EDIT",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-008",
+      "result": "PASS",
+      "detail": [
+        "EDIT_AFTER_READY",
+        "RESULT_ARRIVES_AFTER_EDIT"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-008",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-011",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA22-011",
+      "result": "PASS",
+      "detail": [
+        [
+          "DISCARD_CANCEL_DIALOG",
+          "NOT RUN"
+        ],
+        [
+          "DISCARD_CONFIRM_DIALOG",
+          "NOT RUN"
+        ],
+        [
+          "REJECT_CANCEL_DIALOG",
+          "NOT RUN"
+        ],
+        [
+          "REJECT_CONFIRM_DIALOG",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-011",
+      "result": "PASS",
+      "detail": [
+        "DISCARD_CANCEL_DIALOG",
+        "DISCARD_CONFIRM_DIALOG",
+        "REJECT_CANCEL_DIALOG",
+        "REJECT_CONFIRM_DIALOG"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-011",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-018",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA22-018",
+      "result": "PASS",
+      "detail": [
+        [
+          "OUT_OF_SCOPE_REGION",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-018",
+      "result": "PASS",
+      "detail": [
+        "OUT_OF_SCOPE_REGION"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-018",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D02; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-01.2",
+      "result": "PASS",
+      "detail": {
+        "variants": 5
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-01.2",
+      "result": "PASS",
+      "detail": [
+        [
+          "MISSING_REGION",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_DATE",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_DAYS",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_TRAVELERS",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_BUDGET",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-01.2",
+      "result": "PASS",
+      "detail": [
+        "MISSING_REGION",
+        "MISSING_DATE",
+        "MISSING_DAYS",
+        "MISSING_TRAVELERS",
+        "MISSING_BUDGET"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-01.2",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D11; PO20-01. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-04.1",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-04.1",
+      "result": "PASS",
+      "detail": [
+        [
+          "GENERATION_ERROR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-04.1",
+      "result": "PASS",
+      "detail": [
+        "GENERATION_ERROR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-04.1",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D06; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-04.2",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-04.2",
+      "result": "PASS",
+      "detail": [
+        [
+          "CHECK_ERROR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-04.2",
+      "result": "PASS",
+      "detail": [
+        "CHECK_ERROR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-04.2",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D06/D09/D13; PO20-01; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-04.3",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-04.3",
+      "result": "PASS",
+      "detail": [
+        [
+          "HARD_CONFLICT",
+          "NOT RUN"
+        ],
+        [
+          "SOFT_CONFLICT",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_HOURS",
+          "NOT RUN"
+        ],
+        [
+          "MISSING_PRICE",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-04.3",
+      "result": "PASS",
+      "detail": [
+        "HARD_CONFLICT",
+        "SOFT_CONFLICT",
+        "MISSING_HOURS",
+        "MISSING_PRICE"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-04.3",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D06/D13; PO20-02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-05.2",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-05.2",
+      "result": "PASS",
+      "detail": [
+        [
+          "LOCAL_WRITE_ERROR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-05.2",
+      "result": "PASS",
+      "detail": [
+        "LOCAL_WRITE_ERROR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-05.2",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-05.3",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-05.3",
+      "result": "PASS",
+      "detail": [
+        [
+          "LOCAL_READ_ERROR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-05.3",
+      "result": "PASS",
+      "detail": [
+        "LOCAL_READ_ERROR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-05.3",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04; PO21; Storage. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S02",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S02",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC05_CHECKING",
+          "NOT RUN"
+        ],
+        [
+          "SC05_RESULT",
+          "NOT RUN"
+        ],
+        [
+          "SC05_CHECK_ERROR",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S02",
+      "result": "PASS",
+      "detail": [
+        "SC05_CHECKING",
+        "SC05_RESULT",
+        "SC05_CHECK_ERROR"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S02",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D06/D13; PO21; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA-W2-S03",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA-W2-S03",
+      "result": "PASS",
+      "detail": [
+        [
+          "SC02_UNKNOWN_RETRY",
+          "NOT RUN"
+        ],
+        [
+          "SC02_UNKNOWN_BACK",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA-W2-S03",
+      "result": "PASS",
+      "detail": [
+        "SC02_UNKNOWN_RETRY",
+        "SC02_UNKNOWN_BACK"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA-W2-S03",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D06; PO21; SC. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-009",
+      "result": "PASS",
+      "detail": {
+        "variants": 7
+      }
+    },
+    {
+      "check": "variant_status:QA22-009",
+      "result": "PASS",
+      "detail": [
+        [
+          "NOT_CHECKED",
+          "NOT RUN"
+        ],
+        [
+          "CHECKING",
+          "NOT RUN"
+        ],
+        [
+          "HARD",
+          "NOT RUN"
+        ],
+        [
+          "ERROR",
+          "NOT RUN"
+        ],
+        [
+          "UNKNOWN",
+          "NOT RUN"
+        ],
+        [
+          "SOFT_ONLY_REVIEWED",
+          "NOT RUN"
+        ],
+        [
+          "READY_REVIEWED",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-009",
+      "result": "PASS",
+      "detail": [
+        "NOT_CHECKED",
+        "CHECKING",
+        "HARD",
+        "ERROR",
+        "UNKNOWN",
+        "SOFT_ONLY_REVIEWED",
+        "READY_REVIEWED"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-009",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D09/D13; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-012",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA22-012",
+      "result": "PASS",
+      "detail": [
+        [
+          "ERROR_RETRY",
+          "NOT RUN"
+        ],
+        [
+          "ERROR_BACK_PRESERVES_FORM",
+          "NOT RUN"
+        ],
+        [
+          "LATE_RESULT_AFTER_BACK",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-012",
+      "result": "PASS",
+      "detail": [
+        "ERROR_RETRY",
+        "ERROR_BACK_PRESERVES_FORM",
+        "LATE_RESULT_AFTER_BACK"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-012",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D11; PO20-02. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-015",
+      "result": "PASS",
+      "detail": {
+        "variants": 2
+      }
+    },
+    {
+      "check": "variant_status:QA22-015",
+      "result": "PASS",
+      "detail": [
+        [
+          "READ_LEGACY",
+          "NOT RUN"
+        ],
+        [
+          "ATTEMPT_SAVE_WITH_LEGACY",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-015",
+      "result": "PASS",
+      "detail": [
+        "READ_LEGACY",
+        "ATTEMPT_SAVE_WITH_LEGACY"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-015",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04; PO21; issue #22. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-010",
+      "result": "PASS",
+      "detail": {
+        "variants": 4
+      }
+    },
+    {
+      "check": "variant_status:QA22-010",
+      "result": "PASS",
+      "detail": [
+        [
+          "GENERATE_BUSY",
+          "NOT RUN"
+        ],
+        [
+          "CHECK_BUSY",
+          "NOT RUN"
+        ],
+        [
+          "CONFIRM_BUSY",
+          "NOT RUN"
+        ],
+        [
+          "SAVE_BUSY",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-010",
+      "result": "PASS",
+      "detail": [
+        "GENERATE_BUSY",
+        "CHECK_BUSY",
+        "CONFIRM_BUSY",
+        "SAVE_BUSY"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-010",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D09/D13; PO21; issue #22. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-014",
+      "result": "PASS",
+      "detail": {
+        "variants": 1
+      }
+    },
+    {
+      "check": "variant_status:QA22-014",
+      "result": "PASS",
+      "detail": [
+        [
+          "OFFLINE_PROCESS_REOPEN",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-014",
+      "result": "PASS",
+      "detail": [
+        "OFFLINE_PROCESS_REOPEN"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-014",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D04/D07; PO20-01/02; PO21. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-016",
+      "result": "PASS",
+      "detail": {
+        "variants": 3
+      }
+    },
+    {
+      "check": "variant_status:QA22-016",
+      "result": "PASS",
+      "detail": [
+        [
+          "FONT_DEFAULT",
+          "NOT RUN"
+        ],
+        [
+          "FONT_200_PERCENT",
+          "NOT RUN"
+        ],
+        [
+          "LONG_PLACE_NAME",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-016",
+      "result": "PASS",
+      "detail": [
+        "FONT_DEFAULT",
+        "FONT_200_PERCENT",
+        "LONG_PLACE_NAME"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-016",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D10; PO20-01 (T-04); issue #22; A11Y. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "case_fields:QA22-017",
+      "result": "PASS",
+      "detail": {
+        "variants": 5
+      }
+    },
+    {
+      "check": "variant_status:QA22-017",
+      "result": "PASS",
+      "detail": [
+        [
+          "TALKBACK_LABEL_ROLE_STATE",
+          "NOT RUN"
+        ],
+        [
+          "ERROR_NON_COLOR",
+          "NOT RUN"
+        ],
+        [
+          "BUSY_ANNOUNCEMENT",
+          "NOT RUN"
+        ],
+        [
+          "TOUCH_TARGET",
+          "NOT RUN"
+        ],
+        [
+          "ACTUAL_CONTRAST",
+          "NOT RUN"
+        ]
+      ]
+    },
+    {
+      "check": "variant_unique:QA22-017",
+      "result": "PASS",
+      "detail": [
+        "TALKBACK_LABEL_ROLE_STATE",
+        "ERROR_NON_COLOR",
+        "BUSY_ANNOUNCEMENT",
+        "TOUCH_TARGET",
+        "ACTUAL_CONTRAST"
+      ]
+    },
+    {
+      "check": "requirement_trace:QA22-017",
+      "result": "PASS",
+      "detail": [
+        "**Nguồn:** D03/D09/D13; PO21; issue #22; A11Y. Xem các link nguồn ở đầu/cuối file.",
+        ""
+      ]
+    },
+    {
+      "check": "matrix_counts",
+      "result": "PASS",
+      "detail": {
+        "cases": 40,
+        "variants": 99
+      }
+    },
+    {
+      "check": "new_ID_sequence",
+      "result": "PASS",
+      "detail": [
+        "QA22-001",
+        "QA22-002",
+        "QA22-003",
+        "QA22-004",
+        "QA22-005",
+        "QA22-006",
+        "QA22-007",
+        "QA22-008",
+        "QA22-009",
+        "QA22-010",
+        "QA22-011",
+        "QA22-012",
+        "QA22-013",
+        "QA22-014",
+        "QA22-015",
+        "QA22-016",
+        "QA22-017",
+        "QA22-018"
+      ]
+    },
+    {
+      "check": "historical_counts",
+      "result": "PASS",
+      "detail": {
+        "cases": 22,
+        "variants": 45
+      }
+    },
+    {
+      "check": "historical_mapping_preserved",
+      "result": "PASS",
+      "detail": {}
+    },
+    {
+      "check": "markdown_format_utf8",
+      "result": "PASS",
+      "detail": []
+    },
+    {
+      "check": "local_links_and_anchors",
+      "result": "FAIL",
+      "detail": {
+        "checked": 231,
+        "errors": [
+          [
+            "pr-handoff.md",
+            "evidence/I22-20261121-004/document-check.json",
+            "missing target"
+          ],
+          [
+            "executions\\I22-20261121-004.md",
+            "../evidence/I22-20261121-004/document-check.json",
+            "missing target"
+          ]
+        ],
+        "external_urls": "NOT CHECKED"
+      }
+    },
+    {
+      "check": "preexisting_files_unchanged",
+      "result": "PASS",
+      "detail": {
+        "protected": 1804,
+        "changed": []
+      }
+    },
+    {
+      "check": "new_file_scope",
+      "result": "PASS",
+      "detail": {
+        "new_files": 20,
+        "outside": []
+      }
+    },
+    {
+      "check": "head_branch_index_unchanged",
+      "result": "PASS",
+      "detail": {
+        "head": "281632c0e8c8761fba6146c3ca3460734340f2b3",
+        "branch": "M10-w2-10-issue-22",
+        "index_equal": true
+      }
+    },
+    {
+      "check": "git_diff_check_tracked",
+      "result": "PASS",
+      "detail": {
+        "command": "git diff --check",
+        "cwd": "D:\\cd3\\ai-travel",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "check": "task_snapshot_exact_copy",
+      "result": "PASS",
+      "detail": {
+        "sha256": "2d2c7096d7ee52d89720ac668f55bf06e22c5c8a90f729e571672942749c20e5"
+      }
+    },
+    {
+      "check": "storage_evidence_counts_warning",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "warning_preserved": true
+      }
+    },
+    {
+      "check": "validator_evidence_counts",
+      "result": "PASS",
+      "detail": {
+        "exit_code": 1,
+        "counts": {
+          "error": 3,
+          "warning": 23,
+          "suggestion": 9
+        },
+        "readiness": 0
+      }
+    },
+    {
+      "check": "validator_stdout_original_newlines",
+      "result": "PASS",
+      "detail": "captured stdout preserved as UTF-8 bytes"
+    },
+    {
+      "check": "reported_counts:README.md",
+      "result": "PASS",
+      "detail": "40 cases / 99 variants stated"
+    },
+    {
+      "check": "reported_counts:qa-report.md",
+      "result": "PASS",
+      "detail": "40 cases / 99 variants stated"
+    },
+    {
+      "check": "reported_counts:pr-description.md",
+      "result": "PASS",
+      "detail": "40 cases / 99 variants stated"
+    },
+    {
+      "check": "required_deliverables",
+      "result": "PASS",
+      "detail": [
+        "README.md",
+        "test-matrix.md",
+        "handoff.md",
+        "issues.md",
+        "qa-report.md",
+        "demo-checklist.md",
+        "pr-handoff.md",
+        "pr-description.md",
+        "executions/I22-20261121-001.md",
+        "executions/I22-20261121-002.md",
+        "executions/I22-20261121-003.md",
+        "executions/I22-20261121-004.md"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "check": "local_links_and_anchors",
+      "detail": {
+        "checked": 231,
+        "errors": [
+          [
+            "pr-handoff.md",
+            "evidence/I22-20261121-004/document-check.json",
+            "missing target"
+          ],
+          [
+            "executions\\I22-20261121-004.md",
+            "../evidence/I22-20261121-004/document-check.json",
+            "missing target"
+          ]
+        ],
+        "external_urls": "NOT CHECKED"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": "git ls-files --cached --others --exclude-standard -z",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": ".agents/skills/verification-before-completion/LICENSE\u0000.agents/skills/verification-before-completion/SKILL.md\u0000.agents/skills/verification-before-completion/SOURCE.md\u0000docs/testing/issue10\u0000docs/testing/w2-10/issue-22/README.md\u0000docs/testing/w2-10/issue-22/demo-checklist.md\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-001/issue-22-source.md\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-001/preflight.json\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-002/storage-command.json\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-command.json\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stderr.txt\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stdout.raw.txt\u0000docs/testing/w2-10/issue-22/evidence/I22-20261121-003/validator-stdout.txt\u0000docs/testing/w2-10/issue-22/executions/I22-20261121-001.md\u0000docs/testing/w2-10/issue-22/executions/I22-20261121-002.md\u0000docs/testing/w2-10/issue-22/executions/I22-20261121-003.md\u0000docs/testing/w2-10/issue-22/executions/I22-20261121-004.md\u0000docs/testing/w2-10/issue-22/executions/README.md\u0000docs/testing/w2-10/issue-22/handoff.md\u0000docs/testing/w2-10/issue-22/issues.md\u0000docs/testing/w2-10/issue-22/pr-description.md\u0000docs/testing/w2-10/issue-22/pr-handoff.md\u0000docs/testing/w2-10/issue-22/qa-report.md\u0000docs/testing/w2-10/issue-22/test-matrix.md\u0000.agents/LICENSE\u0000.agents/PM-SKILLS-CATALOG.md\u0000.agents/QUICKSTART.md\u0000.agents/README.md\u0000.agents/_workflows/.gitkeep\u0000.agents/_workflows/README.md\u0000.agents/_workflows/customer-discovery.md\u0000.agents/_workflows/design-sprint.md\u0000.agents/_workflows/feature-kickoff.md\u0000.agents/_workflows/foundation-sprint.md\u0000.agents/_workflows/foundation-to-design.md\u0000.agents/_workflows/lean-startup.md\u0000.agents/_workflows/post-launch-learning.md\u0000.agents/_workflows/product-strategy.md\u0000.agents/_workflows/sprint-planning.md\u0000.agents/_workflows/stakeholder-alignment.md\u0000.agents/_workflows/technical-discovery.md\u0000.agents/_workflows/triple-diamond.md\u0000.agents/agents/_chain-permitted.yaml\u0000.agents/agents/pm-changelog-curator.md\u0000.agents/agents/pm-critic.md\u0000.agents/agents/pm-release-conductor.md\u0000.agents/agents/pm-skill-auditor.md\u0000.agents/agents/pm-skill-router.md\u0000.agents/agents/pm-workflow-orchestrator.md\u0000.agents/commands/.gitkeep\u0000.agents/commands/chain.md\u0000.agents/commands/workflow-customer-discovery.md\u0000.agents/commands/workflow-design-sprint.md\u0000.agents/commands/workflow-feature-kickoff.md\u0000.agents/commands/workflow-foundation-sprint.md\u0000.agents/commands/workflow-foundation-to-design.md\u0000.agents/commands/workflow-post-launch-learning.md\u0000.agents/commands/workflow-product-strategy.md\u0000.agents/commands/workflow-sprint-planning.md\u0000.agents/commands/workflow-stakeholder-alignment.md\u0000.agents/commands/workflow-technical-discovery.md\u0000.agents/docs/README.md\u0000.agents/docs/RESOURCES.md\u0000.agents/docs/internal/_archived/mkdocs/mkdocs-config.md\u0000.agents/docs/internal/_archived/mkdocs/site-enhancements-plan.md\u0000.agents/docs/internal/_working/agent-component-usage_2026-04-18.md\u0000.agents/docs/internal/_working/backlog-aggregated_2026-05-08_claude-sonnet.md\u0000.agents/docs/internal/_working/backlog-aggregated_2026-05-08_codex.md\u0000.agents/docs/internal/_working/distribution/_archived/anthropic-marketplace-submission.md\u0000.agents/docs/internal/_working/distribution/_archived/plugin-directory-submission-draft.md\u0000.agents/docs/internal/_working/distribution/distribution-channels.md\u0000.agents/docs/internal/_working/roadmap_opus-4.7-max_2026-05-14.md\u0000.agents/docs/internal/_working/roadmap_opus-4.7-max_2026-05-14_issues-conflicts.md\u0000.agents/docs/internal/_working/subagents/subagent-implementation-plan_2026-05-10.md\u0000.agents/docs/internal/_working/subagents/subagent-strategy_2026-05-07.md\u0000.agents/docs/internal/audit/2026-05-01_audit_repo-structure.md\u0000.agents/docs/internal/audit/2026-05-03_branches-pr.md\u0000.agents/docs/internal/audit/2026-05-03_ci-audit.md\u0000.agents/docs/internal/audit/2026-05-03_tooling-process.md\u0000.agents/docs/internal/audit/2026-05-12_audit_efforts-folder-state.md\u0000.agents/docs/internal/audit/2026-05-12_efforts-folder-operating-model.md\u0000.agents/docs/internal/audit/2026-05-12_playbook_efforts-migration.md\u0000.agents/docs/internal/audit/2026-05-12_recommendation_efforts-operating-model.md\u0000.agents/docs/internal/audit/2026-05-16_audit_efforts-folder-reaudit.md\u0000.agents/docs/internal/audit/2026-05-16_recommendation_per-skill-doc-surfaces.md\u0000.agents/docs/internal/audit/2026-05-20_hygiene-pruning.md\u0000.agents/docs/internal/audit/2026-05-21_codex-v3prep.md\u0000.agents/docs/internal/audit/2026-05-21_codex-v3prep_reviewed-by-claude.md\u0000.agents/docs/internal/audit/2026-05-31_audit-internal.md\u0000.agents/docs/internal/audit/2026-06-06_codex.md\u0000.agents/docs/internal/audit/2026-06-06_codex_review.md\u0000.agents/docs/internal/audit/2026-07-16_adr-format-divergence.md\u0000.agents/docs/internal/audit/README.md\u0000.agents/docs/internal/audit/_archived/2026-04-18_ci-audit_post-v2.11.0.md\u0000.agents/docs/internal/audit/_archived/2026-05-01_ci-audit_addendum.md\u0000.agents/docs/internal/contribution-pr-reviews/PR-141_discover-market-sizing_2026-05-18.md\u0000.agents/docs/internal/cross-llm-review-protocol.md\u0000.agents/docs/internal/dependency-policy.md\u0000.agents/docs/internal/diagrams/mermaid-styled-examples.md\u0000.agents/docs/internal/distribution/2026-04-22_skills-sh.md\u0000.agents/docs/internal/distribution/skills-sh.md\u0000.agents/docs/internal/distribution/skills-sh/current-status_2026-04-23.md\u0000.agents/docs/internal/doc-currency-program.md\u0000.agents/docs/internal/efforts/D-03-pm-skill-lifecycle-guide.md\u0000.agents/docs/internal/efforts/D-05-workflows-guide.md\u0000.agents/docs/internal/efforts/D-05-workflows-guide/specification.md\u0000.agents/docs/internal/efforts/F-02-persona-skill.md\u0000.agents/docs/internal/efforts/F-03-persona-library-tier0.md\u0000.agents/docs/internal/efforts/F-06-deliver-acceptance-criteria.md\u0000.agents/docs/internal/efforts/F-07-discover-market-sizing.md\u0000.agents/docs/internal/efforts/F-07-discover-market-sizing/specification.md\u0000.agents/docs/internal/efforts/F-08-measure-survey-analysis.md\u0000.agents/docs/internal/efforts/F-08-measure-survey-analysis/specification.md\u0000.agents/docs/internal/efforts/F-09-agent-skill-builder.md\u0000.agents/docs/internal/efforts/F-10-pm-skill-validate.md\u0000.agents/docs/internal/efforts/F-11-pm-skill-iterate.md\u0000.agents/docs/internal/efforts/F-12-skill-quality-convergence.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle-plan-overview.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_customer-discovery.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_post-launch-learning.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_product-strategy.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_sprint-planning.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_stakeholder-alignment.md\u0000.agents/docs/internal/efforts/F-13-workflow-expansion/bundle_technical-discovery.md\u0000.agents/docs/internal/efforts/F-14-workflow-builder.md\u0000.agents/docs/internal/efforts/F-14-workflow-builder/specification.md\u0000.agents/docs/internal/efforts/F-15-skill-chaining.md\u0000.agents/docs/internal/efforts/F-15-skill-chaining/specification.md\u0000.agents/docs/internal/efforts/F-17-meeting-synthesis/README.md\u0000.agents/docs/internal/efforts/F-17-meeting-synthesize.md\u0000.agents/docs/internal/efforts/F-17-meeting-synthesize/plan_meeting-synthesize.md\u0000.agents/docs/internal/efforts/F-17-meeting-synthesize/specification.md\u0000.agents/docs/internal/efforts/F-18-meeting-agenda.md\u0000.agents/docs/internal/efforts/F-18-meeting-agenda/plan_meeting-agenda.md\u0000.agents/docs/internal/efforts/F-18-meeting-agenda/specification.md\u0000.agents/docs/internal/efforts/F-18-meeting-prep/README.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/_discovery/2026-04-09_claude-web-session/commands/update-pm-skills.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/_discovery/2026-04-09_claude-web-session/skills/utility-update-pm-skills/SKILL.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/_discovery/2026-04-09_claude-web-session/skills/utility-update-pm-skills/references/EXAMPLE.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/_discovery/2026-04-09_claude-web-session/skills/utility-update-pm-skills/references/TEMPLATE.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/drafts/commands/update-pm-skills.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/drafts/skills/utility-update-pm-skills/SKILL.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/drafts/skills/utility-update-pm-skills/references/EXAMPLE.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/drafts/skills/utility-update-pm-skills/references/TEMPLATE.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/plan_update-pm-skills.md\u0000.agents/docs/internal/efforts/F-24-update-pm-skills/specification.md\u0000.agents/docs/internal/efforts/F-25-meeting-brief.md\u0000.agents/docs/internal/efforts/F-25-meeting-brief/plan_meeting-brief.md\u0000.agents/docs/internal/efforts/F-25-meeting-brief/specification.md\u0000.agents/docs/internal/efforts/F-26-lean-canvas.md\u0000.agents/docs/internal/efforts/F-26-lean-canvas/specification.md\u0000.agents/docs/internal/efforts/F-27-meeting-recap.md\u0000.agents/docs/internal/efforts/F-27-meeting-recap/plan_meeting-recap.md\u0000.agents/docs/internal/efforts/F-27-meeting-recap/specification.md\u0000.agents/docs/internal/efforts/F-28-stakeholder-update.md\u0000.agents/docs/internal/efforts/F-28-stakeholder-update/plan_stakeholder-update.md\u0000.agents/docs/internal/efforts/F-28-stakeholder-update/specification.md\u0000.agents/docs/internal/efforts/F-29-workflow-meeting-lifecycle.md\u0000.agents/docs/internal/efforts/F-30-meeting-skills-family-adoption-guide.md\u0000.agents/docs/internal/efforts/F-31-pm-skill-validate-family-sample-awareness.md\u0000.agents/docs/internal/efforts/F-32-pm-skill-builder-sample-generation.md\u0000.agents/docs/internal/efforts/F-33-check-sample-standards-ci.md\u0000.agents/docs/internal/efforts/F-34-thread-profiles-reference.md\u0000.agents/docs/internal/efforts/F-35-pm-skill-iterate-sample-regeneration.md\u0000.agents/docs/internal/efforts/F-36-generic-family-registration-validator.md\u0000.agents/docs/internal/efforts/F-37-html-template-creator.md\u0000.agents/docs/internal/efforts/F-37-html-template-creator/strategy-brief.md\u0000.agents/docs/internal/efforts/F-38-release-skill.md\u0000.agents/docs/internal/efforts/F-38-release-skill/README.md\u0000.agents/docs/internal/efforts/F-39-find-skills-empirical-test.md\u0000.agents/docs/internal/efforts/F-39-find-skills-empirical-test/README.md\u0000.agents/docs/internal/efforts/F-40-skill-description-discoverability-audit.md\u0000.agents/docs/internal/efforts/F-40-skill-description-discoverability-audit/README.md\u0000.agents/docs/internal/efforts/F-41-design-sprint-skills.md\u0000.agents/docs/internal/efforts/F-41-design-sprint-skills/README.md\u0000.agents/docs/internal/efforts/F-42-foundation-sprint-skills.md\u0000.agents/docs/internal/efforts/F-42-foundation-sprint-skills/README.md\u0000.agents/docs/internal/efforts/F-43-house-rule-guardrails.md\u0000.agents/docs/internal/efforts/F-44-phase-router.md\u0000.agents/docs/internal/efforts/F-55-stakeholder-briefings.md\u0000.agents/docs/internal/efforts/F-56-build-risk-review.md\u0000.agents/docs/internal/efforts/M-10-skill-sample-outputs-library.md\u0000.agents/docs/internal/efforts/M-12-ci-validation-enhancement.md\u0000.agents/docs/internal/efforts/M-12-ci-validation-enhancement/m12-codex-output_reviewed-by-claude.md\u0000.agents/docs/internal/efforts/M-13-convention-alignment.md\u0000.agents/docs/internal/efforts/M-14-release-automation-enhancement.md\u0000.agents/docs/internal/efforts/M-15-community-contribution-setup.md\u0000.agents/docs/internal/efforts/M-16-exclude-internal-docs-from-release-zip.md\u0000.agents/docs/internal/efforts/M-18-ci-skill-history-validation.md\u0000.agents/docs/internal/efforts/M-19-bundles-to-workflows.md\u0000.agents/docs/internal/efforts/M-19-bundles-to-workflows/_archive/plan_bundles-to-workflows_original.md\u0000.agents/docs/internal/efforts/M-19-bundles-to-workflows/plan_bundles-to-workflows.md\u0000.agents/docs/internal/efforts/M-19-bundles-to-workflows/plan_bundles-to-workflows_reviewed-by-codex.md\u0000.agents/docs/internal/efforts/M-20-docs-count-consistency-ci.md\u0000.agents/docs/internal/efforts/M-20-docs-count-consistency-ci/specification.md\u0000.agents/docs/internal/efforts/M-21-release-please-exploration.md\u0000.agents/docs/internal/efforts/M-22-mcp-decoupling.md\u0000.agents/docs/internal/efforts/M-22-mcp-decoupling/plan_mcp-decoupling.md\u0000.agents/docs/internal/efforts/M-25-community-marketplace-submission.md\u0000.agents/docs/internal/efforts/M-30-eval-harness-phase1.md\u0000.agents/docs/internal/efforts/M-31-trigger-accuracy-evals.md\u0000.agents/docs/internal/efforts/M-32-derived-surfaces.md\u0000.agents/docs/internal/efforts/M-40-artifact-schemas.md\u0000.agents/docs/internal/efforts/README.md\u0000.agents/docs/internal/efforts/design-sprint-skills/_archived/sprint-skills-plugin_design-sprint-implementation-plan.md\u0000.agents/docs/internal/efforts/design-sprint-skills/design-sprint-design-spec.md\u0000.agents/docs/internal/efforts/design-sprint-skills/design-sprint-detailed-guide-pm-skills.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/README.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-brief_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-decide-and-storyboard_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-map-and-target_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-prototype-plan_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-readiness_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-sketch_brainshelf.md\u0000.agents/docs/internal/efforts/design-sprint-skills/samples/sample_tool-design-sprint-test-and-score_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/README.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/_archived/sprint-skills-plugin_architecture.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/_archived/sprint-skills-plugin_foundation-sprint-implementation-plan.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/_research/Gemini_Design and Foundation Sprint Skills.docx\u0000.agents/docs/internal/efforts/foundation-sprint-skills/_research/chatgpt_curated-design-sprint-foundation-sprint-skills-for-pm-skills.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/foundation-sprint-design-spec.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/foundation-sprint-detailed-guide-pm-skills.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/README.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-approach-options_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-basics_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-brief_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-differentiation_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-founding-hypothesis_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-magic-lenses_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-foundation-sprint-readiness_brainshelf.md\u0000.agents/docs/internal/efforts/foundation-sprint-skills/samples/sample_tool-note-and-vote_brainshelf_target-customer.md\u0000.agents/docs/internal/efforts/launch-mkdocs.md\u0000.agents/docs/internal/efforts/launch-mkdocs_execution.md\u0000.agents/docs/internal/efforts/meeting-skills-family/plan_family-contract.md\u0000.agents/docs/internal/efforts/organization-design_2026-04-18.md\u0000.agents/docs/internal/efforts/prompt_todo_2026-03-21.md\u0000.agents/docs/internal/efforts/tracking-patterns-reference_2026-04-18.md\u0000.agents/docs/internal/eval-rubrics/communication.md\u0000.agents/docs/internal/eval-rubrics/discovery.md\u0000.agents/docs/internal/eval-rubrics/framing.md\u0000.agents/docs/internal/eval-rubrics/learning.md\u0000.agents/docs/internal/eval-rubrics/measurement.md\u0000.agents/docs/internal/eval-rubrics/specification.md\u0000.agents/docs/internal/eval-rubrics/technical.md\u0000.agents/docs/internal/marketplace-multi-plugin-migration_2026-05-18.md\u0000.agents/docs/internal/marketplace-plugins-updates.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/README.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/planning-execution/execution_claude-opus-4.6_reviewed-by-codex.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/planning-execution/execution_codex-gpt-5.4.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/planning-execution/execution_shared-claude-codex.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/planning-execution/plan_claude-opus-4.6.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/planning-execution/plan_codex-gpt-5.4.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/readme_non-technical.md\u0000.agents/docs/internal/milestones/2026-03-baseline-cleanup/readme_technical.md\u0000.agents/docs/internal/multi-repo-extraction-design_2026-04-19.md\u0000.agents/docs/internal/multi-repo-patterns-reference_2026-04-19.md\u0000.agents/docs/internal/planning-artifact-tier-map.md\u0000.agents/docs/internal/planning-persistence-policy.md\u0000.agents/docs/internal/readme/structure.md\u0000.agents/docs/internal/release-plans/README.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/README.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/command-skill-naming-standard.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/implementation-plan.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/naming-impact-analysis.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/naming-map.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/plan_short-name-rename.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/release-comms-drafts.md\u0000.agents/docs/internal/release-plans/_deferred/2026-05-29_skills-short-rename/release-notes-draft.md\u0000.agents/docs/internal/release-plans/_deferred/2026-06-01_astro-site-relocation/plan_site-relocation.md\u0000.agents/docs/internal/release-plans/_deferred/2026-06-01_astro-site-relocation/spec_site-relocation.md\u0000.agents/docs/internal/release-plans/_unreleased/astro-site-p1-conformance/plan_astro-site-p1-conformance.md\u0000.agents/docs/internal/release-plans/_unreleased/changelog-em-dash-sweep/plan_changelog-em-dash-sweep.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/README.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-01-pm-bench.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-02-artifact-schemas.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-03-artifact-provenance-upgrade.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-04-org-overlay-packs.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-05-self-testing-library.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-06-model-portability-matrix.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-07-context-cost-transparency.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-08-zero-drift-releases.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-09-validator-toolchain-product.md\u0000.agents/docs/internal/release-plans/_unreleased/fable-innovations/X-10-contribution-fast-lane.md\u0000.agents/docs/internal/release-plans/_unreleased/output-eval-harness.md\u0000.agents/docs/internal/release-plans/_unreleased/validator-manifest.md\u0000.agents/docs/internal/release-plans/astro-starlight-conformance/release-plan.md\u0000.agents/docs/internal/release-plans/astro-starlight-conformance/spec.md\u0000.agents/docs/internal/release-plans/checklist_doc-update-and-hygiene.md\u0000.agents/docs/internal/release-plans/runbook_clean-worktree-cut-tag-publish.md\u0000.agents/docs/internal/release-plans/v2.10.0/plan_v2.10.0.md\u0000.agents/docs/internal/release-plans/v2.10.0/plan_v2.10.0_reviewed-by-codex.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11.0.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11_ci-coverage-analysis.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11_codex-review.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11_post-release-confirmation.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11_pre-release-checklist.md\u0000.agents/docs/internal/release-plans/v2.11.0/plan_v2.11_review-journal.md\u0000.agents/docs/internal/release-plans/v2.11.1/plan_v2.11.1.md\u0000.agents/docs/internal/release-plans/v2.12.0/plan_v2.12.0.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13.0.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_changelog-DRAFT.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_ci-refactor.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_final-sweep_2026-05-05.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_pre-release-checklist.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_readme-update-DRAFT.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_release-notes-DRAFT.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_zensical-spike-report_2026-05-05.md\u0000.agents/docs/internal/release-plans/v2.13.0/plan_v2.13_zensical-spike.md\u0000.agents/docs/internal/release-plans/v2.13.1/plan_v2.13.1.md\u0000.agents/docs/internal/release-plans/v2.14.0/_archive/plan_v2.14_starlight-spike-report_2026-05-06_original_reviewed-by-codex.md\u0000.agents/docs/internal/release-plans/v2.14.0/discovery/frontmatter-correction-example.md\u0000.agents/docs/internal/release-plans/v2.14.0/discovery/spec_frontmatter-correction.md\u0000.agents/docs/internal/release-plans/v2.14.0/plan_v2.14.0.md\u0000.agents/docs/internal/release-plans/v2.14.0/plan_v2.14_starlight-migration.md\u0000.agents/docs/internal/release-plans/v2.14.0/plan_v2.14_starlight-spike-report_2026-05-06.md\u0000.agents/docs/internal/release-plans/v2.14.0/plan_v2.14_starlight-spike.md\u0000.agents/docs/internal/release-plans/v2.15.0/design-sprint-integration-plan.md\u0000.agents/docs/internal/release-plans/v2.15.0/foundation-sprint-integration-plan.md\u0000.agents/docs/internal/release-plans/v2.15.0/plan_v2.15.0.md\u0000.agents/docs/internal/release-plans/v2.15.0/pre-execution-review.md\u0000.agents/docs/internal/release-plans/v2.15.0/v2.14.x-deferrals-cleanup-plan.md\u0000.agents/docs/internal/release-plans/v2.15.x/audit_v2.15.x_post-tag-self-review.md\u0000.agents/docs/internal/release-plans/v2.16.0/carry-in_external-surface-sync_2026-05-17.md\u0000.agents/docs/internal/release-plans/v2.16.0/ci-plan.md\u0000.agents/docs/internal/release-plans/v2.16.0/doc-stack-modernization-plan.md\u0000.agents/docs/internal/release-plans/v2.16.0/docs-plan.md\u0000.agents/docs/internal/release-plans/v2.16.0/gate-test-results_2026-05-17_codex.md\u0000.agents/docs/internal/release-plans/v2.16.0/maintainer-gate-testing-codex.md\u0000.agents/docs/internal/release-plans/v2.16.0/maintainer-gate-testing.md\u0000.agents/docs/internal/release-plans/v2.16.0/open-questions_v2.16.0.md\u0000.agents/docs/internal/release-plans/v2.16.0/plan_v2.16.0.md\u0000.agents/docs/internal/release-plans/v2.16.0/repo-hygiene-plan.md\u0000.agents/docs/internal/release-plans/v2.16.0/review-findings_v2.16.0.md\u0000.agents/docs/internal/release-plans/v2.16.0/spec_pm-changelog-curator.md\u0000.agents/docs/internal/release-plans/v2.16.0/spec_pm-critic.md\u0000.agents/docs/internal/release-plans/v2.16.0/spec_pm-release-conductor.md\u0000.agents/docs/internal/release-plans/v2.16.0/spec_pm-skill-auditor.md\u0000.agents/docs/internal/release-plans/v2.16.0/subagents-integration-plan.md\u0000.agents/docs/internal/release-plans/v2.16.0/testing-summary_v2.16.0.md\u0000.agents/docs/internal/release-plans/v2.16.1/plan_v2.16.1.md\u0000.agents/docs/internal/release-plans/v2.16.1/plan_v2.16.1_reviewed-by-claude.md\u0000.agents/docs/internal/release-plans/v2.16.2/plan_v2.16.2.md\u0000.agents/docs/internal/release-plans/v2.17.0/plan_v2.17.0.md\u0000.agents/docs/internal/release-plans/v2.17.0/spec_agents-directory-rename.md\u0000.agents/docs/internal/release-plans/v2.17.0/spec_frontmatter-metadata-migration.md\u0000.agents/docs/internal/release-plans/v2.18.0/plan_v2.18.0.md\u0000.agents/docs/internal/release-plans/v2.18.0/spec_define-prioritization-framework.md\u0000.agents/docs/internal/release-plans/v2.18.0/spec_discover-journey-map.md\u0000.agents/docs/internal/release-plans/v2.18.0/spec_discover-market-sizing.md\u0000.agents/docs/internal/release-plans/v2.18.0/spec_measure-survey-analysis.md\u0000.agents/docs/internal/release-plans/v2.19.0/plan_v2.19.0.md\u0000.agents/docs/internal/release-plans/v2.2.0/README.md\u0000.agents/docs/internal/release-plans/v2.2.0/checklist.md\u0000.agents/docs/internal/release-plans/v2.20.0/plan_v2.20.0.md\u0000.agents/docs/internal/release-plans/v2.21.0/current_2026-05-24.md\u0000.agents/docs/internal/release-plans/v2.21.0/decision-worksheet.md\u0000.agents/docs/internal/release-plans/v2.21.0/launch-and-notification-playbook.md\u0000.agents/docs/internal/release-plans/v2.21.0/launch-announcement-draft.md\u0000.agents/docs/internal/release-plans/v2.21.0/m1-repoint.md\u0000.agents/docs/internal/release-plans/v2.21.0/marketplace-repo-skeleton/README.md\u0000.agents/docs/internal/release-plans/v2.21.0/marketplace-repo-skeleton/marketplace.json\u0000.agents/docs/internal/release-plans/v2.21.0/marketplace-repo-skeleton/plugin-repo-checklist.md\u0000.agents/docs/internal/release-plans/v2.21.0/migration-guide-draft.md\u0000.agents/docs/internal/release-plans/v2.21.0/plan_v2.21.0.md\u0000.agents/docs/internal/release-plans/v2.21.0/registry-ci-spec.md\u0000.agents/docs/internal/release-plans/v2.21.0/upgrade-smoke-test-matrix.md\u0000.agents/docs/internal/release-plans/v2.22.0/deletion-sweep-findings.md\u0000.agents/docs/internal/release-plans/v2.22.0/docs/2026-05-29_01-30_claude_v2.22.0-reframe-to-wrapper-deletion_CODEX-REVIEW.md\u0000.agents/docs/internal/release-plans/v2.22.0/gh-discussion-drafts.md\u0000.agents/docs/internal/release-plans/v2.22.0/implementation-plan.md\u0000.agents/docs/internal/release-plans/v2.22.0/live-install-spot-check.md\u0000.agents/docs/internal/release-plans/v2.22.0/plan_v2.22.0.md\u0000.agents/docs/internal/release-plans/v2.22.0/release-comms-drafts.md\u0000.agents/docs/internal/release-plans/v2.23.0/implementation-plan.md\u0000.agents/docs/internal/release-plans/v2.23.0/plan_v2.23.0.md\u0000.agents/docs/internal/release-plans/v2.23.0/spec_check-skill-sample-coverage.md\u0000.agents/docs/internal/release-plans/v2.23.0/spec_prioritized-action-plan.md\u0000.agents/docs/internal/release-plans/v2.23.0/spec_prioritized-action-plan_reviewed-by-codex.md\u0000.agents/docs/internal/release-plans/v2.24.0/design_plan-orchestrator.md\u0000.agents/docs/internal/release-plans/v2.24.0/implementation-plan.md\u0000.agents/docs/internal/release-plans/v2.24.0/plan_v2.24.0.md\u0000.agents/docs/internal/release-plans/v2.24.0/post-install-smoke.md\u0000.agents/docs/internal/release-plans/v2.24.0/smoke-test-record.md\u0000.agents/docs/internal/release-plans/v2.24.0/spec_pm-workflow-orchestrator-engine.md\u0000.agents/docs/internal/release-plans/v2.24.0/spec_prioritized-action-plan-handoff.md\u0000.agents/docs/internal/release-plans/v2.24.0/spec_utility-pm-workflow-orchestrator-skill.md\u0000.agents/docs/internal/release-plans/v2.25.0/docs-manifest.md\u0000.agents/docs/internal/release-plans/v2.25.0/implementation-plan.md\u0000.agents/docs/internal/release-plans/v2.25.0/plan_v2.25.0.md\u0000.agents/docs/internal/release-plans/v2.25.0/spec_v2.25.0.md\u0000.agents/docs/internal/release-plans/v2.25.1/plan_v2.25.1.md\u0000.agents/docs/internal/release-plans/v2.25.1/resource-index/plan_resource-index.md\u0000.agents/docs/internal/release-plans/v2.25.1/resource-index/spec_resource-index.md\u0000.agents/docs/internal/release-plans/v2.25.2/plan_v2.25.2.md\u0000.agents/docs/internal/release-plans/v2.26.0/implementation-plan_skill-quality-convergence.md\u0000.agents/docs/internal/release-plans/v2.26.0/implementation-plan_workflow-builder-and-chaining.md\u0000.agents/docs/internal/release-plans/v2.26.0/plan_v2.26.0.md\u0000.agents/docs/internal/release-plans/v2.26.0/review_2026-06-10_codex-adversarial.md\u0000.agents/docs/internal/release-plans/v2.26.0/spec_skill-quality-convergence.md\u0000.agents/docs/internal/release-plans/v2.26.0/spec_workflow-builder-and-chaining.md\u0000.agents/docs/internal/release-plans/v2.27.0/implementation-plan_derived-surfaces.md\u0000.agents/docs/internal/release-plans/v2.27.0/implementation-plan_output-quality-evals.md\u0000.agents/docs/internal/release-plans/v2.27.0/implementation-plan_trigger-accuracy-evals.md\u0000.agents/docs/internal/release-plans/v2.27.0/plan_v2.27.0.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/deliver-edge-cases.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/deliver-release-notes.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/develop-adr.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/discover-interview-synthesis.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/foundation-okr-writer.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/iterate-retrospective.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/anchor-artifacts-20260615/measure-okr-grader.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/human-anchor-scoring-sheet-20260615.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-anchor-20260615.raw.json\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-batch-20260614.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-batch-20260614.raw.json\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-deliver-acceptance-criteria-20260614.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-informed-20260615.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/output-eval-informed-20260615.raw.json\u0000.agents/docs/internal/release-plans/v2.27.0/records/router-eval-baseline-haiku.json\u0000.agents/docs/internal/release-plans/v2.27.0/records/router-eval-baseline-haiku.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/router-eval-live-20260615.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-baseline.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-router-baseline-20260613.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-run-20260613-collision-define-measure.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-run-20260613-collision-deliver.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-run-20260613-collision-okr.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-run-20260613-deliver-prd.md\u0000.agents/docs/internal/release-plans/v2.27.0/records/trigger-eval-sonnet-full-20260613.md\u0000.agents/docs/internal/release-plans/v2.27.0/spec_derived-surfaces.md\u0000.agents/docs/internal/release-plans/v2.27.0/spec_output-quality-evals.md\u0000.agents/docs/internal/release-plans/v2.27.0/spec_trigger-accuracy-evals.md\u0000.agents/docs/internal/release-plans/v2.27.0/trigger-evals-explained.md\u0000.agents/docs/internal/release-plans/v2.27.1/plan_v2.27.1.md\u0000.agents/docs/internal/release-plans/v2.27.1/records/plugin-validate-20260616.md\u0000.agents/docs/internal/release-plans/v2.27.1/spec_subcount-policing.md\u0000.agents/docs/internal/release-plans/v2.28.0/plan_v2.28.0.md\u0000.agents/docs/internal/release-plans/v2.28.0/spec_stakeholder-briefings.md\u0000.agents/docs/internal/release-plans/v2.29.0/implementation-plan_build-risk-review.md\u0000.agents/docs/internal/release-plans/v2.29.0/implementation-plan_sub-agent-router.md\u0000.agents/docs/internal/release-plans/v2.29.0/plan_v2.29.0.md\u0000.agents/docs/internal/release-plans/v2.29.0/spec_build-risk-review.md\u0000.agents/docs/internal/release-plans/v2.29.0/spec_sub-agent-router.md\u0000.agents/docs/internal/release-plans/v2.3.0/README.md\u0000.agents/docs/internal/release-plans/v2.3.0/checklist.md\u0000.agents/docs/internal/release-plans/v2.30.0/implementation-plan_trust-repair.md\u0000.agents/docs/internal/release-plans/v2.30.0/plan_v2.30.0.md\u0000.agents/docs/internal/release-plans/v2.30.0/spec_trust-repair.md\u0000.agents/docs/internal/release-plans/v2.31.0/implementation-plan_zero-drift-program.md\u0000.agents/docs/internal/release-plans/v2.31.0/plan_v2.31.0.md\u0000.agents/docs/internal/release-plans/v2.31.0/release-please-primer.md\u0000.agents/docs/internal/release-plans/v2.31.0/spec_zero-drift-program.md\u0000.agents/docs/internal/release-plans/v2.31.1/plan_v2.31.1.md\u0000.agents/docs/internal/release-plans/v2.32.0/plan_project-memory.md\u0000.agents/docs/internal/release-plans/v2.32.0/plan_v2.32.0.md\u0000.agents/docs/internal/release-plans/v2.32.0/prep_cut-pack.md\u0000.agents/docs/internal/release-plans/v2.32.0/spec_c3-ai-product-family.md\u0000.agents/docs/internal/release-plans/v2.32.0/spec_ledger-delta.md\u0000.agents/docs/internal/release-plans/v2.32.0/spec_project-memory.md\u0000.agents/docs/internal/release-plans/v2.33.0/plan_v2.33.0.md\u0000.agents/docs/internal/release-plans/v2.33.0/records/c2-args-20260816.json\u0000.agents/docs/internal/release-plans/v2.33.0/records/output-eval-weak-model-20260816.md\u0000.agents/docs/internal/release-plans/v2.33.0/records/output-eval-weak-model-20260816.raw.json\u0000.agents/docs/internal/release-plans/v2.33.0/records/prereg_output-eval-weak-model-20260816.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round10-20260827.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round11-20260827.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round12-20260828.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round2-20260824.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round3-20260825.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round4-20260825.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round5-20260825.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round6-20260826.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round7-20260826.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round8-20260826.md\u0000.agents/docs/internal/release-plans/v2.33.0/review/g1-round9-20260826.md\u0000.agents/docs/internal/release-plans/v2.34.0/plan_v2.34.0.md\u0000.agents/docs/internal/release-plans/v2.35.0/plan_v2.35.0.md\u0000.agents/docs/internal/release-plans/v2.35.1/plan_v2.35.1.md\u0000.agents/docs/internal/release-plans/v2.36.0/plan_v2.36.0.md\u0000.agents/docs/internal/release-plans/v2.4.0/README.md\u0000.agents/docs/internal/release-plans/v2.4.0/checklist.md\u0000.agents/docs/internal/release-plans/v2.4.0/contract-lock-summary.md\u0000.agents/docs/internal/release-plans/v2.4.0/releases-2.3-2.4-detailed-breakdown.md\u0000.agents/docs/internal/release-plans/v2.5.0/B-05-foundation-phase-decision.md\u0000.agents/docs/internal/release-plans/v2.5.0/B-05_B-06-closure-path.md\u0000.agents/docs/internal/release-plans/v2.5.0/B-06-persona-q1-q7-decision-record.md\u0000.agents/docs/internal/release-plans/v2.5.0/M-10-closure-summary.md\u0000.agents/docs/internal/release-plans/v2.5.0/README.md\u0000.agents/docs/internal/release-plans/v2.5.0/checklist.md\u0000.agents/docs/internal/release-plans/v2.5.0/execution-plan.md\u0000.agents/docs/internal/release-plans/v2.6.1/README.md\u0000.agents/docs/internal/release-plans/v2.7.0/README.md\u0000.agents/docs/internal/release-plans/v2.7.0/decisions.md\u0000.agents/docs/internal/release-plans/v2.8.0/_archived/plan_v2.8.0_original\u0000.agents/docs/internal/release-plans/v2.8.0/_archived/plan_v2.8.0_original_reviewed-by-codex.md\u0000.agents/docs/internal/release-plans/v2.8.0/plan_v2.8.0.md\u0000.agents/docs/internal/release-plans/v2.8.1/plan_v2.8.1.md\u0000.agents/docs/internal/release-plans/v2.9.0/_archive/plan_v2.9.0-dual-llm.md\u0000.agents/docs/internal/release-plans/v2.9.0/_archive/plan_v2.9.0_original\u0000.agents/docs/internal/release-plans/v2.9.0/plan_v2.9.0.md\u0000.agents/docs/internal/release-plans/v2.9.0/plan_v2.9.0_reviewed-by-codex.md\u0000.agents/docs/internal/release-plans/v2.9.1/plan_v2.9.1.md\u0000.agents/docs/internal/release-plans/v3.0.0/plan_v3.0.0.md\u0000.agents/docs/internal/release-scoping-v2.17-and-v3.0_2026-05-18.md\u0000.agents/docs/internal/restructure-plan_2026-05-31.md\u0000.agents/docs/internal/roadmap.md\u0000.agents/docs/internal/skill-library-evaluation-anthropic-guide.md\u0000.agents/docs/internal/skill-versioning.md\u0000.agents/docs/internal/skills-ideas/define-prioritization-framework/jpnotes.md\u0000.agents/docs/internal/skills-ideas/define-prioritization-framework/strategy-brief.md\u0000.agents/docs/internal/skills-ideas/design-sprint/jpnotes.md\u0000.agents/docs/internal/skills-ideas/discover-journey-map/jpnotes.md\u0000.agents/docs/internal/skills-ideas/discover-journey-map/strategy-brief.md\u0000.agents/docs/internal/skills-ideas/discover-market-sizing/jpnotes.md\u0000.agents/docs/internal/skills-ideas/discover-market-sizing/strategy-brief.md\u0000.agents/docs/internal/skills-ideas/foundation-sprint/jpnotes.md\u0000.agents/docs/internal/skills-ideas/measure-survey-analysis/jpnotes.md\u0000.agents/docs/internal/skills-ideas/measure-survey-analysis/strategy-brief.md\u0000.agents/docs/internal/skills-ideas/prioritized-action-plan/strategy-brief.md\u0000.agents/docs/templates/skill-template/SKILL.md\u0000.agents/docs/templates/skill-template/references/EXAMPLE.md\u0000.agents/docs/templates/skill-template/references/TEMPLATE.md\u0000.agents/hooks/README.md\u0000.agents/hooks/fixtures/skills/define-x/SKILL.md\u0000.agents/hooks/fixtures/skills/deliver-y/SKILL.md\u0000.agents/hooks/guardrails.mjs\u0000.agents/hooks/guardrails.test.mjs\u0000.agents/hooks/hooks.json\u0000.agents/hooks/lib/frontmatter.mjs\u0000.agents/hooks/lib/frontmatter.test.mjs\u0000.agents/hooks/lib/local-config.mjs\u0000.agents/hooks/lib/local-config.test.mjs\u0000.agents/hooks/lib/phase-map.mjs\u0000.agents/hooks/lib/phase-map.test.mjs\u0000.agents/hooks/lib/signals.mjs\u0000.agents/hooks/lib/signals.test.mjs\u0000.agents/hooks/phase-router.mjs\u0000.agents/hooks/phase-router.test.mjs\u0000.agents/library.json\u0000.agents/library/skill-output-samples/README_SAMPLES.md\u0000.agents/library/skill-output-samples/SAMPLE_CREATION.md\u0000.agents/library/skill-output-samples/THREAD_PROFILES.md\u0000.agents/library/skill-output-samples/define-hypothesis/sample_define-hypothesis_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/define-hypothesis/sample_define-hypothesis_storevine_campaigns.md\u0000.agents/library/skill-output-samples/define-hypothesis/sample_define-hypothesis_workbench_blueprints.md\u0000.agents/library/skill-output-samples/define-jtbd-canvas/sample_define-jtbd-canvas_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/define-jtbd-canvas/sample_define-jtbd-canvas_storevine_campaigns.md\u0000.agents/library/skill-output-samples/define-jtbd-canvas/sample_define-jtbd-canvas_workbench_blueprints.md\u0000.agents/library/skill-output-samples/define-opportunity-tree/sample_define-opportunity-tree_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/define-opportunity-tree/sample_define-opportunity-tree_storevine_campaigns.md\u0000.agents/library/skill-output-samples/define-opportunity-tree/sample_define-opportunity-tree_workbench_blueprints.md\u0000.agents/library/skill-output-samples/define-prioritization-framework/sample_define-prioritization-framework_brainshelf_q3-features.md\u0000.agents/library/skill-output-samples/define-prioritization-framework/sample_define-prioritization-framework_storevine_mvp-scope.md\u0000.agents/library/skill-output-samples/define-prioritization-framework/sample_define-prioritization-framework_workbench_hypothesis-triage.md\u0000.agents/library/skill-output-samples/define-problem-statement/sample_define-problem-statement_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/define-problem-statement/sample_define-problem-statement_storevine_campaigns.md\u0000.agents/library/skill-output-samples/define-problem-statement/sample_define-problem-statement_workbench_blueprints.md\u0000.agents/library/skill-output-samples/deliver-acceptance-criteria/sample_deliver-acceptance-criteria_storevine_campaigns-email-builder.md\u0000.agents/library/skill-output-samples/deliver-edge-cases/sample_deliver-edge-cases_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/deliver-edge-cases/sample_deliver-edge-cases_storevine_campaigns.md\u0000.agents/library/skill-output-samples/deliver-edge-cases/sample_deliver-edge-cases_workbench_blueprints.md\u0000.agents/library/skill-output-samples/deliver-launch-checklist/sample_deliver-launch-checklist_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/deliver-launch-checklist/sample_deliver-launch-checklist_storevine_campaigns.md\u0000.agents/library/skill-output-samples/deliver-launch-checklist/sample_deliver-launch-checklist_workbench_blueprints.md\u0000.agents/library/skill-output-samples/deliver-prd/sample_deliver-prd_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/deliver-prd/sample_deliver-prd_storevine_campaigns.md\u0000.agents/library/skill-output-samples/deliver-prd/sample_deliver-prd_storevine_sms-optin.md\u0000.agents/library/skill-output-samples/deliver-prd/sample_deliver-prd_workbench_blueprints.md\u0000.agents/library/skill-output-samples/deliver-release-notes/sample_deliver-release-notes_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/deliver-release-notes/sample_deliver-release-notes_storevine_campaigns.md\u0000.agents/library/skill-output-samples/deliver-release-notes/sample_deliver-release-notes_workbench_blueprints.md\u0000.agents/library/skill-output-samples/deliver-user-stories/sample_deliver-user-stories_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/deliver-user-stories/sample_deliver-user-stories_storevine_campaigns.md\u0000.agents/library/skill-output-samples/deliver-user-stories/sample_deliver-user-stories_workbench_blueprints.md\u0000.agents/library/skill-output-samples/develop-adr/sample_develop-adr_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/develop-adr/sample_develop-adr_brainshelf_topic-matching-model.md\u0000.agents/library/skill-output-samples/develop-adr/sample_develop-adr_storevine_campaigns.md\u0000.agents/library/skill-output-samples/develop-adr/sample_develop-adr_workbench_blueprints.md\u0000.agents/library/skill-output-samples/develop-design-rationale/sample_develop-design-rationale_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/develop-design-rationale/sample_develop-design-rationale_storevine_campaigns.md\u0000.agents/library/skill-output-samples/develop-design-rationale/sample_develop-design-rationale_workbench_blueprints.md\u0000.agents/library/skill-output-samples/develop-solution-brief/sample_develop-solution-brief_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/develop-solution-brief/sample_develop-solution-brief_storevine_campaigns.md\u0000.agents/library/skill-output-samples/develop-solution-brief/sample_develop-solution-brief_workbench_blueprints.md\u0000.agents/library/skill-output-samples/develop-spike-summary/sample_develop-spike-summary_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/develop-spike-summary/sample_develop-spike-summary_storevine_campaigns.md\u0000.agents/library/skill-output-samples/develop-spike-summary/sample_develop-spike-summary_workbench_blueprints.md\u0000.agents/library/skill-output-samples/discover-competitive-analysis/sample_discover-competitive-analysis_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/discover-competitive-analysis/sample_discover-competitive-analysis_storevine_campaigns.md\u0000.agents/library/skill-output-samples/discover-competitive-analysis/sample_discover-competitive-analysis_workbench_blueprints.md\u0000.agents/library/skill-output-samples/discover-interview-synthesis/sample_discover-interview-synthesis_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/discover-interview-synthesis/sample_discover-interview-synthesis_storevine_campaigns.md\u0000.agents/library/skill-output-samples/discover-interview-synthesis/sample_discover-interview-synthesis_storevine_sms-optin.md\u0000.agents/library/skill-output-samples/discover-interview-synthesis/sample_discover-interview-synthesis_workbench_blueprints.md\u0000.agents/library/skill-output-samples/discover-journey-map/sample_discover-journey-map_brainshelf_first-subscription.md\u0000.agents/library/skill-output-samples/discover-journey-map/sample_discover-journey-map_storevine_procure-to-renew.md\u0000.agents/library/skill-output-samples/discover-journey-map/sample_discover-journey-map_workbench_dev-onboarding.md\u0000.agents/library/skill-output-samples/discover-market-sizing/sample_discover-market-sizing_brainshelf_book-curation.md\u0000.agents/library/skill-output-samples/discover-market-sizing/sample_discover-market-sizing_storevine_inventory-forecasting.md\u0000.agents/library/skill-output-samples/discover-market-sizing/sample_discover-market-sizing_workbench_devex-tooling.md\u0000.agents/library/skill-output-samples/discover-stakeholder-summary/sample_discover-stakeholder-summary_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/discover-stakeholder-summary/sample_discover-stakeholder-summary_storevine_campaigns.md\u0000.agents/library/skill-output-samples/discover-stakeholder-summary/sample_discover-stakeholder-summary_workbench_blueprints.md\u0000.agents/library/skill-output-samples/foundation-build-risk-review/sample_foundation-build-risk-review_brainshelf_ai-auto-tagging.md\u0000.agents/library/skill-output-samples/foundation-build-risk-review/sample_foundation-build-risk-review_storevine_bulk-price-update.md\u0000.agents/library/skill-output-samples/foundation-build-risk-review/sample_foundation-build-risk-review_workbench_enterprise-knowledge-base.md\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_brainshelf_resurface.html\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_storevine_campaigns.html\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_storevine_campaigns.md\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_workbench_blueprints.html\u0000.agents/library/skill-output-samples/foundation-lean-canvas/sample_foundation-lean-canvas_workbench_blueprints.md\u0000.agents/library/skill-output-samples/foundation-meeting-agenda/sample_foundation-meeting-agenda_brainshelf_resurface-algo-review.md\u0000.agents/library/skill-output-samples/foundation-meeting-agenda/sample_foundation-meeting-agenda_storevine_campaigns-kickoff.md\u0000.agents/library/skill-output-samples/foundation-meeting-agenda/sample_foundation-meeting-agenda_workbench_blueprints-approval-design.md\u0000.agents/library/skill-output-samples/foundation-meeting-brief/sample_foundation-meeting-brief_brainshelf_curator-tier-pitch.md\u0000.agents/library/skill-output-samples/foundation-meeting-brief/sample_foundation-meeting-brief_storevine_campaigns-exec-briefing.md\u0000.agents/library/skill-output-samples/foundation-meeting-brief/sample_foundation-meeting-brief_workbench_vp-ops-roi-briefing.md\u0000.agents/library/skill-output-samples/foundation-meeting-recap/sample_foundation-meeting-recap_brainshelf_resurface-scope-cut.md\u0000.agents/library/skill-output-samples/foundation-meeting-recap/sample_foundation-meeting-recap_storevine_campaigns-pricing-decision.md\u0000.agents/library/skill-output-samples/foundation-meeting-recap/sample_foundation-meeting-recap_workbench_blueprints-customer-feedback.md\u0000.agents/library/skill-output-samples/foundation-meeting-synthesize/sample_foundation-meeting-synthesize_brainshelf_resurface-design-iteration.md\u0000.agents/library/skill-output-samples/foundation-meeting-synthesize/sample_foundation-meeting-synthesize_storevine_q1-campaigns-retro.md\u0000.agents/library/skill-output-samples/foundation-meeting-synthesize/sample_foundation-meeting-synthesize_workbench_blueprints-board-prep.md\u0000.agents/library/skill-output-samples/foundation-okr-writer/sample_foundation-okr-writer_brainshelf_resurface-q3.md\u0000.agents/library/skill-output-samples/foundation-okr-writer/sample_foundation-okr-writer_storevine_campaigns-q3.md\u0000.agents/library/skill-output-samples/foundation-okr-writer/sample_foundation-okr-writer_workbench_blueprints-q3.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_brainshelf_marketing-brief-resurface.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_brainshelf_marketing-detailed-resurface.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_brainshelf_product-brief-resurface.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_brainshelf_product-detailed-resurface.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_storevine_marketing-brief-campaigns.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_storevine_marketing-detailed-campaigns.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_storevine_product-brief-campaigns.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_storevine_product-detailed-campaigns.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_workbench_marketing-brief-blueprints.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_workbench_marketing-detailed-blueprints.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_workbench_product-brief-blueprints.md\u0000.agents/library/skill-output-samples/foundation-persona/sample_foundation-persona_workbench_product-detailed-blueprints.md\u0000.agents/library/skill-output-samples/foundation-prioritized-action-plan/sample_foundation-prioritized-action-plan_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/foundation-prioritized-action-plan/sample_foundation-prioritized-action-plan_storevine_campaigns.md\u0000.agents/library/skill-output-samples/foundation-prioritized-action-plan/sample_foundation-prioritized-action-plan_workbench_blueprints.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-discovery.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-experiment.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-launch.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-pivot.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-prd.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_brainshelf_resurface-rawnotes.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-discovery.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-experiment.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-launch.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-prd.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-retro.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_storevine_campaigns-strategy.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-compliance.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-discovery.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-experiment.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-launch.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-prd.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-briefings/sample_foundation-stakeholder-briefings_workbench_blueprints-strategy.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-update/sample_foundation-stakeholder-update_brainshelf_resurface-email-beta-users.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-update/sample_foundation-stakeholder-update_storevine_campaigns-slack-support.md\u0000.agents/library/skill-output-samples/foundation-stakeholder-update/sample_foundation-stakeholder-update_workbench_blueprints-notion-enterprise-cs.md\u0000.agents/library/skill-output-samples/iterate-lessons-log/sample_iterate-lessons-log_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/iterate-lessons-log/sample_iterate-lessons-log_storevine_campaigns.md\u0000.agents/library/skill-output-samples/iterate-lessons-log/sample_iterate-lessons-log_workbench_blueprints.md\u0000.agents/library/skill-output-samples/iterate-pivot-decision/sample_iterate-pivot-decision_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/iterate-pivot-decision/sample_iterate-pivot-decision_storevine_campaigns.md\u0000.agents/library/skill-output-samples/iterate-pivot-decision/sample_iterate-pivot-decision_workbench_blueprints.md\u0000.agents/library/skill-output-samples/iterate-refinement-notes/sample_iterate-refinement-notes_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/iterate-refinement-notes/sample_iterate-refinement-notes_storevine_campaigns.md\u0000.agents/library/skill-output-samples/iterate-refinement-notes/sample_iterate-refinement-notes_workbench_blueprints.md\u0000.agents/library/skill-output-samples/iterate-retrospective/sample_iterate-retrospective_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/iterate-retrospective/sample_iterate-retrospective_storevine_campaigns.md\u0000.agents/library/skill-output-samples/iterate-retrospective/sample_iterate-retrospective_workbench_blueprints.md\u0000.agents/library/skill-output-samples/measure-dashboard-requirements/sample_measure-dashboard-requirements_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/measure-dashboard-requirements/sample_measure-dashboard-requirements_storevine_campaigns.md\u0000.agents/library/skill-output-samples/measure-dashboard-requirements/sample_measure-dashboard-requirements_workbench_blueprints.md\u0000.agents/library/skill-output-samples/measure-experiment-design/sample_measure-experiment-design_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/measure-experiment-design/sample_measure-experiment-design_storevine_campaigns.md\u0000.agents/library/skill-output-samples/measure-experiment-design/sample_measure-experiment-design_workbench_blueprints.md\u0000.agents/library/skill-output-samples/measure-experiment-results/sample_measure-experiment-results_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/measure-experiment-results/sample_measure-experiment-results_storevine_campaigns.md\u0000.agents/library/skill-output-samples/measure-experiment-results/sample_measure-experiment-results_workbench_blueprints.md\u0000.agents/library/skill-output-samples/measure-instrumentation-spec/sample_measure-instrumentation-spec_brainshelf_resurface-model-traces.md\u0000.agents/library/skill-output-samples/measure-instrumentation-spec/sample_measure-instrumentation-spec_brainshelf_resurface.md\u0000.agents/library/skill-output-samples/measure-instrumentation-spec/sample_measure-instrumentation-spec_storevine_campaigns.md\u0000.agents/library/skill-output-samples/measure-instrumentation-spec/sample_measure-instrumentation-spec_workbench_blueprints.md\u0000.agents/library/skill-output-samples/measure-okr-grader/sample_measure-okr-grader_brainshelf_resurface-q3.md\u0000.agents/library/skill-output-samples/measure-okr-grader/sample_measure-okr-grader_storevine_campaigns-q3.md\u0000.agents/library/skill-output-samples/measure-okr-grader/sample_measure-okr-grader_workbench_blueprints-q3.md\u0000.agents/library/skill-output-samples/measure-survey-analysis/sample_measure-survey-analysis_brainshelf_nps-pulse.md\u0000.agents/library/skill-output-samples/measure-survey-analysis/sample_measure-survey-analysis_storevine_feature-validation.md\u0000.agents/library/skill-output-samples/measure-survey-analysis/sample_measure-survey-analysis_workbench_devex-pulse.md\u0000.agents/library/skill-output-samples/tool-design-sprint-brief/sample_tool-design-sprint-brief_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-brief/sample_tool-design-sprint-brief_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-brief/sample_tool-design-sprint-brief_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-decide-and-storyboard/sample_tool-design-sprint-decide-and-storyboard_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-decide-and-storyboard/sample_tool-design-sprint-decide-and-storyboard_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-decide-and-storyboard/sample_tool-design-sprint-decide-and-storyboard_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-map-and-target/sample_tool-design-sprint-map-and-target_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-map-and-target/sample_tool-design-sprint-map-and-target_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-map-and-target/sample_tool-design-sprint-map-and-target_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-prototype-plan/sample_tool-design-sprint-prototype-plan_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-prototype-plan/sample_tool-design-sprint-prototype-plan_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-prototype-plan/sample_tool-design-sprint-prototype-plan_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-readiness/sample_tool-design-sprint-readiness_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-readiness/sample_tool-design-sprint-readiness_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-readiness/sample_tool-design-sprint-readiness_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-sketch/sample_tool-design-sprint-sketch_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-sketch/sample_tool-design-sprint-sketch_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-sketch/sample_tool-design-sprint-sketch_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-design-sprint-test-and-score/sample_tool-design-sprint-test-and-score_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-design-sprint-test-and-score/sample_tool-design-sprint-test-and-score_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-design-sprint-test-and-score/sample_tool-design-sprint-test-and-score_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-approach-options/sample_tool-foundation-sprint-approach-options_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-approach-options/sample_tool-foundation-sprint-approach-options_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-approach-options/sample_tool-foundation-sprint-approach-options_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-basics/sample_tool-foundation-sprint-basics_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-basics/sample_tool-foundation-sprint-basics_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-basics/sample_tool-foundation-sprint-basics_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-brief/sample_tool-foundation-sprint-brief_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-brief/sample_tool-foundation-sprint-brief_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-brief/sample_tool-foundation-sprint-brief_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-differentiation/sample_tool-foundation-sprint-differentiation_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-differentiation/sample_tool-foundation-sprint-differentiation_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-differentiation/sample_tool-foundation-sprint-differentiation_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-founding-hypothesis/sample_tool-foundation-sprint-founding-hypothesis_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-founding-hypothesis/sample_tool-foundation-sprint-founding-hypothesis_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-founding-hypothesis/sample_tool-foundation-sprint-founding-hypothesis_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-magic-lenses/sample_tool-foundation-sprint-magic-lenses_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-magic-lenses/sample_tool-foundation-sprint-magic-lenses_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-magic-lenses/sample_tool-foundation-sprint-magic-lenses_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-readiness/sample_tool-foundation-sprint-readiness_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-readiness/sample_tool-foundation-sprint-readiness_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-foundation-sprint-readiness/sample_tool-foundation-sprint-readiness_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/tool-note-and-vote/sample_tool-note-and-vote_brainshelf_book-catalog.md\u0000.agents/library/skill-output-samples/tool-note-and-vote/sample_tool-note-and-vote_storevine_retail-direction.md\u0000.agents/library/skill-output-samples/tool-note-and-vote/sample_tool-note-and-vote_workbench_debugging-toolchain.md\u0000.agents/library/skill-output-samples/utility-mermaid-diagrams/sample_utility-mermaid-diagrams_storevine_campaign-flow.md\u0000.agents/library/skill-output-samples/utility-pm-skill-builder/sample_utility-pm-skill-builder_storevine_campaign-analytics-skill.md\u0000.agents/library/skill-output-samples/utility-pm-skill-iterate/sample_utility-pm-skill-iterate_storevine_iterate-campaign-analytics.md\u0000.agents/library/skill-output-samples/utility-pm-skill-validate/sample_utility-pm-skill-validate_storevine_validate-campaign-analytics.md\u0000.agents/library/skill-output-samples/utility-pm-workflow-builder/sample_utility-pm-workflow-builder_brainshelf_digest-experiment-loop.md\u0000.agents/library/skill-output-samples/utility-pm-workflow-builder/sample_utility-pm-workflow-builder_storevine_campaign-launch-workflow.md\u0000.agents/library/skill-output-samples/utility-pm-workflow-builder/sample_utility-pm-workflow-builder_workbench_enterprise-rollout-review.md\u0000.agents/library/skill-output-samples/utility-slideshow-creator/sample_utility-slideshow-creator_storevine_campaigns-launch-deck.md\u0000.agents/library/skill-output-samples/utility-update-pm-skills/sample_utility-update-pm-skills_storevine_update-report.md\u0000.agents/library/sub-agent-samples/README.md\u0000.agents/library/sub-agent-samples/pm-changelog-curator/sample_pm-changelog-curator_brainshelf_minor-release.md\u0000.agents/library/sub-agent-samples/pm-changelog-curator/sample_pm-changelog-curator_storevine_patch-release.md\u0000.agents/library/sub-agent-samples/pm-changelog-curator/sample_pm-changelog-curator_workbench_feature-release.md\u0000.agents/library/sub-agent-samples/pm-critic/sample_pm-critic_brainshelf_prd-review.md\u0000.agents/library/sub-agent-samples/pm-critic/sample_pm-critic_storevine_okr-review.md\u0000.agents/library/sub-agent-samples/pm-critic/sample_pm-critic_workbench_meeting-recap-review.md\u0000.agents/library/sub-agent-samples/pm-release-conductor/sample_pm-release-conductor_brainshelf_clean-run.md\u0000.agents/library/sub-agent-samples/pm-release-conductor/sample_pm-release-conductor_storevine_gate-failure.md\u0000.agents/library/sub-agent-samples/pm-release-conductor/sample_pm-release-conductor_workbench_chained-run.md\u0000.agents/library/sub-agent-samples/pm-skill-auditor/sample_pm-skill-auditor_brainshelf_pre-release.md\u0000.agents/library/sub-agent-samples/pm-skill-auditor/sample_pm-skill-auditor_storevine_drift-detection.md\u0000.agents/library/sub-agent-samples/pm-skill-auditor/sample_pm-skill-auditor_workbench_cross-cutting.md\u0000.agents/library/sub-agent-samples/pm-workflow-orchestrator/sample_pm-workflow-orchestrator_storevine_checkpointed-run.md\u0000.agents/package-lock.json\u0000.agents/package.json\u0000.agents/scripts/README_SCRIPTS.md\u0000.agents/scripts/build-release.md\u0000.agents/scripts/build-release.ps1\u0000.agents/scripts/build-release.sh\u0000.agents/scripts/check-agents-md-command-sync.md\u0000.agents/scripts/check-agents-md-command-sync.ps1\u0000.agents/scripts/check-agents-md-command-sync.sh\u0000.agents/scripts/check-briefings-trace.mjs\u0000.agents/scripts/check-count-consistency.mjs\u0000.agents/scripts/check-count-consistency.test.mjs\u0000.agents/scripts/check-count-phrases.mjs\u0000.agents/scripts/check-count-phrases.test.mjs\u0000.agents/scripts/check-delivery-pin.mjs\u0000.agents/scripts/check-delivery-pin.test.mjs\u0000.agents/scripts/check-emdash-scars.mjs\u0000.agents/scripts/check-emdash-scars.test.mjs\u0000.agents/scripts/check-frontmatter-yaml.mjs\u0000.agents/scripts/check-heading-canon.mjs\u0000.agents/scripts/check-heading-canon.test.mjs\u0000.agents/scripts/check-landing-page-counts.md\u0000.agents/scripts/check-landing-page-counts.ps1\u0000.agents/scripts/check-landing-page-counts.sh\u0000.agents/scripts/check-mcp-impact.md\u0000.agents/scripts/check-mcp-impact.ps1\u0000.agents/scripts/check-mcp-impact.sh\u0000.agents/scripts/check-memory-contracts.mjs\u0000.agents/scripts/check-memory-contracts.test.mjs\u0000.agents/scripts/check-model-trace-sample.test.mjs\u0000.agents/scripts/check-new-skill-collision.mjs\u0000.agents/scripts/check-new-skill-collision.test.mjs\u0000.agents/scripts/check-no-body-h1.md\u0000.agents/scripts/check-no-body-h1.ps1\u0000.agents/scripts/check-no-body-h1.sh\u0000.agents/scripts/check-output-eval-assets.mjs\u0000.agents/scripts/check-output-eval-assets.test.mjs\u0000.agents/scripts/check-pr-title.mjs\u0000.agents/scripts/check-pr-title.test.mjs\u0000.agents/scripts/check-reciprocal-boundary-pointers.mjs\u0000.agents/scripts/check-reciprocal-boundary-pointers.test.mjs\u0000.agents/scripts/check-rendered-links.mjs\u0000.agents/scripts/check-rendered-links.test.mjs\u0000.agents/scripts/check-root-doc-links.mjs\u0000.agents/scripts/check-root-doc-links.test.mjs\u0000.agents/scripts/check-route-parity.mjs\u0000.agents/scripts/check-sample-counts.mjs\u0000.agents/scripts/check-sample-counts.test.mjs\u0000.agents/scripts/check-sample-exact-quote-sourcing.mjs\u0000.agents/scripts/check-sample-exact-quote-sourcing.test.mjs\u0000.agents/scripts/check-sample-no-fabricated-metrics.mjs\u0000.agents/scripts/check-sample-no-fabricated-metrics.test.mjs\u0000.agents/scripts/check-sample-no-placeholders.mjs\u0000.agents/scripts/check-sample-no-placeholders.test.mjs\u0000.agents/scripts/check-skill-cross-references.md\u0000.agents/scripts/check-skill-cross-references.ps1\u0000.agents/scripts/check-skill-cross-references.sh\u0000.agents/scripts/check-skill-page-sections.mjs\u0000.agents/scripts/check-skill-page-sections.test.mjs\u0000.agents/scripts/check-skill-sample-coverage.md\u0000.agents/scripts/check-skill-sample-coverage.ps1\u0000.agents/scripts/check-skill-sample-coverage.sh\u0000.agents/scripts/check-trigger-fixtures.mjs\u0000.agents/scripts/check-trigger-fixtures.test.mjs\u0000.agents/scripts/check-validator-parity.mjs\u0000.agents/scripts/check-validator-parity.test.mjs\u0000.agents/scripts/check-workflow-coverage.md\u0000.agents/scripts/check-workflow-coverage.ps1\u0000.agents/scripts/check-workflow-coverage.sh\u0000.agents/scripts/check-workflow-generator-coverage.md\u0000.agents/scripts/check-workflow-generator-coverage.ps1\u0000.agents/scripts/check-workflow-generator-coverage.sh\u0000.agents/scripts/data/quickstart-fragment.md\u0000.agents/scripts/data/sub-agent-compat.json\u0000.agents/scripts/fixtures/family-registration/README.md\u0000.agents/scripts/fixtures/family-registration/repo/site/src/content/docs/reference/skill-families/_registry.yaml\u0000.agents/scripts/fixtures/family-registration/repo/site/src/content/docs/reference/skill-families/demo-family-contract.md\u0000.agents/scripts/fixtures/family-registration/repo/skills/demo-noref/SKILL.md\u0000.agents/scripts/fixtures/family-registration/repo/skills/demo-present/SKILL.md\u0000.agents/scripts/fixtures/shell-parity/README.md\u0000.agents/scripts/fixtures/shell-parity/repo/_workflows/README.md\u0000.agents/scripts/fixtures/shell-parity/repo/_workflows/w-one.md\u0000.agents/scripts/fixtures/shell-parity/repo/commands/c-one.md\u0000.agents/scripts/fixtures/shell-parity/repo/counts.md\u0000.agents/scripts/fixtures/shell-parity/repo/hazards.md\u0000.agents/scripts/fixtures/shell-parity/repo/skills/s-one/SKILL.md\u0000.agents/scripts/fixtures/shell-parity/repo/skills/s-three/SKILL.md\u0000.agents/scripts/fixtures/shell-parity/repo/skills/s-two/SKILL.md\u0000.agents/scripts/gen-derived-surfaces.mjs\u0000.agents/scripts/gen-derived-surfaces.test.mjs\u0000.agents/scripts/gen-resource-index.mjs\u0000.agents/scripts/gen-resource-index.test.mjs\u0000.agents/scripts/gen-site.mjs\u0000.agents/scripts/gen-skill-manifest.mjs\u0000.agents/scripts/gen-skill-manifest.test.mjs\u0000.agents/scripts/inject-doc-titles.mjs\u0000.agents/scripts/lint-skills-frontmatter.md\u0000.agents/scripts/lint-skills-frontmatter.ps1\u0000.agents/scripts/lint-skills-frontmatter.sh\u0000.agents/scripts/output-eval-aggregate.mjs\u0000.agents/scripts/output-eval-aggregate.test.mjs\u0000.agents/scripts/output-eval-batch.workflow.mjs\u0000.agents/scripts/output-eval-batch.workflow.test.mjs\u0000.agents/scripts/output-eval-informed.workflow.mjs\u0000.agents/scripts/output-eval-informed.workflow.test.mjs\u0000.agents/scripts/output-eval.workflow.mjs\u0000.agents/scripts/output-eval.workflow.test.mjs\u0000.agents/scripts/pre-tag-validate.md\u0000.agents/scripts/pre-tag-validate.ps1\u0000.agents/scripts/pre-tag-validate.sh\u0000.agents/scripts/remark-resolve-links.mjs\u0000.agents/scripts/route-manifest.txt\u0000.agents/scripts/run-router-evals.mjs\u0000.agents/scripts/run-router-evals.test.mjs\u0000.agents/scripts/run-trigger-evals.mjs\u0000.agents/scripts/run-trigger-evals.test.mjs\u0000.agents/scripts/site-base.mjs\u0000.agents/scripts/sync-claude.md\u0000.agents/scripts/sync-claude.ps1\u0000.agents/scripts/sync-claude.sh\u0000.agents/scripts/trigger-eval-roster.mjs\u0000.agents/scripts/trigger-eval-roster.yaml\u0000.agents/scripts/validate-agents-md.md\u0000.agents/scripts/validate-agents-md.ps1\u0000.agents/scripts/validate-agents-md.sh\u0000.agents/scripts/validate-codex-manifest.md\u0000.agents/scripts/validate-codex-manifest.ps1\u0000.agents/scripts/validate-codex-manifest.sh\u0000.agents/scripts/validate-commands.md\u0000.agents/scripts/validate-commands.ps1\u0000.agents/scripts/validate-commands.sh\u0000.agents/scripts/validate-design-sprint-skills-family.md\u0000.agents/scripts/validate-design-sprint-skills-family.ps1\u0000.agents/scripts/validate-design-sprint-skills-family.sh\u0000.agents/scripts/validate-docs-frontmatter.md\u0000.agents/scripts/validate-docs-frontmatter.ps1\u0000.agents/scripts/validate-docs-frontmatter.sh\u0000.agents/scripts/validate-foundation-sprint-skills-family.md\u0000.agents/scripts/validate-foundation-sprint-skills-family.ps1\u0000.agents/scripts/validate-foundation-sprint-skills-family.sh\u0000.agents/scripts/validate-gitignore-pm-skills.md\u0000.agents/scripts/validate-gitignore-pm-skills.ps1\u0000.agents/scripts/validate-gitignore-pm-skills.sh\u0000.agents/scripts/validate-meeting-skills-family.md\u0000.agents/scripts/validate-meeting-skills-family.ps1\u0000.agents/scripts/validate-meeting-skills-family.sh\u0000.agents/scripts/validate-plugin-install.md\u0000.agents/scripts/validate-plugin-install.ps1\u0000.agents/scripts/validate-plugin-install.sh\u0000.agents/scripts/validate-script-docs.md\u0000.agents/scripts/validate-script-docs.ps1\u0000.agents/scripts/validate-script-docs.sh\u0000.agents/scripts/validate-skill-family-registration.mjs\u0000.agents/scripts/validate-skill-family-registration.test.mjs\u0000.agents/scripts/validate-skill-history.md\u0000.agents/scripts/validate-skill-history.ps1\u0000.agents/scripts/validate-skill-history.sh\u0000.agents/scripts/validate-version-consistency.md\u0000.agents/scripts/validate-version-consistency.ps1\u0000.agents/scripts/validate-version-consistency.sh\u0000.agents/scripts/validation-manifest.yaml\u0000.agents/scripts/verify-edit-links.mjs\u0000.agents/site/astro.config.mjs\u0000.agents/site/package-lock.json\u0000.agents/site/package.json\u0000.agents/site/public/favicon.svg\u0000.agents/site/public/mermaid-style-guide.html\u0000.agents/site/public/robots.txt\u0000.agents/site/src/content.config.ts\u0000.agents/site/src/content/docs/404.md\u0000.agents/site/src/content/docs/changelog.md\u0000.agents/site/src/content/docs/concepts/active-orchestration.md\u0000.agents/site/src/content/docs/concepts/agent-skill-anatomy.md\u0000.agents/site/src/content/docs/concepts/design-sprint.md\u0000.agents/site/src/content/docs/concepts/foundation-sprint.md\u0000.agents/site/src/content/docs/concepts/hooks.md\u0000.agents/site/src/content/docs/concepts/index.md\u0000.agents/site/src/content/docs/concepts/sprint-skills-overview.md\u0000.agents/site/src/content/docs/concepts/sub-agents.md\u0000.agents/site/src/content/docs/concepts/triple-diamond-delivery-process.md\u0000.agents/site/src/content/docs/concepts/workshop-sprints-vs-agile-sprints.md\u0000.agents/site/src/content/docs/contributing/agentic-smoke-runbook.md\u0000.agents/site/src/content/docs/contributing/authoring-sub-agents.md\u0000.agents/site/src/content/docs/contributing/ci-overview.md\u0000.agents/site/src/content/docs/contributing/code-of-conduct.md\u0000.agents/site/src/content/docs/contributing/index.md\u0000.agents/site/src/content/docs/contributing/privacy.md\u0000.agents/site/src/content/docs/contributing/release-runbook.md\u0000.agents/site/src/content/docs/contributing/security.md\u0000.agents/site/src/content/docs/contributing/sub-agent-design-patterns.md\u0000.agents/site/src/content/docs/getting-started/index.md\u0000.agents/site/src/content/docs/getting-started/platforms.md\u0000.agents/site/src/content/docs/getting-started/quickstart.md\u0000.agents/site/src/content/docs/guides/adversarial-review.md\u0000.agents/site/src/content/docs/guides/creating-pm-skills.md\u0000.agents/site/src/content/docs/guides/design-sprint-case-studies.md\u0000.agents/site/src/content/docs/guides/design-sprint-cheat-sheet.md\u0000.agents/site/src/content/docs/guides/design-sprint-faq.md\u0000.agents/site/src/content/docs/guides/design-sprint-recovery.md\u0000.agents/site/src/content/docs/guides/foundation-sprint-case-studies.md\u0000.agents/site/src/content/docs/guides/foundation-sprint-cheat-sheet.md\u0000.agents/site/src/content/docs/guides/foundation-sprint-faq.md\u0000.agents/site/src/content/docs/guides/foundation-sprint-recovery.md\u0000.agents/site/src/content/docs/guides/index.md\u0000.agents/site/src/content/docs/guides/mcp-integration.md\u0000.agents/site/src/content/docs/guides/pm-skill-comparisons.md\u0000.agents/site/src/content/docs/guides/pm-skill-lifecycle.md\u0000.agents/site/src/content/docs/guides/prompt-gallery.md\u0000.agents/site/src/content/docs/guides/recipes.md\u0000.agents/site/src/content/docs/guides/skill-finder.md\u0000.agents/site/src/content/docs/guides/updating-pm-skills.md\u0000.agents/site/src/content/docs/guides/using-design-sprint.md\u0000.agents/site/src/content/docs/guides/using-foundation-sprint.md\u0000.agents/site/src/content/docs/guides/using-meeting-skills.md\u0000.agents/site/src/content/docs/guides/using-skills.md\u0000.agents/site/src/content/docs/guides/using-sub-agents.md\u0000.agents/site/src/content/docs/guides/using-workflows.md\u0000.agents/site/src/content/docs/index.mdx\u0000.agents/site/src/content/docs/reference/categories.md\u0000.agents/site/src/content/docs/reference/ecosystem.md\u0000.agents/site/src/content/docs/reference/evals.md\u0000.agents/site/src/content/docs/reference/frontmatter-schema.yaml\u0000.agents/site/src/content/docs/reference/index.md\u0000.agents/site/src/content/docs/reference/mermaid-style-guide.md\u0000.agents/site/src/content/docs/reference/pm-skill-anatomy.md\u0000.agents/site/src/content/docs/reference/pm-skill-versioning.md\u0000.agents/site/src/content/docs/reference/project-structure.md\u0000.agents/site/src/content/docs/reference/provenance.md\u0000.agents/site/src/content/docs/reference/runtime-components.md\u0000.agents/site/src/content/docs/reference/skill-families/_registry.yaml\u0000.agents/site/src/content/docs/reference/skill-families/design-sprint-skills-contract.md\u0000.agents/site/src/content/docs/reference/skill-families/foundation-sprint-skills-contract.md\u0000.agents/site/src/content/docs/reference/skill-families/index.md\u0000.agents/site/src/content/docs/reference/skill-families/meeting-skills-contract.md\u0000.agents/site/src/content/docs/reference/sprint-methodology-glossary.md\u0000.agents/site/src/content/docs/reference/sub-agent-compatibility.md\u0000.agents/site/src/content/docs/reference/workshop-method-comparison.md\u0000.agents/site/src/content/docs/releases/Release_v2.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.10.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.11.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.11.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.12.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.13.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.13.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.14.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.14.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.14.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.15.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.15.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.15.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.16.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.16.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.16.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.17.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.18.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.19.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.20.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.21.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.22.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.23.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.24.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.25.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.25.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.25.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.26.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.27.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.27.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.28.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.29.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.29.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.3.md\u0000.agents/site/src/content/docs/releases/Release_v2.30.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.31.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.31.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.32.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.33.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.34.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.35.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.35.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.4.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.4.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.4.3.md\u0000.agents/site/src/content/docs/releases/Release_v2.4.md\u0000.agents/site/src/content/docs/releases/Release_v2.5.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.5.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.5.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.6.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.6.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.7.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.8.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.8.1.md\u0000.agents/site/src/content/docs/releases/Release_v2.8.2.md\u0000.agents/site/src/content/docs/releases/Release_v2.9.0.md\u0000.agents/site/src/content/docs/releases/Release_v2.9.1.md\u0000.agents/site/src/content/docs/releases/index.md\u0000.agents/site/src/content/docs/samples/index.md\u0000.agents/site/src/content/docs/skills/index.md\u0000.agents/site/src/content/docs/tags.md\u0000.agents/site/src/styles/custom.css\u0000.agents/site/tsconfig.json\u0000.agents/skill-manifest.json\u0000.agents/skills/define-hypothesis/HISTORY.md\u0000.agents/skills/define-hypothesis/SKILL.md\u0000.agents/skills/define-hypothesis/evals/trigger-fixtures.json\u0000.agents/skills/define-hypothesis/references/EXAMPLE.md\u0000.agents/skills/define-hypothesis/references/TEMPLATE.md\u0000.agents/skills/define-jtbd-canvas/HISTORY.md\u0000.agents/skills/define-jtbd-canvas/SKILL.md\u0000.agents/skills/define-jtbd-canvas/evals/trigger-fixtures.json\u0000.agents/skills/define-jtbd-canvas/references/EXAMPLE.md\u0000.agents/skills/define-jtbd-canvas/references/TEMPLATE.md\u0000.agents/skills/define-opportunity-tree/HISTORY.md\u0000.agents/skills/define-opportunity-tree/SKILL.md\u0000.agents/skills/define-opportunity-tree/evals/trigger-fixtures.json\u0000.agents/skills/define-opportunity-tree/references/EXAMPLE.md\u0000.agents/skills/define-opportunity-tree/references/TEMPLATE.md\u0000.agents/skills/define-prioritization-framework/HISTORY.md\u0000.agents/skills/define-prioritization-framework/SKILL.md\u0000.agents/skills/define-prioritization-framework/evals/trigger-fixtures.json\u0000.agents/skills/define-prioritization-framework/references/EXAMPLE.md\u0000.agents/skills/define-prioritization-framework/references/TEMPLATE.md\u0000.agents/skills/define-problem-statement/HISTORY.md\u0000.agents/skills/define-problem-statement/SKILL.md\u0000.agents/skills/define-problem-statement/evals/output-scenarios/checkout-abandonment.md\u0000.agents/skills/define-problem-statement/evals/trigger-fixtures.json\u0000.agents/skills/define-problem-statement/references/EXAMPLE.md\u0000.agents/skills/define-problem-statement/references/TEMPLATE.md\u0000.agents/skills/deliver-acceptance-criteria/HISTORY.md\u0000.agents/skills/deliver-acceptance-criteria/SKILL.md\u0000.agents/skills/deliver-acceptance-criteria/evals/output-scenarios/bulk-invite.md\u0000.agents/skills/deliver-acceptance-criteria/evals/trigger-fixtures.json\u0000.agents/skills/deliver-acceptance-criteria/references/EXAMPLE.md\u0000.agents/skills/deliver-acceptance-criteria/references/TEMPLATE.md\u0000.agents/skills/deliver-edge-cases/HISTORY.md\u0000.agents/skills/deliver-edge-cases/SKILL.md\u0000.agents/skills/deliver-edge-cases/evals/output-scenarios/file-upload.md\u0000.agents/skills/deliver-edge-cases/evals/trigger-fixtures.json\u0000.agents/skills/deliver-edge-cases/references/EXAMPLE.md\u0000.agents/skills/deliver-edge-cases/references/TEMPLATE.md\u0000.agents/skills/deliver-launch-checklist/HISTORY.md\u0000.agents/skills/deliver-launch-checklist/SKILL.md\u0000.agents/skills/deliver-launch-checklist/evals/trigger-fixtures.json\u0000.agents/skills/deliver-launch-checklist/references/EXAMPLE.md\u0000.agents/skills/deliver-launch-checklist/references/TEMPLATE.md\u0000.agents/skills/deliver-prd/HISTORY.md\u0000.agents/skills/deliver-prd/SKILL.md\u0000.agents/skills/deliver-prd/evals/trigger-fixtures.json\u0000.agents/skills/deliver-prd/references/EXAMPLE.md\u0000.agents/skills/deliver-prd/references/TEMPLATE.md\u0000.agents/skills/deliver-release-notes/HISTORY.md\u0000.agents/skills/deliver-release-notes/SKILL.md\u0000.agents/skills/deliver-release-notes/evals/output-scenarios/api-v4-breaking.md\u0000.agents/skills/deliver-release-notes/evals/output-scenarios/mobile-v3.md\u0000.agents/skills/deliver-release-notes/evals/trigger-fixtures.json\u0000.agents/skills/deliver-release-notes/references/EXAMPLE.md\u0000.agents/skills/deliver-release-notes/references/TEMPLATE.md\u0000.agents/skills/deliver-user-stories/HISTORY.md\u0000.agents/skills/deliver-user-stories/SKILL.md\u0000.agents/skills/deliver-user-stories/evals/trigger-fixtures.json\u0000.agents/skills/deliver-user-stories/references/EXAMPLE.md\u0000.agents/skills/deliver-user-stories/references/TEMPLATE.md\u0000.agents/skills/develop-adr/HISTORY.md\u0000.agents/skills/develop-adr/SKILL.md\u0000.agents/skills/develop-adr/evals/output-scenarios/event-streaming.md\u0000.agents/skills/develop-adr/evals/output-scenarios/search-datastore.md\u0000.agents/skills/develop-adr/evals/trigger-fixtures.json\u0000.agents/skills/develop-adr/references/EXAMPLE.md\u0000.agents/skills/develop-adr/references/TEMPLATE.md\u0000.agents/skills/develop-design-rationale/HISTORY.md\u0000.agents/skills/develop-design-rationale/SKILL.md\u0000.agents/skills/develop-design-rationale/evals/trigger-fixtures.json\u0000.agents/skills/develop-design-rationale/references/EXAMPLE.md\u0000.agents/skills/develop-design-rationale/references/TEMPLATE.md\u0000.agents/skills/develop-solution-brief/HISTORY.md\u0000.agents/skills/develop-solution-brief/SKILL.md\u0000.agents/skills/develop-solution-brief/evals/trigger-fixtures.json\u0000.agents/skills/develop-solution-brief/references/EXAMPLE.md\u0000.agents/skills/develop-solution-brief/references/TEMPLATE.md\u0000.agents/skills/develop-spike-summary/HISTORY.md\u0000.agents/skills/develop-spike-summary/SKILL.md\u0000.agents/skills/develop-spike-summary/evals/trigger-fixtures.json\u0000.agents/skills/develop-spike-summary/references/EXAMPLE.md\u0000.agents/skills/develop-spike-summary/references/TEMPLATE.md\u0000.agents/skills/discover-competitive-analysis/HISTORY.md\u0000.agents/skills/discover-competitive-analysis/SKILL.md\u0000.agents/skills/discover-competitive-analysis/evals/output-scenarios/notetaking-market.md\u0000.agents/skills/discover-competitive-analysis/evals/trigger-fixtures.json\u0000.agents/skills/discover-competitive-analysis/references/EXAMPLE.md\u0000.agents/skills/discover-competitive-analysis/references/TEMPLATE.md\u0000.agents/skills/discover-interview-synthesis/HISTORY.md\u0000.agents/skills/discover-interview-synthesis/SKILL.md\u0000.agents/skills/discover-interview-synthesis/evals/output-scenarios/onboarding-interviews.md\u0000.agents/skills/discover-interview-synthesis/evals/trigger-fixtures.json\u0000.agents/skills/discover-interview-synthesis/references/EXAMPLE.md\u0000.agents/skills/discover-interview-synthesis/references/TEMPLATE.md\u0000.agents/skills/discover-journey-map/HISTORY.md\u0000.agents/skills/discover-journey-map/SKILL.md\u0000.agents/skills/discover-journey-map/evals/trigger-fixtures.json\u0000.agents/skills/discover-journey-map/references/EXAMPLE.md\u0000.agents/skills/discover-journey-map/references/TEMPLATE.md\u0000.agents/skills/discover-market-sizing/HISTORY.md\u0000.agents/skills/discover-market-sizing/SKILL.md\u0000.agents/skills/discover-market-sizing/evals/trigger-fixtures.json\u0000.agents/skills/discover-market-sizing/references/EXAMPLE.md\u0000.agents/skills/discover-market-sizing/references/TEMPLATE.md\u0000.agents/skills/discover-stakeholder-summary/HISTORY.md\u0000.agents/skills/discover-stakeholder-summary/SKILL.md\u0000.agents/skills/discover-stakeholder-summary/evals/trigger-fixtures.json\u0000.agents/skills/discover-stakeholder-summary/references/EXAMPLE.md\u0000.agents/skills/discover-stakeholder-summary/references/TEMPLATE.md\u0000.agents/skills/foundation-build-risk-review/HISTORY.md\u0000.agents/skills/foundation-build-risk-review/SKILL.md\u0000.agents/skills/foundation-build-risk-review/evals/output-scenarios/ai-meeting-summarizer.md\u0000.agents/skills/foundation-build-risk-review/evals/trigger-fixtures.json\u0000.agents/skills/foundation-build-risk-review/references/EXAMPLE.md\u0000.agents/skills/foundation-build-risk-review/references/TEMPLATE.md\u0000.agents/skills/foundation-build-risk-review/references/risk-taxonomy.md\u0000.agents/skills/foundation-build-risk-review/references/routing-map.md\u0000.agents/skills/foundation-lean-canvas/HISTORY.md\u0000.agents/skills/foundation-lean-canvas/SKILL.md\u0000.agents/skills/foundation-lean-canvas/evals/trigger-fixtures.json\u0000.agents/skills/foundation-lean-canvas/references/EXAMPLE.md\u0000.agents/skills/foundation-lean-canvas/references/TEMPLATE.md\u0000.agents/skills/foundation-lean-canvas/references/html-template.html\u0000.agents/skills/foundation-meeting-agenda/HISTORY.md\u0000.agents/skills/foundation-meeting-agenda/SKILL.md\u0000.agents/skills/foundation-meeting-agenda/evals/trigger-fixtures.json\u0000.agents/skills/foundation-meeting-agenda/references/EXAMPLE.md\u0000.agents/skills/foundation-meeting-agenda/references/TEMPLATE.md\u0000.agents/skills/foundation-meeting-brief/HISTORY.md\u0000.agents/skills/foundation-meeting-brief/SKILL.md\u0000.agents/skills/foundation-meeting-brief/evals/trigger-fixtures.json\u0000.agents/skills/foundation-meeting-brief/references/EXAMPLE.md\u0000.agents/skills/foundation-meeting-brief/references/TEMPLATE.md\u0000.agents/skills/foundation-meeting-recap/HISTORY.md\u0000.agents/skills/foundation-meeting-recap/SKILL.md\u0000.agents/skills/foundation-meeting-recap/evals/trigger-fixtures.json\u0000.agents/skills/foundation-meeting-recap/references/EXAMPLE.md\u0000.agents/skills/foundation-meeting-recap/references/TEMPLATE.md\u0000.agents/skills/foundation-meeting-synthesize/HISTORY.md\u0000.agents/skills/foundation-meeting-synthesize/SKILL.md\u0000.agents/skills/foundation-meeting-synthesize/evals/trigger-fixtures.json\u0000.agents/skills/foundation-meeting-synthesize/references/EXAMPLE.md\u0000.agents/skills/foundation-meeting-synthesize/references/TEMPLATE.md\u0000.agents/skills/foundation-okr-writer/HISTORY.md\u0000.agents/skills/foundation-okr-writer/SKILL.md\u0000.agents/skills/foundation-okr-writer/evals/output-scenarios/activation-quarter.md\u0000.agents/skills/foundation-okr-writer/evals/trigger-fixtures.json\u0000.agents/skills/foundation-okr-writer/references/EXAMPLE.md\u0000.agents/skills/foundation-okr-writer/references/TEMPLATE.md\u0000.agents/skills/foundation-persona/HISTORY.md\u0000.agents/skills/foundation-persona/SKILL.md\u0000.agents/skills/foundation-persona/evals/trigger-fixtures.json\u0000.agents/skills/foundation-persona/references/EXAMPLE.md\u0000.agents/skills/foundation-persona/references/TEMPLATE.md\u0000.agents/skills/foundation-prioritized-action-plan/HISTORY.md\u0000.agents/skills/foundation-prioritized-action-plan/SKILL.md\u0000.agents/skills/foundation-prioritized-action-plan/eval/fixtures/cynefin-fixtures.md\u0000.agents/skills/foundation-prioritized-action-plan/eval/fixtures/rubric.md\u0000.agents/skills/foundation-prioritized-action-plan/evals/trigger-fixtures.json\u0000.agents/skills/foundation-prioritized-action-plan/examples/02-interview-transcript.md\u0000.agents/skills/foundation-prioritized-action-plan/examples/03-executive-ask.md\u0000.agents/skills/foundation-prioritized-action-plan/references/EXAMPLE.md\u0000.agents/skills/foundation-prioritized-action-plan/references/TEMPLATE.md\u0000.agents/skills/foundation-prioritized-action-plan/references/frameworks.md\u0000.agents/skills/foundation-prioritized-action-plan/references/recommendable-tiers.md\u0000.agents/skills/foundation-prioritized-action-plan/references/skill-catalog.md\u0000.agents/skills/foundation-stakeholder-briefings/HISTORY.md\u0000.agents/skills/foundation-stakeholder-briefings/SKILL.md\u0000.agents/skills/foundation-stakeholder-briefings/evals/trigger-fixtures.json\u0000.agents/skills/foundation-stakeholder-briefings/references/EXAMPLE.md\u0000.agents/skills/foundation-stakeholder-briefings/references/TEMPLATE.md\u0000.agents/skills/foundation-stakeholder-briefings/references/audience-lenses.md\u0000.agents/skills/foundation-stakeholder-briefings/references/source-type-map.md\u0000.agents/skills/foundation-stakeholder-update/HISTORY.md\u0000.agents/skills/foundation-stakeholder-update/SKILL.md\u0000.agents/skills/foundation-stakeholder-update/evals/trigger-fixtures.json\u0000.agents/skills/foundation-stakeholder-update/references/EXAMPLE.md\u0000.agents/skills/foundation-stakeholder-update/references/TEMPLATE.md\u0000.agents/skills/iterate-lessons-log/HISTORY.md\u0000.agents/skills/iterate-lessons-log/SKILL.md\u0000.agents/skills/iterate-lessons-log/evals/trigger-fixtures.json\u0000.agents/skills/iterate-lessons-log/references/EXAMPLE.md\u0000.agents/skills/iterate-lessons-log/references/TEMPLATE.md\u0000.agents/skills/iterate-pivot-decision/HISTORY.md\u0000.agents/skills/iterate-pivot-decision/SKILL.md\u0000.agents/skills/iterate-pivot-decision/evals/trigger-fixtures.json\u0000.agents/skills/iterate-pivot-decision/references/EXAMPLE.md\u0000.agents/skills/iterate-pivot-decision/references/TEMPLATE.md\u0000.agents/skills/iterate-refinement-notes/HISTORY.md\u0000.agents/skills/iterate-refinement-notes/SKILL.md\u0000.agents/skills/iterate-refinement-notes/evals/trigger-fixtures.json\u0000.agents/skills/iterate-refinement-notes/references/EXAMPLE.md\u0000.agents/skills/iterate-refinement-notes/references/TEMPLATE.md\u0000.agents/skills/iterate-retrospective/HISTORY.md\u0000.agents/skills/iterate-retrospective/SKILL.md\u0000.agents/skills/iterate-retrospective/evals/output-scenarios/sprint-42.md\u0000.agents/skills/iterate-retrospective/evals/trigger-fixtures.json\u0000.agents/skills/iterate-retrospective/references/EXAMPLE.md\u0000.agents/skills/iterate-retrospective/references/TEMPLATE.md\u0000.agents/skills/measure-dashboard-requirements/HISTORY.md\u0000.agents/skills/measure-dashboard-requirements/SKILL.md\u0000.agents/skills/measure-dashboard-requirements/evals/trigger-fixtures.json\u0000.agents/skills/measure-dashboard-requirements/references/EXAMPLE.md\u0000.agents/skills/measure-dashboard-requirements/references/TEMPLATE.md\u0000.agents/skills/measure-experiment-design/HISTORY.md\u0000.agents/skills/measure-experiment-design/SKILL.md\u0000.agents/skills/measure-experiment-design/evals/output-scenarios/onboarding-checklist.md\u0000.agents/skills/measure-experiment-design/evals/output-scenarios/paywall-pricing.md\u0000.agents/skills/measure-experiment-design/evals/trigger-fixtures.json\u0000.agents/skills/measure-experiment-design/references/EXAMPLE.md\u0000.agents/skills/measure-experiment-design/references/TEMPLATE.md\u0000.agents/skills/measure-experiment-results/HISTORY.md\u0000.agents/skills/measure-experiment-results/SKILL.md\u0000.agents/skills/measure-experiment-results/evals/trigger-fixtures.json\u0000.agents/skills/measure-experiment-results/references/EXAMPLE.md\u0000.agents/skills/measure-experiment-results/references/TEMPLATE.md\u0000.agents/skills/measure-instrumentation-spec/HISTORY.md\u0000.agents/skills/measure-instrumentation-spec/SKILL.md\u0000.agents/skills/measure-instrumentation-spec/evals/trigger-fixtures.json\u0000.agents/skills/measure-instrumentation-spec/references/EXAMPLE.md\u0000.agents/skills/measure-instrumentation-spec/references/TEMPLATE.md\u0000.agents/skills/measure-okr-grader/HISTORY.md\u0000.agents/skills/measure-okr-grader/SKILL.md\u0000.agents/skills/measure-okr-grader/evals/output-scenarios/activation-q3-close.md\u0000.agents/skills/measure-okr-grader/evals/trigger-fixtures.json\u0000.agents/skills/measure-okr-grader/references/EXAMPLE.md\u0000.agents/skills/measure-okr-grader/references/TEMPLATE.md\u0000.agents/skills/measure-survey-analysis/HISTORY.md\u0000.agents/skills/measure-survey-analysis/SKILL.md\u0000.agents/skills/measure-survey-analysis/evals/trigger-fixtures.json\u0000.agents/skills/measure-survey-analysis/references/EXAMPLE.md\u0000.agents/skills/measure-survey-analysis/references/TEMPLATE.md\u0000.agents/skills/mobile-uiux-pro-max/.gitignore\u0000.agents/skills/mobile-uiux-pro-max/BLUEPRINT.md\u0000.agents/skills/mobile-uiux-pro-max/CHANGELOG.md\u0000.agents/skills/mobile-uiux-pro-max/CODE_OF_CONDUCT.md\u0000.agents/skills/mobile-uiux-pro-max/CONTRIBUTING.md\u0000.agents/skills/mobile-uiux-pro-max/INSTALLATION.json\u0000.agents/skills/mobile-uiux-pro-max/LICENSE\u0000.agents/skills/mobile-uiux-pro-max/NOTICE\u0000.agents/skills/mobile-uiux-pro-max/README.md\u0000.agents/skills/mobile-uiux-pro-max/SKILL.md\u0000.agents/skills/mobile-uiux-pro-max/VERSION\u0000.agents/skills/mobile-uiux-pro-max/design-system/motion-system.md\u0000.agents/skills/mobile-uiux-pro-max/design-system/spacing-system.md\u0000.agents/skills/mobile-uiux-pro-max/design-system/token-spec.md\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/$metadata.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/$themes.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/primitives/color.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/primitives/dimension.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/semantic/spacing.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/themes/dark.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/tokens/themes/light.json\u0000.agents/skills/mobile-uiux-pro-max/design-system/type-scale.md\u0000.agents/skills/mobile-uiux-pro-max/eval/_index.md\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/chat/flutter/chat_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/chat/ionic/ChatScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/chat/jetpack-compose/ChatScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/chat/react-native/ChatScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/chat/swiftui/ChatScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/checkout/flutter/checkout_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/checkout/ionic/CheckoutScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/checkout/jetpack-compose/CheckoutScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/checkout/react-native/CheckoutScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/checkout/swiftui/CheckoutScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/dashboard/flutter/dashboard_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/dashboard/ionic/DashboardScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/dashboard/jetpack-compose/DashboardScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/dashboard/react-native/DashboardScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/dashboard/swiftui/DashboardScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/login/flutter/login_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/login/ionic/LoginScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/login/jetpack-compose/LoginScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/login/react-native/LoginScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/login/swiftui/LoginScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/settings/flutter/settings_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/settings/ionic/SettingsScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/settings/jetpack-compose/SettingsScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/settings/react-native/SettingsScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/eval/baselines/settings/swiftui/SettingsScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/eval/run_eval.py\u0000.agents/skills/mobile-uiux-pro-max/eval/scenarios/chat.json\u0000.agents/skills/mobile-uiux-pro-max/eval/scenarios/checkout.json\u0000.agents/skills/mobile-uiux-pro-max/eval/scenarios/dashboard.json\u0000.agents/skills/mobile-uiux-pro-max/eval/scenarios/login.json\u0000.agents/skills/mobile-uiux-pro-max/eval/scenarios/settings.json\u0000.agents/skills/mobile-uiux-pro-max/eval/tests/test_eval.py\u0000.agents/skills/mobile-uiux-pro-max/eval/trigger_test.py\u0000.agents/skills/mobile-uiux-pro-max/examples/_index.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/flutter/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/flutter/chat_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/flutter/chat_tokens.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/ionic/ChatScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/ionic/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/ionic/chat.css\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/jetpack-compose/ChatScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/jetpack-compose/ChatTokens.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/jetpack-compose/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/react-native/ChatScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/react-native/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/react-native/chatTokens.ts\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/spec.md\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/swiftui/ChatScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/swiftui/ChatTokens.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/chat/swiftui/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/flutter/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/flutter/checkout_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/flutter/checkout_tokens.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/ionic/CheckoutScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/ionic/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/ionic/checkout.css\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/jetpack-compose/CheckoutScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/jetpack-compose/CheckoutTokens.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/jetpack-compose/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/react-native/CheckoutScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/react-native/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/react-native/checkoutTokens.ts\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/spec.md\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/swiftui/CheckoutScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/swiftui/CheckoutTokens.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/checkout/swiftui/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/flutter/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/flutter/dashboard_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/flutter/dashboard_tokens.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/ionic/DashboardScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/ionic/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/ionic/dashboard.css\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/jetpack-compose/DashboardScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/jetpack-compose/DashboardTokens.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/jetpack-compose/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/react-native/DashboardScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/react-native/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/react-native/dashboardTokens.ts\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/spec.md\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/swiftui/DashboardScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/swiftui/DashboardTokens.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/dashboard/swiftui/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/flutter/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/flutter/login_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/login/flutter/login_tokens.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/login/ionic/LoginScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/login/ionic/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/ionic/login.css\u0000.agents/skills/mobile-uiux-pro-max/examples/login/jetpack-compose/LoginScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/login/jetpack-compose/LoginTokens.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/login/jetpack-compose/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/react-native/LoginScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/login/react-native/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/react-native/loginTokens.ts\u0000.agents/skills/mobile-uiux-pro-max/examples/login/spec.md\u0000.agents/skills/mobile-uiux-pro-max/examples/login/swiftui/LoginScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/login/swiftui/LoginTokens.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/login/swiftui/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/flutter/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/flutter/settings_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/flutter/settings_tokens.dart\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/ionic/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/ionic/SettingsScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/ionic/settings.css\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/jetpack-compose/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/jetpack-compose/SettingsScreen.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/jetpack-compose/SettingsTokens.kt\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/react-native/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/react-native/SettingsScreen.tsx\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/react-native/settingsTokens.ts\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/spec.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/swiftui/README.md\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/swiftui/SettingsScreen.swift\u0000.agents/skills/mobile-uiux-pro-max/examples/settings/swiftui/SettingsTokens.swift\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/_index.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/adaptive.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/components.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/snippets/button.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/snippets/list.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/snippets/safe-area.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/snippets/sheet.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/snippets/theme.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/states.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/flutter/tokens.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/_index.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/adaptive.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/components.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/snippets/button.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/snippets/list.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/snippets/safe-area.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/snippets/sheet.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/snippets/theme.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/states.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/ionic/tokens.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/_index.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/adaptive.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/components.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/snippets/button.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/snippets/list.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/snippets/safe-area.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/snippets/sheet.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/snippets/theme.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/states.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/jetpack-compose/tokens.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/_index.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/adaptive.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/components.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/snippets/button.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/snippets/list.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/snippets/safe-area.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/snippets/sheet.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/snippets/theme.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/states.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/react-native/tokens.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/_index.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/adaptive.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/components.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/snippets/button.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/snippets/list.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/snippets/safe-area.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/snippets/sheet.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/snippets/theme.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/states.md\u0000.agents/skills/mobile-uiux-pro-max/frameworks/swiftui/tokens.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/_index.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/components.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/copy-and-tone.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/patterns.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/pitfalls.md\u0000.agents/skills/mobile-uiux-pro-max/industries/ecommerce-marketplace/trust-and-safety.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/_index.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/components.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/copy-and-tone.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/patterns.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/pitfalls.md\u0000.agents/skills/mobile-uiux-pro-max/industries/finance-banking/trust-and-safety.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/_index.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/components.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/copy-and-tone.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/patterns.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/pitfalls.md\u0000.agents/skills/mobile-uiux-pro-max/industries/healthcare/trust-and-safety.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/_index.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/components.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/copy-and-tone.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/patterns.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/pitfalls.md\u0000.agents/skills/mobile-uiux-pro-max/industries/productivity/trust-and-safety.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/_index.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/components.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/copy-and-tone.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/patterns.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/pitfalls.md\u0000.agents/skills/mobile-uiux-pro-max/industries/social-messaging/trust-and-safety.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/_index.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/checkout-patterns.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/empty-error-offline.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/feed-patterns.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/form-flows.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/list-detail.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/navigation-patterns.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/onboarding-patterns.md\u0000.agents/skills/mobile-uiux-pro-max/patterns/search-patterns.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/_index.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/accessibility-review.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/animation-review.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/audit-screen.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/authentication-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/chat-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/checkout-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/component-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/dashboard-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/design-system-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/generate-screen.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/improve-screen.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/onboarding-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/profile-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/settings-generator.md\u0000.agents/skills/mobile-uiux-pro-max/prompts/ux-review.md\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/_index.md\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/checklists/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/checklists/states.md\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/_common.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/contrast_check.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/dynamic_type_check.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/rtl_check.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/run_all.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/state_coverage.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/target_size_lint.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/tests/fixtures/bad_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/tests/fixtures/good_screen.dart\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/tests/fixtures/spacing_edge.dart\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/tests/test_validators.py\u0000.agents/skills/mobile-uiux-pro-max/quality-checks/validators/token_lint.py\u0000.agents/skills/mobile-uiux-pro-max/rules/_index.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/avatars.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/badges.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/bottom-sheets.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/buttons.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/cards.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/charts.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/chips.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/dialogs.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/forms.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/lists.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/navigation.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/progress.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/search.md\u0000.agents/skills/mobile-uiux-pro-max/rules/components/tables.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/authentication.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/biometrics.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/camera.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/chat.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/maps.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/media.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/onboarding.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/payments.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/profile.md\u0000.agents/skills/mobile-uiux-pro-max/rules/domain/widgets.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/color.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/density.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/elevation.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/grid.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/icon.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/shape.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/spacing.md\u0000.agents/skills/mobile-uiux-pro-max/rules/foundations/typography.md\u0000.agents/skills/mobile-uiux-pro-max/rules/interaction/gestures.md\u0000.agents/skills/mobile-uiux-pro-max/rules/interaction/haptics.md\u0000.agents/skills/mobile-uiux-pro-max/rules/interaction/micro-interactions.md\u0000.agents/skills/mobile-uiux-pro-max/rules/interaction/motion.md\u0000.agents/skills/mobile-uiux-pro-max/rules/interaction/states.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/accessibility.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/dark-mode.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/localization-rtl.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/notifications.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/offline.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/performance.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/permissions.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/platform-conventions.md\u0000.agents/skills/mobile-uiux-pro-max/rules/system/settings.md\u0000.agents/skills/mobile-uiux-pro-max/scripts/build_registry.py\u0000.agents/skills/mobile-uiux-pro-max/templates/framework-pack.template.md\u0000.agents/skills/mobile-uiux-pro-max/templates/industry-pack.template.md\u0000.agents/skills/mobile-uiux-pro-max/templates/rule.template.md\u0000.agents/skills/mobile-uiux-pro-max/templates/token-file.template.json\u0000.agents/skills/tool-design-sprint-brief/HISTORY.md\u0000.agents/skills/tool-design-sprint-brief/SKILL.md\u0000.agents/skills/tool-design-sprint-brief/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-brief/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-decide-and-storyboard/HISTORY.md\u0000.agents/skills/tool-design-sprint-decide-and-storyboard/SKILL.md\u0000.agents/skills/tool-design-sprint-decide-and-storyboard/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-decide-and-storyboard/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-map-and-target/HISTORY.md\u0000.agents/skills/tool-design-sprint-map-and-target/SKILL.md\u0000.agents/skills/tool-design-sprint-map-and-target/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-map-and-target/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-prototype-plan/HISTORY.md\u0000.agents/skills/tool-design-sprint-prototype-plan/SKILL.md\u0000.agents/skills/tool-design-sprint-prototype-plan/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-prototype-plan/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-readiness/HISTORY.md\u0000.agents/skills/tool-design-sprint-readiness/SKILL.md\u0000.agents/skills/tool-design-sprint-readiness/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-readiness/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-sketch/HISTORY.md\u0000.agents/skills/tool-design-sprint-sketch/SKILL.md\u0000.agents/skills/tool-design-sprint-sketch/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-sketch/references/TEMPLATE.md\u0000.agents/skills/tool-design-sprint-test-and-score/HISTORY.md\u0000.agents/skills/tool-design-sprint-test-and-score/SKILL.md\u0000.agents/skills/tool-design-sprint-test-and-score/references/EXAMPLE.md\u0000.agents/skills/tool-design-sprint-test-and-score/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-approach-options/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-approach-options/SKILL.md\u0000.agents/skills/tool-foundation-sprint-approach-options/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-approach-options/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-basics/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-basics/SKILL.md\u0000.agents/skills/tool-foundation-sprint-basics/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-basics/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-brief/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-brief/SKILL.md\u0000.agents/skills/tool-foundation-sprint-brief/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-brief/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-differentiation/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-differentiation/SKILL.md\u0000.agents/skills/tool-foundation-sprint-differentiation/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-differentiation/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-founding-hypothesis/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-founding-hypothesis/SKILL.md\u0000.agents/skills/tool-foundation-sprint-founding-hypothesis/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-founding-hypothesis/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-magic-lenses/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-magic-lenses/SKILL.md\u0000.agents/skills/tool-foundation-sprint-magic-lenses/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-magic-lenses/references/TEMPLATE.md\u0000.agents/skills/tool-foundation-sprint-readiness/HISTORY.md\u0000.agents/skills/tool-foundation-sprint-readiness/SKILL.md\u0000.agents/skills/tool-foundation-sprint-readiness/references/EXAMPLE.md\u0000.agents/skills/tool-foundation-sprint-readiness/references/TEMPLATE.md\u0000.agents/skills/tool-note-and-vote/HISTORY.md\u0000.agents/skills/tool-note-and-vote/SKILL.md\u0000.agents/skills/tool-note-and-vote/references/EXAMPLE.md\u0000.agents/skills/tool-note-and-vote/references/TEMPLATE.md\u0000.agents/skills/utility-mermaid-diagrams/HISTORY.md\u0000.agents/skills/utility-mermaid-diagrams/SKILL.md\u0000.agents/skills/utility-mermaid-diagrams/evals/trigger-fixtures.json\u0000.agents/skills/utility-mermaid-diagrams/references/EXAMPLE.md\u0000.agents/skills/utility-mermaid-diagrams/references/TEMPLATE.md\u0000.agents/skills/utility-mermaid-diagrams/references/diagram-catalog.md\u0000.agents/skills/utility-mermaid-diagrams/references/pm-use-cases.md\u0000.agents/skills/utility-mermaid-diagrams/references/syntax-guide.md\u0000.agents/skills/utility-pm-changelog-curator/HISTORY.md\u0000.agents/skills/utility-pm-changelog-curator/SKILL.md\u0000.agents/skills/utility-pm-changelog-curator/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-changelog-curator/references/EXAMPLE.md\u0000.agents/skills/utility-pm-changelog-curator/references/TEMPLATE.md\u0000.agents/skills/utility-pm-critic/HISTORY.md\u0000.agents/skills/utility-pm-critic/SKILL.md\u0000.agents/skills/utility-pm-critic/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-critic/references/EXAMPLE.md\u0000.agents/skills/utility-pm-critic/references/TEMPLATE.md\u0000.agents/skills/utility-pm-release-conductor/HISTORY.md\u0000.agents/skills/utility-pm-release-conductor/SKILL.md\u0000.agents/skills/utility-pm-release-conductor/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-release-conductor/references/EXAMPLE.md\u0000.agents/skills/utility-pm-release-conductor/references/TEMPLATE.md\u0000.agents/skills/utility-pm-skill-auditor/HISTORY.md\u0000.agents/skills/utility-pm-skill-auditor/SKILL.md\u0000.agents/skills/utility-pm-skill-auditor/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-skill-auditor/references/EXAMPLE.md\u0000.agents/skills/utility-pm-skill-auditor/references/TEMPLATE.md\u0000.agents/skills/utility-pm-skill-builder/HISTORY.md\u0000.agents/skills/utility-pm-skill-builder/SKILL.md\u0000.agents/skills/utility-pm-skill-builder/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-skill-builder/references/EXAMPLE.md\u0000.agents/skills/utility-pm-skill-builder/references/TEMPLATE.md\u0000.agents/skills/utility-pm-skill-iterate/HISTORY.md\u0000.agents/skills/utility-pm-skill-iterate/SKILL.md\u0000.agents/skills/utility-pm-skill-iterate/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-skill-iterate/references/EXAMPLE.md\u0000.agents/skills/utility-pm-skill-iterate/references/TEMPLATE.md\u0000.agents/skills/utility-pm-skill-validate/HISTORY.md\u0000.agents/skills/utility-pm-skill-validate/SKILL.md\u0000.agents/skills/utility-pm-skill-validate/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-skill-validate/references/EXAMPLE.md\u0000.agents/skills/utility-pm-skill-validate/references/TEMPLATE.md\u0000.agents/skills/utility-pm-workflow-builder/HISTORY.md\u0000.agents/skills/utility-pm-workflow-builder/SKILL.md\u0000.agents/skills/utility-pm-workflow-builder/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-workflow-builder/references/EXAMPLE.md\u0000.agents/skills/utility-pm-workflow-builder/references/TEMPLATE.md\u0000.agents/skills/utility-pm-workflow-orchestrator/HISTORY.md\u0000.agents/skills/utility-pm-workflow-orchestrator/SKILL.md\u0000.agents/skills/utility-pm-workflow-orchestrator/evals/trigger-fixtures.json\u0000.agents/skills/utility-pm-workflow-orchestrator/references/EXAMPLE.md\u0000.agents/skills/utility-pm-workflow-orchestrator/references/PARSE-CONTRACT.md\u0000.agents/skills/utility-pm-workflow-orchestrator/references/TEMPLATE.md\u0000.agents/skills/utility-slideshow-creator/HISTORY.md\u0000.agents/skills/utility-slideshow-creator/SKILL.md\u0000.agents/skills/utility-slideshow-creator/evals/trigger-fixtures.json\u0000.agents/skills/utility-slideshow-creator/references/EXAMPLE.md\u0000.agents/skills/utility-slideshow-creator/references/TEMPLATE.md\u0000.agents/skills/utility-slideshow-creator/references/decision-logic.md\u0000.agents/skills/utility-slideshow-creator/references/platform-rules.md\u0000.agents/skills/utility-slideshow-creator/references/slide-types.md\u0000.agents/skills/utility-update-pm-skills/HISTORY.md\u0000.agents/skills/utility-update-pm-skills/SKILL.md\u0000.agents/skills/utility-update-pm-skills/evals/trigger-fixtures.json\u0000.agents/skills/utility-update-pm-skills/references/EXAMPLE.md\u0000.agents/skills/utility-update-pm-skills/references/TEMPLATE.md\u0000.gitignore\u0000AGENTS.md\u0000M05_Week2_UI_Component_Library_Report.md\u0000PO-SKILLS.md\u0000README.md\u0000apps/api/AGENTS.md\u0000apps/api/README.md\u0000apps/mobile/AGENTS.md\u0000apps/mobile/README.md\u0000apps/mobile/app.json\u0000apps/mobile/expo-env.d.ts\u0000apps/mobile/package.json\u0000apps/mobile/src/app/_layout.tsx\u0000apps/mobile/src/app/index.tsx\u0000apps/mobile/src/app/saved-trips.tsx\u0000apps/mobile/src/app/timeline.tsx\u0000apps/mobile/src/app/trip-input.tsx\u0000apps/mobile/src/components/PlaceholderScreen.tsx\u0000apps/mobile/src/components/ui/Screen.tsx\u0000apps/mobile/src/contracts/types.ts\u0000apps/mobile/src/features/foundation/FoundationScreen.tsx\u0000apps/mobile/src/mocks/.gitkeep\u0000apps/mobile/src/prototype/.gitkeep\u0000apps/mobile/src/services/storage/tripStorage.ts\u0000apps/mobile/src/services/storage/tripStorageCore.ts\u0000apps/mobile/src/theme/index.ts\u0000apps/mobile/tests/storage/tripStorage.test.mjs\u0000apps/mobile/tsconfig.json\u0000docs/README.md\u0000docs/architecture/README.md\u0000docs/architecture/adr-0001-local-trip-storage.md\u0000docs/architecture/m09-technical-proposal.md\u0000docs/deliverables/M02_W2-02_Deliverables.md\u0000docs/design/README.md\u0000docs/design/assets/navigation-flow.png\u0000docs/design/assets/user-flow.png\u0000docs/design/design-system.md\u0000docs/design/m03-ux-flow-screen-specification.md\u0000docs/planning/M04_Week2_Design_System_Report.md\u0000docs/planning/agent-guide.md\u0000docs/planning/m06-day1-day2-report.md\u0000docs/planning/m07-day1-day2-report.md\u0000docs/planning/week-02-plan.md\u0000docs/product/README.md\u0000docs/product/ai-context.md\u0000docs/product/decision-log.md\u0000docs/product/problem-statement.md\u0000docs/product/roadmap.md\u0000docs/research/README.md\u0000docs/research/ai-technology.md\u0000docs/research/archive/original-research.md\u0000docs/research/budget-research.md\u0000docs/research/competitor-research.md\u0000docs/research/conversion-manifest.json\u0000docs/research/data-feasibility.md\u0000docs/research/data-research.md\u0000docs/research/destination-preferences.md\u0000docs/research/evidence-register.md\u0000docs/research/hotel-transport-research.md\u0000docs/research/itinerary-research.md\u0000docs/research/market-research.md\u0000docs/research/open-questions.md\u0000docs/research/personas.md\u0000docs/research/research-synthesis.md\u0000docs/research/summary.md\u0000docs/research/survey-methodology.md\u0000docs/research/user-journey.md\u0000docs/research/user-research.md\u0000docs/research/validation-plan.md\u0000docs/reviews/m08-day1.md\u0000docs/reviews/m08-day2.md\u0000docs/reviews/m08-round3.md\u0000docs/testing/w2-10/README.md\u0000docs/testing/w2-10/evidence/2026-11-20/document-validation.json\u0000docs/testing/w2-10/evidence/2026-11-20/source-and-environment.json\u0000docs/testing/w2-10/w2-10-qa-readiness-review.md\u0000docs/testing/w2-10/w2-10-qa-usability.md\u0000docs/testing/w2-10/w2-10-review-2026-11-20.md\u0000docs/testing/w2-10/w2-10-screen-contract-v03-tests.md\u0000package.json\u0000packages/README.md\u0000packages/typescript-config/base.json\u0000packages/typescript-config/package.json\u0000pnpm-lock.yaml\u0000pnpm-workspace.yaml\u0000turbo.json\u0000",
+      "stderr": ""
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": "281632c0e8c8761fba6146c3ca3460734340f2b3\n",
+      "stderr": ""
+    },
+    {
+      "command": "git branch --show-current",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": "M10-w2-10-issue-22\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --cached --binary",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git status --short",
+      "cwd": "D:\\cd3\\ai-travel",
+      "exit_code": 0,
+      "stdout": " M docs/testing/w2-10/w2-10-qa-readiness-review.md\n M docs/testing/w2-10/w2-10-qa-usability.md\n?? .agents/skills/verification-before-completion/\n?? docs/testing/issue10\n?? docs/testing/w2-10/issue-22/\n",
+      "stderr": ""
+    }
+  ],
+  "files_sha256": {
+    "demo-checklist.md": "3eb0e4cc05293792cf6544e32c9497e1370f590adb0e1c4b11a4cfa657bc7db9",
+    "handoff.md": "302e9f09e9be5b25b685801e7ba494591185b4392cd0efb5bb7ceaa5b10f3a72",
+    "issues.md": "1af5d92283d166c8d115fef77336ab6227350d8961b963eeba82b371758b9ce3",
+    "pr-description.md": "f748b6d627c2a5efec9b7cdb4f5159e3326c7624be3e8447be58319774f4dd0c",
+    "pr-handoff.md": "01d75ec11027996f5e203c9285c53618312066615e8622dd29a7b12cb2be0a27",
+    "qa-report.md": "65f42659fe1ccaa40a8afad47d5a386645ab586c0db7153e22370891edccb520",
+    "README.md": "172f5078435680aabe947ebf657274235d8fe974f8aac3d4bffec7ffff42cc16",
+    "test-matrix.md": "75efd61b611f0f43c0c8658af064bfd4c11651dd7ff18a4ee1b3b07765ba48be",
+    "executions/I22-20261121-001.md": "73d1f5ca165532f446126f0f97fb3a6730fe888682208ece4fe957e80b28f719",
+    "executions/I22-20261121-002.md": "e6653163cf0eaeaa9ad61f2683635a99e0b1dfed4540d7cbaf14e0d47e5c4dae",
+    "executions/I22-20261121-003.md": "974d4089668c259e9050e5ebd6fb444a37985f89162958cb478c2b8222fffba7",
+    "executions/I22-20261121-004.md": "b3183de2c1f747fec039f9575b3c993eaea7c06b29172e45ac737de7a4427f6c",
+    "executions/README.md": "f6cea75c0324bfb789e5f2dcc6cbfa27a1d96e49b021761831491b8c416f93a8",
+    "evidence/I22-20261121-001/issue-22-source.md": "2d2c7096d7ee52d89720ac668f55bf06e22c5c8a90f729e571672942749c20e5",
+    "evidence/I22-20261121-001/preflight.json": "3e1590764c049521252860a525f721ef716c24aa50a4d453a92c8135e31b8301",
+    "evidence/I22-20261121-002/storage-command.json": "2238ef6f9f110f0310e690e95f7f457c499734515fa5847af557ce1eb78df011",
+    "evidence/I22-20261121-003/validator-command.json": "cbc16285a7bd49b2024bed6675631d8c3a2494ae67ac176ae579423413c48afa",
+    "evidence/I22-20261121-003/validator-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/I22-20261121-003/validator-stdout.raw.txt": "e14a1033f2cd4822ffff4a66383338f4ec8f8edb493e934573493e0356e96967",
+    "evidence/I22-20261121-003/validator-stdout.txt": "6facb75d18c4b3a0b2e3dd8e86388e4375a10404c0be4469a04f21bb6bbee200"
+  },
+  "not_checked": [
+    "external URLs/GitHub state/auth",
+    "app build/typecheck/runtime",
+    "TalkBack/font scaling/actual contrast/hit areas",
+    "user usability sessions"
+  ]
+}
