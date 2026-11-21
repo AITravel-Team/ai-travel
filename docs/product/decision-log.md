@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 
 # Decision Log — AI Travel
@@ -337,3 +337,27 @@ M01 đã duyệt sản phẩm theo bảng nhưng **chưa cho phép code/cài dep
 - Owners: M03/M08/M09/M10 rà biên hard conflict và danh mục soft; M02/M09 đối chiếu coverage/fixture; M04/M05/M09 rà token/props/a11y. Review kỹ thuật không thay thế duyệt sản phẩm.
 - OQ-01–04 chỉ đóng đúng phần đã trả lời; OQ-05–10 không đổi. Đọc lịch local khi mất mạng đã approved; offline đầy đủ/AI offline vẫn hoãn. Không đổi Research hoặc tự phê duyệt taxonomy còn thiếu.
 - Đủ căn cứ sản phẩm để chuẩn bị task nhỏ: form theo policy đã chốt, Timeline chỉ đọc, draft sửa giờ/tên và màn review. Chưa task code nào được mở: cần owner/consumer review contract, M09 xác nhận kỹ thuật/allowlist và lệnh code riêng. Luồng quy đổi lẻ, check chi tiết, save thực tế và navigation còn phụ thuộc phần pending tương ứng.
+
+<a id="po-2026-11-21-01"></a>
+
+## M01 — Bốn baseline kỹ thuật Tuần 2 ngày 21/11/2026
+
+- record: PO-2026-11-21-01
+- status: approved
+- approval: approved by PO cho đúng bốn baseline dưới đây
+- execution_scope: đồng bộ contract, tài liệu, validator storage và fixture/test hiện có; kiểm tra phần đã triển khai
+- full_day3_authorized: false
+- Nguồn: tin nhắn M01 bắt đầu “Tôi thống nhất 4 baseline kỹ thuật Tuần 2 như sau”; người duyệt M01. D01–D13 và PO-2026-11-20-01/02 giữ nguyên; pending cũ được giải quyết chỉ tại phần xác nhận sau đây.
+
+| Baseline / truy vết | Kết quả approved by PO | Giới hạn còn PENDING |
+| --- | --- | --- |
+| Activity.name — D03/D13 | Bổ sung name: string; sửa nhãn hoạt động không đổi poiId hoặc tên POI gốc. M02 fixture, M07 Timeline/Draft/Diff, M09 schema/storage. | Quy tắc độ dài/trim/empty và taxonomy khác chưa tự thêm. |
+| Conflict & Unknown — D09/D13 | Conflict có code/severity/message/activityIds; Generation Status tách Check Status. notChecked/checking/hard/error/unknown chặn confirm; soft-only cho confirm sau review nếu không có trạng thái chặn. Kết quả gắn revision draft; sửa mới vô hiệu kết quả cũ. | Code taxonomy/danh mục soft, biên hard và các hành vi chưa duyệt giữ pending. Không suy ra mọi unknown generation có cùng recovery với error. |
+| ActionButton — D03/D09/D13 | Props label/busy/disabled/variant/onPress/accessibilityLabel. busy=true hiện spinner, chặn bấm lặp; giữ variants hiện có, không tạo component trùng. | Visual mappings chưa duyệt tiếp tục pending. |
+| Budget precision — D12 | Tổng nhóm nguyên VND là chuẩn; nhập/người nhân số người. Đổi basis không đổi tổng; chia không hết hiển thị xấp xỉ/người, không dùng số làm tròn tính ngược; chỉ tính lại tổng khi người dùng nhập giá trị mới. | Format/rounding hiển thị cụ thể, xử lý đổi số người khi chưa nhập mới và giới hạn kinh tế chưa chốt; không tự đặt trần ngân sách. |
+
+Nguồn kỹ thuật dùng chung: [Design System & Contracts](../design/design-system.md), TypeScript tại apps/mobile/src/contracts/types.ts; báo cáo M02/M05 chỉ dẫn chiếu, không tạo schema thứ hai. Đợt đồng bộ thêm draft.id/revision và check.draftId/draftRevision để chống dùng kết quả của draft khác/cũ; runtime reducer/check engine/UI chưa được mở triển khai trong task này.
+
+Storage tăng schemaVersion từ "0.1" lên "0.2" do Activity.name và budget.groupTotalVnd bắt buộc. Record cũ/không hợp lệ được báo lỗi, không tự migrate/xóa/ghi đè. Migration và trải nghiệm phục hồi dữ liệu cũ còn pending, phải xử lý trước khi hỗ trợ nâng cấp bản có dữ liệu thật. Number safe integer là giới hạn biểu diễn kỹ thuật, không phải trần ngân sách sản phẩm được PO chọn.
+
+Không tự phê duyệt toàn bộ contracts, taxonomy, Day 3, cài dependency, component UI mới hoặc luồng nghiệp vụ. Chưa commit/push; kết quả kiểm tra báo riêng sau khi chạy thực tế.

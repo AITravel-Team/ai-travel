@@ -1,6 +1,6 @@
 ---
 status: proposed
-updated: 2026-11-20
+updated: 2026-11-21
 owner: M09
 reviewers: M01, M02, M06
 note: ADR đề xuất cho prototype. AsyncStorage đã được M01 đồng ý; văn bản chỉ chuyển accepted sau review/merge nền kỹ thuật.
@@ -33,7 +33,7 @@ Cần một cơ chế lưu cục bộ cho `apps/mobile` (Expo). Phương án nà
 
 Dùng `@react-native-async-storage/async-storage`, lưu JSON, key `@ai_travel_saved_trips`.
 
-- Giá trị: mảng `LocalRecord` (`schemaVersion`, `itinerary`, `savedAt`) theo Mock Data Schema v0.1.
+- Giá trị: mảng `LocalRecord` (`schemaVersion`, `itinerary`, `savedAt`, `saveStatus`) theo Mock Data Schema v0.3.
 - Truy cập qua một module duy nhất: `apps/mobile/src/services/storage/tripStorage.ts`.
 - Chỉ lưu lịch đã xác nhận (committed). Bản nháp không được lưu trong phiên bản này.
 - Lưu theo thao tác thủ công từ Timeline; không tự động ghi khi đang chỉnh sửa hoặc chưa xác nhận.
@@ -56,3 +56,8 @@ Lý do: D04/D07 chỉ yêu cầu lưu và mở lại, chưa có nhu cầu truy v
 
 - Xóa/khôi phục lịch đã lưu.
 - Chi tiết contract còn lại do owner tương ứng phối hợp trước khi tích hợp phần sử dụng.
+
+
+## Đồng bộ PO-2026-11-21-01
+
+[Bốn baseline](../product/decision-log.md#po-2026-11-21-01) approved đúng phạm vi. Contract chung thêm Activity.name, canonical budget.groupTotalVnd/VND, Conflict object và draft/check revision; generation unknown tách check. Storage schema "0.2" bắt buộc name/groupTotalVnd/currency; "0.1" thiếu trường bị báo lỗi và giữ nguyên, không tự migrate/xóa/ghi đè. Migration/recovery bản cũ vẫn pending; schema validation không phải kiểm chứng ràng buộc nghiệp vụ. Không thêm UI hoặc tự mở toàn bộ Day 3. Kết quả kiểm tra 20/11 phản ánh commit cũ; phải chạy lại cho diff này.

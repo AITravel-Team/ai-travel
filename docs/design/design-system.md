@@ -1,13 +1,13 @@
 ---
 status: draft
-version: "0.4"
-updated: 2026-11-20
-changelog: "v0.4 — Đồng bộ PO-2026-11-20-01 và PO-2026-11-20-02; chỉ phần sản phẩm/visual được xác nhận approved; technical interfaces và chi tiết chưa rõ vẫn pending; chưa code."
+version: "0.5"
+updated: 2026-11-21
+changelog: "v0.5 — Đồng bộ bốn baseline PO-2026-11-21-01 vào contract/validator/fixture test; UI và taxonomy còn pending, không mở toàn bộ Day 3."
 ---
 
-# AI Travel — Design System & Contracts v0.4
+# AI Travel — Design System & Contracts v0.5
 
-Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.4, Tokens v0.2 / Components v0.1 / Screens v0.4 / Mock Schema v0.2 đều giữ draft. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
+Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.5, Tokens v0.2 / Components v0.2 / Screens v0.5 / Mock Schema v0.3 đều giữ draft vì còn phần chưa duyệt; bốn baseline theo PO-2026-11-21-01 approved đúng mục. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
 
 <a id="tokens"></a>
 
@@ -62,9 +62,9 @@ Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD và P
 
 <a id="components"></a>
 
-## Component Contracts v0.1
+## Component Contracts v0.2
 
-Owner M05; consumers M06/M07; tokens M04; integration M09. Nguồn: [D03/D09–D13](../product/decision-log.md), [Screen Contract](#screens), [Tokens](#tokens), [Mock Schema](#mock). Props dưới đây là thiết kế interface draft, không phải TypeScript đã triển khai.
+Owner M05; consumers M06/M07; tokens M04; integration M09. Nguồn: [D03/D09–D13](../product/decision-log.md), [Screen Contract](#screens), [Tokens](#tokens), [Mock Schema](#mock). Props dưới đây là contract; phần ActionButton đã approved tại PO-2026-11-21-01, component UI vẫn chưa triển khai. Các component khác còn draft.
 
 ### Quy tắc chung
 
@@ -80,7 +80,7 @@ Controlled components nhận value/state từ parent và phát event; không t�
 
 | Component đề xuất | Props/data chính | Events | States/ownership |
 | --- | --- | --- | --- |
-| ActionButton | label, variant, disabled, busy, accessibilityLabel | onPress | default/pressed/disabled/loading; không tự submit/apply |
+| ActionButton | label, busy, disabled, variant, accessibilityLabel | onPress | approved props; busy hiển thị spinner/chặn bấm lặp; giữ variants primary/secondary/outline/danger từ báo cáo M05, không thêm variant; không tự submit/apply |
 | TextField | label, value, required, errorText, helperText, keyboard intent | onChangeText, onBlur | empty/filled/error/disabled; required theo D11, không thêm field bắt buộc |
 | DateControl | label, value, errorText, allowed-date policy | onChange | date representation theo schema, bounds TBD OQ-02 |
 | NumberControl | label, rawValue, unitLabel, min/max policy, errorText | onChange | days 1–3 theo D02; group/budget bounds khác chưa tự đặt |
@@ -95,9 +95,11 @@ SC-06 có thể dùng card/button/banner hiện có; chưa thêm một bộ list
 
 ### State và dữ liệu ràng buộc
 
+Bốn baseline PO-2026-11-21-01 ưu tiên phần tương ứng trong các bảng cũ. Generation/check tách lifecycle; kết quả review phải khớp draft ID/revision, sửa thực tế làm mất hiệu lực kết quả trước. Những điều kiện này mới được mô tả trong types/contract; reducer và check engine chưa triển khai.
+
 - Input event chỉ đề xuất giá trị mới, validation policy do screen contract cung cấp sau PO review.
 - onConfirmBatch chuyển yêu cầu xác nhận một nhóm, không áp dụng từng field trong component. Cập nhật committed chỉ qua parent sau điều kiện đã được duyệt (D09/D13).
-- canConfirm phụ thuộc review result và policy đã chốt; không hardcode allow/block conflict từ draft này.
+- canConfirm chỉ xét kết quả đã review gắn đúng draft.id/revision hiện hành; notChecked/checking/error/unknown hoặc có hard chặn; soft-only cho xác nhận nếu không trạng thái chặn. Sửa mới tăng revision và vô hiệu check cũ. Taxonomy soft chưa duyệt không tự bổ sung (PO-2026-11-21-01).
 - Tách raw input khỏi normalized data; giá trị tiền/ngày chưa hợp lệ không tự parse thành zero/today.
 - List key dùng ID trong mock schema; không dùng vị trí làm định danh sửa đổi.
 
@@ -111,7 +113,7 @@ M06 review form/loading/save UI; M07 review timeline/draft/review; M04 kiểm tr
 
 <a id="screens"></a>
 
-## Screen Contracts v0.4
+## Screen Contracts v0.5
 
 Owner M03; M06 Part A, M07 Part B; M08 AI review; M09 technical review; M10 QA. M01 phê duyệt hành vi sản phẩm. RACI không thay đổi trách nhiệm đã được M01 xác nhận trong Decision Log. Đây là nguồn chính thức duy nhất chứa Screen Contracts SC-01 đến SC-06; tài liệu M03 chỉ dẫn chiếu về đây. Source [Decision Log](../product/decision-log.md); data shape ở [Mock Schema](#mock).
 
@@ -131,7 +133,7 @@ Owner M03; M06 Part A, M07 Part B; M08 AI review; M09 technical review; M10 QA. 
 
 ### Phần sản phẩm approved — PO-2026-11-20-01/02
 
-Nguồn hiện hành: [Decision Log](../product/decision-log.md#po-2026-11-20-02). VND nguyên > 0, người 1–10, hai basis giữ tổng nhóm; precision chia lẻ pending. Coverage: ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Không gán sở thích/phương tiện. Ngày hợp lệ và 1/2/3 ngày theo phần đã duyệt trước.
+Nguồn hiện hành: [Decision Log](../product/decision-log.md#po-2026-11-20-02). VND nguyên > 0, người 1–10, hai basis giữ tổng nhóm; nguyên tắc precision approved, format hiển thị pending. Coverage: ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Không gán sở thích/phương tiện. Ngày hợp lệ và 1/2/3 ngày theo phần đã duyệt trước.
 
 Hard: thời gian không hợp lệ/chồng giờ, chặn confirm. Soft-only được confirm khi không hard/error/unknown; danh mục/biên chi tiết pending. Draft sửa giờ/tên nhiều mục, review tổng hợp; Sửa tiếp giữ draft, Hủy/Từ chối hỏi xác nhận bỏ thay đổi và không đổi current. Không tự phê duyệt mọi exit/background path.
 
@@ -143,7 +145,7 @@ Mọi nội dung chưa có quyết định chính thức phải giữ trạng th
 
 | Mã OQ | Nội dung câu hỏi mở | Trạng thái | Ghi chú & Thẩm quyền |
 |---|---|---|---|
-| **OQ-01** | Coverage đã chốt; VND nguyên > 0, hai basis giữ tổng nhóm. | approved một phần / pending kỹ thuật | Precision chia lẻ, format/rounding và bounds/trần tiền còn pending; xem PO-2026-11-20-02. |
+| **OQ-01** | Coverage đã chốt; VND nguyên > 0, hai basis giữ tổng nhóm. | approved một phần / pending kỹ thuật | Tổng nhóm nguyên VND là chuẩn; basis display không đổi tổng, chia lẻ hiển thị xấp xỉ; format hiển thị/bounds/trần tiền còn pending; xem PO-2026-11-20-02. |
 | **OQ-02** | Giữ 5 trường; người 1–10, days 1/2/3, ngày theo policy duyệt; không gán sở thích/phương tiện. | approved một phần / pending chi tiết | Representation/mapping và validation chưa có giá trị phải báo M01. |
 | **OQ-03** | Hard thời gian không hợp lệ/chồng giờ chặn; error/unknown không apply; soft-only được confirm nếu không hard/error/unknown. | approved một phần / taxonomy pending | Biên kiểm tra, danh mục soft, dữ liệu cần cho check và recovery cần owners/M09 review. |
 | **OQ-04** | Manual Timeline, reopen local không mạng; tạo record mới/cập nhật record đã mở; lỗi lưu giữ dữ liệu, cho retry. | approved một phần / kỹ thuật pending | Naming/delete/read recovery/schema/library còn pending. |
@@ -184,10 +186,10 @@ Mọi nội dung chưa có quyết định chính thức phải giữ trạng th
 - Accessibility: Text/icon bổ sung ngoài màu, accessibilityLabel/role trên từng control, focus tự động về trường lỗi đầu tiên khi validate, live region cho thay đổi trạng thái, text scaling không vỡ layout, touch target tối thiểu 44pt/48dp theo hướng dẫn skill.
 - Mock failure và constraint-check scenario không chứng minh thuật toán thật. SC-06 chỉ đổi memory không đạt yêu cầu D04; cơ chế local và test reopen thật cần phê duyệt/lệnh code sau này.
 
-### Gate v0.4 (Screen Contracts)
+### Gate v0.5 (Screen Contracts)
 
 Phân biệt rõ các mức độ: `[Drafted]` (đã soạn), `[Reviewed / Pending]` (đang review / chờ quyết định), `[PO Approved]` (PO phê duyệt), `[Tested]` (đã kiểm thử).
-- [x] Drafted: Tokens draft v0.2, Component contracts v0.1, Screen contracts draft v0.4, Mock Schema draft v0.2 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08).
+- [x] Drafted: Tokens draft v0.2, Component contracts v0.2, Screen contracts draft v0.5, Mock Schema draft v0.3 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08).
 - [ ] Reviewed / Pending: M01 quyết định các chi tiết còn pending của OQ-01–OQ-04 và D-OQ-05–D-OQ-08; M06/M07 review inputs/actions; M05 props phù hợp; M08 review AI copy; M09 data/state/navigation/route review (bao gồm R2-02 unknown handling và R3-05 navigation guard; M09 review kỹ thuật không thay thế phê duyệt sản phẩm của PO); M10 bao phủ kịch bản kiểm thử.
 - [x] PO Approved một phần: sản phẩm/visual theo PO-2026-11-20-01; không đóng toàn bộ OQ/D-OQ hoặc khóa toàn bộ contract.
 - [ ] Các chi tiết pending có quyết định đủ cho task; M09/consumer review và lệnh code riêng.
@@ -195,7 +197,9 @@ Phân biệt rõ các mức độ: `[Drafted]` (đã soạn), `[Reviewed / Pendi
 
 <a id="mock"></a>
 
-## Mock Data Schema v0.2
+## Mock Data Schema v0.3
+
+[PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01): phần bốn baseline approved; TypeScript mirror duy nhất tại apps/mobile/src/contracts/types.ts. Storage schema version riêng "0.2" không đồng nghĩa version tài liệu.
 
 Owner nội dung/fixture M02; review AI M08; shape/integration M09; consumers M06/M07. Nguồn [D02/D03/D04/D05/D09/D11–D13](../product/decision-log.md). Đây là schema mô tả trong Markdown, không phải source TypeScript, JSON fixture, API contract, MySQL schema hoặc migration.
 
@@ -209,18 +213,18 @@ ID ổn định là chuỗi; không trộn POI-xx với decision Dxx. Đề xu�
 | TripInput.startDate | date string | required theo D11; ngày hợp lệ/không quá khứ tại điểm đến approved; format/timezone mapping M09 review, rule chưa cụ thể pending OQ-02 |
 | TripInput.numberOfDays | integer | required, 1–3 theo D02 |
 | TripInput.travelerCount | integer | required; người nguyên 1–10 approved theo PO-2026-11-20-01; chưa duyệt tách độ tuổi/multiplier |
-| TripInput.budget | MoneyInput | Required; VND nguyên > 0, theo người/nhóm; giữ tổng nhóm khi chuyển; coverage đã chốt theo PO-2026-11-20-02; precision chia lẻ/mapping/bounds pending M09 |
+| TripInput.budget | MoneyInput | VND nguyên >0; basis person/group; groupTotalVnd là tổng nhóm chuẩn, đổi basis không đổi tổng; format hiển thị và giới hạn khác pending |
 | TripInput.optionalPreferences/transport/startAnchor | optional values | Không gán sở thích/phương tiện khi thiếu; representation absent/null và startAnchor chi tiết cần review, không tự thêm default |
-| MoneyInput.rawAmount/basis/currency/coverage | raw numeric text; person hoặc group; currency/coverage reference | Không tự đổi raw invalid thành 0; normalized amount/precision chỉ sau policy OQ-01/02 |
+| MoneyInput.rawAmount/basis/currency/coverage/groupTotalVnd | string; person/group; VND; coverage reference; positive safe integer | rawAmount không phải nguồn tính ngược từ display làm tròn; groupTotalVnd chuẩn nguyên VND, nhập/người nhân travelerCount; chỉ input mới tính lại tổng; ví dụ 1.000.000/3 ≈333.333/người, tổng vẫn 1.000.000 |
 | POI.id/name/region/tags | string/list | Fixture metadata; vị trí demo không chứng minh dataset verified |
 | POI.coordinates/openingHours/visitDuration/estimatedPrice | nullable structured fields | Thiếu giữ null/unknown; đơn vị/source phải rõ nếu có |
 | POI.evidence | status, source URL/note, checkedAt nếu có | mock / verified / unknown; chỉ verified khi có bằng chứng thật, không tự điền checkedAt |
 | Itinerary.id/inputSnapshot/days | stable ID, TripInput snapshot, list of Day | Mock generation success shape, không gọi AI thật |
 | Day.dayIndex/date/activities | integer, date, list of Activity | DayIndex theo chuyến; format/timezone review |
-| Activity.id/poiId/start/end/duration/travelEstimate/priceEstimate | ID, references, optional estimates | Trường thiếu giữ unknown; estimate không là availability hay giá mua thật |
-| Draft.baseItineraryId/pendingChanges/proposedDays | reference, list of changes, draft days | Tách committed; change có target ID, before/after để review, không tự apply |
-| MockCheck.status/conflicts/consequences | notChecked/checking/ready/conflict/error/unknown; lists | Naming technical proposed; hard chặn, error/unknown giữ draft/không apply đã approved; hard giờ không hợp lệ/chồng giờ chặn; soft-only cho confirm nếu không hard/error/unknown; biên/soft taxonomy pending OQ-03; ready không tự nghĩa thực tế khả thi |
-| MockGeneration.scenarioId/status/result/error | ID; idle/loading/success/error; result hoặc error | Scenario chọn rõ để test, không ngẫu nhiên làm mất khả năng tái hiện |
+| Activity.id/name/poiId/start/end/duration/travelEstimate/priceEstimate | ID, name: string, references, estimates nullable | name là nhãn sửa riêng; không đổi poiId/tên POI gốc. Trim/độ dài chưa chốt; không thêm/xóa/đổi POI |
+| Draft.id/revision/baseItineraryId/pendingChanges/proposedDays | draft ID; revision integer; base reference; changes/days | Mỗi sửa thực tế tăng revision; check cũ stale; thay draft khác dù revision bằng nhau cũng không dùng lại kết quả |
+| MockCheck.draftId/draftRevision/status/conflicts/consequences | ID/revision; notChecked/checking/ready/conflict/error/unknown; Conflict[]; string[] | Conflict có code/severity hard-or-soft/message/activityIds; code taxonomy pending. Confirm chỉ sau review, đúng draft/revision, không notChecked/checking/hard/error/unknown; soft-only được confirm |
+| MockGeneration.scenarioId/status/result/error | ID; idle/loading/success/error/unknown; result/error | Tách lifecycle generation khỏi check; unknown không success, recovery chi tiết chưa duyệt không tự thêm |
 | LocalRecord.schemaVersion/itinerary/savedAt/saveStatus | local record proposed | D04; lưu thủ công Timeline/reopen local khi không mạng approved; draft lâu dài không bắt buộc; mới tạo record/đã mở cập nhật record, lỗi lưu giữ dữ liệu/cho retry approved; schema/ID/lỗi đọc/recovery kỹ thuật và lifecycle draft khác pending; timestamp demo phải ghi synthetic |
 
 ### Fixture set cần chuẩn bị, chưa được tạo
@@ -233,7 +237,7 @@ Không đưa dữ liệu người thử hoặc secret vào fixture. Giá/giờ/c
 
 Input snapshot không đổi âm thầm; IDs không trùng; activity references có đích; draft không mutate committed; check result gắn đúng draft; xác nhận nhóm mới cập nhật current; save/read phải phản ánh lỗi thật khi được triển khai. Kiểm tra referential integrity là đề xuất kỹ thuật để M09 review, không là bằng chứng đã có engine constraint.
 
-M02 quản lý fixture, M08 review nội dung AI, M09 review shape/đơn vị, M06/M07 review consumer. Breaking field/type change cần thông báo và cập nhật contract version, không có nhiều fixture source cạnh tranh. Mock Schema v0.2 là draft; policy được duyệt theo PO-2026-11-20-01 không tự khóa interface/enum/naming hoặc cho phép code; chưa QA.
+M02 quản lý fixture, M08 review nội dung AI, M09 review shape/đơn vị, M06/M07 review consumer. Breaking field/type change cần thông báo và cập nhật contract version, không có nhiều fixture source cạnh tranh. Mock Schema v0.3 có các field baseline approved, phần khác vẫn draft; policy được duyệt theo PO-2026-11-20-01 không tự khóa interface/enum/naming hoặc cho phép code; chưa QA.
 
 <a id="sync"></a>
 
@@ -252,3 +256,12 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | v0.1 / Tokens (20/11/2026, trong file v0.3) | Theo phản hồi M01: thêm giá trị Proposed, `layout.controlMinHeight`, token `diff.*`/`evidence.*`/`border.*`, chi tiết hóa `onFeedback`, ghi đối chiếu M07 một phần; chưa tạo code | draft; PENDING (M01 chọn T-02/T-03/T-04) |
 | v0.4 / file; Tokens v0.2, Screens v0.4, Mock v0.2 | Đồng bộ PO-2026-11-20-01 theo từng mục; Components giữ v0.1; không triển khai source | draft; sản phẩm approved một phần, kỹ thuật/chi tiết pending |
 | v0.4 / bổ sung PO-2026-11-20-02 | Làm rõ tám phương án theo xác nhận PO; giữ taxonomy/kỹ thuật pending; không code | draft; approved theo từng mục, execution false |
+
+
+### Đồng bộ breaking contract ngày 21/11/2026
+
+Nguồn [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01). Không triển khai reducer/UI/check engine/budget editor trong đợt này. Budget chia lẻ là display xấp xỉ (có nhãn), giữ total exact; rawAmount là snapshot input/display, không tự parse lại để đổi groupTotalVnd. Quy tắc đổi travelerCount và rounding hiển thị cụ thể vẫn pending.
+
+Storage schema "0.2" bắt buộc Activity.name, budget.currency VND, budget.groupTotalVnd; từ chối "0.1" có lỗi rõ, giữ dữ liệu. Migration/khôi phục dữ liệu cũ pending, không clear tự động. Validator này không thay thế form validation hay chứng minh lịch khả thi. Fixture hiện đã triển khai chỉ là fixture của storage tests; FX-01–05 trong báo cáo M02 còn cần chuyển thành dữ liệu tích hợp.
+
+Changelog: v0.5 file / Components v0.2 / Screens v0.5 / Mock v0.3 — đồng bộ bốn baseline, Tokens giữ v0.2; chưa mở toàn bộ Day 3.

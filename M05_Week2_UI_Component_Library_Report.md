@@ -110,17 +110,17 @@ liệu và tên Props có thể được điều chỉnh sau khi M06/M07/M09 rev
 
 ``` ts
 type ActionButtonProps = {
-  title: string;
+  label: string;
   variant?: "primary" | "secondary" | "outline" | "danger";
   size?: "small" | "medium" | "large";
   disabled?: boolean;
-  loading?: boolean;
+  busy?: boolean;
+  accessibilityLabel?: string;
   onPress: () => void;
 };
 ```
 
-Quy ước: `loading` hiển thị spinner và vô hiệu hóa tương tác. M05 đề
-xuất thống nhất tên `loading` thay vì `busy` hoặc `isLoading`.
+Quy ước approved PO-2026-11-21-01: `busy` hiển thị spinner và chặn bấm lặp, kể cả khi disabled chưa bật. Props chuẩn: label/busy/disabled/variant/onPress/accessibilityLabel; variants giữ primary/secondary/outline/danger. `size` trong đề xuất cũ chưa phải prop baseline đã duyệt. Nguồn chính: [Component Contracts](docs/design/design-system.md#components); báo cáo không tạo interface song song. Component source chưa triển khai.
 
 ### 4.2. AppTextInput
 
@@ -252,7 +252,7 @@ trong quá trình review.
 ``` ts
 type TimelineItemProps = {
   timeLabel: string;
-  title: string;
+  label: string;
   description?: string;
   locationLabel?: string;
   statusLabel?: string;
@@ -270,7 +270,7 @@ chỉnh sửa do màn hình M07 quản lý.
 
 ``` ts
 type DraftChangeItemProps = {
-  title: string;
+  label: string;
   description?: string;
   changeType: "add" | "update" | "remove";
   status?: "pending" | "warning" | "conflict" | "unverified";
@@ -287,7 +287,7 @@ component không tự thay đổi dữ liệu bản nháp.
 
 ``` ts
 type SavedTripCardProps = {
-  title: string;
+  label: string;
   departureDate: string;
   durationDays: number;
   peopleCount?: number;
@@ -494,3 +494,6 @@ giữa component với màn hình.
 Source code chưa được tạo, test chưa chạy và các quyết định liên quan
 đến PO, M03, M04, M06, M07, M09 vẫn cần được xác nhận trước khi chuyển
 sang triển khai.
+
+
+Ghi nhận 21/11/2026: ActionButton baseline approved; trạng thái các component/visual khác không đổi. Kết quả runtime/a11y cũ không được nâng thành PASS từ việc cập nhật contract.

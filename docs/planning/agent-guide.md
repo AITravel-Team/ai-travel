@@ -1,7 +1,7 @@
 ---
 status: draft
 version: "0.1"
-updated: 2026-11-20
+updated: 2026-11-21
 architecture_status: proposed
 execution_authorized: false
 ---
@@ -174,7 +174,7 @@ Trạng thái và gate có một nguồn chính tại [kế hoạch](week-02-pla
 Nguồn duy nhất: [bản ghi PO](../product/decision-log.md#po-2026-11-20-01). Ghi approved cụ thể vào prompt, kèm phần pending; không dùng thông điệp “PO đã duyệt” để triển khai mọi nhánh.
 
 - M04/M05: hướng chàm–vàng nghệ/nền trắng, font hệ thống, scale spacing/radius được duyệt có điều kiện; chưa suy ra mọi HEX/alias/target/elevation hoặc props interface approved.
-- M06: coverage ăn uống/di chuyển nội vùng/vé, loại trừ lưu trú/đi-đến khu vực/chi cá nhân; VND nguyên >0, người 1–10, giữ tổng nhóm khi đổi basis; precision chia lẻ chờ M09. Không gán sở thích/phương tiện. Sinh lịch lỗi retry/về form giữ input, late result không tự chuyển. Lưu manual Timeline, record mới/cập nhật đúng record đã mở, lỗi lưu giữ dữ liệu/cho retry; library/schema/lỗi đọc vẫn pending.
+- M06: coverage ăn uống/di chuyển nội vùng/vé, loại trừ lưu trú/đi-đến khu vực/chi cá nhân; VND nguyên >0, người 1–10, giữ tổng nhóm khi đổi basis; precision giữ tổng nhóm đã approved; format display và đổi số người không có input mới còn pending. Không gán sở thích/phương tiện. Sinh lịch lỗi retry/về form giữ input, late result không tự chuyển. Lưu manual Timeline, record mới/cập nhật đúng record đã mở, lỗi lưu giữ dữ liệu/cho retry; library/schema/lỗi đọc vẫn pending.
 - M07: chỉ sửa giờ/tên; hard thời gian không hợp lệ/chồng giờ chặn, error/unknown không apply; soft-only được confirm nếu không hard/error/unknown. Biên/taxonomy chi tiết còn pending. Sửa tiếp giữ draft; Hủy/Từ chối xác nhận bỏ thay đổi, không đổi current; navigation/background khác chưa duyệt.
 - M09: review naming/enum/mapping, state ownership, storage/schema/record policy và file allowlist. Không tự chốt giá trị sản phẩm chưa có căn cứ; báo M01. Review này không cấp quyền install/code.
 - M10: đối chiếu quyết định mới để chuẩn bị expected; không sửa hoặc coi evidence baseline cũ thành kết quả kiểm tra mới. Điều kiện a11y/readability cần kiểm tra thực tế, không gán PASS từ phê duyệt sản phẩm.
@@ -183,4 +183,11 @@ Status file/kiến trúc vẫn draft/proposed, execution_authorized false. Cần
 
 ### Áp dụng làm rõ PO-2026-11-20-02
 
-[Bản ghi mới](../product/decision-log.md#po-2026-11-20-02) ưu tiên tại phần được làm rõ; không dùng pending cũ để phủ nhận quyết định mới hoặc tự duyệt toàn bộ R2-02/R3-05. M09 trình precision giữ tổng nhóm, enum/shape, state/check revision, request identity, storage/new-update/recovery và file allowlist; owner rà soft taxonomy/biên hard. Không tự cài package, đổi router, code hoặc coi mock là kiểm chứng thực địa. Chưa task code nào được mở chỉ bởi phê duyệt sản phẩm.
+[Bản ghi mới](../product/decision-log.md#po-2026-11-20-02) ưu tiên tại phần được làm rõ; không dùng pending cũ để phủ nhận quyết định mới hoặc tự duyệt toàn bộ R2-02/R3-05. Bản ghi 20/11 giữ lịch sử; precision và check revision đã được làm rõ tại PO-2026-11-21-01. M09 đồng bộ enum/shape, request identity, storage/new-update/recovery và file allowlist; owner rà soft taxonomy/biên hard. Không tự cài package, đổi router, code hoặc coi mock là kiểm chứng thực địa. Chưa task code nào được mở chỉ bởi phê duyệt sản phẩm.
+
+
+### Baseline contract 21/11/2026
+
+Đọc [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01), [contracts chung](../design/design-system.md), sau đó types.ts. Không định nghĩa Activity/Conflict/Budget hay ActionButton props riêng trong feature. Activity.name không rename POI. Check identity gồm draft ID/revision; thay đổi mới invalidates check, notChecked/checking/hard/error/unknown chặn, soft-only chỉ sau review. Generation lifecycle riêng, unknown không success. Không tự thêm taxonomy soft.
+
+Canonical groupTotalVnd nguyên VND phải được giữ khi đổi basis; số/người chia lẻ chỉ hiển thị xấp xỉ và không là input mới. Storage schema "0.2" từ chối version cũ, không clear/migrate ngầm; migration pending. Runtime UI/reducer/budget/check helpers chưa được triển khai hoặc cấp quyền trong lần đồng bộ này. Chỉ validator/fixture tests và types hiện có được cập nhật; typecheck và storage tests phải chạy lại trước commit/push.

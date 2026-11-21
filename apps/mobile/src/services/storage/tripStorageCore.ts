@@ -11,7 +11,8 @@ import type {
 } from '@/contracts/types';
 
 export const SAVED_TRIPS_KEY = '@ai_travel_saved_trips';
-export const SCHEMA_VERSION = '0.1';
+// Breaking contract update: legacy records are reported, never silently rewritten/deleted.
+export const SCHEMA_VERSION = '0.2';
 
 export interface AsyncKeyValueStorage {
   getItem(key: string): Promise<string | null>;
@@ -51,7 +52,10 @@ function isMoneyInput(value: unknown): value is MoneyInput {
   if (!isObject(value)) return false;
   return isString(value.rawAmount)
     && (value.basis === 'person' || value.basis === 'group')
-    && (value.currency === undefined || isString(value.currency))
+    && value.currency === 'VND'
+    && typeof value.groupTotalVnd === 'number'
+    && Number.isSafeInteger(value.groupTotalVnd)
+    && value.groupTotalVnd > 0
     && (value.coverage === undefined || isString(value.coverage));
 }
 
@@ -95,6 +99,7 @@ function isPoi(value: unknown): value is Poi {
 function isActivity(value: unknown): value is Activity {
   if (!isObject(value)) return false;
   return isString(value.id)
+    && isString(value.name)
     && isString(value.poiId)
     && isNullableString(value.start)
     && isNullableString(value.end)

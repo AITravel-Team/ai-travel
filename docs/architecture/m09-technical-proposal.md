@@ -1,6 +1,6 @@
 ---
 status: proposed
-updated: 2026-11-20
+updated: 2026-11-21
 owner: M09
 reviewers: M01, M02, M06, M07
 note: Phương án kỹ thuật nền cho mobile prototype. AsyncStorage và route mapping đã được M01 đồng ý; các contract cụ thể chỉ được mở sau owner review.
@@ -41,7 +41,7 @@ apps/mobile/src/
   components/
     PlaceholderScreen.tsx   màn tạm, thay khi M06/M07 bàn giao
   contracts/
-    types.ts                kiểu dữ liệu theo Mock Data Schema v0.1
+    types.ts                kiểu dữ liệu theo Mock Data Schema v0.3
   services/storage/
     tripStorage.ts          lưu/đọc lịch đã xác nhận
 ```
@@ -64,7 +64,7 @@ Các file sẵn có của nhóm không bị sửa ngoài phạm vi này.
 
 AsyncStorage, JSON, key `@ai_travel_saved_trips` đã được M01 đồng ý cho prototype Tuần 2.
 
-- Giá trị là mảng `LocalRecord`: `{ schemaVersion, itinerary, savedAt }`.
+- Giá trị là mảng `LocalRecord`: `{ schemaVersion, itinerary, savedAt, saveStatus }`.
 - API duy nhất: `tripStorage.list()`, `get(id)`, `save(itinerary)`, `clear()`.
 - Module khác không gọi `AsyncStorage` hay tự dùng key.
 - `save` chỉ nhận lịch đã xác nhận (committed).
@@ -78,7 +78,7 @@ AsyncStorage, JSON, key `@ai_travel_saved_trips` đã được M01 đồng ý ch
 
 ## 6. Contracts
 
-`src/contracts/types.ts` dịch từ Mock Data Schema v0.1 (owner M02). Consumer không tự sửa interface; thay đổi đi qua owner, kèm version và changelog.
+`src/contracts/types.ts` dịch từ Mock Data Schema v0.3 (owner M02). Consumer không tự sửa interface; thay đổi đi qua owner, kèm version và changelog.
 
 Các chi tiết contract chưa được owner duyệt vẫn để mở tại interface tương ứng. Không suy ra hoặc đổi policy trong scope này.
 
@@ -131,3 +131,8 @@ Môi trường đã chạy thử: Windows, Expo web. Chưa kiểm tra Android/iO
 |---|---|---|
 | 2026-11-20 | Route 3 màn, AsyncStorage, contract v0.1 | proposed |
 | 2026-11-20 | Đồng bộ quyết định PO lưu thủ công/offline và tăng validation, tuần tự lưu | proposed |
+
+
+## Đồng bộ PO-2026-11-21-01
+
+[Bốn baseline](../product/decision-log.md#po-2026-11-21-01) approved đúng phạm vi. Contract chung thêm Activity.name, canonical budget.groupTotalVnd/VND, Conflict object và draft/check revision; generation unknown tách check. Storage schema "0.2" bắt buộc name/groupTotalVnd/currency; "0.1" thiếu trường bị báo lỗi và giữ nguyên, không tự migrate/xóa/ghi đè. Migration/recovery bản cũ vẫn pending; schema validation không phải kiểm chứng ràng buộc nghiệp vụ. Không thêm UI hoặc tự mở toàn bộ Day 3. Kết quả kiểm tra 20/11 phản ánh commit cũ; phải chạy lại cho diff này.

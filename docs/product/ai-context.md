@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-20
+updated: 2026-11-21
 ---
 
 # AI Travel — AI Context
@@ -47,7 +47,7 @@ Nguồn và phạm vi từng phê duyệt: [Decision Log](decision-log.md), PO-2
 
 ## Câu hỏi còn mở quan trọng
 
-- OQ-01/02: precision khi chia không hết, format/rounding, bounds kỹ thuật và trần tiền chưa chốt; coverage, VND nguyên > 0, giữ tổng nhóm và không gán sở thích/phương tiện đã approved.
+- OQ-01/02: nguyên tắc precision đã duyệt tại PO-2026-11-21-01; format/rounding hiển thị, bounds và trần tiền chưa chốt; coverage, VND nguyên > 0, giữ tổng nhóm và không gán sở thích/phương tiện đã approved.
 - OQ-03: hard gồm thời gian không hợp lệ/chồng giờ; soft-only được xác nhận nếu không hard/error/unknown. Biên kiểm tra, danh mục soft và dữ liệu required-for-check vẫn pending.
 - OQ-04/D-OQ-05: schema/storage, tên/xóa/lỗi đọc, lifecycle ngoài hành vi Sửa tiếp/Hủy/Từ chối đã chốt; R2-02/R3-05 chỉ được duyệt từng phần.
 - OQ-05/06: provider/model, quota/trần chi/fallback và tiêu chuẩn xác minh POI.
@@ -65,10 +65,16 @@ Trạng thái hiện hành ưu tiên [PO-2026-11-20-02](decision-log.md#po-2026-
 Nguồn: [PO-2026-11-20-01](decision-log.md#po-2026-11-20-01), làm rõ bằng [PO-2026-11-20-02](decision-log.md#po-2026-11-20-02). D01–D13 giữ nguyên; file vẫn draft vì còn chi tiết pending.
 
 - Visual: chàm–vàng nghệ/nền trắng, font hệ thống; spacing 4/8/16/24/32 và radius 12/16/20/999 có điều kiện mobile. Mapping/HEX/target/elevation chưa được duyệt toàn bộ.
-- Budget/input: VND nguyên > 0; người 1–10; theo người/nhóm, chuyển basis giữ tổng nhóm. Tính ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Precision khi chia lẻ chờ M09. Không tự gán sở thích/phương tiện.
+- Budget/input: VND nguyên > 0; người 1–10; theo người/nhóm, chuyển basis giữ tổng nhóm. Tính ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Tổng nhóm nguyên VND là chuẩn; hiển thị/người xấp xỉ khi chia lẻ, không tính ngược tổng từ số làm tròn (PO-2026-11-21-01). Không tự gán sở thích/phương tiện.
 - Conflict: thời gian không hợp lệ/chồng giờ là hard và chặn; check error/unknown giữ draft, không apply; soft-only được xác nhận nếu không hard/error/unknown. Taxonomy/biên chi tiết vẫn pending.
 - Save: thủ công từ Timeline; reopen cả không mạng; chuyến mới tạo record, chuyến đã mở cập nhật đúng record. Lỗi lưu giữ dữ liệu và cho thử lại; storage/schema/recovery chi tiết chờ review.
 - Draft: chỉ sửa giờ/tên nhiều mục; review tổng hợp rồi xác nhận. Sửa tiếp giữ draft; Hủy/Từ chối phải xác nhận bỏ thay đổi, không đổi current. Lifecycle khác chưa chốt; không yêu cầu draft lâu dài.
 - Sinh lịch lỗi: Thử lại hoặc về form giữ dữ liệu; kết quả trễ không tự chuyển màn hình. Timeout/retry/unknown/Hủy đang loading và navigation chi tiết chưa được duyệt toàn bộ.
 
 [Kế hoạch bàn giao](../planning/week-02-plan.md#m01-handoff) cần technical review/allowlist và **lệnh code riêng**; shell Expo đã tồn tại, chưa có SC-01–06 nghiệp vụ được nghiệm thu.
+
+## Baseline kỹ thuật hiện hành
+
+[PO-2026-11-21-01](decision-log.md#po-2026-11-21-01) duyệt Activity.name độc lập POI; Conflict object và Generation/Check status riêng; check gắn draft ID/revision, sửa mới làm stale; chặn notChecked/checking/hard/error/unknown, soft-only sau review. ActionButton dùng label/busy/disabled/variant/onPress/accessibilityLabel, giữ variants hiện có. Tổng nhóm nguyên VND là chuẩn; chỉ input mới tính lại tổng, đổi basis chỉ đổi hiển thị. Taxonomy/rounding hiển thị chưa chốt giữ pending.
+
+Phạm vi thực thi lần này chỉ contract/validator/fixture test/tài liệu; chưa mở toàn bộ Day 3 hoặc UI nghiệp vụ. Storage schema "0.2" không tự migrate dữ liệu "0.1"; lỗi version phải được báo, không xóa dữ liệu.

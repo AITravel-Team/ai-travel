@@ -1,14 +1,16 @@
 export type EvidenceStatus = 'mock' | 'verified' | 'unknown';
 export type BudgetBasis = 'person' | 'group';
 export type MockCheckStatus = 'notChecked' | 'checking' | 'ready' | 'conflict' | 'error' | 'unknown';
-export type MockGenerationStatus = 'idle' | 'loading' | 'success' | 'error';
+// Generation lifecycle is separate from validation/check lifecycle.
+export type MockGenerationStatus = 'idle' | 'loading' | 'success' | 'error' | 'unknown';
 export type SaveStatus = 'unsaved' | 'saving' | 'saved' | 'read-error' | 'write-error';
 
-// currency/coverage: TBD theo OQ-01, nên để tùy chọn
+// PO-2026-11-21-01, D12: display basis/raw input must not replace the canonical group total.
 export interface MoneyInput {
   rawAmount: string;
   basis: BudgetBasis;
-  currency?: string;
+  currency: 'VND';
+  groupTotalVnd: number; // Positive safe integer VND; never recompute from rounded display.
   coverage?: string;
 }
 
@@ -44,6 +46,7 @@ export interface Poi {
 
 export interface Activity {
   id: string;
+  name: string; // Editable activity label; does not rename the referenced POI.
   poiId: string;
   start: string | null;
   end: string | null;
@@ -71,15 +74,28 @@ export interface PendingChange {
 }
 
 export interface Draft {
+  id: string;
+  revision: number; // Increment on every actual edit; previous check results become stale.
   baseItineraryId: string;
   pendingChanges: PendingChange[];
   proposedDays: Day[];
 }
 
-// Chia xung đột cứng/mềm: OQ-03
+// Taxonomy/code values remain pending; no new soft-conflict rules are introduced here.
+export interface Conflict {
+  code: string;
+  severity: 'hard' | 'soft';
+  message: string;
+  activityIds: string[];
+}
+
+// Confirmation also requires a reviewed result for this exact draft ID/revision.
+// notChecked/checking/error/unknown or any hard conflict must block confirmation.
 export interface MockCheck {
+  draftId: string;
+  draftRevision: number;
   status: MockCheckStatus;
-  conflicts: string[];
+  conflicts: Conflict[];
   consequences: string[];
 }
 
