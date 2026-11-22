@@ -343,3 +343,138 @@ M08 tái khẳng định nguyên tắc phân định thẩm quyền: M08 không 
 | **Loading SC-05** | **ĐÃ XỬ LÝ** | Đã bổ sung "Đang kiểm tra các thay đổi trong dữ liệu mẫu...". |
 | **R1-02 & R1-03** (Nhãn giá/giờ trên UI) | **TBD** | Schema đã quy định null/estimate nhưng chưa khóa nhãn bắt buộc trên UI contract. |
 | **Runtime Implementation** | **NOT RUN** | Chưa có code UI sản phẩm SC-01–SC-06 trên Expo; không gán nhãn PASS. |
+
+---
+
+## 7. Baseline cập nhật: main 281632c
+
+### 7.1. Căn cứ và phiên bản đối chiếu
+- **Commit đối chiếu:** `281632c` (`281632c Merge pull request #11 from AITravel-Team/feat/week2-shared-contracts`).
+- **Phạm vi tài liệu và code trên nhánh:**
+  - `docs/deliverables/M02_W2-02_Deliverables.md` (v0.1 + mục đồng bộ baseline kỹ thuật 21/11/2026).
+  - `docs/design/m03-ux-flow-screen-specification.md` (v0.3).
+  - `docs/design/design-system.md` (v0.5 — Screens v0.5, Mock Schema v0.3, Components v0.2, Tokens v0.2).
+  - `docs/product/decision-log.md` (đặc biệt các bản ghi phê duyệt mới: PO-2026-11-20-01, PO-2026-11-20-02, PO-2026-11-21-01).
+  - Mã nguồn mobile mới xuất hiện: `apps/mobile/src/app/*.tsx`, `apps/mobile/src/components/*`, `apps/mobile/src/contracts/types.ts`, `apps/mobile/src/services/storage/*`.
+- **Nguyên tắc thẩm quyền & chất lượng:**
+  - **Không gán PASS:** Toàn bộ trạng thái tiếp tục giữ `Pending Review / Draft`. Không cấp nhãn PASS khi chưa có kiểm thử runtime thực tế trên thiết bị.
+  - **Không tự chốt Open Questions:** Tôn trọng ranh giới thẩm quyền của PO (M01); các OQ chưa có quyết định tiếp tục duy trì trạng thái pending.
+  - **Phân định rạch ròi:** Phân biệt "đặc tả/đề xuất đã bổ sung" trong tài liệu M02/M03/M05 với "policy PO đã duyệt" trong `decision-log.md`.
+
+---
+
+### 7.2. Đối chiếu chi tiết các mục đã review ở Vòng 3 so với bản hiện tại trong main (281632c)
+
+| Hạng mục | Trích nguyên văn bản hiện tại trong main `281632c` (kèm file + dòng) | Kết luận đối chiếu | Ghi chú đánh giá AI & Thẩm quyền PO |
+|---|---|---|---|
+| **R1-04**<br>(Loading copy SC-02) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L112-113):<br>`\| Loading \| Đang tạo lịch trình mẫu... \|`<br>`\| Ghi chú dữ liệu \| Kết quả hiển thị là dữ liệu mẫu, chưa phải kết quả AI thực tế. \|`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L299):<br>`Spinner xoay + thông điệp mock AI; thời gian ước lượng giả lập (1–2s), không phải SLA.`<br>• `docs/design/design-system.md` (L164):<br>`loading/success/error/unknown; nhãn lịch trình mẫu; ... không backend LLM thật, không coi delay mock là SLA` | **KHÔNG ĐỔI** | Copy đề xuất của M02 giữ nguyên, bảo đảm tính minh bạch dữ liệu mẫu theo D05/D06. Chưa có thay đổi mới. |
+| **R2-02**<br>(Xử lý Unknown SC-02) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L116-120):<br>`\| Unknown \| Chưa xác định được kết quả tạo lịch trình mẫu. Vui lòng thử lại hoặc quay lại. \|`<br>`\| Retry \| Thử lại \|`<br>`\| Back \| Quay lại \|`<br>`Trạng thái unknown không được xem là thành công hoặc thất bại đã xác định.`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L322-329):<br>`Copy chuẩn: "Không thể xác định trạng thái sinh lịch trình mẫu. Vui lòng thử lại hoặc quay lại kiểm tra thông tin đầu vào."`<br>`Nút 1: "Thử lại"; Nút 2: "Quay lại" (giữ nguyên toàn bộ dữ liệu form đã nhập)`<br>`Tuyệt đối KHÔNG tự động coi unknown là thành công; Tuyệt đối KHÔNG tự động điều hướng sang SC-03...`<br>• `apps/mobile/src/contracts/types.ts` (L5):<br>`export type MockGenerationStatus = 'idle' \| 'loading' \| 'success' \| 'error' \| 'unknown';`<br>• `docs/product/decision-log.md` (L330, L355):<br>`Sinh lịch lỗi cho phép thử lại hoặc về form, giữ dữ liệu đã nhập. Kết quả đến trễ không tự chuyển màn hình.`<br>`Generation Status tách Check Status... notChecked/checking/hard/error/unknown chặn confirm` | **ĐÃ ĐỔI**<br>(về chính sách PO & contract types);<br>**KHÔNG ĐỔI**<br>(về chuỗi copy đề xuất) | **Chỗ đổi:** PO-2026-11-20-02 và PO-2026-11-21-01 đã chính thức duyệt nguyên tắc: sinh lịch lỗi cho thử lại/về form giữ input, kết quả trễ không tự chuyển màn hình; và tách biệt `MockGenerationStatus` ('unknown') khỏi check status trong code contract (`types.ts` L5).<br>**Chưa đổi:** Chuỗi văn bản chi tiết giữa M02 và M03 vẫn còn lệch nhau; copy cụ thể và hành vi Hủy khi đang loading **vẫn pending PO phê duyệt**. |
+| **R2-03**<br>(Không xung đột SC-05) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L132, L136-137, L157):<br>`\| SC-05 \| Không có xung đột \| Không phát hiện xung đột trong dữ liệu kiểm tra. \|`<br>`Trạng thái không có xung đột trong dữ liệu mẫu không đồng nghĩa với lịch trình đã được xác minh thực tế.`<br>`- Không thông báo lịch trình đã khả thi khi dữ liệu POI chưa được xác minh.`<br>• `docs/design/design-system.md` (L167, L226):<br>`Tách checking/result; chặn hard/error/unknown; soft-only cho confirm nếu không hard/error/unknown.`<br>• `docs/product/decision-log.md` (L328, L355):<br>`Cho xác nhận khi chỉ có soft warning nếu không có hard conflict, error hoặc unknown... không báo đã khả thi thực địa.` | **ĐÃ ĐỔI**<br>(về chính sách PO);<br>**KHÔNG ĐỔI**<br>(về chuỗi copy đề xuất) | **Chỗ đổi:** PO-2026-11-20-02 và PO-2026-11-21-01 đã chốt policy: chỉ cho confirm khi không có hard conflict/error/unknown và phải gắn đúng draft revision; không báo đã khả thi thực địa.<br>**Chưa đổi:** Câu copy trung tính của M02 ("Không phát hiện xung đột trong dữ liệu kiểm tra") được giữ nguyên. |
+| **R3-02**<br>(Xác nhận vs Từ chối SC-05) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L133-134):<br>`\| SC-05 \| Xác nhận \| Xác nhận áp dụng tất cả \|`<br>`\| SC-05 \| Từ chối \| Giữ nguyên lịch trình hiện tại \|`<br>• `docs/design/design-system.md` (L167, L175):<br>`Batch confirm chủ động; Sửa tiếp giữ draft; Từ chối yêu cầu xác nhận bỏ thay đổi... không đổi Ic (PO-2026-11-20-02)`<br>• `docs/product/decision-log.md` (L329):<br>`Hủy/Từ chối yêu cầu xác nhận bỏ thay đổi; không ảnh hưởng lịch trình hiện hành. Chỉ bỏ thay đổi sau khi người dùng xác nhận.` | **ĐÃ ĐỔI**<br>(về chính sách PO);<br>**KHÔNG ĐỔI**<br>(về chuỗi copy đề xuất) | **Chỗ đổi:** PO-2026-11-20-02 đã phê duyệt nguyên tắc: Hủy/Từ chối bắt buộc phải có bước xác nhận bỏ thay đổi và không làm ảnh hưởng current itinerary.<br>**Chưa đổi:** Copy nút của M02 vẫn ghi "Giữ nguyên lịch trình hiện tại" (nguy cơ hiểu lầm ngữ nghĩa theo mục 4.2). Copy nút bấm và hộp thoại xác nhận bỏ thay đổi **vẫn pending PO phê duyệt**. |
+| **R3-05**<br>(Navigation Guard SC-05) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L260-270):<br>`Expected behavior: Không áp dụng thay đổi vào itinerary hiện hành... Nội dung chờ quyết định: Draft có được giữ lại sau khi người dùng từ chối hay không...`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L336-343):<br>`Tiêu đề: "Thay đổi chưa được áp dụng"`<br>`Nội dung: "Các thay đổi trong bản nháp chưa được xác nhận áp dụng vào lịch trình. Bạn có chắc muốn rời màn hình?"`<br>`Lựa chọn: "Ở lại" / "Rời màn hình"`<br>`Bất biến: Dù người dùng chọn "Ở lại" hay "Rời màn hình", bản nháp Id KHÔNG BAO GIỜ được tự động áp dụng vào lịch hiện tại Ic.`<br>• `docs/design/design-system.md` (L167, L179):<br>`Sửa tiếp giữ draft, Hủy/Từ chối xác nhận bỏ thay đổi... R3-05 ngoài hành vi đã nêu vẫn pending; không tự apply`<br>• `docs/product/decision-log.md` (L329, L294):<br>`Không tự duyệt toàn bộ R3-05. Chỉ duyệt Sửa tiếp giữ draft; Hủy/Từ chối yêu cầu xác nhận bỏ thay đổi... Copy/nút/đích điều hướng, Back/gesture/rời màn hình khác, background/đóng app... còn pending.` | **ĐÃ ĐỔI**<br>(về phạm vi duyệt của PO);<br>**KHÔNG ĐỔI**<br>(về đặc tả modal của M03) | **Chỗ đổi:** PO-2026-11-20-02 làm rõ chỉ duyệt nhánh Hủy/Từ chối hỏi xác nhận bỏ thay đổi; các trường hợp navigation guard khác (rời màn hình, gesture back, background, kill app) của R3-05 **chưa được duyệt toàn bộ, tiếp tục pending PO**.<br>**Chưa đổi:** Đặc tả modal cảnh báo trong M03 giữ nguyên. |
+| **R4-03**<br>(Danh mục scenarioId Fixture) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L451, L197-321, L563):<br>`MockGeneration.scenarioId: Dùng mã FX-01 đến FX-05; không dùng mã màn hình SC-01 đến SC-06`<br>`L563: Fixture storage test đã cập nhật; FX-01–05 trong báo cáo vẫn là draft minh họa, chưa tuyên bố bộ fixture ứng dụng đã tích hợp/kiểm thử.`<br>• `docs/design/design-system.md` (L227, L265):<br>`Fixture hiện đã triển khai chỉ là fixture của storage tests; FX-01–05 trong báo cáo M02 còn cần chuyển thành dữ liệu tích hợp.`<br>• `apps/mobile/src/contracts/types.ts` (L102-107):<br>`export interface MockGeneration { scenarioId: string; status: MockGenerationStatus; ... }` | **ĐÃ ĐỔI**<br>(về trạng thái kỹ thuật và đối chiếu);<br>**KHÔNG ĐỔI**<br>(về quy ước mã FX-01..05) | **Chỗ đổi:** M02 và Design System cập nhật baseline làm rõ: FX-01–05 trong báo cáo vẫn là draft minh họa; bộ fixture thực tế hiện có trên repo mới chỉ là fixture phục vụ unit test của storage (`apps/mobile/tests/storage/tripStorage.test.mjs`).<br>**Chưa đổi:** Quy ước tiền tố mã `FX-01` đến `FX-05` tách biệt khỏi `SC-xx` giữ nguyên. |
+| **Nhãn "Lịch chính thức"**<br>(SC-03) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L126): `\| SC-03 \| Tiêu đề \| Lịch trình mẫu \|`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L149, L161, L205, L263, L300, L371): `nhãn hiển thị là "Lịch trình mẫu ($I_C$)"`<br>• `docs/design/design-system.md` (L165, L172): `nhãn hiển thị là "Lịch trình mẫu ($I_C$)"`<br>• `apps/mobile/src/app/timeline.tsx` (L4): `<PlaceholderScreen title="SC-03, SC-04, SC-05 Timeline, Draft và Review" owner="M07" />` | **KHÔNG ĐỔI** | Cụm từ "Lịch chính thức" hoàn toàn không còn xuất hiện trong toàn bộ tài liệu. Tuy nhiên, phát hiện vi phạm Issue #20 do để lộ ký hiệu `$I_C$` trong đặc tả và lộ mã `SC-xx` trong placeholder UI (chi tiết mục 7.3). |
+| **Nhãn "Sinh mẫu xong"**<br>(Success SC-02) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L114):<br>`\| Success \| Đã tạo lịch trình mẫu thành công (Mock Engine). \|`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L107-108, L195 vs L262, L299, L319):<br>L107, L195: `"Đã tạo lịch trình mẫu thành công"`<br>L262, L299, L319: `"Đã tạo lịch trình mẫu thành công (Mock Engine)"`<br>• `docs/design/design-system.md` (L164): `Mock success/error; ... nhãn lịch trình mẫu` | **KHÔNG ĐỔI**<br>(trong M02);<br>**ĐÃ ĐỔI**<br>(lệch nội bộ trong M03) | Trong M02 vẫn giữ nguyên cụm `(Mock Engine)`. Trong M03 có sự không đồng nhất: sơ đồ và tóm tắt bỏ cụm `(Mock Engine)`, nhưng chi tiết States Matrix và mục 6.3.1 vẫn giữ. Cụm từ kỹ thuật này vi phạm tiêu chí UX của Issue #20 (mục 7.3). |
+| **Nhãn "Dữ liệu nháp hợp lệ"**<br>(SC-04) | • `docs/deliverables/M02_W2-02_Deliverables.md` (L128): `\| SC-04 \| Tiêu đề \| Bản nháp đang được chỉnh sửa \|`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L162, L214, L264, L301, L440): `"Bản nháp đang được chỉnh sửa"`<br>• `docs/design/design-system.md` (L172): `"Bản nháp đang sửa"` | **KHÔNG ĐỔI** | Không xuất hiện từ "hợp lệ". Cả M02 và M03 giữ vững tiêu đề "Bản nháp đang được chỉnh sửa", bảo đảm người dùng không ngộ nhận dữ liệu đã qua kiểm tra. |
+| **Loading SC-05** | • `docs/deliverables/M02_W2-02_Deliverables.md` (L131):<br>`\| SC-05 \| Loading \| Đang kiểm tra các thay đổi trong dữ liệu mẫu... \|`<br>• `docs/design/m03-ux-flow-screen-specification.md` (L87, L163, L223, L265, L302):<br>`Loading State ("Đang kiểm tra lịch trình...")`<br>• `docs/design/design-system.md` (L174):<br>`tại SC-05 tách biệt Loading State ("Đang kiểm tra lịch trình...") và Result State (Before/After)` | **KHÔNG ĐỔI** | Đã tách biệt rõ ràng Loading State và Result State. Câu chữ giữa M02 ("trong dữ liệu mẫu") và M03 ("Đang kiểm tra lịch trình...") vẫn có độ lệch nhỏ nhưng đều đạt tiêu chí phân tách trạng thái. |
+
+---
+
+### 7.3. Rà soát chuyên sâu theo tiêu chí Issue #20
+
+#### 7.3.1. Copy mock không hứa AI thật / verified / khả thi thực địa
+- **Đánh giá:** **TUÂN THỦ TỐT VỀ NGUYÊN TẮC**, nhưng **CÒN TỒN TẠI TỪ NGỮ KỸ THUẬT**.
+- Các tài liệu đều quán triệt nghiêm ngặt D05 và D06:
+  - M02 (`M02_W2-02_Deliverables.md` L46, L113, L136, L156-157): Khẳng định "chưa phải kết quả AI thực tế", "không đồng nghĩa với lịch trình đã được xác minh thực tế", cấm hiển thị mock dưới nhãn verified.
+  - M03 (`m03-ux-flow-screen-specification.md` L161, L263, L300): Nhấn mạnh "không dùng từ ngữ mang hàm ý đã kiểm chứng/thẩm định tính khả thi".
+  - Design System (`design-system.md` L164, L185): Ghi rõ dữ liệu thiếu giữ unknown, không hứa hẹn thuật toán thật.
+- **Điểm cần khắc phục:** Cụm từ tiếng Anh kỹ thuật `(Mock Engine)` vẫn xuất hiện tại M02 (L114) và M03 (L262, L299, L319). Đối với người dùng phổ thông (PER-01), đây là thuật ngữ nội bộ, gây cảm giác khó hiểu hoặc giống lỗi hiển thị.
+
+#### 7.3.2. Giá và Giờ ghi rõ tính chất minh họa
+- **Đánh giá:** **ĐẠT VỀ MẶT SCHEMA DỮ LIỆU**, **CHƯA ĐẠT TRÊN UI CONTRACT (TBD)**.
+- Trong schema (`M02_W2-02_Deliverables.md` L429-431, L441-444 và `apps/mobile/src/contracts/types.ts` L41-43, L51-55): các trường `openingHours`, `visitDuration`, `estimatedPrice`, `Activity.start/end`, `priceEstimate` đều nullable và gắn nhãn estimate.
+- Tuy nhiên, trên UI component contract (`design-system.md` L88) và Screen Contracts: **chưa có quy định bắt buộc về nhãn disclaimer hiển thị trực tiếp** (ví dụ: "Giá tham khảo", "Giờ dự kiến") đi kèm các con số trên thẻ `TimelineCard` (SC-03) và `DraftCard` (SC-04). Mục **R1-02 và R1-03 tiếp tục giữ trạng thái TBD**.
+- Về ngân sách: PO-2026-11-20-02 (mục 1-2) và PO-2026-11-21-01 (Baseline 4) đã chốt coverage và nguyên tắc: hiển thị rõ khoản tính/loại trừ; chia lẻ hiển thị xấp xỉ có nhãn, giữ nguyên tổng nhóm chuẩn VND. Format và rounding hiển thị cụ thể vẫn pending.
+
+#### 7.3.3. Trạng thái Unknown / Error không hiển thị như thành công
+- **Đánh giá:** **TUÂN THỦ ĐẦY ĐỦ VÀ NHẤT QUÁN**.
+- Quy tắc R2-02 tại M03 L328-329 cấm tuyệt đối việc coi unknown là thành công hoặc tự động chuyển sang SC-03.
+- Design System (L37, L90, L226) quy định token `unknown` không dùng màu success; `MockCheckStatus` có giá trị `unknown` riêng và chặn nút xác nhận.
+- Contract code (`apps/mobile/src/contracts/types.ts` L3, L5) tách riêng `MockGenerationStatus` và `MockCheckStatus`, đều có giá trị `'unknown'`.
+- PO-2026-11-21-01 (Baseline 2) đã phê duyệt nguyên tắc `notChecked/checking/hard/error/unknown` chặn xác nhận.
+
+#### 7.3.4. Nút Xác nhận / Hủy rõ nghĩa
+- **Đánh giá:** **ĐÃ CÓ QUY ĐỊNH POLICY, CẦN CHUẨN HÓA COPY**.
+- M02 đề xuất: "Xác nhận áp dụng tất cả" và "Giữ nguyên lịch trình hiện tại" (L133-134).
+- PO-2026-11-20-02 (mục 6, L329) đã phê duyệt nguyên tắc: Sửa tiếp giữ draft; Hủy/Từ chối bắt buộc phải có bước xác nhận bỏ thay đổi và không ảnh hưởng current itinerary.
+- Nhận định M08: Cụm từ "Giữ nguyên lịch trình hiện tại" dễ gây phân vân ngữ nghĩa (người dùng không rõ "hiện tại" là bản nháp vừa sửa xong hay bản gốc ban đầu). Cần chuẩn hóa thành: *"Hủy bỏ thay đổi"* kèm hộp thoại hỏi lại trước khi thoát luồng sửa.
+
+#### 7.3.5. Danh mục chuỗi vi phạm lộ mã kỹ thuật (SC-xx, D-OQ, OQ-xx, biến nháp $I_C$) hiển thị cho người dùng
+Rà soát toàn bộ cây thư mục trên commit `281632c` phát hiện các chuỗi vi phạm tiêu chí hiển thị của Issue #20 sau đây:
+
+| STT | File vi phạm | Số dòng | Chuỗi copy vi phạm | Loại vi phạm | Đánh giá & Kiến nghị khắc phục |
+|---|---|---|---|---|---|
+| 1 | `apps/mobile/src/components/PlaceholderScreen.tsx` | L7 | `label: 'SC-01, SC-02 Trip Input và Mock Generation'` | Lộ mã màn hình `SC-01, SC-02` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** Chuỗi này được render trực tiếp ra thẻ `<Link>` trên giao diện di động. Cần đổi thành tên thân thiện người dùng: `"Nhập thông tin & Tạo lịch trình"`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 2 | `apps/mobile/src/components/PlaceholderScreen.tsx` | L8 | `label: 'SC-03, SC-04, SC-05 Timeline, Draft và Review'` | Lộ mã màn hình `SC-03, SC-04, SC-05` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** Render ra thẻ `<Link>`. Cần đổi thành: `"Lịch trình, Chỉnh sửa & Xem lại"`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 3 | `apps/mobile/src/components/PlaceholderScreen.tsx` | L9 | `label: 'SC-06 Save/Reopen'` | Lộ mã màn hình `SC-06` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** Render ra thẻ `<Link>`. Cần đổi thành: `"Lịch trình đã lưu"`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 4 | `apps/mobile/src/app/trip-input.tsx` | L4 | `title="SC-01, SC-02 Trip Input và Mock Generation"` | Lộ mã màn hình `SC-01, SC-02` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** `title` được truyền vào `PlaceholderScreen` và render ra thẻ `<Text>` tiêu đề cỡ 24pt đập vào mắt người dùng. Cần bỏ mã `SC-01, SC-02`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 5 | `apps/mobile/src/app/timeline.tsx` | L4 | `title="SC-03, SC-04, SC-05 Timeline, Draft và Review"` | Lộ mã màn hình `SC-03, SC-04, SC-05` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** Render ra tiêu đề màn hình. Cần bỏ mã `SC-03, SC-04, SC-05`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 6 | `apps/mobile/src/app/saved-trips.tsx` | L4 | `title="SC-06 Save/Reopen"` | Lộ mã màn hình `SC-06` | **CẦN THAY TRƯỚC KHI THÀNH UI SẢN PHẨM:** Render ra tiêu đề màn hình. Cần bỏ mã `SC-06`. Đây là màn hình giữ chỗ kỹ thuật tạm (PlaceholderScreen), chưa phải copy sản phẩm; ghi nhận để owner thay khi làm màn hình thật. Không phải lỗi đã vào sản phẩm. |
+| 7 | `docs/design/m03-ux-flow-screen-specification.md` | L161, L205, L263, L300, L371 | `nhãn hiển thị là "Lịch trình mẫu ($I_C$)"` | Lộ biến nháp / ký hiệu toán học `$I_C$` | **VI PHẠM TRONG ĐẶC TẢ COPY:** Đặc tả ghi rõ chuỗi hiển thị cho người dùng có chứa ký hiệu toán học `$I_C$`. Developer căn cứ vào đây sẽ hiển thị nguyên văn lên UI. Cần loại bỏ `($I_C$)`, chỉ giữ `"Lịch trình mẫu"`. |
+| 8 | `docs/design/design-system.md` | L165 | `nhãn hiển thị là "Lịch trình mẫu ($I_C$)"` | Lộ biến nháp / ký hiệu toán học `$I_C$` | **VI PHẠM TRONG ĐẶC TẢ CONTRACT:** Tương tự M03, cần xóa bỏ ký hiệu `$I_C$` khỏi nhãn hiển thị người dùng. |
+| 9 | `docs/deliverables/M02_W2-02_Deliverables.md` & `m03-ux-flow-screen-specification.md` | M02: L114<br>M03: L262, L299, L319 | `"Đã tạo lịch trình mẫu thành công (Mock Engine)"` | Lộ thuật ngữ engine kỹ thuật `(Mock Engine)` | **KHÔNG PHÙ HỢP PER-01:** Chứa biệt ngữ lập trình `(Mock Engine)`. Cần chuyển thành tiếng Việt tự nhiên: `"Đã tạo lịch trình mẫu thành công"` kèm chú thích phụ `"(Dữ liệu mô phỏng)"` hoặc dòng ghi chú minh bạch dữ liệu mẫu. |
+
+---
+
+### 7.4. Phân định ranh giới: Đề xuất / đặc tả bổ sung vs Policy PO đã duyệt
+
+Căn cứ `docs/product/decision-log.md` (PO-2026-11-20-01, PO-2026-11-20-02, PO-2026-11-21-01), M08 làm rõ ranh giới thẩm quyền:
+
+1. **Các nội dung ĐÃ ĐƯỢC PO PHÊ DUYỆT (Policy Approved):**
+   - **Baseline 21/11/2026 (PO-2026-11-21-01):**
+     - `Activity.name`: bổ sung độc lập, sửa nhãn không đổi `poiId` hoặc tên POI gốc.
+     - `Conflict & Unknown`: Conflict chuẩn hóa code/severity/message/activityIds; tách riêng `GenerationStatus` và `CheckStatus`; `notChecked/checking/hard/error/unknown` chặn confirm; soft-only được confirm sau review nếu không có trạng thái chặn; kết quả gắn draft revision; sửa mới làm vô hiệu kết quả cũ.
+     - `ActionButton`: chuẩn hóa props `label`, `busy`, `disabled`, `variant`, `onPress`, `accessibilityLabel`; busy hiện spinner và chặn bấm lặp.
+     - `Budget precision`: tổng nhóm nguyên VND là chuẩn; chia lẻ hiển thị xấp xỉ có nhãn, không tính ngược tổng từ số làm tròn.
+   - **Baseline 20/11/2026 (PO-2026-11-20-01 & PO-2026-11-20-02):**
+     - D01–D13 giữ nguyên hiệu lực.
+     - Phạm vi ngân sách (Coverage): tính ăn uống, di chuyển nội vùng, vé tham quan; loại trừ lưu trú, đi/đến khu vực, chi cá nhân; hiển thị rõ cho người dùng.
+     - Không tự gán giá trị mặc định cho sở thích và phương tiện tùy chọn.
+     - Hard conflict: gồm thời gian không hợp lệ và hoạt động chồng giờ; chặn xác nhận.
+     - Sửa tiếp giữ draft; Hủy/Từ chối yêu cầu xác nhận bỏ thay đổi, không ảnh hưởng lịch hiện hành.
+     - Sinh lịch lỗi cho thử lại hoặc về form giữ input; kết quả trễ không tự chuyển màn hình.
+     - Lưu thủ công từ Timeline; mở lại được kể cả khi không có mạng; chuyến mới tạo record, chuyến đã mở cập nhật record, lỗi lưu giữ dữ liệu cho thử lại.
+
+2. **Các nội dung ĐỀ XUẤT / ĐẶC TẢ BỔ SUNG (Chưa duyệt / Pending PO):**
+   - Toàn bộ chuỗi UI Copy chi tiết cho các trạng thái Unknown, Hủy khi đang loading, Modal Navigation Guard R3-05, và nút Từ chối SC-05: **đang chờ PO duyệt bộ chữ chuẩn**.
+   - Toàn bộ hộp thoại cảnh báo và interceptor của R3-05 khi thoát bằng nút Back hệ thống, gesture vuốt cạnh, chuyển tab hoặc đưa app vào background: **chưa được duyệt toàn bộ**.
+   - Danh mục mã lỗi và ngưỡng soft conflict (Soft Taxonomy): **chưa được duyệt**, cấm tự tiện bổ sung mã giả.
+   - Định dạng hiển thị cụ thể của tiền tệ (format, rounding xấp xỉ) và giới hạn trần tiền: **vẫn pending**.
+   - Bộ fixture `FX-01` đến `FX-05` trong báo cáo M02: **là draft minh họa, chưa tích hợp runtime**.
+   - Bộ component UI và các màn hình nghiệp vụ SC-01 đến SC-06: **chưa có lệnh code, chưa triển khai implementation**.
+
+---
+
+### 7.5. Tổng kết cập nhật Vòng 3 và các hạng mục không xác minh được
+
+#### 7.5.1. Bảng tổng kết đối chiếu cập nhật
+| Nhóm hạng mục | Đánh giá cập nhật trên `main 281632c` | Trạng thái thẩm quyền |
+|---|---|---|
+| **R1-04** (Loading SC-02) | **KHÔNG ĐỔI** so với bản đã review | Đề xuất copy đạt chuẩn minh bạch D05/D06; chờ PO duyệt copy chuẩn. |
+| **R2-02** (Unknown SC-02) | **ĐÃ ĐỔI** (policy PO & types); **KHÔNG ĐỔI** (chuỗi copy) | Policy retry/về form đã duyệt; `MockGenerationStatus` có unknown; copy cụ thể **pending PO**. |
+| **R2-03** (Không xung đột SC-05) | **ĐÃ ĐỔI** (policy PO); **KHÔNG ĐỔI** (chuỗi copy) | Policy soft-only/revision đã duyệt; copy trung tính M02 đạt chuẩn D06. |
+| **R3-02** (Xác nhận vs Từ chối SC-05) | **ĐÃ ĐỔI** (policy PO); **KHÔNG ĐỔI** (chuỗi copy) | Policy xác nhận bỏ thay đổi đã duyệt; copy nút Từ chối cần sửa tránh hiểu nhầm; **pending PO**. |
+| **R3-05** (Navigation Guard SC-05) | **ĐÃ ĐỔI** (phạm vi duyệt); **KHÔNG ĐỔI** (đặc tả M03) | PO chỉ duyệt nhánh Hủy/Từ chối; các nhánh guard khác và modal **vẫn pending PO**. |
+| **R4-03** (Scenario IDs) | **ĐÃ ĐỔI** (baseline làm rõ); **KHÔNG ĐỔI** (mã FX-01..05) | FX-01..05 là draft minh họa; fixture test mới chỉ có cho storage unit test; **chưa có runtime fixture**. |
+| Nhãn **"Lịch chính thức"** | **KHÔNG ĐỔI** (đã loại bỏ); **PHÁT HIỆN CHUỖI CẦN THAY** | Không còn từ "chính thức"; phát hiện vi phạm lộ biến `$I_C$` trong M03/Design System và lộ `SC-xx` trên UI placeholder. |
+| Nhãn **"Sinh mẫu xong"** | **KHÔNG ĐỔI** (M02); **LỆCH NỘI BỘ** (M03) | Cụm `(Mock Engine)` vi phạm tiêu chí thân thiện PER-01; kiến nghị đổi thành `(Dữ liệu mô phỏng)`. |
+| Nhãn **"Dữ liệu nháp hợp lệ"** | **KHÔNG ĐỔI** | Giữ vững "Bản nháp đang được chỉnh sửa", không dùng từ "hợp lệ". |
+| **Loading SC-05** | **KHÔNG ĐỔI** | Tách biệt Loading State và Result State rõ ràng. |
+| **R1-02 & R1-03** (Nhãn giá/giờ) | **TBD** | Chưa khóa nhãn disclaimer bắt buộc vào component spec. |
+| **Issue #20 Copy Validation** | **PHÁT HIỆN 9 CHUỖI VI PHẠM** | Liệt kê chi tiết tại mục 7.3.5 (lộ mã `SC-xx`, lộ `$I_C$`, lộ `(Mock Engine)`). |
+
+#### 7.5.2. Các hạng mục không xác minh được (Unverified)
+1. **Trải nghiệm UI runtime thực tế:** Hiện tại trên nhánh `main 281632c`, ứng dụng Expo mới chỉ có khung nền tảng (`FoundationScreen.tsx`), 3 route giữ chỗ (`trip-input.tsx`, `timeline.tsx`, `saved-trips.tsx`) hiển thị component tạm `PlaceholderScreen.tsx`, và module lưu trữ kỹ thuật `tripStorageCore.ts`. Chưa có bất kỳ màn hình nghiệp vụ nào (SC-01 đến SC-06) được xây dựng hay render thực tế.
+2. **Khả năng hiển thị nhãn disclaimer giá/giờ trên giao diện:** Chưa có component thẻ `TimelineCard` hay `DraftCard` được lập trình, không thể kiểm chứng việc hiển thị trực quan các nhãn "Giá tham khảo" / "Giờ dự kiến".
+3. **Cơ chế Navigation Guard trên thiết bị thật:** Chưa có navigation interceptor cài đặt trong Expo Router để kiểm tra hành vi chặn vuốt gesture back trên iOS hay nút back cứng trên Android.
+
