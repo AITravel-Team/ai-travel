@@ -1,7 +1,7 @@
 ---
 status: draft
 version: "0.4"
-updated: 2026-11-22
+updated: 2026-11-23
 owner: M03 — UX Analyst / UX Designer (@Duy1806)
 consumers: M06 (Part A: SC-01, SC-02, SC-06), M07 (Part B: SC-03, SC-04, SC-05)
 reviewers: M01 (PO), M08 (AI Review), M09 (Tech Lead), M10 (QA)
@@ -89,7 +89,7 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 >   3. `/saved-trips`: Chứa SC-06 (Save & Reopen danh sách chuyến đi).
 > - **Lưu từ Timeline:** Thao tác Lưu được kích hoạt thủ công từ SC-03 (Timeline) lưu $I_C$ vào storage local (chỉ lưu committed, không lưu draft dở dang). Nút Mở chuyển hướng sang `/saved-trips`.
 > - **Phạm vi sửa Draft:** Chỉ sửa nhãn (`Activity.name`) và thời gian (`Activity.start`, `Activity.end`). Hoãn thêm/xóa/đổi POI.
-> - **Cơ chế Stale Check:** Mỗi thao tác sửa tại SC-04 làm tăng `draft.revision` ($+1$), vô hiệu hóa kết quả check trước đó (`MockCheckStatus` chuyển `notChecked`). Bấm *"Xem lại"* kích hoạt check mới cho đúng revision.
+> - **Cơ chế Stale Check:** Mỗi thay đổi dữ liệu thực tế tại SC-04 làm tăng `draft.revision` ($+1$), vô hiệu hóa kết quả check trước đó (`MockCheckStatus` chuyển `notChecked`). Bấm *"Xem lại"* kích hoạt check mới cho đúng revision.
 > - **Chặn/Mở Confirm tại SC-05:** Nút "Xác nhận áp dụng tất cả" bị **KHÓA** khi check ở trạng thái `notChecked`, `checking`, `error`, `unknown` hoặc có `hard` conflict. Chỉ **MỞ** khi kết quả là `ready` hoặc `soft-only`.
 > - **Xác nhận bỏ thay đổi (Discard/Reject):** Thoát khỏi SC-04 (Discard) hoặc SC-05 (Reject) đều kích hoạt hộp thoại xác nhận bỏ draft. Chỉ khi người dùng xác nhận bỏ thì $I_D$ mới bị hủy, quay về SC-03 giữ nguyên $I_C$. Nếu chọn Sửa tiếp, giữ nguyên $I_D$.
 > - **Quy tắc R2-02 & R3-05:** Là đề xuất hành vi UX mới từ M03 chờ PO duyệt; M09 review kỹ thuật không thay thế quyết định phê duyệt sản phẩm của PO.
@@ -140,7 +140,7 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
   |  SC-04: Draft Editing (Che do / sheet sua nhap)                       |            |
   |  - CHI SUA: Activity.name (nhan) va start/end (gio) (D-OQ-08)         |            |
   |  - Hoan: them / xoa / doi POI / keo tha (reorder)                     |            |
-  |  - Moi thao tac sua: TANG revision (+1) va lam STALE check cu         |            |
+  |  - Chi sua doi du lieu thuc te: TANG revision (+1), STALE check cu    |            |
   +--------------------+-----------------------------------+---------------+            |
                        |                                   |                           |
                        | [Nguoi dung bam "Huy" (Discard)]  | [Bam "Xem lai"            |
@@ -159,7 +159,8 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
   +--------------------+-----------------------+                   |                   |
   |                                                                |                   |
   | [Bam "Sua tiep"] ----------------------------------------------+                   |
-  | -> Quay ve SC-04, check cu lap tuc bi STALE (chuyen notChecked)                    |
+  | -> Quay ve SC-04, giu draft; chua doi du lieu thi giu revision/check cu.           |
+  | -> Chi khi du lieu thuc te thay doi: revision +1, check cu thanh notChecked.        |
   |                                                                                    |
   | [Bam "Tu choi" (Reject)]                                                           |
   | -> Dialog xac nhan bo draft -> "Xac nhan bo": Ve SC-03 (giu Ic)                    |
@@ -198,8 +199,8 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 | **SC-01** | Trip Input | `/trip-input` (hoặc `/`) | M06 Part A | Thu thập 5 trường bắt buộc (D11/D02); VND nguyên canonical (D12); validation đồng bộ; không tự thêm cảnh báo ngân sách thấp (D-OQ-07 pending). | Khởi động / SC-06 | SC-02 | [SC-01 Contract](design-system.md#screens) |
 | **SC-02** | Mock Generation | `/trip-input` (state overlay) | M06 Part A | Chờ Mock Engine sinh fixture (D05 Tuần 2, 1–2s); nhãn "Đã tạo lịch trình mẫu thành công". Lỗi/Unknown (R2-02) cho Thử lại hoặc Quay lại SC-01 giữ form; kết quả trễ không tự chuyển màn hình. | SC-01 | SC-03 (thành công) / SC-01 (Lỗi/Unknown/Hủy) | [SC-02 Contract](design-system.md#screens) |
 | **SC-03** | Timeline | `/timeline` | M07 Part B | Hiển thị lịch trình mẫu (Committed Itinerary $I_C$) theo ngày (D10, hoãn map); nhãn hiển thị màn hình là "Lịch trình mẫu" (không gắn ký hiệu $I_C$ vào nhãn UI). Nút Chỉnh sửa tạo Draft $I_D$; nút Lưu kích hoạt lưu thủ công $I_C$ vào storage máy (D04); nút Danh sách mở `/saved-trips`. | SC-02 / SC-05 / SC-06 | SC-04 (sửa) / SC-06 (quản lý lưu) | [SC-03 Contract](design-system.md#screens) |
-| **SC-04** | Draft Editing | `/timeline` (mode/sheet) | M07 Part B | Chỉnh sửa bản nháp độc lập ($I_D = \text{Clone}(I_C)$). **Chỉ sửa `name` và `time`** (D-OQ-08); mỗi sửa tăng `revision` ($+1$) và làm stale check cũ. Bấm Hủy (Discard) mở dialog xác nhận bỏ draft; bấm "Xem lại" khởi động check. | SC-03 / SC-05 | SC-05 (xem lại) / SC-03 (Hủy bỏ nháp) | [SC-04 Contract](design-system.md#screens) |
-| **SC-05** | Review & Confirmation | `/timeline` (panel/modal) | M07 Part B | Đối soát Before/After. Tách biệt Loading State ("Đang kiểm tra lịch trình...") và Result State. **Nút Confirm bị khóa nếu `notChecked`/`checking`/`hard`/`error`/`unknown`; chỉ mở khi `ready` hoặc `soft-only`**. Từ chối (Reject) mở dialog xác nhận bỏ draft; Sửa tiếp quay về SC-04 làm stale check. Áp dụng R3-05 Navigation Guard. | SC-04 | SC-03 (xác nhận thành công hoặc Hủy) / SC-04 (sửa tiếp) | [SC-05 Contract](design-system.md#screens) |
+| **SC-04** | Draft Editing | `/timeline` (mode/sheet) | M07 Part B | Chỉnh sửa bản nháp độc lập ($I_D = \text{Clone}(I_C)$). **Chỉ sửa `name` và `time`** (D-OQ-08); chỉ khi dữ liệu thực tế thay đổi mới tăng `revision` ($+1$) và làm stale check cũ. Bấm Hủy (Discard) mở dialog xác nhận bỏ draft; bấm "Xem lại" khởi động check. | SC-03 / SC-05 | SC-05 (xem lại) / SC-03 (Hủy bỏ nháp) | [SC-04 Contract](design-system.md#screens) |
+| **SC-05** | Review & Confirmation | `/timeline` (panel/modal) | M07 Part B | Đối soát Before/After. Tách biệt Loading State ("Đang kiểm tra lịch trình...") và Result State. **Nút Confirm bị khóa nếu `notChecked`/`checking`/`hard`/`error`/`unknown`; chỉ mở khi `ready` hoặc `soft-only`**. Từ chối (Reject) mở dialog xác nhận bỏ draft; Sửa tiếp quay về SC-04, giữ draft và revision; chỉ thay đổi dữ liệu thực tế mới làm stale check cũ. Áp dụng R3-05 Navigation Guard. | SC-04 | SC-03 (xác nhận thành công hoặc Hủy) / SC-04 (sửa tiếp) | [SC-05 Contract](design-system.md#screens) |
 | **SC-06** | Save & Reopen | `/saved-trips` | M06 Part A | Quản lý danh sách chuyến đi đã lưu. Nhận lưu thủ công từ SC-03 (ghi schema "0.2"). Mở lại nạp $I_C$ vào SC-03. **Record cũ schema "0.1": Báo lỗi không tương thích phiên bản (`read-error`), không tự động xóa/ghi đè**. Hỗ trợ đọc offline local (OQ-04). | SC-03 / Menu | SC-03 (mở lịch) / SC-01 (tạo mới) | [SC-06 Contract](design-system.md#screens) |
 
 ---
@@ -273,7 +274,7 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
      |       | [Bam "Tu choi"]    |       | [Bam "Sua tiep"]                     |
      |       v                    |       +----------------------------------+   |
      |  /------------\            |                                          |   |
-     | < Dialog Huy?  >           | (STALE: revision+1, chuyen notChecked)   |   |
+     | < Dialog Huy?  >           | (Sua tiep: giu draft, revision/check cu) |   |
      |  \------------/            +----------------------------------------->+   |
      |    |        |                                                             |
      |    |        +-(Tiep tuc o lai SC-05)                                      |
@@ -331,9 +332,9 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 | **2** | `/trip-input`<br>(SC-01) | Hệ thống | Form có thay đổi. | Client live validation. Kiểm tra đủ 5 trường hợp lệ, VND nguyên > 0. Không tự đặt cảnh báo ngân sách thấp (D-OQ-07 pending). | Form hợp lệ → Nút "Tạo lịch trình" mở (`enabled`). | Thiếu/sai → báo lỗi đỏ dưới trường tương ứng; tự động focus vào trường lỗi đầu tiên (Accessibility). Nút Submit bị khóa (`disabled`). |
 | **3** | `/trip-input`<br>(SC-02 overlay) | Hệ thống | Submit form hợp lệ từ SC-01. | Chuyển sang SC-02 (Mock Generation loading overlay). Mock Engine sinh fixture (D05 Tuần 2, 1–2s). Quản lý `MockGenerationStatus`. | Khi thành công: Banner "Đã tạo lịch trình mẫu thành công (Mock Engine)" → chuyển sang SC-03. | • Gặp lỗi / timeout / unknown (R2-02): Banner thông báo rõ ràng + 2 nút: "Thử lại" hoặc "Quay lại" SC-01 giữ nguyên form.<br>• Kết quả giả lập về muộn: Tuyệt đối không tự động chuyển màn hình hay ghi đè. |
 | **4** | `/timeline`<br>(SC-03) | Người dùng | $I_C$ nạp từ SC-02, SC-05 hoặc SC-06. | Hiển thị timeline theo ngày (D10). Nhãn hiển thị giao diện: **"Lịch trình mẫu"** (đại diện cho Committed Itinerary $I_C$, tránh từ "Lịch chính thức" để không gây ngộ nhận tính khả thi; không gắn ký hiệu $I_C$ vào nhãn UI). Nút Chỉnh sửa mở SC-04; nút Lưu kích hoạt lưu thủ công. | Dòng thời gian hiển thị đầy đủ thẻ hoạt động; nút Chỉnh sửa và nút Lưu khả dụng. | • Thiếu thông tin POI → giữ nhãn `[Chưa có thông tin]`, không tự đánh dấu verified.<br>• Cảnh báo tồn tại (nếu có) hiển thị theo taxonomy pending. |
-| **5** | `/timeline`<br>(SC-04 mode) | Người dùng | Bấm "Chỉnh sửa" từ SC-03. | Tạo bản nháp độc lập $I_D = \text{Clone}(I_C)$, gán `revision = 1`. Trạng thái: **"Bản nháp đang được chỉnh sửa"** (chưa qua Constraint Check). $I_C$ được giữ nguyên vẹn.<br>Người dùng **CHỈ sửa nhãn (`name`) và giờ (`start`/`end`)** của các hoạt động (D-OQ-08). Mỗi lần sửa làm tăng `revision` ($+1$) và làm stale kết quả check cũ. | $I_D$ + danh sách `pendingChanges`. Nút "Xem lại" mở khi có $\ge 1$ thay đổi. | • Bấm Hủy (Discard) → Hộp thoại xác nhận bỏ thay đổi (Discard Confirmation Prompt). Xác nhận bỏ: Hủy $I_D$, về SC-03 giữ $I_C$. Chọn Sửa tiếp: ở lại SC-04 giữ $I_D$.<br>• Hoãn thêm/xóa POI trong Tuần 2. |
+| **5** | `/timeline`<br>(SC-04 mode) | Người dùng | Bấm "Chỉnh sửa" từ SC-03. | Tạo bản nháp độc lập $I_D = \text{Clone}(I_C)$, gán `revision = 1`. Trạng thái: **"Bản nháp đang được chỉnh sửa"** (chưa qua Constraint Check). $I_C$ được giữ nguyên vẹn.<br>Người dùng **CHỈ sửa nhãn (`name`) và giờ (`start`/`end`)** của các hoạt động (D-OQ-08). Chỉ khi dữ liệu thực tế thay đổi mới tăng `revision` ($+1$) và làm stale kết quả check cũ. | $I_D$ + danh sách `pendingChanges`. Nút "Xem lại" mở khi có $\ge 1$ thay đổi. | • Bấm Hủy (Discard) → Hộp thoại xác nhận bỏ thay đổi (Discard Confirmation Prompt). Xác nhận bỏ: Hủy $I_D$, về SC-03 giữ $I_C$. Chọn Sửa tiếp: ở lại SC-04 giữ $I_D$.<br>• Hoãn thêm/xóa POI trong Tuần 2. |
 | **6** | `/timeline`<br>(SC-04 → SC-05) | Hệ thống | Bấm "Xem lại" tại SC-04 (có $\ge 1$ thay đổi). | Kích hoạt Mock Constraint Check gắn đúng `draftId` và `revision` hiện tại. Hiển thị Loading State ("Đang kiểm tra lịch trình...", spinner/shimmer 500ms–1s giả lập). M09 review thứ tự và lifecycle. | Kết quả kiểm tra đối soát hoàn tất → chuyển sang Result State tại SC-05. | Lỗi engine check → Báo lỗi tại SC-05; `MockCheckStatus` chuyển `error`, nút Confirm bị khóa. |
-| **7** | `/timeline`<br>(SC-05 panel) | Người dùng | $I_D, I_C$, kết quả `MockCheck`. | Result State: Bảng đối soát Before/After (thay đổi gì về giờ, tên, chi phí), danh sách Conflict object (code, severity `hard`/`soft`, message). Kích hoạt Navigation Guard R3-05 nếu bấm thoát chưa xác nhận. | Bảng so sánh trực quan; các cảnh báo phân biệt màu (Hard đỏ, Soft vàng); nút điều khiển. | • Rời màn hình unconfirmed → R3-05 Guard kích hoạt hộp thoại cảnh báo; $I_D$ tuyệt đối không tự áp dụng vào $I_C$.<br>• Bấm Từ chối (Reject) → Hộp thoại xác nhận bỏ draft → xác nhận bỏ thì về SC-03 giữ $I_C$.<br>• Bấm Sửa tiếp → về SC-04, kết quả check lập tức bị **STALE** (chuyển `notChecked`). |
+| **7** | `/timeline`<br>(SC-05 panel) | Người dùng | $I_D, I_C$, kết quả `MockCheck`. | Result State: Bảng đối soát Before/After (thay đổi gì về giờ, tên, chi phí), danh sách Conflict object (code, severity `hard`/`soft`, message). Kích hoạt Navigation Guard R3-05 nếu bấm thoát chưa xác nhận. | Bảng so sánh trực quan; các cảnh báo phân biệt màu (Hard đỏ, Soft vàng); nút điều khiển. | • Rời màn hình unconfirmed → R3-05 Guard kích hoạt hộp thoại cảnh báo; $I_D$ tuyệt đối không tự áp dụng vào $I_C$.<br>• Bấm Từ chối (Reject) → Hộp thoại xác nhận bỏ draft → xác nhận bỏ thì về SC-03 giữ $I_C$.<br>• Bấm Sửa tiếp → về SC-04, giữ nguyên draft và revision; chưa đổi dữ liệu thì kết quả check cũ chưa stale. Khi dữ liệu thực tế thay đổi, tăng revision và chuyển check về `notChecked`. |
 | **8** | `/timeline`<br>(SC-05 panel) | Hệ thống & Người dùng | Đánh giá điều kiện `canConfirm`. | Kiểm tra điều kiện xác nhận (PO-2026-11-21-01 / OQ-03):<br>• Khóa nút nếu `notChecked`, `checking`, `error`, `unknown` hoặc có `hard` conflict.<br>• Mở nút nếu đúng `draftId`/`revision` VÀ trạng thái là `ready` hoặc `soft-only`. | Nút "Xác nhận áp dụng tất cả" ở trạng thái `enabled` hoặc `disabled` phù hợp. | Có hard conflict (thời gian không hợp lệ, chồng giờ) → Bắt buộc người dùng bấm "Sửa tiếp" để quay lại SC-04 điều chỉnh. |
 | **9** | `/timeline`<br>(SC-03) | Hệ thống | Bấm "Xác nhận áp dụng tất cả" khi nút mở. | Thực hiện cam kết nguyên tử (Atomic Commit): $I_C := I_D$; giải phóng bộ nhớ $I_D$; đóng panel đối soát; render lại Timeline SC-03 với dữ liệu mới; hiển thị Toast xanh thông báo cập nhật thành công. | $I_C$ cập nhật mới trên màn hình Timeline; Toast xanh xuất hiện. | Không có commit một phần; nếu commit thất bại (in-memory lỗi) → giữ nguyên $I_C$ cũ và báo lỗi. |
 | **10** | `/saved-trips`<br>(SC-06) | Người dùng | • 10a: Bấm Lưu tại SC-03.<br>• 10b: Mở danh sách chuyến đi. | • **10a (Lưu thủ công):** Kích hoạt từ SC-03, ghi $I_C$ vào storage máy qua `tripStorage.save(itinerary)`. Tạo mới record hoặc cập nhật record đã mở (schema version "0.2").<br>• **10b (Mở lại):** Mở `/saved-trips`, liệt kê danh sách qua `tripStorage.list()`. Bấm vào chuyến đi → nạp vào SC-03.<br>• Hỗ trợ mở local khi không có mạng (OQ-04). | Danh sách chuyến đi hiển thị; trạng thái lưu/đọc cập nhật. | • Record lỗi / không đúng cấu trúc / record cũ **schema "0.1"**: Báo lỗi không tương thích (`read-error`), **tuyệt đối không tự động xóa hay ghi đè**.<br>• Lỗi ghi (bộ nhớ đầy) → giữ nguyên dữ liệu trong bộ nhớ, cho phép thử lại (`write-error`). |
@@ -424,10 +425,10 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
   1. Khi người dùng tạo Draft tại SC-04, hệ thống gán `draft.id` duy nhất và khởi tạo `draft.revision = 1`.
   2. Mỗi thao tác chỉnh sửa thực tế (`Activity.name` hoặc `Activity.start`/`Activity.end`) làm tăng `draft.revision` lên 1 đơn vị ($+1$).
   3. Khi bấm *"Xem lại"*, hệ thống kích hoạt Constraint Check và gắn kết quả `MockCheck` với đúng cặp `(draftId, draftRevision)`.
-  4. Nếu từ SC-05 người dùng bấm *"Sửa tiếp"* quay lại SC-04 và thực hiện thêm bất kỳ chỉnh sửa nào:
-     - `draft.revision` tiếp tục tăng ($+1$).
-     - Kết quả kiểm tra trước đó lập tức bị coi là **STALE** (lỗi thời) và bị vô hiệu hóa (`MockCheckStatus` chuyển về `notChecked`).
-     - Người dùng bắt buộc phải bấm *"Xem lại"* để chạy kiểm tra lại trước khi có thể xác nhận.
+  4. Bấm *"Sửa tiếp"* từ SC-05 chỉ quay lại SC-04 và giữ nguyên bản nháp; thao tác điều hướng không tự tăng `draft.revision` hoặc làm stale kết quả kiểm tra.
+     - Chỉ khi `Activity.name`, `Activity.start` hoặc `Activity.end` thực tế thay đổi so với giá trị đang có thì `draft.revision` tăng ($+1$), check cũ bị vô hiệu hóa và `MockCheckStatus` chuyển về `notChecked`. Nhập lại cùng giá trị không tính là thay đổi mới.
+     - Bấm *"Xem lại"* khởi động kiểm tra cho đúng cặp `(draft.id, draft.revision)` hiện tại. Trong lúc checking hoặc khi kết quả không khớp cặp này, không được xác nhận.
+     - Kết quả của draft/revision cũ không được dùng để mở nút Confirm; không tự áp dụng thay đổi vào $I_C$.
 - **Điều kiện chốt chặn Confirm (`canConfirm`):**
   - Nút "Xác nhận áp dụng tất cả" tại SC-05 **BỊ KHÓA (disabled)** nếu:
     - Cặp `(check.draftId, check.draftRevision)` không khớp chính xác với `(draft.id, draft.revision)` hiện tại (kết quả stale).
@@ -528,7 +529,7 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 | 4 | Nguồn chính Screen Contracts trỏ về `design-system.md#screens`; file M03 không duplicate hợp đồng màn hình. | [Drafted] | Giữ một nguồn sự thật duy nhất (Single Source of Truth). |
 | 5 | D04, D05, D07, D10, D11, D12 được diễn giải đúng phạm vi đã duyệt (không cấm tài khoản, mock Tuần 2, đọc local offline approved, timeline bắt buộc, 5 trường bắt buộc, VND nguyên canonical). | [Drafted] | Căn cứ Decision Log PO-2026-11-20-01/02 và PO-2026-11-21-01. |
 | 6 | Phạm vi sửa Draft được giới hạn: Chỉ sửa nhãn (`Activity.name`) và thời gian (`start`/`end`); hoãn thêm/xóa/đổi POI/kéo thả. | [Drafted] | Khớp D-OQ-08 approved by PO cho Tuần 2. |
-| 7 | Bổ sung quy tắc **Stale Check**: Mỗi lần sửa tăng `draft.revision`, vô hiệu hóa kết quả check cũ; check cũ stale không thể xác nhận. | [Drafted] | Khớp `types.ts` và PO-2026-11-21-01. |
+| 7 | Bổ sung quy tắc **Stale Check**: Chỉ thay đổi dữ liệu thực tế mới tăng `draft.revision` và vô hiệu hóa check cũ; Sửa tiếp đơn thuần giữ draft/revision; check stale không thể xác nhận. | [Drafted] | Khớp `types.ts` và PO-2026-11-21-01. |
 | 8 | Điều kiện chốt chặn **canConfirm**: Khóa nếu `notChecked`/`checking`/`hard`/`error`/`unknown`; chỉ mở khi đúng revision VÀ kết quả là `ready` hoặc `soft-only`. | [Drafted] | Khớp D09/D13 và OQ-03 approved một phần. |
 | 9 | Luồng Hủy (Discard tại SC-04) và Từ chối (Reject tại SC-05) có Dialog xác nhận bỏ thay đổi (Discard Confirmation Prompt); xác nhận bỏ thì về SC-03 giữ nguyên $I_C$. | [Drafted] | Khớp PO-2026-11-20-02 và D-OQ-05. |
 | 10 | SC-06 quản lý lưu trữ: Nhận lệnh lưu thủ công từ SC-03; ghi schema "0.2"; record schema "0.1" cũ báo lỗi không tương thích (`read-error`), không tự xóa/ghi đè. | [Drafted] | Khớp `tripStorageCore.ts` và storage test baseline. |
