@@ -37,7 +37,7 @@ Tất cả công việc dưới đây là PLANNED/NOT STARTED. Day 1–Day 7 là
 
 Giữ nguyên D01–D13: persona PER-01 sinh viên/người trẻ 18–25 tự túc; Đà Nẵng–Hội An 1–3 ngày; nhập có cấu trúc → sinh → sửa; timeline bắt buộc, map không bắt buộc; ngân sách theo người/cả nhóm; sửa nháp và xác nhận cả nhóm trước áp dụng; không bắt buộc đăng nhập, lưu thiết bị/mở lại, offline đầy đủ/AI offline để sau; đọc lịch đã lưu không mạng đã approved bổ sung. Quyết định nguồn ưu tiên hơn nghiên cứu reference.
 
-Phương pháp đã được phê duyệt có điều kiện: không dùng Figma làm công cụ chính; sau khi được phép triển khai, tạo Design System và prototype trực tiếp bằng code Expo/React Native/TypeScript. Chỉ dùng mock data và mock AI; không tích hợp Gemini hay provider AI thật, NestJS API hoặc MySQL. Không tự chọn provider cho giai đoạn sau.
+Phương pháp hiện hành: dùng [Figma Prototype v1.0](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=43-107) làm tham chiếu giao diện, triển khai interactive prototype bằng Expo/React Native/TypeScript theo task đã được cấp quyền. Shared contracts và Decision Log quy định hành vi/nghiệp vụ; Figma không thay thế kiểm thử runtime. Chỉ dùng mock data và mock AI; không tích hợp Gemini hay provider AI thật, NestJS API hoặc MySQL. Không tự chọn provider cho giai đoạn sau.
 
 Không đưa chatbot ngân sách, cộng tác, thực chi, booking/payment, map, login bắt buộc hoặc offline đầy đủ vào tuần 2. Không tự triển khai toàn bộ giai đoạn Vibe Code. Hướng màu/font đã được PO chọn; shell đã dùng Expo Router. Token mapping, UI/storage package và route nghiệp vụ cần review, không khởi tạo lại shell.
 
@@ -113,7 +113,7 @@ Chung: [ ] xác nhận người thực hiện mỗi mã M; [ ] giờ khả dụn
 | M01 | [ ] phạm vi duyệt, OQ agenda, lịch trả lời, gate code | Owner/giờ review, ghi nhận quyết định hoặc pending |
 | M02 | [ ] research source, quyền dùng nội dung, fixture mock | Danh sách nguồn và nhãn mock/verified/TBD; không dùng dữ liệu cá nhân thật |
 | M03 | [ ] SC-01–06, nháp/hiện hành, screen states | Flow nháp và nhánh phụ thuộc OQ |
-| M04 | [ ] khả năng token/theme, hướng chàm–vàng nghệ/nền trắng và font hệ thống đã được PO chọn | Mapping/giá trị còn pending và bằng chứng mobile cần review |
+| M04 | [ ] khả năng token/theme, Visual Baseline v1.0 theo PO-2026-11-23-01 và font hệ thống đã được PO chọn | Mapping/giá trị còn pending và bằng chứng mobile cần review |
 | M05 | [ ] khả năng props/states, consumers M06/M07 | Danh sách component và interface proposal |
 | M06 | [ ] Part A, biết dùng contract, không sửa shared tùy ý | Nhận SC-01/02/06 và dependency |
 | M07 | [ ] Part B, hiểu batch confirmation | Nhận SC-03/04/05 và dependency |
