@@ -1,0 +1,8 @@
+[
+  {
+    "command": "git add -- docs/testing/w2-10/issue-22/",
+    "exit_code": 128,
+    "stdout": "",
+    "stderr": "fatal: Unable to create 'D:/cd3/ai-travel/.git/index.lock': Permission denied\n"
+  }
+]
