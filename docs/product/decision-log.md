@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-21
+updated: 2026-11-23
 ---
 
 # Decision Log — AI Travel
@@ -361,3 +361,39 @@ Nguồn kỹ thuật dùng chung: [Design System & Contracts](../design/design-s
 Storage tăng schemaVersion từ "0.1" lên "0.2" do Activity.name và budget.groupTotalVnd bắt buộc. Record cũ/không hợp lệ được báo lỗi, không tự migrate/xóa/ghi đè. Migration và trải nghiệm phục hồi dữ liệu cũ còn pending, phải xử lý trước khi hỗ trợ nâng cấp bản có dữ liệu thật. Number safe integer là giới hạn biểu diễn kỹ thuật, không phải trần ngân sách sản phẩm được PO chọn.
 
 Không tự phê duyệt toàn bộ contracts, taxonomy, Day 3, cài dependency, component UI mới hoặc luồng nghiệp vụ. Chưa commit/push; kết quả kiểm tra báo riêng sau khi chạy thực tế.
+
+<a id="visual-2026-11-23-01"></a>
+
+## Phương án visual Week 2 trình M01 ngày 23/11/2026
+
+- proposal: VISUAL-2026-11-23-01
+- status: proposed
+- approval: pending_M01_review
+- Nguồn yêu cầu: M01 yêu cầu “tiếp tục hoàn thiện phần chốt visual rồi báo cáo tôi chưa push”. Đây là yêu cầu chuẩn bị phương án, chưa phải bằng chứng duyệt các giá trị mới.
+- Nguồn lịch sử: phương án chàm tại thời điểm đề xuất. Đã được thay thế bởi [PO-2026-11-23-01](#po-2026-11-23-01); anchor cũ trong Design System chỉ giữ thông báo lưu vết, không là baseline hiện hành.
+- Đề xuất chọn palette chàm/vàng nghệ cụ thể, scale typography, inset/gap, min control/target, mapping bốn variant nút, feedback/diff/evidence và elevation tối giản. Giữ font hệ thống, spacing/radius và surface trắng đã approved. Tabular numbers chưa bật; không thêm theme hoặc dependency.
+- Kết quả chuẩn bị: tính lại 17 cặp fg/bg, đạt ngưỡng phép tính; chưa có kiểm thử UI/platform, text scaling hoặc screen reader của phương án.
+- M04/M05/M09 cần review shape/platform; M10 kiểm trên build thực tế. Review kỹ thuật không thay M01 duyệt visual.
+- D01–D13, PO-2026-11-20-01/02 và PO-2026-11-21-01 không đổi. Không tự chuyển T-01–T-08, copy, taxonomy hay hành vi Pending sang Approved. Không tự cấp thêm quyền source code hoặc đóng Issue #15.
+- Phạm vi thực hiện đợt này: chỉ chuẩn bị tài liệu và báo cáo local; chưa commit/push/PR, không triển khai theme/UI thay owner.
+
+<a id="po-2026-11-23-01"></a>
+
+## M01 — Phê duyệt Visual Baseline v1.0 cho prototype AI Travel
+
+- record: PO-2026-11-23-01
+- date: 2026-11-23
+- status: approved trong phạm vi visual đã được M01 yêu cầu chốt
+- approval_source: M01 yêu cầu “đầu tiên là cập nhật vào file design system để chốt visual”, sau khi đánh giá phương án visual; vòng góp ý tiếp theo làm rõ nhận biết component và tính nhất quán tài liệu.
+- Phạm vi: thay **riêng hướng chàm–vàng nghệ** ở PO-2026-11-20-01 bằng **teal đậm, cyan/vàng nhấn và nền trắng** và mapping visual tại [Design Tokens Contract v0.3](../design/design-system.md#visual-2026-11-23-02). Phương án VISUAL-2026-11-23-01 trở thành lịch sử, không áp dụng đồng thời hai palette.
+- Các phần khác của PO-2026-11-20-01/02, PO-2026-11-21-01 và D01–D13 giữ nguyên. Không suy ra mọi OQ, contract hoặc task được chấp nhận toàn bộ.
+
+### Kết quả và ranh giới
+
+- Chốt palette, typography hệ thống, spacing/radius/layout, min target/minHeight 48 và visual states theo bảng nguồn duy nhất trong Design System; không chép lại bảng token thành nguồn thứ hai.
+- Secondary có viền; focus có vòng ngoài và gap trắng; info có icon/viền trái; badge du lịch dùng chấm vàng/chữ trung tính, warning có icon cảnh báo; card tương tác có biên control. Đây là làm rõ visual, không thêm nghiệp vụ/props hoặc taxonomy.
+- Giữ một light theme, card phẳng. Overlay shadow, tabular numbers, shape/naming/mapping code, keyboard/safe area và kiểm chứng platform còn PENDING chủ sở hữu liên quan.
+- Kiểm tra contrast tài liệu là phép tính màu đặc; không phải PASS runtime. Chưa xác minh toàn bộ frame Figma đã đồng bộ vòng sửa nhận biết component này; text scaling, screen reader, focus và đo hit area trên thiết bị vẫn NOT RUN.
+- M04/M05 đồng bộ theo Issue #15/#16 đã được giao; M09 review mapping/platform, M06/M07 dùng chung theme, M10 kiểm trên build. Không đóng Issues từ việc chốt tài liệu.
+- source_code_authorized_by_this_record: false — giữ nguyên quyền triển khai đã được M01 giao ở task khác; bản ghi visual này không tự mở thêm task hoặc toàn bộ Day 3.
+- Không thêm menu, AI chat, dark mode, backend/MySQL hoặc migration. Quyền commit/push/tạo PR của đợt công bố được M01 cấp riêng trong task Publish Approved Visual Baseline; không tự merge hoặc cập nhật Issues trước khi merge.

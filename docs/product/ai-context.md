@@ -64,7 +64,7 @@ Trạng thái hiện hành ưu tiên [PO-2026-11-20-02](decision-log.md#po-2026-
 
 Nguồn: [PO-2026-11-20-01](decision-log.md#po-2026-11-20-01), làm rõ bằng [PO-2026-11-20-02](decision-log.md#po-2026-11-20-02). D01–D13 giữ nguyên; file vẫn draft vì còn chi tiết pending.
 
-- Visual: chàm–vàng nghệ/nền trắng, font hệ thống; spacing 4/8/16/24/32 và radius 12/16/20/999 có điều kiện mobile. Mapping/HEX/target/elevation chưa được duyệt toàn bộ.
+- Visual: Visual Baseline v1.0 theo [PO-2026-11-23-01](decision-log.md#po-2026-11-23-01) thay riêng hướng chàm bằng teal đậm, cyan/vàng nhấn và nền trắng. Palette, typography, layout và trạng thái visual theo [Design Tokens v0.3](../design/design-system.md#tokens); mapping code/platform, overlay và QA còn pending. Figma tham chiếu giao diện, contracts quyết định hành vi; không thêm menu dưới.
 - Budget/input: VND nguyên > 0; người 1–10; theo người/nhóm, chuyển basis giữ tổng nhóm. Tính ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Tổng nhóm nguyên VND là chuẩn; hiển thị/người xấp xỉ khi chia lẻ, không tính ngược tổng từ số làm tròn (PO-2026-11-21-01). Không tự gán sở thích/phương tiện.
 - Conflict: thời gian không hợp lệ/chồng giờ là hard và chặn; check error/unknown giữ draft, không apply; soft-only được xác nhận nếu không hard/error/unknown. Taxonomy/biên chi tiết vẫn pending.
 - Save: thủ công từ Timeline; reopen cả không mạng; chuyến mới tạo record, chuyến đã mở cập nhật đúng record. Lỗi lưu giữ dữ liệu và cho thử lại; storage/schema/recovery chi tiết chờ review.

@@ -1,64 +1,192 @@
 ---
 status: draft
-version: "0.5"
-updated: 2026-11-21
-changelog: "v0.5 — Đồng bộ bốn baseline PO-2026-11-21-01 vào contract/validator/fixture test; UI và taxonomy còn pending, không mở toàn bộ Day 3."
+version: "0.6"
+updated: 2026-11-23
+changelog: "v0.6 — M01 chuẩn hóa AI Travel Visual Baseline v1.0: bảng màu, typography, layout và trạng thái component; không đổi nghiệp vụ/schema hoặc triển khai code."
 ---
 
-# AI Travel — Design System & Contracts v0.5
+# AI Travel — Design System & Contracts v0.6
 
-Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.5, Tokens v0.2 / Components v0.2 / Screens v0.5 / Mock Schema v0.3 đều giữ draft vì còn phần chưa duyệt; bốn baseline theo PO-2026-11-21-01 approved đúng mục. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
+Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.6, Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock Schema v0.3 giữ draft vì còn phần kỹ thuật/nghiệp vụ chưa duyệt; visual Tokens v0.3 đã được M01 chốt tại VISUAL-2026-11-23-02; bốn baseline theo PO-2026-11-21-01 approved đúng mục. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
 
 <a id="tokens"></a>
 
-## Design Tokens Contract v0.2
+## Design Tokens Contract v0.3
 
-Owner M04; consumer M05/M06/M07; technical review M09; visual/product review M01. Đây là draft interface để review, chưa là theme approved hoặc source code. M01 đã duyệt hướng chàm–vàng nghệ/nền trắng, font hệ thống và scale spacing/radius theo M04 tại PO-2026-11-20-01; spacing/radius có điều kiện đáp ứng đọc và tương tác mobile. Chưa duyệt mọi HEX/alias/state, target/elevation hoặc platform implementation. M05/M09 review và M10 kiểm tra điều kiện trước khi khóa phần thực thi.
+Owner M04; consumer M05/M06/M07; technical review M09; visual/product owner M01.
 
-Nguồn: [D03/D10/D11](../product/decision-log.md), [baseline](../planning/week-02-plan.md#baseline), [token reference của skill](../../.agents/skills/mobile-uiux-pro-max/design-system/token-spec.md).
+<a id="visual-2026-11-23-02"></a>
 
-Trạng thái từng phần: **approved by PO** chỉ áp dụng hướng visual/font và scale đã xác nhận; **Proposed** là giá trị/interface còn chờ, **TBD** là chưa có giá trị. Không suy ra mọi màu HEX của palette được duyệt chỉ từ việc duyệt hướng chàm–vàng nghệ. Chưa có quyền viết code.
+### AI Travel — Visual Baseline v1.0
 
-### Shape và phạm vi đề xuất
+**Mã: VISUAL-2026-11-23-02 — APPROVED BY M01 về visual cho prototype Tuần 2.**
+Nguồn phê duyệt: [PO-2026-11-23-01 — Phê duyệt AI Travel Visual Baseline v1.0](../product/decision-log.md#po-2026-11-23-01), ghi nhận yêu cầu M01 cập nhật Design System để chốt visual ngày 23/11/2026. Quyết định này thay thế riêng hướng chàm và mapping visual cũ; không thay đổi D01–D13 hoặc quyền triển khai task.
 
-Một theme trong prototype; đề xuất primitive → semantic → component. Component chỉ tham chiếu semantic/component alias, không dùng giá trị rải rác. Quy tắc này là đề xuất kỹ thuật để M01/M09 review, không đổi quyết định sản phẩm. Không cài token generator hoặc tạo JSON/TypeScript trong nhiệm vụ này. Truy cập trong code đề xuất dạng chấm (`theme.color.border.error`); dạng tên kebab-case của M05 chờ xác nhận (T-01).
+Chọn **teal đậm làm màu tương tác chính, cyan và vàng làm màu nhấn, nền trắng**. Thay hướng chàm và các giá trị Proposed của phương án VISUAL-2026-11-23-01 bằng baseline dưới đây; không áp dụng đồng thời hai palette. Giữ font hệ thống, spacing/radius đã duyệt trước đó. Các quyết định D01–D13 về sản phẩm không thay đổi.
 
-| Namespace / ví dụ token | Type đề xuất | Consumer | Giá trị / tình trạng |
+Phạm vi duyệt gồm bảng màu, phân cấp typography, spacing/radius/layout và mapping visual của component dưới đây. Đây không phải xác nhận implementation, kết quả QA, đóng toàn bộ OQ/T-01–T-08 hoặc cấp quyền mở rộng task code. Dark mode, menu mới, backend/AI thật và migration không thuộc thay đổi này.
+
+Nguồn dùng khi triển khai: baseline tại mục này; [Component Contracts](#components), [Screen Contracts](#screens), [Mock Schema](#mock), [kế hoạch Tuần 2](../planning/week-02-plan.md) và [quyết định PO](../product/decision-log.md). Phương pháp thiết kế: [mobile-uiux-pro-max](../../.agents/skills/mobile-uiux-pro-max/SKILL.md). Skill hỗ trợ thiết kế, không thay thế phê duyệt PO.
+
+Prototype chính thức: [Figma — Prototype v1.0, SC-01 đến SC-06](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=43-107), trang **04 · AI Travel · Prototype v1.0**. Không có menu dưới; không bổ sung chức năng ngoài Week 2. Figma là nguồn tham chiếu giao diện; shared contracts và Decision Log là nguồn hành vi/nghiệp vụ. Nếu có khác biệt, báo M01 và giữ quy tắc đã duyệt, không tự suy diễn.
+
+Tham chiếu visual: [Figma — Visual System](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=29-107), [hai màn Nhập liệu/Timeline](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=20-185). Figma thể hiện cách dùng; bảng token trong file này là nguồn contract. Bản chàm ở trang 01 chỉ giữ để đối chiếu, không là baseline mới.
+
+Visual Baseline v1.0 là phiên bản của tiêu chuẩn giao diện; không thay thế số phiên bản file v0.6 hoặc Design Tokens Contract v0.3. Các contract nghiệp vụ và schema giữ phiên bản hiện hành.
+
+### Nguyên tắc màu và tokens
+
+- Teal đậm dùng cho CTA, link và tab đang chọn; cyan sáng chỉ làm điểm nhấn trang trí. Không đặt chữ trắng trên cyan sáng.
+- Màu vàng nhấn được sử dụng có giới hạn cho marker ngày, badge du lịch và minh họa. Không dùng vàng trang trí thay trạng thái warning.
+- Primitive → semantic → component; component chỉ đọc semantic/component alias, không rải mã HEX trong màn hình.
+- Giữ namespace contract hiện có. Các tên ngắn như `Sea/...` trên Figma không tự đổi props hoặc public API trong code.
+- Mỗi surface phải có màu chữ tương ứng. Trạng thái luôn có nhãn chữ/icon hoặc hình dạng bổ sung; không dựa riêng màu.
+
+| Namespace / token | Giá trị đã chốt | Cách dùng |
+| --- | --- | --- |
+| `color.surface.canvas/default/raised` | `#FFFFFF` | Nền trắng; raised không tự có shadow |
+| `color.surface.subtle` | `#F3FAFB` | Nền nhẹ, secondary button |
+| `color.text.primary/secondary/inverse/link` | `#0B2B36` / `#4A6670` / `#FFFFFF` / `#086B7C` | Một họ xám xanh; inverse chỉ trên nền đủ contrast |
+| `color.action.primary/primaryPressed/onPrimary` | `#086B7C` / `#064E5C` / `#FFFFFF` | CTA chính và pressed |
+| `color.action.secondarySurface/secondaryPressed/onSecondary` | `#F3FAFB` / `#CDEDF3` / `#086B7C` | Hành động phụ có viền border.default 1 ở cả default/pressed; không dùng làm dấu selected |
+| `color.action.disabled/onDisabled` | `#DCE7EA` / `#435E67` | Cặp màu riêng, không giảm opacity toàn control |
+| `color.action.selectedSurface/selectedText` | `#E3F6FA` / `#0B4F5C` | Choice được chọn có nhãn/trạng thái; tab ngày đang chọn dùng teal/white để rõ hơn |
+| `color.border.default/subtle/error/focus` | `#0A8CA3` / `#CFE7EB` / `#B3261E` / `#064E5C` | default cho control/card tương tác; subtle chỉ trang trí; focus là vòng ngoài 2, cách control bằng khoảng trắng 2 |
+| `color.feedback.error/onError/errorSurface` | `#B3261E` / `#8C1D18` / `#FDECEA` | Error accent/biên, chữ và nền |
+| `color.feedback.warning/onWarning/warningSurface` | `#714300` / `#714300` / `#FFF4DC` | Bắt buộc nhãn cảnh báo + icon tam giác; không tự thêm taxonomy |
+| `color.feedback.success/onSuccess/successSurface` | `#14532D` / `#14532D` / `#E6F4EA` | Chỉ khi thao tác thực sự thành công |
+| `color.feedback.info/onInfo/infoSurface` | `#0B4F5C` / `#0B4F5C` / `#E3F6FA` | Banner có icon thông tin + viền trái 4 bằng info; không dùng hình dạng chip/selected tab |
+| `color.feedback.unknown/onUnknown/unknownSurface` | `#334B55` / `#334B55` / `#EDF2F4` | Trung tính, nhãn “Chưa xác định kết quả”, viền đứt; không dùng success |
+| `color.diff.removed/removedSurface` | Alias onError/errorSurface | Có nhãn Cũ; không chỉ dùng màu đỏ |
+| `color.diff.added/addedSurface` | Alias onSuccess/successSurface | Có nhãn Mới; không chỉ dùng màu xanh |
+| `color.evidence.*` | verified→success; mock→info; unknown→unknown; pending/unverified→warning; conflict→error | Phải có nhãn; fixture/mock không được tự gắn verified |
+| `color.decoration.sea/lantern` | `#22D3EE` / `#FFB703` | Cyan và vàng nhấn chỉ dùng cho trang trí; không là biên/focus thiết yếu |
+| `color.decoration.lanternSurface/onLantern` | `#FFF0CC` / `#7A4300` | Chỉ minh họa/khối trang trí. Badge du lịch dùng canvas trắng + text.primary + chấm lantern, không dùng nền vàng nhạt giống warning |
+
+Các alias mới nằm trong cùng theme; M04/M05/M09 thống nhất ánh xạ Figma → theme trước khi tích hợp. Bảng này chốt giá trị visual, không yêu cầu cài token generator, đổi framework hoặc viết source trong tác vụ này.
+
+### Typography, spacing và layout
+
+Font hệ thống: Android dùng Roboto theo hệ thống, iOS dùng font hệ thống tương ứng. Không tải font tùy chỉnh hoặc ép iOS dùng Roboto. Giá trị logical units ở font scale mặc định; implementation phải cho hệ điều hành scale và hỗ trợ tên địa điểm dài.
+
+| Token | fontSize / lineHeight / fontWeight | Vai trò |
+| --- | --- | --- |
+| `typography.title` | 28 / 36 / 700 | Tiêu đề màn hình |
+| `typography.day` | 22 / 28 / 700 | Ngày/section Timeline |
+| `typography.body` | 16 / 24 / 400 | Nội dung chính và thông báo quan trọng |
+| `typography.bodyStrong` | 16 / 24 / 700 | Tên hoạt động, số tiền quan trọng |
+| `typography.label` | 14 / 20 / 500 | Nhãn control, thao tác phụ |
+| `typography.time` | 16 / 24 / 700 | Giờ trên Timeline; tăng từ bản đề xuất cũ 14 |
+| `typography.button` | 16 / 24 / 700 | Nhãn nút |
+| `typography.caption` | 12 / 16 / 400 | Metadata phụ, không thay body cho nội dung thiết yếu |
+
+| Token/quy tắc | Giá trị đã chốt |
+| --- | --- |
+| `spacing.xs/sm/md/lg/xl` | 4 / 8 / 16 / 24 / 32 |
+| `radius.control/card/panel/pill` | 12 / 16 / 20 / 999 |
+| `layout.screenInset/contentGap` | 24 / 16; cộng safe area đúng một lần |
+| `layout.controlMinTarget/controlMinHeight` | 48 / 48; dùng minHeight, cho giãn theo chữ |
+| Khoảng cách vùng bấm | Tối thiểu 8; tab ngày và link có vùng bấm phù hợp |
+| Padding control | Ngang 16, dọc ít nhất 8; chiều cao thực tế có thể lớn hơn 48 |
+| Nội dung dài | Cho cuộn và xuống dòng; không cắt chức năng hoặc nội dung thiết yếu |
+| CTA | Một CTA nổi bật mỗi màn/panel; có thể đặt vùng cuối màn hình nếu không che nội dung/focus/bàn phím |
+| `elevation.card` | Phẳng: không shadow/elevation mặc định |
+| `elevation.overlay` | Mapping iOS/Android tiếp tục PENDING M09; không lấy shadow từ mockup làm chuẩn runtime |
+
+Tabular numbers, shadow overlay, safe-area/keyboard implementation và hỗ trợ accessibility trên thiết bị vẫn cần M09/M05/M10 kiểm tra. Chỉ light theme trong Tuần 2; không tự bổ sung dark/high-contrast theme.
+
+### Quy tắc hiển thị và trạng thái component
+
+Giữ props ActionButton theo PO-2026-11-21-01: `label, busy, disabled, variant, onPress, accessibilityLabel`. Không thêm variant nghiệp vụ; default/pressed/busy/disabled là trạng thái hiển thị.
+
+| Component/variant | Mapping đã chốt |
+| --- | --- |
+| ActionButton primary | primary/onPrimary; pressed primaryPressed |
+| ActionButton secondary | secondarySurface/onSecondary; pressed secondaryPressed; viền border.default 1 cho cả hai trạng thái để vùng bấm rõ trên canvas trắng |
+| ActionButton outline | Canvas trắng, chữ và biên primary; pressed surface.subtle |
+| ActionButton danger | Nền error `#B3261E`, chữ trắng; pressed onError `#8C1D18`; chỉ dùng cho hành động phá hủy theo policy đã duyệt |
+| disabled | disabled/onDisabled; chặn thao tác |
+| busy | Spinner theo màu chữ, giữ kích thước; chặn bấm lặp khi busy hoặc disabled |
+| TextField default/focus | Label luôn hiện; biên default 1. Focus thêm vòng ngoài border.focus rộng 2, khoảng hở trắng 2; không chỉ tăng độ dày biên hoặc dùng placeholder làm nhãn |
+| TextField error | Viền error + thông báo lỗi bằng chữ liên kết đúng trường; không chỉ viền đỏ |
+| TextField disabled | Cặp disabled/onDisabled; không nhận thao tác |
+| DayHeader / DayTab | Marker vàng chỉ trang trí; tab đang chọn primary/onPrimary, tab khác selectedSurface với chữ primary; có trạng thái selected |
+| TimelineCard | Giờ time 16/24; tên bodyStrong; metadata caption. Card tĩnh được dùng border.subtle; card bấm/chỉnh được phải có border.default và affordance chữ/icon rõ; tên dài xuống dòng |
+| Diff | Cũ/Mới có nhãn chữ và màu alias; nội dung được lấy từ draft/current theo contract |
+| FeedbackBanner | Mọi loại có nhãn; info/mock có icon thông tin + viền trái 4, warning có icon tam giác; unknown trung tính + viền đứt. Banner không mang hình dạng/trạng thái selected |
+
+Các trạng thái visual trên không thay `canConfirm`, revision, hard/soft taxonomy, flow Hủy/Từ chối, R2-02/R3-05 hoặc policy lưu. Những phần chưa được chốt trong contracts/Decision Log vẫn PENDING.
+
+Quy tắc focus áp dụng cho mọi control nhận focus, kể cả nút primary/danger: từ trong ra ngoài là control → khoảng hở `color.surface.canvas` trắng rộng 2 → vòng `color.border.focus` rộng 2. Không vẽ trực tiếp vòng teal trên nền nút teal. Input vẫn giữ biên gốc; vòng ngoài là tín hiệu bổ sung độc lập, không chỉ khác 1/2 độ dày. Wrapper phải chừa ít nhất 4 để ring không bị cắt; không che focus bởi scroll viewport, footer hoặc bàn phím. Đây là mô tả visual; M09/M05 xác nhận cách triển khai focus của từng nền tảng.
+
+### Định hướng hình ảnh và nội dung thị giác
+
+- Dùng minh họa/ảnh chủ đề biển Đà Nẵng và đèn lồng Hội An có chọn lọc ở hero/card điểm đến; không để ảnh lấn át form hoặc Timeline.
+- Chữ và CTA đặt trên surface đặc đủ contrast. Không đặt chữ trực tiếp lên ảnh nhiều chi tiết nếu chưa kiểm contrast thực tế.
+- Minh họa AI trên Figma được ghi nhận là minh họa, không phải ảnh POI đã xác minh, bằng chứng giá/giờ hoặc lịch trình khả thi thực tế.
+- Không lấy lại nhân vật, hình ảnh hoặc thương hiệu từ ảnh tham chiếu khi chưa có quyền sử dụng. Không tự thêm màn Chào, chatbot, Explore/Community hoặc menu mới chỉ để dùng hình ảnh.
+
+### Kiểm tra contrast
+
+Tính lại ngày 23/11/2026 bằng relative luminance sRGB trên màu đặc, không opacity/ảnh/gradient. **28/28 cặp dưới đạt ngưỡng tính toán**. Đây không phải PASS runtime, chứng nhận accessibility, đo ngoài nắng hoặc kiểm tra toàn bộ cách phối màu có thể có.
+
+| Cặp | Foreground / background | Tỷ lệ | Ngưỡng |
 | --- | --- | --- | --- |
-| color.surface.canvas/default/raised | color | Screen/Card/Panel | Approved hướng nền trắng (T-02); HEX/alias và raised/elevation cần review M04/M05/M09 |
-| color.text.primary/secondary/inverse/link | color | Typography/Input/Button | Proposed: `#17202A` / `#414D5C` / `#FFFFFF` / chàm `#2B3F7A` |
-| color.action.primary/primaryPressed/onPrimary | color | Button/Choice | Proposed: chàm `#2B3F7A` / `#1E2E63` / `#FFFFFF` |
-| color.action.disabled/onDisabled | color | Button/Choice | Proposed: `#E6E2D9` / `#5B6674` |
-| color.action.selectedSurface/selectedText | color | AppChip/Choice được chọn | Proposed: `#E4E9F7` / `#1E2E63` |
-| color.border.default/subtle/error/focus | color | Input/Choice/Card/Timeline | Proposed: `#857D70` / `#E6E2D9` / `#B3261E` / `#1F6FB5`; `subtle` chỉ là đường kẻ trang trí, không mang nghĩa một mình |
-| color.feedback.error/warning/success/info (+ onX, XSurface) | color | Banner/Validation/Review | Proposed (chữ trên nền): error `#8C1D18`/`#FDECEA` (viền/nhấn `#B3261E`), warning `#6B4300`/`#FFF1D0`, success `#14532D`/`#E6F4EA`, info `#1D4E6B`/`#E6F0F5`; phải có text/icon bổ sung, không chỉ màu |
-| color.diff.removed/removedSurface | color | M07 SC-04/05 (bản cũ) | Proposed: `#8C1D18` / `#FDECEA`; kèm nhãn "Cũ" + gạch ngang |
-| color.diff.added/addedSurface | color | M07 SC-04/05 (bản mới) | Proposed: `#14532D` / `#E6F4EA`; kèm nhãn "Mới" |
-| color.evidence.verified/mock/unknown/pending/unverified/conflict (+ XSurface) | color | M07 SC-03/04/05, M05 FeedbackBanner | Proposed, dùng lại alias feedback: verified→success; mock, unknown→info; pending, unverified→warning; conflict→error. Phải có text/icon; unknown không dùng style success |
-| typography.title/day/body/label/time/caption | font family, size/line height, weight | Mọi text | Approved font hệ thống (T-03); scale size/weight/lineHeight và mapping còn proposed: 28/36 w700, 22/28 w600, 16/24 w400, 14/20 w600, 14/20 w600, 12/16 w400; tabular numbers chờ M09 |
-| spacing.xs/sm/md/lg/xl | dimension | Layout/components | approved by PO có điều kiện đọc/tương tác mobile: 4/8/16/24/32 (T-04); chưa kiểm thử |
-| radius.control/card/panel/pill | dimension | Input/Card/Panel/Chip | approved by PO có điều kiện đọc/tương tác mobile: 12/16/20/999 (T-04); chưa kiểm thử |
-| elevation.card/overlay | shadow/elevation | Card/Panel | Platform mapping TBD (M09, T-05), không ép giống tuyệt đối iOS/Android |
-| layout.screenInset/contentGap | dimension | Screens | Proposed: 24/16; cộng safe area theo nền tảng |
-| layout.controlMinTarget | dimension | Controls | Proposed: 48 (vùng chạm tối thiểu, đáp ứng iOS 44 và Android 48); M10 đo trên build (T-06) |
-| layout.controlMinHeight | dimension | Input/Button | Proposed: 48 là chiều cao **tối thiểu** (dùng `minHeight`); được phép giãn khi text scaling hoặc chữ xuống dòng, không đặt `height` cố định |
+| Text chính / canvas | `#0B2B36` / `#FFFFFF` | 14.86:1 | 4.5:1 |
+| Text phụ / canvas | `#4A6670` / `#FFFFFF` | 6.13:1 | 4.5:1 |
+| Link / canvas | `#086B7C` / `#FFFFFF` | 6.17:1 | 4.5:1 |
+| Primary label / primary | `#FFFFFF` / `#086B7C` | 6.17:1 | 4.5:1 |
+| Primary label / pressed | `#FFFFFF` / `#064E5C` | 9.32:1 | 4.5:1 |
+| Secondary label / surface | `#086B7C` / `#F3FAFB` | 5.84:1 | 4.5:1 |
+| Secondary label / pressed | `#086B7C` / `#CDEDF3` | 4.99:1 | 4.5:1 |
+| Selected label / selectedSurface | `#0B4F5C` / `#E3F6FA` | 8.23:1 | 4.5:1 |
+| Disabled label / disabled | `#435E67` / `#DCE7EA` | 5.49:1 | 4.5:1 |
+| Error / errorSurface | `#8C1D18` / `#FDECEA` | 7.97:1 | 4.5:1 |
+| Warning / warningSurface | `#714300` / `#FFF4DC` | 7.67:1 | 4.5:1 |
+| Success / successSurface | `#14532D` / `#E6F4EA` | 8.02:1 | 4.5:1 |
+| Info / infoSurface | `#0B4F5C` / `#E3F6FA` | 8.23:1 | 4.5:1 |
+| Unknown / unknownSurface | `#334B55` / `#EDF2F4` | 8.17:1 | 4.5:1 |
+| Danger label / danger | `#FFFFFF` / `#B3261E` | 6.54:1 | 4.5:1 |
+| Danger label / pressed | `#FFFFFF` / `#8C1D18` | 9.11:1 | 4.5:1 |
+| Accent label / accentSurface | `#7A4300` / `#FFF0CC` | 7.07:1 | 4.5:1 |
+| Border mặc định / canvas | `#0A8CA3` / `#FFFFFF` | 3.97:1 | 3:1 |
+| Focus ring / gap trắng | `#064E5C` / `#FFFFFF` | 9.32:1 | 3:1 |
+| Tab chưa chọn / selectedSurface | `#086B7C` / `#E3F6FA` | 5.53:1 | 4.5:1 |
+| Text phụ / infoSurface | `#4A6670` / `#E3F6FA` | 5.50:1 | 4.5:1 |
+| Text phụ / surface.subtle | `#4A6670` / `#F3FAFB` | 5.80:1 | 4.5:1 |
+| Text phụ / unknownSurface | `#4A6670` / `#EDF2F4` | 5.43:1 | 4.5:1 |
+| Border mặc định / secondarySurface | `#0A8CA3` / `#F3FAFB` | 3.76:1 | 3:1 |
+| Border mặc định / selectedSurface | `#0A8CA3` / `#E3F6FA` | 3.56:1 | 3:1 |
+| Gap trắng / primary | `#FFFFFF` / `#086B7C` | 6.17:1 | 3:1 |
+| Gap trắng / primaryPressed | `#FFFFFF` / `#064E5C` | 9.32:1 | 3:1 |
+| Info accent / infoSurface | `#0B4F5C` / `#E3F6FA` | 8.23:1 | 3:1 |
 
-Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD và Proposed không được dùng như token hợp lệ trong code trước khi M01 duyệt. Đề xuất kích thước logic phù hợp React Native, không chép CSS px tùy ý. Không áp đặt brand palette từ ví dụ upstream. Mã màu Proposed chỉ là đề xuất kỹ thuật để M01 chọn; M01 có thể chọn hướng khác. `onFeedback` trong bản trước được chi tiết hóa thành `onError/onWarning/onSuccess/onInfo` + `…Surface`; M05 cần xác nhận.
+Trong các cặp chữ đã liệt kê, secondaryPressed (4.99:1) là cặp sát ngưỡng 4.5:1 nhất; không thêm opacity hoặc đổi nền tùy ý. Vàng #FFB703 trên teal #086B7C chỉ đạt 3.53:1: chỉ dùng trang trí hoặc đồ họa đủ contrast, không dùng cho chữ nhỏ.
 
-### Contract behavior / review
+Chữ trắng trên cyan `#22D3EE` chỉ đạt 1.81:1 nên không dùng. `border.subtle` chỉ trang trí, không là biên control hoặc dấu hiệu duy nhất. Cần kiểm lại bất kỳ cặp/opacity/ảnh nền mới nào khi triển khai.
 
-- M04 công bố tên/type trước khi consumer code. Rename/remove/type change là breaking change cần M05/M06/M07 review.
-- M05 báo token thiếu thay vì thêm literal; M04 sở hữu sửa theme/token.
-- M10 review contrast cặp fg/bg thực dùng; tham chiếu skill 4.5:1 text thường và 3:1 cho large text/UI khi áp dụng. M04 đã tính trước bằng script (công thức WCAG 2.x) trên giá trị Proposed, chưa đo trên thiết bị: các cặp chữ ≥ 4.5:1 (thấp nhất `action.onDisabled`/`action.disabled` 4.52:1), border/UI ≥ 3:1 (thấp nhất `border.default` 4.07:1); `border.subtle` 1.29:1 chỉ là đường kẻ trang trí. Nếu M01 đổi palette phải tính lại.
-- Control dùng chiều cao tối thiểu (`layout.controlMinHeight`), không `height` cố định; khối chữ và tên địa điểm dài phải xuống dòng được khi text scaling (M10 thử tới 200%).
-- Token `diff.*`/`evidence.*` luôn đi kèm nhãn chữ hoặc icon, không dùng màu làm tín hiệu duy nhất. `mock` và `unknown` đang cùng màu `info`, chỉ khác nhãn; có cần màu riêng cho `unknown` là câu hỏi mở (T-07).
-- Đối chiếu consumer: M05 (đã đọc báo cáo) và M06 (`28e98c3`) đã đối chiếu; M10 đã đối chiếu tài liệu (`81babc0`); M07 mới đối chiếu một phần (4/10 file của `ddcebe8`; chưa xem `SharedComponentsMock.tsx`, `mockData.ts`, `types.ts` và báo cáo M07). M07 hiện dùng literal HEX/pixel; chuyển sang token sau khi M01 duyệt.
-- Duyệt một theme không suy ra dark mode/brand đã được duyệt cho production.
-- Trạng thái T-01–T-08: T-02 đã duyệt hướng chàm–vàng nghệ/nền trắng, mapping/HEX còn review; T-03 đã duyệt font hệ thống, typography chi tiết/tabular numbers còn pending; T-04 đã duyệt scale spacing/radius có điều kiện mobile. T-01 tên token, T-05 elevation, T-06 target/minHeight, T-07 diff/evidence/border.subtle và T-08 high-contrast/dark vẫn pending, không được duyệt ngầm.
+### Phạm vi phê duyệt và các hạng mục cần xác nhận
 
-### Gate v0.1
+| Mục | Trạng thái hiện hành |
+| --- | --- |
+| T-01: shape/naming và mapping code | PENDING M04/M05/M09; giữ namespace hiện có, không rename ngầm |
+| T-02: palette/vai trò màu | APPROVED về visual theo Visual Baseline v1.0 |
+| T-03: font/typography | APPROVED visual theo scale trên; tabular/platform render còn kiểm tra |
+| T-04: spacing/radius/layout | APPROVED visual theo bảng; reflow/safe area thực tế cần kiểm thử |
+| T-05: elevation | Card phẳng APPROVED visual; overlay platform mapping PENDING |
+| T-06: touch target/minHeight | Chốt giá trị 48; M05 triển khai và M10 đo trên build |
+| T-07: diff/evidence | Chốt mapping visual và phân biệt unknown/mock; không duyệt thêm taxonomy/copy nghiệp vụ |
+| T-08: theme/accessibility | Light theme Tuần 2; kiểm thử contrast thực tế, font scale 200%, TalkBack/VoiceOver vẫn NOT RUN |
 
-[x] PO chọn hướng visual/font và scale spacing/radius theo PO-2026-11-20-01 (có điều kiện, chưa kiểm thử); [ ] M04/M05/M09 review values/aliases còn Proposed; [ ] M05 xác nhận component sử dụng, gồm token diff/evidence; [ ] M09 rà mapping platform; [ ] M10 có cách đo contrast/target trên build. Chỉ phần PO nêu đã approved; các checkbox kỹ thuật/consumer/test còn pending. Draft này đủ để thảo luận tên, type và giá trị đề xuất, chưa đủ để code UI cuối cùng.
+M04 cập nhật theme trong Issue #15 theo phạm vi được giao; M05 dùng chung cho #16; M06/M07 tham chiếu cùng theme. M09 rà API/mapping/platform; M10 kiểm trên build. Giữ `foundationTheme` cho consumer cũ đến khi có PR chuyển đổi có kiểm tra. Chốt tài liệu không tự đóng Issue #15 hoặc xác nhận code đã xong.
+
+Lần cập nhật này đồng bộ Design System, Decision Log và các tài liệu điều phối liên quan. Báo cáo lịch sử giữ nguyên; khi bàn giao dùng PO-2026-11-23-01 và baseline hiện hành tại đây. Figma hiện hành minh họa Visual Baseline v1.0 không có menu dưới; các nhánh điều hướng chỉ là mô phỏng, không phải xác nhận runtime hoặc nghiệm thu.
+
+<a id="visual-proposal-2026-11-23-01"></a>
+
+### Lưu vết anchor phương án chàm cũ — không còn hiệu lực
+
+VISUAL-2026-11-23-01 là phương án chàm lịch sử, đã được thay thế bởi [PO-2026-11-23-01](../product/decision-log.md#po-2026-11-23-01) và [Visual Baseline v1.0](#visual-2026-11-23-02). Anchor này chỉ giữ tương thích liên kết cũ; không là nguồn giá trị hiện hành. Không duy trì bảng palette chàm song song.
 
 <a id="components"></a>
 
@@ -189,7 +317,7 @@ Mọi nội dung chưa có quyết định chính thức phải giữ trạng th
 ### Gate v0.5 (Screen Contracts)
 
 Phân biệt rõ các mức độ: `[Drafted]` (đã soạn), `[Reviewed / Pending]` (đang review / chờ quyết định), `[PO Approved]` (PO phê duyệt), `[Tested]` (đã kiểm thử).
-- [x] Drafted: Tokens draft v0.2, Component contracts v0.2, Screen contracts draft v0.5, Mock Schema draft v0.3 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08).
+- [x] Drafted: Tokens v0.3 (visual chốt theo PO-2026-11-23-01, mapping/runtime còn pending), Component contracts v0.2, Screen contracts draft v0.5, Mock Schema draft v0.3 (đồng bộ các quy tắc R2-02, R3-05 và nhãn trạng thái từ review M08).
 - [ ] Reviewed / Pending: M01 quyết định các chi tiết còn pending của OQ-01–OQ-04 và D-OQ-05–D-OQ-08; M06/M07 review inputs/actions; M05 props phù hợp; M08 review AI copy; M09 data/state/navigation/route review (bao gồm R2-02 unknown handling và R3-05 navigation guard; M09 review kỹ thuật không thay thế phê duyệt sản phẩm của PO); M10 bao phủ kịch bản kiểm thử.
 - [x] PO Approved một phần: sản phẩm/visual theo PO-2026-11-20-01; không đóng toàn bộ OQ/D-OQ hoặc khóa toàn bộ contract.
 - [ ] Các chi tiết pending có quyết định đủ cho task; M09/consumer review và lệnh code riêng.
@@ -256,6 +384,8 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | v0.1 / Tokens (20/11/2026, trong file v0.3) | Theo phản hồi M01: thêm giá trị Proposed, `layout.controlMinHeight`, token `diff.*`/`evidence.*`/`border.*`, chi tiết hóa `onFeedback`, ghi đối chiếu M07 một phần; chưa tạo code | draft; PENDING (M01 chọn T-02/T-03/T-04) |
 | v0.4 / file; Tokens v0.2, Screens v0.4, Mock v0.2 | Đồng bộ PO-2026-11-20-01 theo từng mục; Components giữ v0.1; không triển khai source | draft; sản phẩm approved một phần, kỹ thuật/chi tiết pending |
 | v0.4 / bổ sung PO-2026-11-20-02 | Làm rõ tám phương án theo xác nhận PO; giữ taxonomy/kỹ thuật pending; không code | draft; approved theo từng mục, execution false |
+| v0.5 / file; Components v0.2, Screens v0.5, Mock v0.3 | Đồng bộ bốn baseline PO-2026-11-21-01; Tokens v0.2 tại thời điểm đó | draft; approved đúng baseline, kỹ thuật/nghiệp vụ khác pending |
+| v0.6 / file; Tokens v0.3 | Phê duyệt AI Travel Visual Baseline v1.0 theo PO-2026-11-23-01; secondary/focus/info/badge/card rõ trạng thái; bảng contrast 28 cặp | Visual approved trong phạm vi nêu; mapping/platform/QA còn pending; không sửa code |
 
 
 ### Đồng bộ breaking contract ngày 21/11/2026
@@ -264,4 +394,4 @@ Nguồn [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01). Không 
 
 Storage schema "0.2" bắt buộc Activity.name, budget.currency VND, budget.groupTotalVnd; từ chối "0.1" có lỗi rõ, giữ dữ liệu. Migration/khôi phục dữ liệu cũ pending, không clear tự động. Validator này không thay thế form validation hay chứng minh lịch khả thi. Fixture hiện đã triển khai chỉ là fixture của storage tests; FX-01–05 trong báo cáo M02 còn cần chuyển thành dữ liệu tích hợp.
 
-Changelog: v0.5 file / Components v0.2 / Screens v0.5 / Mock v0.3 — đồng bộ bốn baseline, Tokens giữ v0.2; chưa mở toàn bộ Day 3.
+Changelog hiện hành: v0.6 file / Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock v0.3 — chuẩn hóa AI Travel Visual Baseline v1.0 và sửa nhận biết secondary/focus/info/badge/card; nghiệp vụ và schema không đổi.
