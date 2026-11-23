@@ -361,3 +361,18 @@ Nguồn kỹ thuật dùng chung: [Design System & Contracts](../design/design-s
 Storage tăng schemaVersion từ "0.1" lên "0.2" do Activity.name và budget.groupTotalVnd bắt buộc. Record cũ/không hợp lệ được báo lỗi, không tự migrate/xóa/ghi đè. Migration và trải nghiệm phục hồi dữ liệu cũ còn pending, phải xử lý trước khi hỗ trợ nâng cấp bản có dữ liệu thật. Number safe integer là giới hạn biểu diễn kỹ thuật, không phải trần ngân sách sản phẩm được PO chọn.
 
 Không tự phê duyệt toàn bộ contracts, taxonomy, Day 3, cài dependency, component UI mới hoặc luồng nghiệp vụ. Chưa commit/push; kết quả kiểm tra báo riêng sau khi chạy thực tế.
+
+<a id="visual-2026-11-23-01"></a>
+
+## Phương án visual Week 2 trình M01 ngày 23/11/2026
+
+- proposal: VISUAL-2026-11-23-01
+- status: proposed
+- approval: pending_M01_review
+- Nguồn yêu cầu: M01 yêu cầu “tiếp tục hoàn thiện phần chốt visual rồi báo cáo tôi chưa push”. Đây là yêu cầu chuẩn bị phương án, chưa phải bằng chứng duyệt các giá trị mới.
+- Nguồn giá trị duy nhất: [phương án tại Design Tokens Contract](../design/design-system.md#visual-proposal-2026-11-23-01), dựa trên đề xuất M04 hiện có.
+- Đề xuất chọn palette chàm/vàng nghệ cụ thể, scale typography, inset/gap, min control/target, mapping bốn variant nút, feedback/diff/evidence và elevation tối giản. Giữ font hệ thống, spacing/radius và surface trắng đã approved. Tabular numbers chưa bật; không thêm theme hoặc dependency.
+- Kết quả chuẩn bị: tính lại 17 cặp fg/bg, đạt ngưỡng phép tính; chưa có kiểm thử UI/platform, text scaling hoặc screen reader của phương án.
+- M04/M05/M09 cần review shape/platform; M10 kiểm trên build thực tế. Review kỹ thuật không thay M01 duyệt visual.
+- D01–D13, PO-2026-11-20-01/02 và PO-2026-11-21-01 không đổi. Không tự chuyển T-01–T-08, copy, taxonomy hay hành vi Pending sang Approved. Không tự cấp thêm quyền source code hoặc đóng Issue #15.
+- Phạm vi thực hiện đợt này: chỉ chuẩn bị tài liệu và báo cáo local; chưa commit/push/PR, không triển khai theme/UI thay owner.

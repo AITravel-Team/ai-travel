@@ -1,7 +1,7 @@
 ---
 status: draft
 version: "0.5"
-updated: 2026-11-21
+updated: 2026-11-23
 changelog: "v0.5 — Đồng bộ bốn baseline PO-2026-11-21-01 vào contract/validator/fixture test; UI và taxonomy còn pending, không mở toàn bộ Day 3."
 ---
 
@@ -59,6 +59,118 @@ Mỗi token có name/type/value-or-alias/description/owner; giá trị TBD và P
 ### Gate v0.1
 
 [x] PO chọn hướng visual/font và scale spacing/radius theo PO-2026-11-20-01 (có điều kiện, chưa kiểm thử); [ ] M04/M05/M09 review values/aliases còn Proposed; [ ] M05 xác nhận component sử dụng, gồm token diff/evidence; [ ] M09 rà mapping platform; [ ] M10 có cách đo contrast/target trên build. Chỉ phần PO nêu đã approved; các checkbox kỹ thuật/consumer/test còn pending. Draft này đủ để thảo luận tên, type và giá trị đề xuất, chưa đủ để code UI cuối cùng.
+
+
+### Phương án visual trình M01 ngày 23/11/2026
+
+<a id="visual-proposal-2026-11-23-01"></a>
+
+**Mã:** VISUAL-2026-11-23-01. **Trạng thái: Proposed — chờ M01 phê duyệt**, chưa cho phép đưa những giá trị đang Proposed vào code chỉ từ tài liệu này. Yêu cầu M01: hoàn thiện phương án chốt visual, báo cáo trước khi push. Các quyết định approved trước đó giữ nguyên; không đóng T-01–T-08, không sửa schema hoặc hành vi sản phẩm.
+
+Đề xuất chọn bộ màu M04 đã phân tích trong [báo cáo M04, mục 3](../planning/M04_Week2_Design_System_Report.md), giữ nền trắng/font hệ thống/spacing/radius hiện có. Không tạo palette thứ hai, không đổi props/variants ActionButton hoặc thay thế foundationTheme trong lần chuẩn bị này. Phương pháp: mobile-uiux-pro-max (token-spec, color, typography); skill không tự cấp phê duyệt.
+
+#### Màu và cách dùng được đề xuất chọn
+
+| Vai trò/token | Giá trị trình duyệt | Quy tắc dùng |
+| --- | --- | --- |
+| `color.surface.canvas/default/raised` | `#FFFFFF` cho cả ba | Canvas/default đã approved; raised là alias đề xuất. Card thường ưu tiên viền/spacing, không cần bóng |
+| `color.text.primary/secondary/inverse/link` | `#17202A` / `#414D5C` / `#FFFFFF` / `#2B3F7A` | Text chính/phụ, chữ đảo màu, link; inverse chỉ trên nền đủ contrast |
+| `color.action.primary/primaryPressed/onPrimary` | `#2B3F7A` / `#1E2E63` / `#FFFFFF` | Một hành động chính rõ trên mỗi màn/panel; không tô mọi nút cùng mức nổi bật |
+| `color.action.disabled/onDisabled` | `#E6E2D9` / `#5B6674` | Dùng cặp màu trực tiếp; không giảm opacity cả control vì sẽ thay contrast |
+| `color.action.selectedSurface/selectedText` | `#E4E9F7` / `#1E2E63` | Choice/Chip có nhãn và trạng thái selected; không chỉ màu |
+| `color.border.default/subtle/error/focus` | `#857D70` / `#E6E2D9` / `#B3261E` / `#1F6FB5` | default cho biên control; subtle chỉ trang trí, không dùng làm dấu nhận biết control hoặc trạng thái duy nhất |
+| `color.feedback.error/onError/errorSurface` | `#B3261E` / `#8C1D18` / `#FDECEA` | error là viền/nhấn; onError là chữ trên errorSurface; kèm mô tả lỗi |
+| `color.feedback.warning/onWarning/warningSurface` | `#6B4300` / `#6B4300` / `#FFF1D0` | Cảnh báo có chữ/icon; không tự phát sinh taxonomy |
+| `color.feedback.success/onSuccess/successSurface` | `#14532D` / `#14532D` / `#E6F4EA` | Chỉ sau thao tác thực sự thành công, không dùng cho unknown |
+| `color.feedback.info/onInfo/infoSurface` | `#1D4E6B` / `#1D4E6B` / `#E6F0F5` | Thông tin, dữ liệu mẫu và unknown dùng màu trung tính; nhãn phân biệt rõ ý nghĩa |
+| `color.diff.removed/removedSurface` và `added/addedSurface` | Alias onError/errorSurface và onSuccess/successSurface | Có nhãn Cũ/Mới; không dựa riêng đỏ/xanh |
+| `color.evidence.*` | Giữ alias bảng token hiện có | verified chỉ cho dữ liệu có căn cứ; mock/unknown→info, pending/unverified→warning, conflict→error; đủ nhãn, không sinh verified cho fixture |
+| Điểm nhấn vàng nghệ trong palette M04 | Trang trí `#E0A030`; chữ/badge `#7A4E00` trên `#FCEFD0` | Vàng sáng không dùng làm chữ trên trắng hoặc tín hiệu trạng thái duy nhất. Tên alias mới nếu cần do M04/M05 thống nhất trước khi thêm |
+
+Các alias đề xuất nằm trong cùng namespace hiện hữu; component chỉ đọc semantic tokens. M04 công bố shape và M05 đối chiếu consumer trước khi viết code mới; không có nhiệm vụ token generator/đổi thư viện trong lần này.
+
+#### Typography và layout được đề xuất chọn
+
+Font hệ thống theo PO đã duyệt; app không đặt fontFamily tùy chỉnh, không tải font. Kích thước dưới đây là logical units ở font scale mặc định của React Native, phải cho phép hệ điều hành scale; không ép hình chữ giống nhau giữa iOS và Android.
+
+| Token | fontSize / lineHeight / fontWeight | Vai trò |
+| --- | --- | --- |
+| `typography.title` | 28 / 36 / 700 | Tiêu đề màn hình |
+| `typography.day` | 22 / 28 / 600 | Ngày/section trên Timeline |
+| `typography.body` | 16 / 24 / 400 | Nội dung chính, mô tả lỗi quan trọng |
+| `typography.label` | 14 / 20 / 600 | Nhãn control/nút; cho xuống dòng khi cần |
+| `typography.time` | 14 / 20 / 600 | Giờ và dữ liệu số ngắn |
+| `typography.caption` | 12 / 16 / 400 | Metadata phụ; không dùng thay body cho nội dung thiết yếu |
+| `layout.screenInset/contentGap` | 24 / 16 | Padding nội dung cộng safe area đúng một lần; nội dung dài cuộn được |
+| `layout.controlMinTarget` | 48 | Vùng tương tác tối thiểu; khoảng cách giữa vùng chạm ít nhất 8 |
+| `layout.controlMinHeight` | 48 | Dùng minHeight, không dùng height cố định; padding ngang 16/dọc 8 cho phép giãn theo chữ |
+| Spacing/radius | Giữ 4/8/16/24/32 và 12/16/20/999 đã duyệt | Không rename các key M04 vừa bàn giao |
+
+Đề xuất **không bật tabular numbers trong baseline lần này**: dùng canh lề và token time; M09 có thể đề xuất sau khi có bằng chứng font/platform. Đây là lựa chọn trình M01, không phải xác nhận API font đã chạy.
+
+#### Phân cấp ActionButton và trạng thái
+
+Giữ bốn variant hiện có `primary/secondary/outline/danger`, không thêm prop/variant:
+
+| Variant/trạng thái | Mapping đề xuất |
+| --- | --- |
+| primary | Nền action.primary, chữ onPrimary; pressed primaryPressed |
+| secondary | Nền selectedSurface, chữ selectedText; pressed nền white với viền default vẫn phân biệt được |
+| outline | Nền trắng/transparent trên canvas trắng, chữ text.link, viền border.default 1; pressed selectedSurface |
+| danger | Nền feedback.error, chữ text.inverse; pressed onError; chỉ cho hành động phá hủy sau policy xác nhận đã duyệt |
+| disabled | Nền action.disabled, chữ action.onDisabled; chặn tương tác; không dùng opacity để làm mờ toàn control |
+| busy | Giữ kích thước, spinner theo màu chữ hiện tại; disabled thực tế = busy hoặc disabled để chặn bấm lặp |
+| focus/error | Viền focus đề xuất 2; error có chữ và viền error, không chỉ đổi màu |
+
+Mapping mới là visual proposal, không tự duyệt chuỗi copy/dialog, R2-02/R3-05 hoặc taxonomy pending. Không hiển thị ID SC/D/OQ hoặc tên engine trong UI sản phẩm.
+
+#### Elevation đề xuất tối giản
+
+- `elevation.card`: mặc định phẳng (Android elevation 0, iOS không shadow). Dùng whitespace/radius và border.subtle trang trí; control tương tác vẫn có biên/nhãn rõ.
+- `elevation.overlay`: Android elevation 6; iOS shadowColor `#17202A`, opacity 0.12, offset (0, 2), radius 8. Đây là mapping đề xuất để M09 review trên nền tảng, không yêu cầu giống pixel tuyệt đối.
+- Overlay chỉ cho dialog/panel nổi đúng flow; không dùng shadow thay modal semantics/focus. Backdrop nếu cần còn do M05/M09 đề xuất, chưa tự thêm token.
+- Không dark mode/high-contrast theme riêng trong Week 2; kiểm tra tương phản và chữ lớn trên theme hiện hành vẫn bắt buộc trước nghiệm thu.
+
+#### Tính contrast cho phương án trình duyệt
+
+Tính lại ngày 23/11/2026 bằng relative luminance sRGB, foreground/background đặc không opacity. **17/17 cặp được kiểm đạt ngưỡng tính toán** (chữ thường 4.5:1, biên/focus UI cần thiết 3:1); không phải kết quả đo màu rendered hoặc chứng nhận accessibility runtime. Diff/evidence dùng alias nên kế thừa cặp tương ứng, vẫn phải kiểm tra cách áp dụng thực tế.
+
+| Cặp | Foreground / background | Tỷ lệ | Ngưỡng so sánh | Kết quả |
+| --- | --- | --- | --- | --- |
+| `text.primary/canvas` | `#17202A` / `#FFFFFF` | 16.45:1 | 4.5:1 | Đạt phép tính |
+| `text.secondary/canvas` | `#414D5C` / `#FFFFFF` | 8.60:1 | 4.5:1 | Đạt phép tính |
+| `link/canvas` | `#2B3F7A` / `#FFFFFF` | 10.03:1 | 4.5:1 | Đạt phép tính |
+| `onPrimary/primary` | `#FFFFFF` / `#2B3F7A` | 10.03:1 | 4.5:1 | Đạt phép tính |
+| `onPrimary/primaryPressed` | `#FFFFFF` / `#1E2E63` | 12.91:1 | 4.5:1 | Đạt phép tính |
+| `onDisabled/disabled` | `#5B6674` / `#E6E2D9` | 4.52:1 | 4.5:1 | Đạt phép tính |
+| `selectedText/selectedSurface` | `#1E2E63` / `#E4E9F7` | 10.64:1 | 4.5:1 | Đạt phép tính |
+| `onError/errorSurface` | `#8C1D18` / `#FDECEA` | 7.97:1 | 4.5:1 | Đạt phép tính |
+| `onWarning/warningSurface` | `#6B4300` / `#FFF1D0` | 7.72:1 | 4.5:1 | Đạt phép tính |
+| `onSuccess/successSurface` | `#14532D` / `#E6F4EA` | 8.02:1 | 4.5:1 | Đạt phép tính |
+| `onInfo/infoSurface` | `#1D4E6B` / `#E6F0F5` | 7.71:1 | 4.5:1 | Đạt phép tính |
+| `danger label/danger` | `#FFFFFF` / `#B3261E` | 6.54:1 | 4.5:1 | Đạt phép tính |
+| `danger pressed label` | `#FFFFFF` / `#8C1D18` | 9.11:1 | 4.5:1 | Đạt phép tính |
+| `accent label/accentSurface` | `#7A4E00` / `#FCEFD0` | 6.31:1 | 4.5:1 | Đạt phép tính |
+| `border.default/canvas` | `#857D70` / `#FFFFFF` | 4.07:1 | 3:1 | Đạt phép tính |
+| `border.error/canvas` | `#B3261E` / `#FFFFFF` | 6.54:1 | 3:1 | Đạt phép tính |
+| `border.focus/canvas` | `#1F6FB5` / `#FFFFFF` | 5.25:1 | 3:1 | Đạt phép tính |
+
+`#E0A030` trên trắng và `border.subtle` trên trắng không đạt 3:1; chỉ dùng trang trí, không làm text/control boundary/focus hoặc dấu hiệu duy nhất. Cặp màu disabled vẫn được tính cho khả năng đọc, không coi đó là yêu cầu mọi control bất hoạt phải đạt WCAG như text thường.
+
+#### Phần cần xác nhận và bàn giao
+
+| Mục | Phương án để M01 duyệt | Vẫn cần owner/QA |
+| --- | --- | --- |
+| T-01 | Giữ namespace dạng chấm camelCase/semantic theo code hiện có | M04/M05/M09 xác nhận shape và consumer, không rename ngầm |
+| T-02 | Chọn palette và vai trò trong bảng trên; nền trắng đã approved giữ nguyên | M04 công bố pairs; M10 đo trên UI |
+| T-03 | Chọn scale typography trên; giữ font hệ thống, chưa bật tabular | M09 rà render font; M10 chữ 200% |
+| T-04 | Giữ spacing/radius đã duyệt, chọn inset/gap 24/16 | M05 rà reflow, safe area |
+| T-05 | Card phẳng, overlay mapping tối giản trên | M09 kiểm iOS/Android; chưa xác nhận shadow/elevation runtime |
+| T-06 | Chọn min target/min height 48, giãn theo chữ | M05 implement; M10 đo vùng chạm thực tế |
+| T-07 | Dùng alias diff/evidence đã có, mock/unknown cùng info nhưng nhãn riêng | M05/M07 rà use; M08 review nhãn, không tự duyệt taxonomy |
+| T-08 | Không mở thêm theme trong Week 2 | M10 vẫn kiểm accessibility; không tự tuyên bố high-contrast đạt |
+
+Sau khi M01 phê duyệt đúng phần: M04 triển khai theme trong Issue #15, giữ foundationTheme cho consumer cũ đến khi có PR chuyển đổi; M05 dùng chung theme cho #16; M06/M07 không thêm màu rời. M09 rà platform, M10 đo contrast/text scaling/target trên build. Typecheck và UI/device checks của implementation sẽ chạy sau khi code; **đợt đề xuất tài liệu này chưa tạo implementation**. Issue #15 chưa DONE và không đóng từ việc chuẩn bị phương án.
 
 <a id="components"></a>
 
