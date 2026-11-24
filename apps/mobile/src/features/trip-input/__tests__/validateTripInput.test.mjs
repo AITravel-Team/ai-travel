@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { selectBudgetBasis, validateTripInput } from '../validateTripInput.ts';
+import {
+  getGroupTotalVnd,
+  selectBudgetBasis,
+  validateTripInput,
+} from '../validateTripInput.ts';
 
 const validValues = {
   region: 'Đà Nẵng – Hội An',
@@ -107,19 +111,45 @@ test('converts per-person input to the canonical group total and rejects unsafe 
   if (!unsafeTotal.ready) assert.equal(unsafeTotal.fieldErrors.budgetAmount, 'group-total-out-of-range');
 });
 
+test('computes a group total only from validated input values', () => {
+  assert.equal(getGroupTotalVnd('333333', 'person', 3), 999999);
+  assert.equal(getGroupTotalVnd('1000000', 'group', 3), 1000000);
+  assert.equal(getGroupTotalVnd('900719925474100', 'person', 10), undefined);
+  assert.equal(getGroupTotalVnd('1', 'person', 0), undefined);
+});
+
 test('switches budget basis without recalculating the canonical group total', () => {
   const personBasis = selectBudgetBasis({
     basis: 'group',
     groupTotalVnd: 1_000_000,
-  }, 'person');
+  }, 'person', 3);
   assert.deepEqual(personBasis, {
     basis: 'person',
     groupTotalVnd: 1_000_000,
+    displayAmount: '333333',
   });
 
-  const groupBasis = selectBudgetBasis(personBasis, 'group');
+  const groupBasis = selectBudgetBasis(personBasis, 'group', 3);
   assert.deepEqual(groupBasis, {
     basis: 'group',
     groupTotalVnd: 1_000_000,
+    displayAmount: '1000000',
   });
+
+  const nearestVnd = selectBudgetBasis({
+    basis: 'group',
+    groupTotalVnd: 1_001,
+  }, 'person', 2);
+  assert.equal(nearestVnd.displayAmount, '501');
+  assert.equal(nearestVnd.groupTotalVnd, 1_001);
+
+  const minimumPositiveAmount = selectBudgetBasis({
+    basis: 'group',
+    groupTotalVnd: 1,
+  }, 'person', 10);
+  assert.equal(minimumPositiveAmount.displayAmount, '1');
+  assert.throws(() => selectBudgetBasis({
+    basis: 'group',
+    groupTotalVnd: 1_000,
+  }, 'person', 0), /Traveler count/);
 });

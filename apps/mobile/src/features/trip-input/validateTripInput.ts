@@ -34,6 +34,7 @@ export interface TripInputValidationContext {
 export interface BudgetBasisSelection {
   basis: BudgetBasis;
   groupTotalVnd: number;
+  displayAmount: string;
 }
 
 export type TripInputValidationResult =
@@ -52,10 +53,23 @@ export type TripInputValidationResult =
 export function selectBudgetBasis(
   budget: Pick<MoneyInput, 'basis' | 'groupTotalVnd'>,
   basis: BudgetBasis,
+  travelerCount: number,
 ): BudgetBasisSelection {
+  if (!Number.isSafeInteger(budget.groupTotalVnd) || budget.groupTotalVnd <= 0) {
+    throw new Error('Group budget must be a positive safe integer');
+  }
+  if (!Number.isSafeInteger(travelerCount) || travelerCount < 1 || travelerCount > 10) {
+    throw new Error('Traveler count must be an integer from 1 to 10');
+  }
+
   return {
     basis,
     groupTotalVnd: budget.groupTotalVnd,
+    displayAmount: String(
+      basis === 'group'
+        ? budget.groupTotalVnd
+        : Math.max(1, Math.round(budget.groupTotalVnd / travelerCount)),
+    ),
   };
 }
 
@@ -80,6 +94,22 @@ function parsePositiveInteger(value: string): number | undefined {
 
   const parsed = Number(normalized);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+export function getGroupTotalVnd(
+  amount: string,
+  basis: BudgetBasis,
+  travelerCount: number,
+): number | undefined {
+  const parsedAmount = parsePositiveInteger(amount);
+  if (parsedAmount === undefined) return undefined;
+  if (basis === 'group') return parsedAmount;
+  if (!Number.isSafeInteger(travelerCount) || travelerCount < 1 || travelerCount > 10) {
+    return undefined;
+  }
+
+  const total = parsedAmount * travelerCount;
+  return Number.isSafeInteger(total) ? total : undefined;
 }
 
 export function validateTripInput(
@@ -163,9 +193,8 @@ export function validateTripInput(
     && budgetBasis === 'person'
     && travelerCount !== undefined
   ) {
-    const total = parsedBudget * travelerCount;
-    if (Number.isSafeInteger(total)) groupTotalVnd = total;
-    else fieldErrors.budgetAmount = 'group-total-out-of-range';
+    groupTotalVnd = getGroupTotalVnd(budgetAmount, budgetBasis, travelerCount);
+    if (groupTotalVnd === undefined) fieldErrors.budgetAmount = 'group-total-out-of-range';
   }
 
   if (
