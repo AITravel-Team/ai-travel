@@ -1,0 +1,205 @@
+# Mobile UI/UX Readiness Report
+
+**Readiness score: 0/100**  — 50 error · 101 warning · 37 suggestion
+
+**Verdict:** BLOCKED — fix errors before ship
+
+## token_lint — 53 finding(s)
+- `warning` SPC-TOK — apps\mobile\src\components\ui\BottomNavigation.tsx:27 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — apps\mobile\src\components\ui\BottomNavigation.tsx:30 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — apps\mobile\src\components\ui\DestinationHero.tsx:17 — Off-grid spacing value 130 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — apps\mobile\src\components\ui\TimelineCard.tsx:27 — Off-grid spacing value 49 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — apps\mobile\src\features\trip-input\TripInputScreen.tsx:452 — Off-grid spacing value 66 — snap to the 4/8pt grid or use a spacing token.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:3 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:4 — Hardcoded color '#17202A' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:5 — Hardcoded color '#414D5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:23 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:23 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:23 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:23 — Hardcoded color '#F3FAFB' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:24 — Hardcoded color '#0B2B36' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:24 — Hardcoded color '#4A6670' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:24 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:24 — Hardcoded color '#086B7C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:26 — Hardcoded color '#086B7C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:27 — Hardcoded color '#064E5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:28 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:29 — Hardcoded color '#F3FAFB' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:30 — Hardcoded color '#CDEDF3' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:31 — Hardcoded color '#086B7C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:32 — Hardcoded color '#DCE7EA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:33 — Hardcoded color '#435E67' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:34 — Hardcoded color '#E3F6FA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:35 — Hardcoded color '#0B4F5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:37 — Hardcoded color '#0A8CA3' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:37 — Hardcoded color '#CFE7EB' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:37 — Hardcoded color '#B3261E' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:37 — Hardcoded color '#064E5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:39 — Hardcoded color '#B3261E' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:40 — Hardcoded color '#8C1D18' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:41 — Hardcoded color '#FDECEA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:42 — Hardcoded color '#714300' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:43 — Hardcoded color '#714300' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:44 — Hardcoded color '#FFF4DC' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:45 — Hardcoded color '#14532D' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:46 — Hardcoded color '#14532D' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:47 — Hardcoded color '#E6F4EA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:48 — Hardcoded color '#0B4F5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:49 — Hardcoded color '#0B4F5C' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:50 — Hardcoded color '#E3F6FA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:51 — Hardcoded color '#334B55' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:52 — Hardcoded color '#334B55' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:53 — Hardcoded color '#EDF2F4' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:56 — Hardcoded color '#8C1D18' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:57 — Hardcoded color '#FDECEA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:58 — Hardcoded color '#14532D' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:59 — Hardcoded color '#E6F4EA' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:62 — Hardcoded color '#22D3EE' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:63 — Hardcoded color '#FFB703' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:64 — Hardcoded color '#FFF0CC' — reference a semantic color token instead.
+- `error` COL-TOK — apps\mobile\src\theme\index.ts:65 — Hardcoded color '#7A4300' — reference a semantic color token instead.
+
+## contrast_check — PASS
+
+## target_size_lint — 2 finding(s)
+- `error` A11Y-TGT — apps\mobile\src\components\ui\PrototypeLayout.tsx:58 — Interactive target width=24 < 44pt/48dp minimum. Enlarge or pad the hit area (WCAG 2.5.8 / Apple 44pt / Material 48dp).
+- `error` A11Y-TGT — apps\mobile\src\components\ui\PrototypeLayout.tsx:58 — Interactive target height=24 < 44pt/48dp minimum. Enlarge or pad the hit area (WCAG 2.5.8 / Apple 44pt / Material 48dp).
+
+## state_coverage — 131 finding(s)
+- `warning` STATE-COV — apps\mobile\src\app\_layout.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\_layout.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\_layout.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\_layout.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\credits.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\credits.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\credits.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\credits.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\destination.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\destination.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\destination.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\destination.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\explore.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\explore.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\explore.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\explore.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\help.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\help.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\help.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\help.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\index.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\index.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\index.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\index.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\personal.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\personal.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\personal.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\personal.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\privacy.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\privacy.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\privacy.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\privacy.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\saved-trips.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\saved-trips.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\saved-trips.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\timeline.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\timeline.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\timeline.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\timeline.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\trip-input.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\app\trip-input.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\app\trip-input.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ActionButton.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\ActionButton.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayHeader.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayHeader.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayHeader.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\DayHeader.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayTabs.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayTabs.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DayTabs.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\DayTabs.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DiffRow.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DiffRow.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\DiffRow.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\DiffRow.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\PrototypeLayout.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\PrototypeLayout.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\PrototypeLayout.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\PrototypeLayout.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\Screen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\Screen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\Screen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\Screen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TextField.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\TextField.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\generation\GenerationScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\generation\GenerationScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\index.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\index.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\index.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\itinerary\index.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\saved-itinerary\SavedItineraryScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\features\trip-input\TripInputScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\features\trip-input\TripInputScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\prototype\PrototypeProvider.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\prototype\PrototypeProvider.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\prototype\PrototypeProvider.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\theme\index.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — apps\mobile\src\theme\index.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — apps\mobile\src\theme\index.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+
+## dynamic_type_check — 1 finding(s)
+- `warning` A11Y-DYN — apps\mobile\src\components\ui\PrototypeLayout.tsx:58 — Fixed height=24 on a text line can clip scaled text. Let text-bearing containers size to content (Dynamic Type / font scale).
+
+## rtl_check — 1 finding(s)
+- `warning` L10N-RTL — apps\mobile\src\components\ui\PrototypeLayout.tsx:72 — textAlign 'left'/'right' — use 'start'/'end' (or logical properties).

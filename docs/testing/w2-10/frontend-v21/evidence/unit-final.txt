@@ -1,0 +1,98 @@
+$ node --experimental-strip-types --test tests/storage/*.test.mjs tests/itinerary/*.test.mjs tests/integration/*.test.mjs src/features/trip-input/__tests__/*.test.mjs src/features/generation/__tests__/*.test.mjs
+(node:16280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/features/generation/mockGenerationState.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ models loading, success, error, and unknown as distinct mock states (1.3089ms)
+✔ retry after error retains the submitted input and uses a new request identity (1.3632ms)
+✔ ignores late results from an older request without changing the current attempt (0.2096ms)
+(node:2416) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/features/trip-input/validateTripInput.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ requires all five fields and does not synthesize optional fields (2.8184ms)
+✔ accepts only valid calendar dates not earlier than the destination date (0.3537ms)
+✔ enforces days, traveler, and positive whole-VND bounds without a policy minimum (0.5356ms)
+✔ converts per-person input to the canonical group total and rejects unsafe totals (0.2852ms)
+✔ computes a group total only from validated input values (0.1986ms)
+✔ switches budget basis without recalculating the canonical group total (1.6383ms)
+(node:30980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/mocks/scenarios.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all five handoff scenarios are deterministic and reference mock POIs for 1–3 days (6.1618ms)
+✔ FX-04 changes multiple activities, detects approved hard overlap and leaves current unchanged (0.2961ms)
+✔ FX-05 saves and reopens a new schema 0.2 record through the shared storage contract (1.1217ms)
+(node:31520) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/mocks/fixtures.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixtures cover 1–3 days, stable POI references and exact budget snapshot (3.0972ms)
+✔ invalid/missing time 25:00 blocks commit (1.8414ms)
+✔ invalid/missing time 09:xx blocks commit (0.5237ms)
+✔ invalid/missing time 09:00abc blocks commit (0.3191ms)
+✔ invalid/missing time 9:00 blocks commit (0.3228ms)
+✔ invalid/missing time  blocks commit (0.3303ms)
+✔ invalid/missing time null blocks commit (0.2782ms)
+✔ only editable fields can cross the reducer boundary, no caller alias (0.285ms)
+✔ overlap blocks; adjacent intervals allowed; stale result cannot apply (0.4516ms)
+✔ end-to-end: edit/check/commit/save/new reader/reopen/update retains one record; new trip adds another (2.0093ms)
+✔ starting editing twice cannot silently discard pending draft (0.299ms)
+✔ region outside approved scope cannot generate (0.7009ms)
+(node:30912) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/features/itinerary/confirmationGate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ConfirmationGate: blocks when draft is null (1.4494ms)
+✔ ConfirmationGate: blocks when draft has no pending changes (0.2502ms)
+✔ ConfirmationGate: blocks when checkResult is null (0.1663ms)
+✔ ConfirmationGate: blocks when checkResult has a different draftId (0.3614ms)
+✔ ConfirmationGate: blocks when checkResult has stale draftRevision (draft was edited) (0.3633ms)
+✔ ConfirmationGate: blocks when checkResult has revision ahead of draft (0.1984ms)
+✔ ConfirmationGate: blocks when check status is notChecked (0.1934ms)
+✔ ConfirmationGate: blocks when check status is checking (0.1755ms)
+✔ ConfirmationGate: blocks when check status is error (0.1918ms)
+✔ ConfirmationGate: blocks when check status is unknown (0.2673ms)
+✔ ConfirmationGate: blocks when hard conflict exists (0.2166ms)
+✔ ConfirmationGate: blocks when hard conflict exists even if status was marked ready (0.1457ms)
+✔ ConfirmationGate: allows confirmation when soft-only conflicts exist and status is ready (0.1617ms)
+✔ ConfirmationGate: allows confirmation when status is ready with zero conflicts (0.128ms)
+(node:30972) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/features/itinerary/itineraryReducer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Reducer: START_EDITING initializes draft with revision 1 and does not change currentItinerary (2.1997ms)
+✔ Reducer: UPDATE_ACTIVITY with actual change increments revision and records pending change (0.3544ms)
+✔ Reducer: UPDATE_ACTIVITY with identical data does NOT increment revision and does not create fake change (0.242ms)
+✔ Reducer: Reverting a modified activity back to original removes it from pendingChanges (0.2363ms)
+✔ Reducer: UPDATE_ACTIVITY invalidates previous checkResult (0.3971ms)
+✔ Reducer: CONFIRM_BATCH is blocked when checkResult is null or stale (0.3366ms)
+✔ Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or hard conflict (0.645ms)
+✔ Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when valid (0.2759ms)
+✔ Reducer: DISCARD_DRAFT clears draft and checkResult without mutating currentItinerary (0.2337ms)
+✔ Reducer: KEEP_EDITING retains draft and pending changes intact (0.3046ms)
+(node:30176) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ADMIN/Documents/Codex/ai-travel-week2-local/apps/mobile/src/services/storage/tripStorageCore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\ADMIN\Documents\Codex\ai-travel-week2-local\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rejects malformed JSON (1.8553ms)
+▶ rejects invalid records and unsupported schema versions
+  ✔ rejects invalid record schema (0.531ms)
+  ✔ rejects unsupported schema version (0.299ms)
+  ✔ rejects numeric schema version (0.3517ms)
+  ✔ rejects missing or invalid save status (0.6592ms)
+✔ rejects invalid records and unsupported schema versions (3.8499ms)
+✔ preserves both records when two saves run concurrently (2.4147ms)
+✔ continues processing queued operations after a write failure (0.6698ms)
+✔ rejects a record without activity name and preserves stored data (0.4705ms)
+✔ rejects legacy schema without deleting or overwriting records (0.4082ms)
+✔ updates activity label without changing POI and retains exact group total (0.3648ms)
+✔ rejects missing, fractional, non-positive or unsafe canonical totals before writing (0.3338ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.6868

@@ -1,0 +1,460 @@
+{
+  "branch": "feat/week2-complete-local",
+  "head": "b83d2d8",
+  "remoteMain": "5fa740acaee1a716f2925dd0fedcd8a8c3688c3c",
+  "workingTree": "uncommitted",
+  "typecheck": "PASS",
+  "unitTests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "webE2E": {
+    "passed": 22,
+    "failed": 0
+  },
+  "export": {
+    "web": "PASS",
+    "ios": "PASS",
+    "android": "PASS"
+  },
+  "nativeAndroid": "BLOCKED: ADB home configuration permission error",
+  "nativeIOS": "NOT RUN",
+  "nativeOfflineColdReopen": "NOT RUN",
+  "lint": "NOT CONFIGURED",
+  "skillHeuristics": "FAIL: raw 0/100, 50 errors; see log and triage",
+  "githubWrites": false,
+  "files": [
+    {
+      "status": " M",
+      "path": "apps/mobile/.gitignore"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/expo-env.d.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/app/index.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/app/saved-trips.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/app/timeline.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/app/trip-input.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/ActionButton.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/ChoiceControl.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/DayHeader.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/FeedbackBanner.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/PrototypeLayout.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/ReviewConfirmationPanel.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/TextField.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/components/ui/TimelineCard.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/generation/GenerationScreen.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/itinerary/ItineraryModule.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/itinerary/SC03_TimelineView.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/itinerary/SC04_DraftEditingView.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/itinerary/SC05_ReviewConfirmationView.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/saved-itinerary/SavedItineraryScreen.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/trip-input/TripInputScreen.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/features/trip-input/validateTripInput.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/mocks/scenarios.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/prototype/PrototypeProvider.tsx"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/src/theme/index.ts"
+    },
+    {
+      "status": " M",
+      "path": "apps/mobile/tests/e2e/week2.cjs"
+    },
+    {
+      "status": " M",
+      "path": "docs/design/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/design/design-system.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/design/m03-ux-flow-screen-specification.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/planning/week-02-plan.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/README.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/ai-context.md"
+    },
+    {
+      "status": " M",
+      "path": "docs/product/decision-log.md"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/credits.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/destination.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/explore.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/help.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/personal.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/app/privacy.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/back.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/back.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/destination-hero.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/explore.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/explore.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/gold-marker.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/hoi-an.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/home.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/home.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/my-khe.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/personal.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/personal.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/planner.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/planner.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/trips.png"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/assets/figma/trips.svg"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/BottomNavigation.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/DayTabs.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/DestinationHero.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/DiffRow.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/TextAction.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/components/ui/TravelMedia.tsx"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/src/prototype/useOfflineStatus.ts"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/tests/e2e/v21.cjs"
+    },
+    {
+      "status": "??",
+      "path": "apps/mobile/tests/integration/scenarioFixtures.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/changed-files.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-00-input-error.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-01-input.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-02-generation.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-03-timeline.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-04-draft.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-05-hard.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-06-review.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-07-saved.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-08-discard.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-09-generation-error.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-10-unknown.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-11-legacy.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-12-offline.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/refined-browser-results.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-browser-results.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-check-error.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-check-stale.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-check-unknown.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-credits.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-detail-sea.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-detail-town.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-discard.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-draft.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-empty.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-explore.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-help.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-home-320.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-home-390.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-home.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-input.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-overview.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-personal.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-privacy.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-read-error.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-reopened.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-review.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-save-error.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-timeline.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-trips.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/v21-web-text-200.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/evidence/web-text-scaling.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/testing/w2-10/frontend-v21/issue-ac-source.json"
+    }
+  ]
+}

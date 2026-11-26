@@ -1,0 +1,6 @@
+{
+  "platform": "web only",
+  "test": "320px width and explicit 200% text CSS simulation",
+  "horizontalOverflow": false,
+  "native": "NOT RUN"
+}

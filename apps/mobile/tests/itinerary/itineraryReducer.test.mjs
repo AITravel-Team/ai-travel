@@ -1,0 +1,442 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  createInitialState,
+  itineraryReducer,
+} from '../../src/features/itinerary/itineraryReducer.ts';
+import { validateDraft } from '../../src/features/itinerary/validation.ts';
+
+function createSampleItinerary() {
+  return {
+    id: 'itin-dn-001',
+    inputSnapshot: {
+      region: 'Đà Nẵng - Hội An',
+      startDate: '2026-12-01',
+      numberOfDays: 1,
+      travelerCount: 2,
+      budget: {
+        rawAmount: '3000000',
+        basis: 'group',
+        currency: 'VND',
+        groupTotalVnd: 3000000,
+      },
+    },
+    days: [
+      {
+        dayIndex: 1,
+        date: '2026-12-01',
+        activities: [
+          {
+            id: 'act-1',
+            name: 'Chùa Linh Ứng',
+            poiId: 'poi-linh-ung',
+            start: '08:30',
+            end: '10:30',
+            duration: 120,
+            travelEstimate: 15,
+            priceEstimate: 0,
+          },
+          {
+            id: 'act-2',
+            name: 'Bãi biển Mỹ Khê',
+            poiId: 'poi-my-khe',
+            start: '15:30',
+            end: '17:30',
+            duration: 120,
+            travelEstimate: 10,
+            priceEstimate: 50000,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+test('Reducer: START_EDITING initializes draft with revision 1 and does not change currentItinerary', () => {
+  const initialItinerary = createSampleItinerary();
+  const state = createInitialState(initialItinerary);
+
+  const nextState = itineraryReducer(state, {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  assert.notEqual(nextState.draft, null);
+  assert.equal(nextState.draft.id, 'draft-test-01');
+  assert.equal(nextState.draft.revision, 1);
+  assert.equal(nextState.draft.pendingChanges.length, 0);
+  assert.equal(nextState.draft.baseItineraryId, 'itin-dn-001');
+  // Current itinerary giữ nguyên
+  assert.deepEqual(nextState.currentItinerary, initialItinerary);
+});
+
+test('Reducer: UPDATE_ACTIVITY with actual change increments revision and records pending change', () => {
+  const state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  const updatedActivity = {
+    id: 'act-1',
+    name: 'Chùa Linh Ứng (Đã đổi tên)',
+    poiId: 'poi-linh-ung',
+    start: '09:00',
+    end: '11:00',
+    duration: 120,
+    travelEstimate: 15,
+    priceEstimate: 0,
+  };
+
+  const nextState = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: updatedActivity,
+  });
+
+  assert.equal(nextState.draft.revision, 2); // Tăng revision
+  assert.equal(nextState.draft.pendingChanges.length, 1);
+  assert.equal(nextState.draft.pendingChanges[0].targetId, 'act-1');
+  assert.equal(nextState.draft.pendingChanges[0].before.name, 'Chùa Linh Ứng');
+  assert.equal(nextState.draft.pendingChanges[0].after.name, 'Chùa Linh Ứng (Đã đổi tên)');
+  // Lịch chính thức vẫn không bị thay đổi
+  assert.equal(nextState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: UPDATE_ACTIVITY with identical data does NOT increment revision and does not create fake change', () => {
+  const state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  // Gửi lại đúng dữ liệu hiện tại đang có
+  const identicalActivity = {
+    id: 'act-1',
+    name: 'Chùa Linh Ứng',
+    poiId: 'poi-linh-ung',
+    start: '08:30',
+    end: '10:30',
+    duration: 120,
+    travelEstimate: 15,
+    priceEstimate: 0,
+  };
+
+  const nextState = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: identicalActivity,
+  });
+
+  // Revision không tăng, pendingChanges vẫn là 0
+  assert.equal(nextState.draft.revision, 1);
+  assert.equal(nextState.draft.pendingChanges.length, 0);
+});
+
+test('Reducer: Reverting a modified activity back to original removes it from pendingChanges', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  // Bước 1: Sửa
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng Tạm',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+  assert.equal(state.draft.pendingChanges.length, 1);
+  assert.equal(state.draft.revision, 2);
+
+  // Bước 2: Sửa ngược lại y như ban đầu
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng',
+      poiId: 'poi-linh-ung',
+      start: '08:30',
+      end: '10:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  // Đã quay về gốc: pendingChanges bị xóa đi
+  assert.equal(state.draft.pendingChanges.length, 0);
+  assert.equal(state.draft.revision, 3); // Revision vẫn tăng vì có thao tác sửa đổi draft
+});
+
+test('Reducer: UPDATE_ACTIVITY invalidates previous checkResult', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  // Sửa lần 1
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng (Lần 1)',
+      poiId: 'poi-linh-ung',
+      start: '08:30',
+      end: '10:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  // Gắn checkResult hợp lệ cho revision 2
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: {
+      draftId: 'draft-test-01',
+      draftRevision: 2,
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+    },
+  });
+  assert.notEqual(state.checkResult, null);
+
+  // Sửa lần 2 -> revision lên 3 -> checkResult lập tức bị invalidate (về null)
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-2',
+      name: 'Biển Mỹ Khê Chiều',
+      poiId: 'poi-my-khe',
+      start: '16:00',
+      end: '18:00',
+      duration: 120,
+      travelEstimate: 10,
+      priceEstimate: 50000,
+    },
+  });
+
+  assert.equal(state.draft.revision, 3);
+  assert.equal(state.checkResult, null); // Đã bị vô hiệu hóa
+});
+
+test('Reducer: CONFIRM_BATCH is blocked when checkResult is null or stale', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng Mới',
+      poiId: 'poi-linh-ung',
+      start: '08:30',
+      end: '10:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  // Case A: Chưa check (checkResult = null) mà bấm CONFIRM_BATCH
+  const blockedStateNoCheck = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+  assert.notEqual(blockedStateNoCheck.error, null);
+  // Current itinerary không bị đổi
+  assert.equal(blockedStateNoCheck.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+  assert.notEqual(blockedStateNoCheck.draft, null);
+
+  // Case B: Stale revision (Draft ở revision 2, nhưng checkResult ở revision 1)
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: {
+      draftId: 'draft-test-01',
+      draftRevision: 1, // Stale!
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+    },
+  });
+
+  const blockedStateStale = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+  assert.notEqual(blockedStateStale.error, null);
+  assert.match(blockedStateStale.error, /đã cũ/);
+  assert.equal(blockedStateStale.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or hard conflict', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng Lỗi',
+      poiId: 'poi-linh-ung',
+      start: '10:30',
+      end: '08:30', // Sai giờ
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  // Validation phát hiện hard conflict
+  const check = validateDraft(state.draft);
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: check,
+  });
+
+  assert.equal(check.conflicts.some((c) => c.severity === 'hard'), true);
+
+  // Bấm xác nhận bị chặn tại boundary
+  const blockedState = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+  assert.notEqual(blockedState.error, null);
+  assert.match(blockedState.error, /hard conflict/);
+  assert.equal(blockedState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when valid', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  // Sửa hoạt động 1
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng Hợp Lệ',
+      poiId: 'poi-linh-ung',
+      start: '08:00',
+      end: '10:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  // Sửa hoạt động 2
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-2',
+      name: 'Tắm biển Mỹ Khê Chiều',
+      poiId: 'poi-my-khe',
+      start: '15:00',
+      end: '17:00',
+      duration: 120,
+      travelEstimate: 10,
+      priceEstimate: 50000,
+    },
+  });
+
+  assert.equal(state.draft.revision, 3);
+  assert.equal(state.draft.pendingChanges.length, 2);
+
+  // Chạy validation hợp lệ cho draft revision 3
+  const check = validateDraft(state.draft);
+  assert.equal(check.status, 'ready');
+  assert.equal(check.conflicts.length, 0);
+
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: check,
+  });
+
+  // Xác nhận cả nhóm (Batch Confirmation)
+  const confirmedState = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+
+  // Thành công:
+  assert.equal(confirmedState.error, null);
+  assert.equal(confirmedState.draft, null); // Draft được đóng
+  assert.equal(confirmedState.checkResult, null);
+  // Current itinerary được cập nhật trọn vẹn cả 2 hoạt động
+  assert.equal(
+    confirmedState.currentItinerary.days[0].activities[0].name,
+    'Chùa Linh Ứng Hợp Lệ'
+  );
+  assert.equal(
+    confirmedState.currentItinerary.days[0].activities[1].name,
+    'Tắm biển Mỹ Khê Chiều'
+  );
+});
+
+test('Reducer: DISCARD_DRAFT clears draft and checkResult without mutating currentItinerary', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Tên Bị Hủy',
+      poiId: 'poi-linh-ung',
+      start: '08:30',
+      end: '10:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const discardedState = itineraryReducer(state, { type: 'DISCARD_DRAFT' });
+
+  assert.equal(discardedState.draft, null);
+  assert.equal(discardedState.checkResult, null);
+  assert.equal(discardedState.error, null);
+  // Lịch chính thức không hề bị thay đổi
+  assert.equal(discardedState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: KEEP_EDITING retains draft and pending changes intact', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Đang Sửa Tiếp',
+      poiId: 'poi-linh-ung',
+      start: '08:30',
+      end: '10:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const keptState = itineraryReducer(state, { type: 'KEEP_EDITING' });
+
+  assert.notEqual(keptState.draft, null);
+  assert.equal(keptState.draft.pendingChanges.length, 1);
+  assert.equal(keptState.draft.revision, 2);
+});

@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "build": "expo export --platform all",
     "typecheck": "tsc --noEmit",
-    "test:storage": "node --experimental-strip-types --test tests/storage/*.test.mjs"
+    "test:storage": "node --experimental-strip-types --test tests/storage/*.test.mjs",
+    "test:week2": "node --experimental-strip-types --test tests/storage/*.test.mjs tests/itinerary/*.test.mjs tests/integration/*.test.mjs src/features/trip-input/__tests__/*.test.mjs src/features/generation/__tests__/*.test.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

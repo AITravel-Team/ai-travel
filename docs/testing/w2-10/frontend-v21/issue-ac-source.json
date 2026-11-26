@@ -1,0 +1,83 @@
+{
+  "read_date": "2026-11-26",
+  "remote_head": "5fa740acaee1a716f2925dd0fedcd8a8c3688c3c",
+  "issues": [
+    {
+      "number": 12,
+      "title": "[READY] W2-01 — Điều phối task, phê duyệt phạm vi và nghiệm thu",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/12",
+      "acceptanceCriteria": "\n  - Mỗi task có owner/reviewer/allowlist/AC/dependency và mốc bàn giao được xác nhận; không tự cam kết thời gian thay thành viên.\n  - Ghi rõ READY/BLOCKED và lệnh M01 cấp trong Issue này; không suy ra quyền từ merge PR.\n  - Quyết định thiếu về soft taxonomy, rounding display, lifecycle chỉ được đóng khi PO trả lời; migration vẫn PENDING.\n  - Nghiệm thu dựa trên demo/evidence, không dựa số commit hoặc tài liệu.\n- Reviewer: M09 (dependency/allowlist kỹ thuật); M01 chịu trách nhiệm quyết định sản phẩm.\n\n"
+    },
+    {
+      "number": 13,
+      "title": "[READY] W2-02 — Fixture/copy theo shared contracts mới",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/13",
+      "acceptanceCriteria": "\n  - Fixture 1–3 ngày Đà Nẵng–Hội An; IDs tham chiếu có đích, Activity.name độc lập POI; VND và groupTotalVnd hợp lệ.\n  - Đủ dữ liệu để thử success/error/unknown, sửa nhiều mục, hard conflict và save/reopen; soft dùng danh mục được PO duyệt hoặc giữ blocked.\n  - Scenario tái hiện được; mock không gắn verified nếu thiếu bằng chứng, giá/giờ có nhãn minh họa.\n  - Consumer M06/M07 và test M10 dùng một bộ fixture; typecheck đạt.\n- Reviewer: M09 (shape/units); M08 đối chiếu copy/mock.\n\n"
+    },
+    {
+      "number": 14,
+      "title": "[READY] W2-03 — Đồng bộ flow và handoff đúng PO hiện hành",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/14",
+      "acceptanceCriteria": "\n  - Flow khớp 3 route, lưu từ Timeline, sửa name/time, xác nhận bỏ draft và batch confirmation.\n  - Có flow stale check sau sửa, chặn trạng thái chưa đủ điều kiện; không mô tả feature đã chạy.\n  - Sơ đồ/ASCII/nhãn copy nhất quán; phần pending không biến thành approved.\n- Reviewer: M01; M09 đối chiếu route/state, M06/M07 xác nhận consumer needs.\n\n"
+    },
+    {
+      "number": 15,
+      "title": "[READY] W2-04 — Theme dùng chung và mapping token",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/15",
+      "acceptanceCriteria": "\n  - Một theme chàm–vàng nghệ/nền trắng, font hệ thống; spacing/radius đúng phạm vi duyệt.\n  - Không đưa giá trị Proposed vào implementation khi chưa được chọn; không tự thêm dark theme.\n  - Giữ exports foundation cần dùng hoặc phối hợp consumer trước breaking change.\n  - Typecheck đạt; ghi rõ contrast/text scaling cần bằng chứng khi có UI, không gán PASS thiết bị từ static review.\n- Reviewer: M05; M09 review mapping nền tảng, M01 duyệt visual phát sinh.\n\n"
+    },
+    {
+      "number": 16,
+      "title": "[READY] W2-05 — Component Library dùng chung",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/16",
+      "acceptanceCriteria": "\n  - ActionButton label/busy/disabled/variant/onPress/accessibilityLabel; busy spinner và không gọi onPress lặp; giữ primary/secondary/outline/danger.\n  - Component controlled, không lưu/apply/navigation/AI side effects.\n  - Unknown không style success; errors có text ngoài màu; accessibility props/text scaling được kiểm tra khi có runtime.\n  - M06/M07 import components chung; không tạo SharedComponentsMock thay thế trong main; typecheck đạt.\n- Reviewer: M09; M06/M07 kiểm tra dùng được.\n\n"
+    },
+    {
+      "number": 17,
+      "title": "[READY] W2-06 — Trip Input, Mock Generation, Save/Reopen",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/17",
+      "acceptanceCriteria": "\n  - 5 trường bắt buộc; người nguyên 1–10, days 1/2/3, VND nguyên >0, không áp min 1 triệu/người; optional không gán ngầm; Ready đủ và hợp lệ.\n  - Coverage/exclusions rõ; giữ groupTotalVnd khi đổi basis, số/người xấp xỉ không tính ngược tổng.\n  - Mock loading/success/error/unknown phân biệt; retry/back error giữ form; late result không tự điều hướng; hành vi unknown/Hủy chưa chốt không tự mở rộng.\n  - Lưu thủ công Timeline, mới tạo/đã mở cập nhật đúng record; lỗi lưu giữ dữ liệu/cho thử lại.\n  - SC-06 list/empty/read-error; dữ liệu 0.1 thông báo không tương thích, không clear/migrate hoặc tuyên bố đọc được; Save/Reopen nghiệm thu với dữ liệu 0.2.\n  - Typecheck và test phần phụ trách đạt; bàn giao M10 build/steps/fixture rõ.\n- Reviewer: M09; M08 review copy, M10 kiểm thử.\n\n"
+    },
+    {
+      "number": 18,
+      "title": "[READY] W2-07 — Timeline, Draft Editing và Review UI",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/18",
+      "acceptanceCriteria": "\n  - Timeline 1–3 ngày, nhãn lịch trình mẫu, không map; không dùng ký hiệu kỹ thuật cho người dùng.\n  - Sửa name/time nhiều activity; không đổi poiId/POI gốc, không thêm/xóa/kéo thả.\n  - Sửa tiếp giữ draft; Hủy/Từ chối yêu cầu xác nhận bỏ, current không đổi khi chưa batch confirm.\n  - Diff cũ/mới và consequences rõ; dùng kết quả gate chung, không tự hardcode canConfirm hoặc viết schema/component riêng.\n  - Unknown/error không success; Save action ở Timeline phối hợp M06/M09; typecheck đạt và M10 nhận được build.\n- Reviewer: M09; M03 đối chiếu flow, M08 copy.\n\n"
+    },
+    {
+      "number": 19,
+      "title": "[READY] W2-07-GATE — Draft Validation & Confirmation Gate",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/19",
+      "acceptanceCriteria": "\n  - Draft có ID/revision; sửa dữ liệu thực tế tăng revision và vô hiệu check trước; thao tác không thay đổi dữ liệu không tạo pending change giả.\n  - Check result gắn draftId/draftRevision; kết quả trễ/sai ID/revision không cho confirm, kể cả status ready.\n  - notChecked/checking/error/unknown hoặc hard conflict luôn chặn; soft-only sau review được confirm nếu không blocker. Status hợp lệ không đồng nghĩa khả thi thực địa.\n  - Guard nằm tại reducer/apply boundary, không chỉ disabled UI; Batch Confirmation áp dụng cả nhóm một lần, không mutate current trước đó.\n  - Sửa tiếp giữ draft; chưa xác nhận bỏ không mất draft; xác nhận Hủy/Reject không đổi current.\n  - Tests bao phủ stale revision, draft khác cùng revision, notChecked/checking/error/unknown/hard, soft-only, confirm nhóm và cancel/reject; không tự thêm soft taxonomy để chạy test.\n  - Typecheck/tests đạt, kết quả có source commit; không merge experimental nguyên khối mà bỏ review.\n\n"
+    },
+    {
+      "number": 20,
+      "title": "[READY] W2-08 — Review AI copy, fixture và trạng thái",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/20",
+      "acceptanceCriteria": "\n  - Copy mock tự nhiên, không hứa AI thật/verified/khả thi thực địa; giá/giờ rõ minh họa.\n  - Unknown/error không success, confirm/cancel rõ; không lộ SC/D-OQ/draft variable trên UI sản phẩm.\n  - Mỗi finding có file/commit/expected; phân biệt đề xuất và policy đã duyệt, review docs và runtime.\n  - Không gán PASS runtime từ nội dung tài liệu; không yêu cầu lặp vòng báo cáo nếu chỉ cần owner sửa copy.\n- Reviewer: M01; M02/M03 xử lý góp ý.\n\n"
+    },
+    {
+      "number": 21,
+      "title": "[READY] W2-09 — Review shared baseline, tích hợp state/routes/storage",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/21",
+      "acceptanceCriteria": "\n  - Review đủ contract/schema0.2, ghi accepted/needs-change/pending, không tự merge hoặc mở Day3.\n  - Shared current/draft ownership rõ, routes chỉ wrappers; UI features không tạo store/storage riêng.\n  - Duy trì singleton storage, IDs mới/cũ đúng policy, báo lỗi dữ liệu0.1; không tự migrate/clear, không làm mất dữ liệu.\n  - Tích hợp form→generation→timeline→draft/review→save/reopen trên data0.2, không realAI/backend/MySQL.\n  - Bàn giao lệnh chạy, thiết bị và evidence; pnpm typecheck/storage tests đạt, hỗ trợ M10 môi trường.\n- Reviewer: M01; W2-07-GATE vẫn do M09 review kỹ thuật, không tự review code mình.\n\n"
+    },
+    {
+      "number": 22,
+      "title": "[READY] W2-10 — QA cuốn chiếu, retest và demo readiness",
+      "state": "OPEN",
+      "url": "https://github.com/AITravel-Team/ai-travel/issues/22",
+      "acceptanceCriteria": "\n  - Expected theo PO mới; baseline/commit/device/fixture/steps/actual/evidence rõ; NOT RUN giữ khi chưa chạy.\n  - Kiểm tra input, generation late/error/unknown, sửa nhiều mục và W2-07-GATE, current không đổi trước confirm.\n  - Kiểm tra save mới/cập nhật, reopen sau đóng/mở app và không mạng với data0.2; dữ liệu0.1 báo không tương thích, không bị xóa/ghi đè.\n  - Kiểm tra busy chống bấm lặp, nhãn lỗi ngoài màu, text scaling trên mobile; log bug/owner/fix/retest.\n  - Demo xuyên suốt và danh sách lỗi còn lại; M01 quyết định nghiệm thu, không tự tuyên bố production-ready.\n- Reviewer: M09 (repro/environment); M01 nghiệm thu, M08 review copy/mock.\n\n"
+    }
+  ]
+}

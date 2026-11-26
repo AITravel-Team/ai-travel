@@ -1,0 +1,17 @@
+{
+  "platform": "Expo web / Chrome",
+  "passed": 9,
+  "results": [
+    "Home → destination → Planner does not preselect POI or optional preferences",
+    "Tab switching preserves form, optional input and exact canonical budget after fractional basis display",
+    "All five tabs, destination details and guest Help/Privacy/Credits navigate with explicit Back",
+    "Focused Draft/Review hide tab navigation; Back requires discard confirmation and Continue retains draft",
+    "Quota write failure preserves current itinerary; retry saves once, exact group total and explicit optional fields survive storage",
+    "Reopened itinerary has Trips context while fresh generation has Planner context",
+    "Development-only unknown/error/stale check injection blocks confirmation and preserves both draft and current itinerary",
+    "320/390 web layouts have no page horizontal overflow and all bottom-tab targets are at least 48 × 48",
+    "Malformed saved data shows recoverable read error without deleting the original bytes"
+  ],
+  "errors": [],
+  "native": "NOT RUN"
+}
