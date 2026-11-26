@@ -1,15 +1,103 @@
 ---
 status: draft
-version: "0.4"
-updated: 2026-11-23
+version: "0.6"
+updated: 2026-11-26
 owner: M03 — UX Analyst / UX Designer (@Duy1806)
 consumers: M06 (Part A: SC-01, SC-02, SC-06), M07 (Part B: SC-03, SC-04, SC-05)
 reviewers: M01 (PO), M08 (AI Review), M09 (Tech Lead), M10 (QA)
 approval: pending_review
-changelog: "v0.4 — Đồng bộ toàn diện theo baseline PO-2026-11-21-01, PR #11 và chỉ đạo M01 (21/11/2026): (1) Khớp 3 route Expo (`/trip-input`, `/timeline`, `/saved-trips`); (2) Luồng lưu thủ công từ Timeline SC-03 vào AsyncStorage (schema '0.2'); (3) Giới hạn phạm vi sửa Draft: chỉ sửa `name` và `time` (D-OQ-08 approved Tuần 2, hoãn thêm/xóa/đổi POI/kéo thả); (4) Bổ sung cơ chế Stale Check: mỗi lần sửa tăng `draft.revision`, vô hiệu hóa kết quả check cũ; (5) Chặn `canConfirm` khi `notChecked`/`checking`/`hard`/`error`/`unknown`, chỉ mở khi `ready` hoặc `soft-only`; (6) Luồng Hủy (Discard) và Từ chối (Reject) yêu cầu xác nhận bỏ thay đổi (Discard Confirmation Prompt), không đổi $I_C$; (7) SC-06 thông báo lỗi không tương thích với dữ liệu schema '0.1', không tự migrate/xóa; (8) Thay thế hoàn toàn ảnh PNG bằng hai sơ đồ mã ASCII chi tiết, trực quan, hỗ trợ theo dõi version và đồng bộ tài liệu."
+changelog: "v0.6 — Liên kết prototype official v2.1 và PO promote; IA, Feature Map, flow và nghiệp vụ giữ nguyên."
 ---
 
-# M03 — UX Flow & Screen Specification v0.4
+# M03 — UX Flow & Screen Specification v0.6
+
+<a id="product-architecture-v2"></a>
+
+**Baseline visual hiện hành:** [PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02), [DS/rollout v2.1](design-system.md#prototype-v21-final). Trang Figma 09 chứa 35 màn chính thức; trang 06 là archive. IA/Feature/Screen Map dưới đây giữ nguyên phạm vi đã duyệt, không đổi routes code; nghiệm thu cuối rollout chờ PO.
+
+
+## 0. Product Architecture v2.0 — phạm vi thiết kế đã duyệt
+
+Nguồn: [PO-2026-11-24-01](../product/decision-log.md#po-2026-11-24-01). Cấu trúc dưới đây là **design prototype approved**; Figma được dựng để PO review, chưa phải code mới hoặc kết quả kiểm thử. Các mục 1–8 bên dưới tiếp tục mô tả luồng SC-01–06, ba route hiện tại và lịch sử bàn giao. Khi có khác biệt về cấu trúc tổng thể, dùng mục 0; khi có khác biệt nghiệp vụ, ưu tiên Decision Log và shared contracts.
+
+### 0.1. Information Architecture
+
+```text
+AI Travel (guest / không authentication)
+|
++-- Trang chủ: giá trị sản phẩm -> bắt đầu Planner / xem Khám phá
++-- Khám phá: địa điểm mẫu -> chi tiết -> vào form Planner
+|             không thêm / thay POI trong lịch
++-- AI Planner: SC-01 -> SC-02 -> SC-03
+|                              SC-04 -> SC-05 -> SC-03
++-- Chuyến đi: SC-06 -> mở lại SC-03 -> sửa SC-04/05
++-- Cá nhân: chế độ khách / dữ liệu local / trợ giúp / nguồn ảnh
+```
+
+SC-03–05 là màn dùng chung, không nhân đôi theo tab. Bottom Navigation hiển thị ở Home, Explore/Detail, form SC-01, Timeline SC-03, SC-06 và Personal. Ẩn trong SC-02, SC-04, SC-05, saving và xác nhận bỏ draft; Back/Cancel giữ các bất biến đã duyệt. Tab đang chọn có nền + marker + nhãn; không chỉ phân biệt bằng màu. Trạng thái tab, form và vị trí cuộn cần được bảo toàn khi triển khai, nhưng đợt này chưa đổi runtime/navigation architecture.
+
+### 0.2. Feature Map và truy vết bằng chứng
+
+| Nhóm / tính năng | Giá trị và nguồn | Trạng thái thiết kế / giới hạn |
+| --- | --- | --- |
+| Home: hiểu sản phẩm, bắt đầu Planner | [Problem Statement](../product/problem-statement.md), PER-01/D01; giảm phân tán điểm bắt đầu là giả thuyết thiết kế | Approved representative prototype; chưa có bằng chứng dashboard làm tăng completion. |
+| Explore: xem ảnh/địa điểm và chi tiết đại diện | [Synthesis](../research/research-synthesis.md): khó tìm địa điểm 40/64; ảnh/review là tín hiệu trong mẫu | Approved representative prototype; không review thật, search live, rating, wishlist hoặc thêm POI. |
+| Planner: đầu vào -> lịch mẫu | D02/D03/D11/D12; khó sắp lịch 34/64, dự toán 34/64 | Tái dùng SC-01/02/03; Week 2 mock, không chatbot/AI thật. |
+| Draft / Review / Confirmation | D09/D13 và PO-2026-11-21-01 | Sửa name/time, revision-bound check, confirm cả nhóm; giữ taxonomy chưa chốt ở pending. |
+| Trips: Save/Reopen local | D04 và PO-2026-11-20-01/02 | Lưu thủ công từ Timeline, đọc local offline, schema mới 0.2; không migrate dữ liệu cũ. |
+| Personal: guest, trợ giúp, giải thích dữ liệu | D04; nhu cầu có tab Personal chưa được nghiên cứu xác nhận riêng | Approved representative prototype; không login, profile cloud hoặc settings nghiệp vụ mới. |
+
+[Personas](../research/personas.md) là tổng hợp tham khảo; PER-01 là ưu tiên PO đã chọn. Không cộng gộp các nhóm khảo sát chồng nhau, không coi mẫu 64 người đại diện toàn thị trường. [User Journey](../research/user-journey.md) mô tả hành trình tìm hiểu/lập lịch/sử dụng; không chứng minh người dùng cần đúng năm tab. Nghiên cứu không bị thay đổi để hợp thức hóa quyết định này.
+
+### 0.3. Screen Map — tên thiết kế, không tự tạo mã SC mới
+
+| Tên trên Figma v2 | Mục / đường vào | Vai trò | Độ sâu |
+| --- | --- | --- | --- |
+| home | Trang chủ | Editorial hero, Planner CTA, giới thiệu điểm đến | Đại diện high-fidelity; chưa cá nhân hóa |
+| explore / detail / detailSea | Khám phá | Danh sách giới thiệu, chi tiết Hội An/Mỹ Khê | Đại diện; chỉ vào form, không thêm POI |
+| input / inputPerson / inputError | AI Planner / SC-01 | Năm trường bắt buộc, budget basis, validation | Tái dùng contract hiện hành |
+| generation / generationError / generationUnknown | SC-02 | Loading, retry/back, unknown | Ẩn nav; unknown recovery còn pending |
+| timeline / updated / reopened | SC-03 | Timeline hiện tại và các ngữ cảnh mở | Màn dùng chung; dữ liệu mẫu |
+| draft / discardDraft | SC-04 | Sửa nhiều tên/giờ; xác nhận bỏ draft | Không tự tăng revision khi chỉ điều hướng |
+| review / checking / hard / unknown / stale / checkError / soft / discardReview | SC-05 | Diff, check gate và confirm | Không coi ready là feasible; soft taxonomy pending |
+| trips / saved / empty / offline / readError | Chuyến đi / SC-06 | Danh sách, đã lưu, rỗng, offline và lỗi đọc | Prototype mô phỏng, chưa chứng minh storage thật |
+| saving / saveError | Lưu từ SC-03 | Busy và retry khi lỗi | Không hiện success trước khi thao tác thành công |
+| personal / privacy / help / credits | Cá nhân | Guest, dữ liệu local, trợ giúp và attribution | Đại diện; không authentication |
+
+Ba route nghiệp vụ `/trip-input`, `/timeline`, `/saved-trips` giữ nguyên path. PO-2026-11-26-01 đã cho triển khai local năm tab; bổ sung `/`, `/explore`, `/destination`, `/personal`, `/help`, `/privacy`, `/credits` (Home `/` tái sử dụng route index). Draft/Review nằm trong Timeline, Generation nằm trong Trip Input; không tạo 35 route. Các điều hướng mới vẫn chờ PO nghiệm thu code local trước đồng bộ GitHub. `home`, `detail`... là tên frame, không phải mã FR/US/SC nghiệp vụ mới.
+
+### 0.4. User Flow tổng thể và nhánh an toàn
+
+```text
+Home --Bắt đầu--> SC-01 --đủ/hợp lệ--> SC-02 --success--> SC-03
+Explore -> Detail --Lập kế hoạch--> SC-01                  |
+                            lỗi -> retry / form giữ input |
+                          unknown -> chưa áp dụng         |
+                                                          v
+SC-03 --Chỉnh sửa--> SC-04 --Kiểm tra--> SC-05 --Confirm--> SC-03
+                      ^                   |
+                      +-- Sửa tiếp -------+
+              đổi dữ liệu -> stale / tăng revision
+              hard/error/unknown/notChecked/checking/stale -> chặn
+              Hủy/Từ chối -> xác nhận bỏ -> SC-03 (current giữ nguyên)
+
+SC-03 --Lưu thủ công--> saving --success--> Chuyến đi / SC-06
+                              lỗi -> giữ current / thử lại
+SC-06 --Mở lại--> SC-03 --Lưu cập nhật--> cùng record
+       đọc local khi mất mạng; dữ liệu cũ lỗi -> giữ nguyên dữ liệu
+Personal -> Trợ giúp / Dữ liệu local / Nguồn ảnh -> Personal
+```
+
+Figma dùng kịch bản cố định và frame variants: không nhập/lưu dữ liệu thật, không chứng minh phép tính ngân sách, revision hoặc storage runtime. Các nhánh lỗi có điểm bắt đầu riêng để review, không thêm nút QA vào UI sản phẩm. Không nối unknown generation thành success tự động. Không coi yêu cầu Back rõ ràng là phê duyệt mọi biến thể R2-02/R3-05 còn mở.
+
+### 0.5. Knowledge Base cho BA Week 3
+
+Chuỗi nguồn: [Research Index](../research/README.md) -> [Evidence Register](../research/evidence-register.md) / [Synthesis](../research/research-synthesis.md) -> [Personas](../research/personas.md) / [Problem](../product/problem-statement.md) -> Feature Map 0.2 -> Flow 0.4 -> [Screens / Components / Tokens](design-system.md) -> [Figma v2.1 chính thức](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626).
+
+BA phải giữ ba mức riêng: **(a)** nghiệp vụ D01–D13 và các PO records đã duyệt; **(b)** cấu trúc/visual prototype đã duyệt trong PO-2026-11-24-01, chưa phải cam kết MVP mới; **(c)** đề xuất/taxonomy/recovery/migration chưa chốt. PRD/User Stories Week 3 cần ghi nguồn quyết định, AC, dependency và câu hỏi còn mở; không chuyển frame thành yêu cầu runtime một cách tự động.
+
+Chưa có usability validation cho năm tab. Đề xuất thử tác vụ tìm Planner, tìm lịch đã lưu, phân biệt Explore/Trips, sửa rồi hủy và đọc unknown; ghi thời gian, lỗi điều hướng, mức cần hỗ trợ và nhận biết mock. Cỡ mẫu/ngưỡng nghiệm thu chưa được PO chốt; không báo PASS hay tỷ lệ cải thiện.
+
 
 > [!IMPORTANT]
 > **Nguồn chính thức duy nhất cho Screen Contracts SC-01 đến SC-06** là [`docs/design/design-system.md#screens`](design-system.md#screens).
