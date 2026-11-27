@@ -1,0 +1,83 @@
+Using src/app as the root directory for Expo Router.
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+| (node:24420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:24420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundled 2264ms node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\entry.js (839 modules)
+iOS Bundled 8833ms node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\entry.js (1148 modules)
+Android Bundled 15305ms node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\entry.js (1178 modules)
+
+› Assets (67):
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\arrow_down.png (9.5KB)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\arrow_right.xml (307B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\checkmark.xml (312B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\error.png (469B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\file.png (138B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\forward.png (188B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\pkg.png (364B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\back-icon-mask.png (653B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\back-icon.png (8 variations | 359B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\clear-icon.png (4 variations | 425B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\close-icon.png (4 variations | 235B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\react-navigation\elements\search-icon.png (7 variations | 592B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\sitemap.png (465B)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+..\..\node_modules\.pnpm\expo-router@58.0.32_890e750c87ac2dbb50e342aa059cb452\node_modules\expo-router\assets\unmatched.png (4.8KB)
+src\assets\figma\back.d5c8f1e1fecc2a13d2f45e746a0ef7fe.png (537B)
+src\assets\figma\back.png (537B)
+src\assets\figma\explore.894299923872569c2572b4f70d13d157.png (1.3KB)
+src\assets\figma\explore.png (1.3KB)
+src\assets\figma\hoi-an.1993040d8742b1208572d54463729e8b.png (366KB)
+src\assets\figma\hoi-an.png (366KB)
+src\assets\figma\home.3087547fbea479000a8a8147c3a1de59.png (762B)
+src\assets\figma\home.png (762B)
+src\assets\figma\my-khe.79c12fc5c30f95429fc80f69ff221c2f.png (475KB)
+src\assets\figma\my-khe.png (475KB)
+src\assets\figma\personal.431adc67d4220fb71b8437b663be8ba3.png (933B)
+src\assets\figma\personal.png (933B)
+src\assets\figma\planner.42fefed165d2a947a8cf72606f6a7ce7.png (964B)
+src\assets\figma\planner.png (964B)
+src\assets\figma\trips.7c814c99a7caed29f6fe59efc7597ba1.png (776B)
+src\assets\figma\trips.png (776B)
+
+› web bundles (14):
+_expo/static/js/web/__common-737175164a4e9a4246c401b348b09de9.js (61KB)
+_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js (10KB)
+_expo/static/js/web/_layout-e86d16543fcd4ee4be336cf289765aea.js (460B)
+_expo/static/js/web/credits-b2d5ecd02c18a5a63ac255da9bdcc63c.js (1.9KB)
+_expo/static/js/web/destination-3b500be1715038d436c8a23463739143.js (1.6KB)
+_expo/static/js/web/entry-88e6e4aa79bc6af6f7f351bab7a264bf.js (1.1MB)
+_expo/static/js/web/explore-9f756f386443a0865fd03047d7406506.js (1.1KB)
+_expo/static/js/web/help-e88133ff43a88b09a9bdd152d565569f.js (1.2KB)
+_expo/static/js/web/index-d45956b513a07e5616ae376fd8e4e92e.js (1.4KB)
+_expo/static/js/web/personal-a1a288fc835b1ebb56d4670d33b7eed3.js (2.1KB)
+_expo/static/js/web/privacy-472f7b3c3867a751052368e675301cb3.js (1.1KB)
+_expo/static/js/web/saved-trips-fab633dad45008918e6a9ac516273b5b.js (6.8KB)
+_expo/static/js/web/timeline-3c465560f646fb7ec633bced31ea7a60.js (14KB)
+_expo/static/js/web/trip-input-f9e770f27ecb3f9f6074bcad7f974b89.js (17KB)
+
+› ios bundles (1):
+_expo/static/js/ios/entry-3bfb81576f3ffa1515c49ec1049567ac.hbc (2.6MB)
+
+› android bundles (1):
+_expo/static/js/android/entry-42c7a91241aa46e58ab66482cdeaaad5.hbc (2.6MB)
+
+› Files (2):
+index.html (1.4KB)
+metadata.json (4.4KB)
+
+Exported: dist-week2-v21

@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState } from 'react';
+import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
+import type { Itinerary, Draft, MockCheck } from '../../contracts/types';
+import { theme as t } from '../../theme';
+import { itineraryReducer } from './itineraryReducer';
+import type { ItineraryReducerState, ItineraryReducerAction } from './itineraryReducer';
+import { usePreventRemove } from 'expo-router';
+import { validateDraft } from './validation';
+import { SC03_TimelineView } from './SC03_TimelineView';
+import { SC04_DraftEditingView } from './SC04_DraftEditingView';
+import { SC05_ReviewConfirmationView } from './SC05_ReviewConfirmationView';
+import { ActionButton } from '../../components/ui/ActionButton';
+export interface ItineraryModuleProps {
+  itinerary: Itinerary;
+  saving?: boolean;
+  onViewSaved?: () => void;
+  saveFeedback?: { kind: 'success' | 'error'; message: string } | null;
+  onSaveTrip?: (itinerary: Itinerary) => void;
+  state: ItineraryReducerState;
+  dispatch: (action: ItineraryReducerAction) => void;
+  checkDraft?: (draft: Draft) => MockCheck;
+}
+export function ItineraryModule({
+  onSaveTrip,
+  state,
+  dispatch,
+  saving = false,
+  onViewSaved,
+  saveFeedback,
+  checkDraft = validateDraft,
+}: ItineraryModuleProps) {
+  usePreventRemove(!!state.draft, () => {
+    if (stateRef.current.draft) setDiscard(true);
+  });
+  const [view, setView] = useState<'SC03' | 'SC04' | 'SC05'>('SC03');
+  const [day, setDay] = useState(1);
+  const [discard, setDiscard] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (state.draft) {
+        if (view === 'SC05') {
+          dispatch({ type: 'KEEP_EDITING' });
+          setView('SC04');
+        } else setDiscard(true);
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [state.draft, view]);
+  function review() {
+    const draft = state.draft;
+    if (!draft) return;
+    setView('SC05');
+    dispatch({
+      type: 'SET_CHECK_RESULT',
+      checkResult: {
+        draftId: draft.id,
+        draftRevision: draft.revision,
+        status: 'checking',
+        conflicts: [],
+        consequences: [],
+      },
+    });
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const current = stateRef.current.draft;
+      if (current?.id === draft.id && current.revision === draft.revision)
+        dispatch({ type: 'SET_CHECK_RESULT', checkResult: checkDraft(draft) });
+    }, 350);
+  }
+  function confirm() {
+    const next = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+    dispatch({ type: 'CONFIRM_BATCH' });
+    if (!next.draft) setView('SC03');
+  }
+  return (
+    <View style={{ flex: 1 }}>
+      {view === 'SC03' ? (
+        <SC03_TimelineView
+          itinerary={state.currentItinerary}
+          saving={saving}
+          onViewSaved={onViewSaved}
+          saveFeedback={saveFeedback}
+          selectedDayIndex={day}
+          onSelectDay={setDay}
+          onSaveTrip={() => onSaveTrip?.(state.currentItinerary)}
+          onStartEditing={() => {
+            dispatch({
+              type: 'START_EDITING',
+              draftId: `draft-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+            });
+            setView('SC04');
+          }}
+        />
+      ) : view === 'SC04' && state.draft ? (
+        <SC04_DraftEditingView
+          draft={state.draft}
+          selectedDayIndex={day}
+          onSelectDay={setDay}
+          onUpdateActivity={(dayIndex, activity) =>
+            dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
+          }
+          onNavigateToReview={review}
+          onDiscard={() => setDiscard(true)}
+        />
+      ) : state.draft ? (
+        <SC05_ReviewConfirmationView
+          draft={state.draft}
+          checkResult={state.checkResult}
+          onConfirmBatch={confirm}
+          onReject={() => setDiscard(true)}
+          onBackToEdit={() => {
+            dispatch({ type: 'KEEP_EDITING' });
+            setView('SC04');
+          }}
+        />
+      ) : null}
+      <Modal
+        visible={discard && !!state.draft}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setDiscard(false)}
+      >
+        <ScrollView
+          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.32)' }}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: t.spacing.lg }}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View
+            style={{
+              padding: t.spacing.lg,
+              gap: t.spacing.md,
+              backgroundColor: t.color.surface.canvas,
+              borderRadius: t.radius.panel,
+            }}
+          >
+            <Text
+              accessibilityRole="header"
+              style={{ ...t.typography.day, color: t.color.text.primary }}
+            >
+              Bỏ các thay đổi?
+            </Text>
+            <Text style={{ ...t.typography.body, color: t.color.text.secondary }}>
+              Các chỉnh sửa trong bản nháp sẽ bị bỏ. Lịch trình hiện tại vẫn được giữ nguyên.
+            </Text>
+            <ActionButton
+              label="Tiếp tục sửa"
+              variant="secondary"
+              onPress={() => setDiscard(false)}
+            />
+            <ActionButton
+              label="Bỏ thay đổi"
+              variant="danger"
+              onPress={() => {
+                if (timer.current) clearTimeout(timer.current);
+                dispatch({ type: 'DISCARD_DRAFT' });
+                setView('SC03');
+                setDiscard(false);
+              }}
+            />
+          </View>
+        </ScrollView>
+      </Modal>
+    </View>
+  );
+}

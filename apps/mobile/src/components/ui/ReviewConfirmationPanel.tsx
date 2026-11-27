@@ -1,0 +1,123 @@
+import { View, Text } from 'react-native';
+import type { Draft, MockCheck } from '../../contracts/types';
+import { canConfirmDraft } from '../../features/itinerary/confirmationGate';
+import { theme as t } from '../../theme';
+import { ActionButton } from './ActionButton';
+import { TextAction } from './TextAction';
+import { FeedbackBanner } from './FeedbackBanner';
+import { TimelineCard } from './TimelineCard';
+import { DiffRow } from './DiffRow';
+export interface ReviewProps {
+  draft: Draft;
+  checkResult: MockCheck | null;
+  onConfirmBatch: () => void;
+  onReject: () => void;
+  onBackToEdit: () => void;
+}
+export function ReviewConfirmationActions({
+  draft,
+  checkResult,
+  onConfirmBatch,
+}: ReviewProps) {
+  const gate = canConfirmDraft(draft, checkResult);
+  return (
+    <>
+      <ActionButton
+        label={checkResult?.status === 'checking' ? 'Đang kiểm tra…' : gate.canConfirm ? 'Xác nhận áp dụng tất cả' : 'Xác nhận đang bị chặn'}
+        accessibilityLabel="Xác nhận áp dụng tất cả"
+        disabled={!gate.canConfirm}
+        busy={checkResult?.status === 'checking'}
+        onPress={onConfirmBatch}
+      />
+    </>
+  );
+}
+export function ReviewConfirmationPanel({
+  draft,
+  checkResult,
+  ...actions
+}: ReviewProps & { renderActions?: boolean }) {
+  const gate = canConfirmDraft(draft, checkResult);
+  const hard = gate.blockingConflicts.length > 0;
+  const ready = gate.canConfirm;
+  const checking = checkResult?.status === 'checking';
+  return (
+    <View style={{ gap: t.spacing.md }}>
+      <FeedbackBanner
+        severity={
+          hard
+            ? 'error'
+            : ready
+              ? gate.softConflicts.length
+                ? 'warning'
+                : 'info'
+              : checking
+                ? 'info'
+                : checkResult?.status === 'error'
+                  ? 'error'
+                  : 'unknown'
+        }
+        message={
+          hard
+            ? 'Có xung đột thời gian'
+            : ready
+              ? gate.softConflicts.length
+                ? 'Có cảnh báo cần xem xét'
+                : 'Không phát hiện xung đột'
+              : checking
+                ? 'Đang kiểm tra thay đổi…'
+                : 'Chưa thể xác nhận'
+        }
+        detail={
+          hard
+            ? 'Điều chỉnh thời gian và kiểm tra lại. Lịch trình hiện tại chưa thay đổi.'
+            : ready
+              ? 'Trong dữ liệu mẫu vừa kiểm tra. Không xác minh tính khả thi ngoài thực tế.'
+              : gate.reason
+        }
+      />
+      {hard
+        ? draft.proposedDays
+            .flatMap((d) => d.activities)
+            .filter((a) => gate.blockingConflicts.some((c) => c.activityIds.includes(a.id)))
+            .map((a) => <TimelineCard key={a.id} activity={a} />)
+        : draft.pendingChanges.map((c, index) => {
+            const before = c.before as { name: string; start: string | null; end: string | null };
+            const after = c.after as typeof before;
+            return (
+              <View
+                key={c.targetId}
+                style={{ gap: t.spacing.md }}
+              >
+                {before.name !== after.name && <DiffRow title={`Hoạt động ${index + 1} · Tên`} before={before.name} after={after.name} />}
+                {(before.start !== after.start || before.end !== after.end) && <DiffRow title={`Hoạt động ${index + 1} · Giờ`} before={`${before.start || '—'} – ${before.end || '—'}`} after={`${after.start || '—'} – ${after.end || '—'}`} />}
+              </View>
+            );
+          })}
+
+      {checkResult?.conflicts.map((c, i) => (
+        <Text
+          key={`${c.code}-${i}`}
+          style={{
+            ...t.typography.body,
+            color: c.severity === 'hard' ? t.color.feedback.onError : t.color.feedback.onWarning,
+          }}
+        >
+          {c.message}
+        </Text>
+      ))}
+      {checkResult?.consequences
+        .filter((c) => !c.startsWith('Thay đổi:'))
+        .map((c, i) => (
+          <Text key={i} style={{ ...t.typography.body, color: t.color.text.primary }}>
+            {c}
+          </Text>
+        ))}
+      {actions.renderActions !== false && (
+        <ReviewConfirmationActions draft={draft} checkResult={checkResult} {...actions} />
+      )}
+      <TextAction label="Sửa tiếp, giữ bản nháp" onPress={actions.onBackToEdit} />
+      <TextAction label="Không áp dụng thay đổi" onPress={actions.onReject} />
+    </View>
+  );
+}

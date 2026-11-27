@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 900
+  },
+  "results": [
+    "invalid input disables generation and shows field messages",
+    "input/exact group budget → loading → automatic current-request timeline",
+    "day tabs scroll to real day sections",
+    "inline multi-edit and hard conflict block confirm",
+    "keep editing, stale invalidation, recheck and atomic confirm",
+    "manual save → saved preview → reopen/update preserves one record and exact total",
+    "discard prompt/continue preserves draft, discard preserves committed data",
+    "loaded web app reopens local record with network disabled",
+    "reload/provider restart then reopen persisted data",
+    "generation error/retry/back preserves input",
+    "unknown remains distinct and keeps existing safe recovery",
+    "leave loading → late result cannot navigate",
+    "legacy schema rejected without deleting data"
+  ],
+  "errors": []
+}

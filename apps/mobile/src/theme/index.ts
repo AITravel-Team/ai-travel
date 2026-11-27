@@ -17,48 +17,66 @@ export const foundationTheme = {
   typography: { title: { fontSize: 28, lineHeight: 36 }, body: { fontSize: 16, lineHeight: 24 } },
 } as const;
 
-// W2-04 (Issue #15) -- theme dùng chung, M04 sở hữu.
-// CHỈ chứa phạm vi đã approved by PO (PO-2026-11-20-01):
-//   T-02 hướng chàm-vàng nghệ / nền trắng, T-03 font hệ thống, T-04 spacing + radius (có điều kiện mobile).
-// Font hệ thống = không đặt fontFamily tùy chỉnh và không tải font.
-// BLOCKED, chưa đưa vào đây vì còn Proposed/TBD, chờ M01 duyệt (xem design-system.md#tokens):
-//   HEX màu (text/action/border/feedback/diff/evidence), typography scale, elevation,
-//   layout.screenInset/contentGap/controlMinTarget/controlMinHeight, tabular numbers.
-// Một theme duy nhất, không dark theme. Component chỉ đọc `theme` (semantic), không đọc `palette`.
-const palette = {
-  white: '#FFFFFF',
-} as const;
-
-const scale = {
-  space1: 4,
-  space2: 8,
-  space4: 16,
-  space6: 24,
-  space8: 32,
-  radius12: 12,
-  radius16: 16,
-  radius20: 20,
-  radiusPill: 999,
-} as const;
-
+// Official DS v2.1 (PO-2026-11-25-02). System fonts, one light theme.
 export const theme = {
   color: {
-    // Hướng nền trắng đã approved (T-02); alias raised/elevation còn review.
-    surface: { canvas: palette.white, default: palette.white },
+    surface: { canvas: '#FFFFFF', default: '#FFFFFF', raised: '#FFFFFF', subtle: '#F3FAFB' },
+    text: { primary: '#0B2B36', secondary: '#4A6670', inverse: '#FFFFFF', link: '#086B7C' },
+    action: {
+      primary: '#086B7C',
+      primaryPressed: '#064E5C',
+      onPrimary: '#FFFFFF',
+      secondarySurface: '#F3FAFB',
+      secondaryPressed: '#CDEDF3',
+      onSecondary: '#086B7C',
+      disabled: '#DCE7EA',
+      onDisabled: '#435E67',
+      selectedSurface: '#E3F6FA',
+      selectedText: '#0B4F5C',
+    },
+    border: { default: '#0A8CA3', subtle: '#CFE7EB', error: '#B3261E', focus: '#064E5C' },
+    feedback: {
+      error: '#B3261E',
+      onError: '#8C1D18',
+      errorSurface: '#FDECEA',
+      warning: '#714300',
+      onWarning: '#714300',
+      warningSurface: '#FFF4DC',
+      success: '#14532D',
+      onSuccess: '#14532D',
+      successSurface: '#E6F4EA',
+      info: '#0B4F5C',
+      onInfo: '#0B4F5C',
+      infoSurface: '#E3F6FA',
+      unknown: '#334B55',
+      onUnknown: '#334B55',
+      unknownSurface: '#EDF2F4',
+    },
+    diff: {
+      removed: '#8C1D18',
+      removedSurface: '#FDECEA',
+      added: '#14532D',
+      addedSurface: '#E6F4EA',
+    },
+    decoration: {
+      sea: '#22D3EE',
+      lantern: '#FFB703',
+      lanternSurface: '#FFF0CC',
+      onLantern: '#7A4300',
+    },
   },
-  spacing: {
-    xs: scale.space1,
-    sm: scale.space2,
-    md: scale.space4,
-    lg: scale.space6,
-    xl: scale.space8,
-  },
-  radius: {
-    control: scale.radius12,
-    card: scale.radius16,
-    panel: scale.radius20,
-    pill: scale.radiusPill,
+  spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 },
+  radius: { control: 12, card: 16, panel: 20, pill: 999 },
+  layout: { screenInset: 24, contentGap: 16, controlMinTarget: 48, controlMinHeight: 48 },
+  typography: {
+    title: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const },
+    day: { fontSize: 22, lineHeight: 28, fontWeight: '700' as const },
+    body: { fontSize: 16, lineHeight: 24, fontWeight: '400' as const },
+    bodyStrong: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
+    label: { fontSize: 14, lineHeight: 20, fontWeight: '500' as const },
+    time: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
+    button: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
+    caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' as const },
   },
 } as const;
-
 export type Theme = typeof theme;
