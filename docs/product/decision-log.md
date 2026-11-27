@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-23
+updated: 2026-11-26
 ---
 
 # Decision Log — AI Travel
@@ -397,3 +397,97 @@ Không tự phê duyệt toàn bộ contracts, taxonomy, Day 3, cài dependency,
 - M04/M05 đồng bộ theo Issue #15/#16 đã được giao; M09 review mapping/platform, M06/M07 dùng chung theme, M10 kiểm trên build. Không đóng Issues từ việc chốt tài liệu.
 - source_code_authorized_by_this_record: false — giữ nguyên quyền triển khai đã được M01 giao ở task khác; bản ghi visual này không tự mở thêm task hoặc toàn bộ Day 3.
 - Không thêm menu, AI chat, dark mode, backend/MySQL hoặc migration. Quyền commit/push/tạo PR của đợt công bố được M01 cấp riêng trong task Publish Approved Visual Baseline; không tự merge hoặc cập nhật Issues trước khi merge.
+
+
+<a id="po-2026-11-24-01"></a>
+
+## M01 — Week 2 Product Design Baseline: cấu trúc năm mục
+
+- record: PO-2026-11-24-01
+- status: approved
+- approved_by: M01 — PO/Team Leader
+- source: thông điệp “PO APPROVAL — WEEK 2 DESIGN BASELINE”, ngày 24/11/2026, phê duyệt cả năm đề xuất kiến trúc và yêu cầu thực hiện tài liệu/Figma.
+- execution_scope: cập nhật tài liệu và Figma high-fidelity prototype; bảo toàn thay đổi local; chờ PO review đầu ra trước khi đồng bộ code.
+- source_code_changes_authorized: false
+- github_writes_authorized: false
+
+| Nội dung được phê duyệt | Phạm vi và giới hạn |
+| --- | --- |
+| Năm mục điều hướng | Trang chủ, Khám phá, AI Planner, Chuyến đi, Cá nhân; thứ tự cố định trong prototype. |
+| Trang chủ / Khám phá / Cá nhân | High-fidelity representative prototype; không tự trở thành chức năng MVP đã triển khai. |
+| Planner / Chuyến đi | Tái sử dụng SC-01–06, giữ nghiệp vụ draft/check/confirm và lưu local đã duyệt. AI Planner không đồng nghĩa chatbot. |
+| Chế độ khách | Không triển khai authentication, hồ sơ cloud hoặc tự điền sở thích. |
+| Điều hướng tập trung | Ẩn Bottom Navigation ở Generation, Draft, Review và các trạng thái con; có Back/Cancel rõ ràng. Không dùng điều hướng để tự áp dụng hoặc mất draft. |
+| Khám phá | Chỉ giới thiệu địa điểm; chưa thêm/thay POI trong lịch. CTA dẫn tới form Planner, không chọn sẵn địa điểm hoặc sở thích. |
+| Visual | Cải thiện bố cục, hình ảnh, hierarchy và sự nhất quán, giữ Visual Baseline v1.0. Thay đổi lớn palette/font/brand cần PO duyệt riêng. |
+| Bảo toàn | Giữ Figma v1.0, code local, bằng chứng research và D01–D13. Không backend/database/AI thật, không reset/stash/xóa, push/merge/đóng Issues. |
+
+Quyết định này thay thế riêng giới hạn “không thêm menu/Explore” của baseline visual trước đó **ở phạm vi thiết kế prototype**. Không sửa lại lịch sử phê duyệt hoặc tự mở quyền code. Bottom nav được hiển thị ở các màn chính; form vẫn giữ input khi đổi mục trong mô hình thiết kế. Khi thực hiện sau này, lifecycle, back stack và mapping route mới cần review kỹ thuật, không thay ba route code hiện có trong đợt này.
+
+Nguồn cấu trúc duy nhất: [IA / Feature Map / Screen Map / User Flow](../design/m03-ux-flow-screen-specification.md#product-architecture-v2). Nguồn visual/component: [Design System](../design/design-system.md#product-prototype-v2). [Figma v2.0](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=92-107) là đầu ra chờ PO review chất lượng, không phải bằng chứng runtime hoặc usability PASS. Taxonomy soft, migration và các recovery chưa chốt tiếp tục PENDING.
+
+
+<a id="po-2026-11-25-01"></a>
+
+## DS Refinement v2.1 — PO phê duyệt có điều kiện
+
+- record: PO-2026-11-25-01
+- status: conditionally_approved
+- approved_by: M01 — PO/Team Leader
+- source: thông điệp “PO REVIEW — CONDITIONAL APPROVAL DS REFINEMENT V2.1”, ngày 25/11/2026.
+- approved_scope: định hướng/cấu trúc DS v2.1 và vai trò đại diện Home/Explore/AI Planner; bổ sung Timeline/Draft/Review & Confirm vào đợt kiểm chứng đầu.
+- conditions: đối chiếu dữ liệu contrast 20/28; hướng dẫn cặp sát ngưỡng; focus không clip ở mép/hai cột; minHeight 48 thực tế; nav/safe area không thành hằng số runtime; changelog/version đúng; rõ promote/mapping/reviewer/checklist từng màn; cung cấp bằng chứng visual.
+- visual_acceptance: pending_PO_confirmation
+- full_35_screen_rollout_authorized: false
+- source_code_changes_authorized: false
+- github_writes_authorized: false
+
+Sau nghiệm thu, DS v2.1 thay baseline thiết kế hiện hành và chỉ có một baseline official; bảo toàn bản cũ dưới dạng Archive/Reference. Không đổi palette, typography, thương hiệu, nghiệp vụ hoặc schema. Chưa tự đánh dấu bản candidate thành active từ việc xử lý góp ý; dừng để PO xác nhận trước rollout 35 màn.
+
+Nguồn thực hiện và tiêu chí: [Design System — điều kiện và promote](../design/design-system.md#ds-v21-conditional-review), [Figma Phase 1](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=127-107). Kiểm tra Figma không đồng nghĩa accessibility/native/runtime đạt; các taxonomy/recovery/migration pending giữ nguyên.
+
+
+<a id="po-2026-11-25-02"></a>
+
+## Global Figma refinement — PO phê duyệt promote và rollout
+
+- record: PO-2026-11-25-02
+- status: approved
+- approved_by: M01 — PO/Team Leader
+- source: thông điệp “TASK — GLOBAL FIGMA UI/UX REFINEMENT & WEEK 2 FINALIZATION”, 25/11/2026.
+- approved_scope: DS Refinement v2.1 và sáu màn Home/Explore/Planner/Timeline/Draft/Review; promote thành baseline thiết kế duy nhất, rollout đủ 35 màn và đồng bộ tài liệu bị ảnh hưởng.
+- preservation: archive các phiên bản cũ, giữ toàn bộ local/source và bằng chứng nghiên cứu.
+- unchanged: palette, typography, nghiệp vụ, schema; không thêm feature để trang trí.
+- excluded: code React Native, backend/database/AI thật, commit/push, Issue/PR/merge.
+- final_rollout_acceptance: pending_PO_review
+
+Quyết định này hoàn tất điều kiện phê duyệt DS/sáu màn tại PO-2026-11-25-01; không sửa lịch sử của record trước, không đóng các OQ còn mở. Design-only không đồng nghĩa nghiệm thu MVP hoặc runtime. Kết quả [rollout và QA](../design/design-system.md#prototype-v21-final), [Figma official](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626). Dừng để PO nghiệm thu cuối trước đồng bộ code.
+
+
+<a id="po-2026-11-26-01"></a>
+
+## Week 2 — cấp quyền hoàn thiện frontend local theo DS v2.1
+
+- record: PO-2026-11-26-01
+- status: approved
+- approved_by: M01 — PO/Team Leader
+- source: yêu cầu đính kèm “TASK — COMPLETE WEEK 2 FRONTEND IMPLEMENTATION & ISSUE ACCEPTANCE”, 26/11/2026.
+- approved_scope: tiếp tục hoàn thiện frontend Expo/React Native/TypeScript Week 2 trên branch local hiện tại; DS v2.1/Figma 35 màn làm baseline; Home/Explore/Personal đại diện, Planner/Trips và SC-01–06 tương tác theo contracts.
+- execution_authorized: true, chỉ phạm vi frontend prototype local và kiểm thử/bàn giao liên quan.
+- constraints: giữ schema và nghiệp vụ; không backend/MySQL/AI thật/authentication/booking/payment/cloud; taxonomy/recovery/migration chưa duyệt giữ pending.
+- github_writes_authorized: false; không commit/push/merge/đóng Issue/đổi milestone hoặc assignee.
+- acceptance: pending_PO_review_of_local_code_UI_and_evidence
+
+Quyết định này thay thế lệnh tạm dừng code trong đợt design-only trước **đúng phạm vi local frontend**, không mặc định chuyển code Week 2 sang Week 4. Các PO records lịch sử giữ nguyên. Agent tái sử dụng đóng góp các thành viên; báo cáo task được hoàn thiện local không đồng nghĩa owner đã bàn giao/review, PR đã merge hoặc Issue đã đóng.
+
+[Nghiệm thu local và ma trận 11 Issues / 35 frame](https://github.com/AITravel-Team/ai-travel/blob/feat/week2-frontend-v21/docs/testing/w2-10/frontend-v21/README.md). Native QA, quyền review và nghiệm thu cuối không được suy ra từ Figma hoặc build/export thành công.
+
+<a id="po-2026-11-26-02"></a>
+
+## PO-2026-11-26-02 — Xuất bản hai PR Week 2 để review
+
+- source: M01 yêu cầu thực hiện task Prepare and Publish Week 2 Pull Requests, sau đó xác nhận “thực hiện lại nhiệm vụ đẩy lên nhánh và tạo PR”.
+- approved_scope: commit/push các file hợp lệ lên hai nhánh riêng từ main; một PR Design System & Documentation không có code mobile, một Draft PR Frontend Prototype kèm evidence.
+- github_writes_authorized: true, chỉ commit/push nhánh riêng và tạo PR/request review; không push main, force push, merge PR, đóng Issues hoặc thay đổi phân công.
+- constraints: bảo toàn local, không triển khai thêm tính năng, không thay schema hoặc nghiệp vụ; tham chiếu Issues, không tự động đóng khi merge.
+- acceptance: pending_team_review_and_PO_acceptance; native runtime chưa nghiệm thu. Bản ghi PO-2026-11-26-01 giữ nguyên để lưu quyền của đợt triển khai local trước xuất bản.

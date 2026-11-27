@@ -1,12 +1,36 @@
 ---
 status: draft
-updated: 2026-11-21
+updated: 2026-11-26
 approval: conditionally approved by PO
 approval_scope: method, role directions and conditional planning baseline
-execution_authorized: false
+execution_authorized: true # PO-2026-11-26-01, frontend prototype local only
 ---
 
 # Tuần 2 — Design System & Interactive Expo Prototype
+
+## Cập nhật hiện hành — frontend local ngày 26/11/2026
+
+[PO-2026-11-26-01](../product/decision-log.md#po-2026-11-26-01) cho hoàn thiện frontend Week 2 ngay trên branch local hiện tại; không mặc định chuyển code sang Week 4. Giữ DS v2.1 và phạm vi đã duyệt, không backend/AI thật/MySQL/auth/booking/cloud hoặc migration. [Ma trận nghiệm thu](https://github.com/AITravel-Team/ai-travel/blob/feat/week2-frontend-v21/docs/testing/w2-10/frontend-v21/README.md) là trạng thái local và evidence, không thay trạng thái GitHub hoặc tự xác nhận reviewer.
+
+Năm tab frontend đã được bổ sung; ba route SC cũ tiếp tục tái sử dụng, các state không tách thành 35 route. Native QA/offline cold reopen/screen reader còn chưa được nghiệm thu; mọi thay đổi giữ local để PO review, không commit/push/merge/đóng Issue. Các dòng tạm dừng code dưới đây là lịch sử trước quyết định mới.
+
+### Lịch sử bàn giao thiết kế ngày 25/11/2026
+
+[PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02) cho promote DS v2.1 và rollout 35 màn. [Kết quả và QA](../design/design-system.md#prototype-v21-final), [Figma official](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626). DS/sáu màn đã duyệt; rollout hoàn tất để PO nghiệm thu cuối. Source và công việc local bảo toàn, không commit/push hoặc thay Issues/PR.
+
+Điều kiện kết thúc phần **Design & Prototype**: PO nghiệm thu 35 màn, traceability và pending được bàn giao cho BA. Có thể bắt đầu PRD/User Stories draft Week 3; chưa coi toàn bộ acceptance Expo/storage offline/native QA lịch sử đã hoàn thành. Lịch đồng bộ code và các Issue còn mở cần quyết định riêng, không tự dời hoặc đóng trong tác vụ này.
+
+### Bối cảnh thiết kế ngày 24/11/2026
+
+[PO-2026-11-24-01](../product/decision-log.md#po-2026-11-24-01) phê duyệt năm mục Bottom Navigation và hoàn thiện high-fidelity prototype. Tác vụ hiện tại **tạm dừng chỉnh source code**, bảo toàn local, không push/merge/đóng Issues; sau tài liệu và Figma dừng để PO review. Các dòng PLANNED/NOT STARTED hoặc mô tả “chưa có Expo” bên dưới là baseline lịch sử lúc lập kế hoạch, không mô tả trạng thái repository hiện tại.
+
+- Đầu ra: [IA/Feature Map/Screen Map/Flow](../design/m03-ux-flow-screen-specification.md#product-architecture-v2), [Design System](../design/design-system.md#product-prototype-v2), [Figma v2.1](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626); v1 được giữ nguyên.
+- Home/Explore/Personal: đại diện high-fidelity; Planner/Trips tái dùng SC-01–06 và các trạng thái, không mở rộng MVP tự động.
+- Tiêu chí review: đủ năm mục/đúng trách nhiệm; CTA/Back/Cancel nhất quán; prototype walkthrough và error entry points; label mock/unknown; draft/current và check revision không bị diễn giải sai; attribution ảnh; component/token/style dùng chung; traceability tới research và PO.
+- Phân biệt nghiệm thu: ảnh render/structural checks là kiểm tra thiết kế; Figma không chứng minh storage offline, typecheck, reducer, runtime accessibility hoặc usability PASS. Các kết quả runtime cũ giữ đúng baseline/commit đã đo.
+- M01 review cấu trúc/chất lượng và quyết định còn mở; M02/M03/M08 đối chiếu copy/evidence; M04/M05 dùng foundations/shared components sau review; M09 đề xuất mapping kỹ thuật khi được mở đồng bộ code; M10 thử tác vụ và thiết bị sau tích hợp. Không cập nhật/giao thêm Issues trong đợt này.
+- Week 3 BA dùng nguồn liên kết trong [Design Index](../design/README.md#knowledge-base-week3); chưa chuyển tất cả frame thành yêu cầu MVP. Unknown recovery, soft taxonomy, migration, adaptive nav lifecycle và AC chi tiết còn cần xác nhận tương ứng.
+
 
 <a id="reading"></a>
 
@@ -315,7 +339,7 @@ Các đoạn trùng về quyền hạn, trạng thái và gate được quy về
 
 - status: proposed
 - approval: product decisions partially approved by PO-2026-11-20-01; task execution pending
-- execution_authorized: false
+- execution_authorized: true # PO-2026-11-26-01, frontend prototype local only
 
 Nguồn quyết định: [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01), làm rõ và ưu tiên phần tương ứng tại [PO-2026-11-20-02](../product/decision-log.md#po-2026-11-20-02). Phần task/điều phối tiếp tục proposed, không phải xác nhận mọi thành viên đã hoàn thành hoặc lệnh code; các mục sản phẩm/visual approved áp dụng theo Decision Log. Các task sau nối tiếp W2-xx hiện có, không tạo US/FR hay Skill mới.
 

@@ -1,9 +1,24 @@
 ---
 status: draft
-updated: 2026-11-21
+updated: 2026-11-26
 ---
 
 # AI Travel — AI Context
+
+## Trạng thái tác vụ hiện hành — 26/11/2026
+
+[PO-2026-11-26-01](decision-log.md#po-2026-11-26-01) đã cho tiếp tục frontend local theo DS v2.1, gồm năm tab và các luồng SC-01–06. Không tự dời sang Week 4. [Báo cáo kiểm thử/Issue/Figma-to-Code](https://github.com/AITravel-Team/ai-travel/blob/feat/week2-frontend-v21/docs/testing/w2-10/frontend-v21/README.md) ghi actual và phần chưa xác minh. Bảo toàn local; chưa commit/push/merge/đóng Issues. PO review code/UI trước đồng bộ GitHub.
+
+### Lịch sử đợt thiết kế — 25/11/2026
+
+[PO-2026-11-25-02](decision-log.md#po-2026-11-25-02) phê duyệt DS v2.1/sáu màn, promote và rollout 35 màn. [Prototype v2.1 chính thức](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626), trang 09; trang 03/04/06 Archive, trang 08 Reference. [Kết quả bàn giao](../design/design-system.md#prototype-v21-final) chờ PO nghiệm thu cuối. Không tiếp tục code hoặc thay GitHub trong tác vụ này.
+
+[PO-2026-11-24-01](decision-log.md#po-2026-11-24-01) duyệt cấu trúc **Trang chủ / Khám phá / AI Planner / Chuyến đi / Cá nhân** cho high-fidelity prototype. Home/Explore/Personal là đại diện; Planner/Trips tái dùng SC-01–06. Guest, không authentication; Explore không thêm/thay POI. Nav ẩn trong Generation/Draft/Review và các trạng thái tập trung, Back/Cancel bảo toàn dữ liệu.
+
+Đây là phạm vi **thiết kế**, không tự mở rộng MVP hoặc cấp quyền code mới. Hiện tạm dừng chỉnh source giao diện, giữ toàn bộ local; không reset/stash/xóa, push/merge/đóng Issues. Tài liệu và Figma xong phải chờ PO review trước khi đồng bộ code. Visual teal/cyan/vàng, font hệ thống và schema giữ nguyên.
+
+Nguồn IA/Feature/Flow duy nhất: [M03 §0](../design/m03-ux-flow-screen-specification.md#product-architecture-v2). Nguồn visual: [Design System v2.1](../design/design-system.md#ds-refinement-v21). [Figma v2.1](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626), các bản trước giữ lịch sử. Research vẫn là bằng chứng tham khảo; thiết kế không chứng minh nhu cầu thị trường, AI thật, QA hoặc runtime. BA Week 3 phân biệt nghiệp vụ approved / design-only approved / pending.
+
 
 Bản đọc nhanh; chỉ tóm tắt kết quả đã duyệt tại [Decision Log](decision-log.md). Status draft của bản tóm tắt không thay đổi status approved của từng quyết định nguồn; không bổ sung phê duyệt hay cấp quyền triển khai. Sổ quyết định là nguồn ưu tiên khi có khác biệt.
 
@@ -64,7 +79,7 @@ Trạng thái hiện hành ưu tiên [PO-2026-11-20-02](decision-log.md#po-2026-
 
 Nguồn: [PO-2026-11-20-01](decision-log.md#po-2026-11-20-01), làm rõ bằng [PO-2026-11-20-02](decision-log.md#po-2026-11-20-02). D01–D13 giữ nguyên; file vẫn draft vì còn chi tiết pending.
 
-- Visual: Visual Baseline v1.0 theo [PO-2026-11-23-01](decision-log.md#po-2026-11-23-01) thay riêng hướng chàm bằng teal đậm, cyan/vàng nhấn và nền trắng. Palette, typography, layout và trạng thái visual theo [Design Tokens v0.3](../design/design-system.md#tokens); mapping code/platform, overlay và QA còn pending. Figma tham chiếu giao diện, contracts quyết định hành vi; không thêm menu dưới.
+- Visual: Visual Baseline v1.0 theo [PO-2026-11-23-01](decision-log.md#po-2026-11-23-01) thay riêng hướng chàm bằng teal đậm, cyan/vàng nhấn và nền trắng. Palette, typography, layout và trạng thái visual theo [Design Tokens v0.3](../design/design-system.md#tokens); mapping code/platform, overlay và QA còn pending. Figma tham chiếu giao diện, contracts quyết định hành vi; năm mục được duyệt bổ sung design-only tại PO-2026-11-24-01.
 - Budget/input: VND nguyên > 0; người 1–10; theo người/nhóm, chuyển basis giữ tổng nhóm. Tính ăn uống/di chuyển nội vùng/vé; loại trừ lưu trú/đi-đến khu vực/chi cá nhân. Tổng nhóm nguyên VND là chuẩn; hiển thị/người xấp xỉ khi chia lẻ, không tính ngược tổng từ số làm tròn (PO-2026-11-21-01). Không tự gán sở thích/phương tiện.
 - Conflict: thời gian không hợp lệ/chồng giờ là hard và chặn; check error/unknown giữ draft, không apply; soft-only được xác nhận nếu không hard/error/unknown. Taxonomy/biên chi tiết vẫn pending.
 - Save: thủ công từ Timeline; reopen cả không mạng; chuyến mới tạo record, chuyến đã mở cập nhật đúng record. Lỗi lưu giữ dữ liệu và cho thử lại; storage/schema/recovery chi tiết chờ review.
