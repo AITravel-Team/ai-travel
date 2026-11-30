@@ -180,3 +180,86 @@ test('rejects missing, fractional, non-positive or unsafe canonical totals befor
   }
   assert.equal(await storage.getItem(SAVED_TRIPS_KEY), null);
 });
+test('round-trips a saved trip as schema 0.2 and returns null for unknown id', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  await trips.save(itinerary('round-trip'));
+
+  const saved = await trips.get('round-trip');
+  assert.equal(saved.schemaVersion, SCHEMA_VERSION);
+  assert.equal(saved.saveStatus, 'saved');
+  assert.deepEqual(saved.itinerary, itinerary('round-trip'));
+  assert.equal(await trips.get('does-not-exist'), null);
+});
+
+test('rejects non-VND currency on save and on read', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  const trip = itinerary('usd-trip');
+  trip.inputSnapshot.budget.currency = 'USD';
+
+  await assert.rejects(trips.save(trip), /schema hiện tại/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), null);
+
+  storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ schemaVersion: SCHEMA_VERSION,
+    itinerary: trip, savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' }]));
+  await assert.rejects(trips.list(), /schema không khớp/);
+});
+
+test('keeps previously saved data intact when a write fails', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  await trips.save(itinerary('old-trip'));
+  const before = await storage.getItem(SAVED_TRIPS_KEY);
+
+  storage.failNextWrite();
+  await assert.rejects(trips.save(itinerary('new-trip')), /simulated write failure/);
+
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), before);
+  assert.deepEqual((await trips.list()).map((r) => r.itinerary.id), ['old-trip']);
+});
+
+test('adds new ids at the front and replaces an existing id in place', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  await trips.save(itinerary('trip-a'));
+  await trips.save(itinerary('trip-b'));
+  assert.deepEqual((await trips.list()).map((r) => r.itinerary.id), ['trip-b', 'trip-a']);
+
+  const edited = itinerary('trip-a');
+  edited.days[0].activities[0].name = 'Đã sửa';
+  await trips.save(edited);
+
+  const records = await trips.list();
+  assert.deepEqual(records.map((r) => r.itinerary.id), ['trip-b', 'trip-a']);
+  assert.equal(records[1].itinerary.days[0].activities[0].name, 'Đã sửa');
+});
+
+test('blocks list and save when valid and legacy records are mixed, leaving data untouched', async () => {
+  const storage = createMemoryStorage();
+  const raw = JSON.stringify([
+    { schemaVersion: SCHEMA_VERSION, itinerary: itinerary('valid'),
+      savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' },
+    { schemaVersion: '0.1', itinerary: itinerary('legacy'),
+      savedAt: '2026-11-20T00:00:00.000Z', saveStatus: 'saved' },
+  ]);
+  storage.seed(SAVED_TRIPS_KEY, raw);
+  const trips = createTripStorage(storage);
+
+  await assert.rejects(trips.list(), /record 1.*schemaVersion/);
+  await assert.rejects(trips.save(itinerary('another')), /schemaVersion/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), raw);
+});
+
+test('rejects an invalid itinerary without touching existing records', async () => {
+  const storage = createMemoryStorage();
+  const trips = createTripStorage(storage);
+  await trips.save(itinerary('keep-me'));
+  const before = await storage.getItem(SAVED_TRIPS_KEY);
+
+  const bad = itinerary('bad-days');
+  bad.inputSnapshot.numberOfDays = 4;
+  await assert.rejects(trips.save(bad), /schema hiện tại/);
+
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY), before);
+});

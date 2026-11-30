@@ -137,20 +137,22 @@ function usePrototypeState() {
       );
     }
   }
-  async function save(value: Itinerary) {
+   async function save(value: Itinerary) {
     if (saveLock.current) return false;
     saveLock.current = true;
     setSaving(true);
     setFeedback(null);
     try {
       await tripStorage.save(value);
-
       setFeedback({ kind: 'success', message: 'Đã lưu lịch trình trên thiết bị.' });
       return true;
-    } catch {
+    } catch (e) {
+      const incompatible = e instanceof Error && e.message.includes('schemaVersion=');
       setFeedback({
         kind: 'error',
-        message: 'Lưu chưa thành công. Dữ liệu hiện tại được giữ nguyên; hãy thử lại.',
+        message: incompatible
+          ? 'Không thể lưu: thiết bị đang có dữ liệu cũ không tương thích. Dữ liệu cũ được giữ nguyên, chưa bị xóa hay ghi đè.'
+          : 'Lưu chưa thành công. Dữ liệu hiện tại được giữ nguyên; hãy thử lại.',
       });
       return false;
     } finally {
