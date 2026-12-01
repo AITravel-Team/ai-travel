@@ -1,6 +1,59 @@
 ---
-status: proposed
+status: draft
+updated: 2026-11-30
+course_plan_status: approved_by_PO
+legacy_roadmap_status: historical_proposed_reference
 ---
+
+# Roadmap — kế hoạch môn học và nguồn lịch sử
+
+<a id="course-plan-five-weeks"></a>
+
+## Kế hoạch 5 tuần — hiện hành
+
+Nguồn: [PO-2026-11-28-01](decision-log.md#po-2026-11-28-01), Q03 APPROVED. Đây là thứ tự các giai đoạn môn học, không tự xác nhận mọi đầu ra đã đạt hoặc cấp quyền code/dependency/backend/AI thật. Mốc lịch cụ thể và năng lực từng thành viên không được tự cam kết.
+
+| Tuần | Trọng tâm đã duyệt | Ranh giới bàn giao |
+| --- | --- | --- |
+| Week 1 | Research & Discovery | Bằng chứng/persona/problem/journey có nguồn và giới hạn; không tự coi khảo sát reported là validated |
+| Week 2 | Design System & Prototype | DS/Figma và frontend prototype đã có theo snapshot; pending QA/native không tự biến thành DONE |
+| Week 3 | Product Requirements | BA dùng Shared KB, Feature Review -> PO chốt MVP -> PRD -> Stories/AC/Value Flow -> Review; Task01/02/03 đã nghiệm thu theo phạm vi; sync không tự viết PRD/US trước PO giao Task04 |
+| Week 4 | Vibe Coding | Triển khai theo scope/requirements/allowlist được phê duyệt riêng; target Balanced realAI/backend đã duyệt PO-2026-11-30-01, model/data/contract/gates còn phải xác minh |
+| Week 5 | Present Full Product | Trình bày sản phẩm, luồng giá trị, evidence và giới hạn theo kết quả thực tế; không hứa năng lực chưa được duyệt/kiểm thử |
+
+Đọc [AI Context](ai-context.md#current-state-week3), [Shared Context Rules](../../AGENTS.md#shared-context-rules) và [Knowledge Base index](../design/README.md#knowledge-base-week3). Nguồn chức năng/approval vẫn là Decision Log, không phải bảng thời gian. Scope mock Week 2 không mặc định là giới hạn cuối AI Travel.
+
+Các quyết định [Q04–Q08](decision-log.md#week3-decision-queue) đã duyệt policy/scope từng phần; technical/data/capacity và evidence còn pending. Đề xuất nghiên cứu, code prototype hiện có và phần roadmap 12 tuần dưới đây không tự chuyển thành requirement approved.
+
+<a id="week3-execution-plan"></a>
+
+## Week3 execution plan — nguồn kế hoạch chung trong Roadmap
+
+Theo [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01), giữ [M03FeatureMap](../design/m03-ux-flow-screen-specification.md#balanced-mvp-proposed) và [ApprovedScope/BR/VI/gates](week-03-mvp-scope.md). Không tạo kế hoạch Week3 song song; bảng dưới là trạng thái bàn giao tài liệu, không capacity/date commitment.
+
+| Task | Đầu ra / điều kiện | Trạng thái / bước kế tiếp |
+| --- | --- | --- |
+|01 SharedKB/BAtoolset | Cùng nguồn Research/Product/Design;68PMskills hiện có + skill bổ trợ đúng task | Đã nghiệm thu và sync local; chưa coi local là merged |
+|02 FeatureReview | Evidence/value/gap/3phương án | Đã nghiệm thu làm đầu vào; report cũ giữ lịch sử |
+|03 FinalMVPScope | Balanced12/10/5/2; policy budget/ack/check/data/AI; VI/gates | PO đã nghiệm thu scope/đồng bộ Task03; Task04 đã được giao, xem finalization theo PO-2026-11-30-02 |
+|04 PRD | Giữ32 FR, scope/BR/VI; finalization phương án A initial budget-soft proposal tại Timeline, Description/Outcome riêng và dependency có phân loại | PO chính thức nghiệm thu PRD/32 FR nghiệp vụ tại PO-2026-11-30-03; lifecycle/contract/data/evidence còn pending, không release PASS |
+|05 Stories/AC/ValueFlow | Theo VI-1 realAI+costonline→savelocal/offline; VI-2 draft/check/ack/confirm; VI-3Should ưu tiên07/13/19; VI-4conditional quản lý | Task05 được PO-04 nghiệm thu tài liệu nghiệp vụ có điều kiện:28 US/111 AC,9expected incomplete; chưa code-ready |
+|06 FinalReview | Trace Research→Feature→PRD→US/AC→Design, unresolved register, evidence không tự PASS | Task06 được PO-05 nghiệm thu documentation readiness có điều kiện; technical/data/evidence vẫn pending |
+|07 UX/UIFinalization/Handoff | Designimpact35 frame, DS2.1 và contract được review; không mở nghiệp vụ | Task07A/design intent accepted PO-2026-12-01-01; Task07B/C visual phần đủ điều kiện đã làm,43 frame/evidence; click-through/contract/data pending, chờ PO cuối; chưa Week4 |
+
+Hướng trách nhiệm P10 đã duyệt; BAauthor/reviewer cụ thể, người đối soát Research, availability từng thành viên và mốc Week4 còn phải xác nhận. Không bịa giờ hoặc coi10thành viên là10FTE. Week4 tập trung VI-1/2; Should07/13/19 ưu tiên khi đủdata/capacity/QA; Could chỉ sau core/POconfirm.
+
+Release Gates G1–G8 chưa được vượt chỉ vì scopeapproved. Nếu data/realAI/quota/budget/feasibility/native chưa đạt, trình PO thu hẹp Should/Could/claim hoặc điều chỉnh kế hoạch; không tự thay realAI bằng mock. Không commit/push/đổiIssues từ kế hoạch này.
+
+
+Task04 finalization theo [PO-2026-11-30-02](decision-log.md#po-2026-11-30-02) đã chốt PD-09 ở mức behavior/UX intent; [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03) nghiệm thu nghiệp vụ và cho Task05 documentation. Task05 được [PO-04](decision-log.md#po-2026-11-30-04) nghiệm thu có điều kiện và giao Task06; Task06 được [PO-05](decision-log.md#po-2026-11-30-05) nghiệm thu có điều kiện; [Task07 Technical Review](task07-technical-dependency-review.md)/[Design Delta](task07-design-delta-plan.md)/[Checklist](task07-design-handoff.md) được chấp thuận design intent tại PO-2026-12-01-01; Figma/visual evidence ở Handoff, contract/evidence chưa tự approved. QR-02 giữ pending technical readiness; QR-03 giữ pending evidence/G1–G8; QR-04 khóa manifest/expected trước pilot, held-out cụ thể chờ M08/M10. Các điều kiện này không biến PRD approval thành quyền code hoặc release readiness.
+
+## Historical — đề xuất roadmap 12 tuần
+
+Bản dưới giữ nguyên làm **historical/proposed reference**, không là kế hoạch thực hiện hiện hành. “Tuần”, “hiện tại”, “việc tiếp theo” và các phạm vi đề xuất trong bản lịch sử chỉ có nghĩa tại thời điểm soạn; không dùng để phủ nhận lịch 5 tuần hoặc D/PO mới hơn. Không yêu cầu nghiên cứu lại toàn bộ Week 1 hoặc khởi tạo lại mobile.
+
+<details>
+<summary>Mở bản roadmap đề xuất cũ để đối chiếu; không dùng làm lệnh triển khai</summary>
 
 # Roadmap đề xuất cho AI Travel
 
@@ -105,3 +158,5 @@ Giảm vùng dữ liệu, số ngày và kiểu phương tiện trước; giữ 
 ## Việc tiếp theo
 
 Chốt deadline và năng lực đội để điều chỉnh lịch 12 tuần; sau đó làm R1: product brief, persona ưu tiên và MVP scope. Chưa bắt đầu mã ứng dụng từ việc tạo tài liệu roadmap này.
+
+</details>

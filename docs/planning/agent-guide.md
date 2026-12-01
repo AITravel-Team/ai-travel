@@ -1,12 +1,50 @@
 ---
 status: draft
-version: "0.1"
-updated: 2026-11-21
+version: "0.2"
+updated: 2026-11-28
 architecture_status: proposed
-execution_authorized: false
+execution_authorized: docs_only_KB_sync
 ---
 
-# Tuần 2 — Agent Guide
+# Agent Guide — Shared Knowledge Base và Week 3
+
+## Hiện hành — PO-2026-11-28-01
+
+Đọc [root AGENTS](../../AGENTS.md#shared-context-rules) → [AI Context](../product/ai-context.md#current-state-week3) → [Decision Log](../product/decision-log.md) → [Knowledge Base index](../design/README.md#knowledge-base-week3). Quy tắc nguồn/status tập trung tại root AGENTS; không tạo KB, Agent hoặc Skill mới.
+
+Snapshot 28/11/2026: main [3c89134](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) đã có frontend prototype; backend/database/AI thật chưa triển khai. Lịch [5 tuần](../product/roadmap.md#course-plan-five-weeks) là hiện hành. Mock Week 2 không quyết định giới hạn sản phẩm cuối.
+
+BA Toolset: deliver-prd, deliver-user-stories, deliver-acceptance-criteria, deliver-edge-cases, define-prioritization-framework và utility-pm-critic. Dùng skill bổ trợ PO/Research/Design khi nhiệm vụ/dữ liệu phù hợp; đọc SKILL.md, không tự gọi mọi skill/workflow hoặc sửa vendor.
+
+### Task contract dùng chung
+
+```text
+TASK / OWNER / REVIEWER: xác nhận người phụ trách; chưa có thì ghi pending
+MỤC TIÊU / OUTPUT / PHASE: task KB không tự viết PRD hoặc code
+BASELINE: branch/commit/ngày + nguồn main/PR/local đã kiểm tra
+NGUỒN: INS/PER/D/PO/SC và link Feature/Flow/Figma liên quan
+APPROVAL: approved/design-only/proposed/pending/deferred/historical, đúng scope
+ACTUAL: artifact location / implementation / verification là các trục riêng
+SKILL: chọn theo mục tiêu; references cần dùng
+ALLOWLIST / PROTECTED: file được sửa và công việc local cần giữ
+DEPENDENCY / DECISION QUEUE: phần độc lập tiếp tục; phần thiếu không tự suy
+CHECKS / EVIDENCE: kiểm phù hợp, ghi actual và NOT RUN/BLOCKED nếu chưa kiểm
+QUYỀN THAO TÁC: branch/worktree/docs/code/install/GitHub/commit/push tách riêng
+DỪNG: báo diff/kết quả, chờ PO tại gate được yêu cầu
+```
+
+Phạm vi KB sync hiện tại: chỉ 10 file tài liệu được PO nêu, trên nhánh riêng từ main mới nhất; không viết PRD/Stories, code/Figma, cài skill hoặc commit/push/merge/thay Issues/PR. Sau báo cáo dừng để PO review trước Task 02. Việc chấp thuận phương pháp không cấp quyền tự chạy cả chuỗi sáu task.
+
+[Decision Queue Q04–Q08](../product/decision-log.md#week3-decision-queue) là nguồn pending: MVP cuối, mức AI/backend thật, soft-review, BA/research ownership và dataset/provider/metrics/quality. Không lấy ví dụ dưới đây làm quyết định mới hoặc khởi tạo lại app đã có.
+
+### Quy tắc bảo toàn và bàn giao
+
+Kiểm tra Git/remote/HEAD và local changes trước khi sửa. Dùng worktree riêng khi cần, không reset/stash/xóa/ghi đè công việc có sẵn. Một owner cho shared file; thay đổi ngoài allowlist cần quyền tương ứng. Developer và QA tiếp nhận PRD/Stories/AC approved sau này, kèm source, dependency và cách verification; không nâng prototype/code/merge thành sản phẩm đã nghiệm thu.
+
+<details>
+<summary>Historical — hướng dẫn/ví dụ Day 1–2; quyền “chưa code/chưa Git” chỉ mô tả đợt cũ</summary>
+
+## Historical — Agent Guide Tuần 2 (nguồn 20–21/11/2026)
 
 Đọc [AI Context](../product/ai-context.md), [Decision Log](../product/decision-log.md), root/mobile AGENTS, rồi [kế hoạch/task/gate](week-02-plan.md) và [contract liên quan](../design/design-system.md). Đây là hướng dẫn dùng nhiều AI Agent, không tạo Agent hoặc Skill mới. Phương pháp Prompt + Codex + mobile-uiux-pro-max được chấp thuận có điều kiện; đề xuất kỹ thuật dưới đây vẫn **proposed**, phần sản phẩm mới approved theo PO-2026-11-20-01 không tự cho phép code/install/Git.
 
@@ -191,3 +229,6 @@ Status file/kiến trúc vẫn draft/proposed, execution_authorized false. Cần
 Đọc [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01), [contracts chung](../design/design-system.md), sau đó types.ts. Không định nghĩa Activity/Conflict/Budget hay ActionButton props riêng trong feature. Activity.name không rename POI. Check identity gồm draft ID/revision; thay đổi mới invalidates check, notChecked/checking/hard/error/unknown chặn, soft-only chỉ sau review. Generation lifecycle riêng, unknown không success. Không tự thêm taxonomy soft.
 
 Canonical groupTotalVnd nguyên VND phải được giữ khi đổi basis; số/người chia lẻ chỉ hiển thị xấp xỉ và không là input mới. Storage schema "0.2" từ chối version cũ, không clear/migrate ngầm; migration pending. Runtime UI/reducer/budget/check helpers chưa được triển khai hoặc cấp quyền trong lần đồng bộ này. Chỉ validator/fixture tests và types hiện có được cập nhật; typecheck và storage tests phải chạy lại trước commit/push.
+
+
+</details>

@@ -1,15 +1,75 @@
 ---
 status: draft
-version: "0.9"
-updated: 2026-11-26
-changelog: "v0.9 — PO promote DS v2.1; rollout 35 màn Figma, giữ bản cũ làm archive; chờ PO nghiệm thu cuối, không đổi code hoặc nghiệp vụ."
+version: "0.11"
+updated: 2026-12-01
+changelog: "v0.11 — Official Electric Getaway DS3;43 screens, archive DS2.1, QA/handoff tách native."
 ---
 
-# AI Travel — Design System & Contracts v0.9
+# AI Travel — Design System & Contracts v0.11
+
+<a id="design-system-v30"></a>
+
+## Design System v3.0 — Electric Getaway, baseline chính thức
+
+Nguồn quyền: [PO-2026-12-01-03](../product/decision-log.md#po-2026-12-01-03). DS3 thay lớp visual, không thay requirements/schema hoặc mở Week4. Các phần visual DS2.1/Visual Baseline bên dưới là lịch sử; Component/Screen/Mock contracts phải đọc theo quyết định nghiệp vụ và dependency hiện hành.
+
+- [Official library](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=304-107):60 variables,26 semantic color aliases,9styles,32 main components/6sets.
+- [Official prototype43 màn](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=306-284), page322:1965; [gallery](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=307-339), [business patterns/focus](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=336-349).
+- Archive bảo toàn: [DS2.1](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=121-107), [prototype trước DS3](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1625).
+- [Node map](evidence/ds3-2026-12-01/frame-map.json), [structural QA](evidence/ds3-2026-12-01/structural-qa.json), [interaction report](evidence/ds3-2026-12-01/prototype-qa.json); [current handoff](../product/task07-design-handoff.md#ds3-current-handoff).
+
+### Brand và semantic palette
+
+Trẻ trung, chủ động, thông minh; Navy tạo chiều sâu, Cobalt hướng thao tác, Lime nhấn có chủ đích. Không dùng Lime thay warning hoặc tín hiệu xác minh.
+
+| Role | Giá trị |
+| --- | --- |
+| Navy / text primary | #101C38 |
+| Cobalt / pressed | #2558EF / #1940B8 |
+| Lime / chữ trên Lime | #D6EE7A / #101C38 |
+| Canvas / surface | #F7F9FD / #FFFFFF |
+| Secondary text | #5A6477 |
+| Control border / subtle | #8290AA / #CBD2E1 |
+| Selected surface | #E9EEFF |
+| Disabled surface / text | #E2E7F0 / #586276 |
+| Error / surface | #AD263D / #FFF0F2 |
+| Warning / surface | #805300 / #FFF4D6 |
+| Success / surface | #206947 / #E9F6EF |
+| Info / surface | #254D86 / #EDF3FC |
+| Unknown / surface | #67458B / #F5EFFB |
+
+Semantic colors alias về primitive. Unknown có nhãn + viền đứt; lỗi có chữ/recovery. Subtle không là dấu nhận biết duy nhất của control.
+
+### Typography, spacing, surfaces và assets
+
+- Outfit SemiBold: Display40/46, Title34/42, Section24/32.
+- Plus Jakarta Sans: Body Regular/Strong SemiBold16/24; Action Bold15/22; Label SemiBold/Caption Regular12/18; Navigation SemiBold11/16.
+- Caption chỉ metadata phụ; giờ/tiền chính dùng BodyStrong. Dấu tiếng Việt đã nhìn render; font assets/license/loading/fallback và DynamicType cần kiểm chứng khi triển khai.
+- Spacing4/8/12/16/24/32/48; inset mẫu24; hai cột163+16+163 trên390. Radius control14/media18/reading surface28, surface phẳng; không card lồng card hoặc shadow trang trí.
+- 390×900/status44/nav88 chỉ mô phỏng; safe area/keyboard runtime lấy từ thiết bị, không hardcode.
+- Lucide vector24, stroke nhất quán. Ảnh Đà Nẵng–Hội An có tác giả/CC BY/CC BY-SA tại [credits](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=313-493), giữ crop/resize và điều kiện giấy phép; ảnh không chứng minh giá/giờ/POI verified.
+
+### Components, states và React Native
+
+ActionButton7 visual states, TextField4, BottomNavigation5, BudgetBasis2, Feedback5, Acknowledgment2; thêm ActivityRow/CostSummary/DiffRow/TripPreview/DestinationTile/IconButton. Đây là main components và instances thật, có Auto Layout/properties/binding, không ảnh flatten.
+
+MinHeight48 đã đọc trên mains; không fixed-height runtime. Secondary có viền; busy spinner+nhãn đúng tác vụ. Button focus vòng navy có khoảng hở trắng2px; field focus biên cobalt2px bên trong, buffer ngoài chống clipping. Half-width focus đã render.
+
+Giữ props label/busy/disabled/variant/onPress/accessibilityLabel đã duyệt. Accent trong Figma là visual role, không tự bổ sung runtime variant. RN cần theme mapping, font loading, Flex/ScrollView, dynamic safe-area/keyboard, accessibility labels/roles/state/focus và text reflow; không port tọa độ Figma.
+
+Năm tab giữ thứ tự. Focused Generation/Draft/Review/Save ẩn nav; Back/Cancel rõ. Delay2s minh họa Figma không là timeout/latency policy.
+
+### QA và giới hạn
+
+43 màn đã render/review theo nhóm; sửa busy copy, field errors và focus clipping. Audit379 instances/1418 bound nodes,210 destination references/0missing,0 direct-frame overflow; official font chỉ Outfit/PlusJakartaSans.
+
+15 cặp màu đại diện đã tính: cặp chữ thường>=4.5:1; border/white3.22:1 sát hơn, không giảm opacity. Không coi số cặp là toàn bộ accessibility PASS.
+
+Present đã thao tác luồng chính và cuộn Draft; nhánh khác phân biệt graph với actual tại handoff. Initial-soft Save/draft-soft Confirm sau ack giữ0reaction do pending technical boundary.Present finding DS3-P01 vẫn NEEDS VERIFICATION theo handoff; không full click-through PASS.9AC incomplete,QR02/03,G1–G8 giữ nguyên. Native/runtime/VoiceOver/TalkBack/textscale/keyboard/offline cold-start/AI evaluation NOT RUN.
 
 <a id="ds-refinement-v21"></a>
 
-## Design System v2.1 — baseline thiết kế chính thức
+## Design System v2.1 — historical, superseded by DS3
 
 [PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02) phê duyệt DS v2.1 và sáu màn kiểm chứng, cho phép promote/rollout. Bộ palette, typography, nghiệp vụ và schema giữ nguyên. Đây là phê duyệt thiết kế, không nâng toàn bộ contracts draft thành approved hoặc cấp quyền sửa source.
 
@@ -213,11 +273,11 @@ Không coi ảnh thật là POI/giá/giờ đã verified; dữ liệu lịch v�
 Kiểm tra từng frame: chữ không tràn, CTA không bị che, component instances/style bindings, nav đúng mục/đúng nơi ẩn, đường quay lại và error recovery, label mock/unknown, không success sai thời điểm. Kiểm tra cấu trúc và ảnh render không thay cho thử Present với người dùng hoặc accessibility trên thiết bị. Permission-denied không tạo màn riêng vì prototype không yêu cầu vị trí/camera/tài khoản; Explore dùng nội dung cố định, không giả lập API live. Taxonomy soft/recovery chưa duyệt tiếp tục pending.
 
 
-Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.9, Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock Schema v0.3 giữ draft vì còn phần kỹ thuật/nghiệp vụ chưa duyệt; visual Tokens v0.3 đã được M01 chốt tại VISUAL-2026-11-23-02; bốn baseline theo PO-2026-11-21-01 approved đúng mục. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
+Bốn section dưới là nguồn chính duy nhất cho interfaces Tuần 2; không phải code hoặc phê duyệt sản phẩm. [Kế hoạch/OQ/gate](../planning/week-02-plan.md) quản lý quyết định chờ; [Agent Guide](../planning/agent-guide.md) quản lý phương án kỹ thuật. File v0.10, Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock Schema v0.3 giữ draft vì còn phần kỹ thuật/nghiệp vụ chưa duyệt; visual Tokens v0.3 đã được M01 chốt tại VISUAL-2026-11-23-02; bốn baseline theo PO-2026-11-21-01 approved đúng mục. [PO-2026-11-20-01](../product/decision-log.md#po-2026-11-20-01) duyệt một phần sản phẩm/visual; review kỹ thuật/consumer và giá trị chưa chọn vẫn pending. Không coi cả file approved hoặc có quyền code.
 
 <a id="tokens"></a>
 
-## Design Tokens Contract v0.3
+## Design Tokens Contract v0.3 — historical visual values
 
 Owner M04; consumer M05/M06/M07; technical review M09; visual/product owner M01.
 
@@ -238,7 +298,7 @@ Prototype chính thức: [Figma — Prototype v1.0, SC-01 đến SC-06](https://
 
 Tham chiếu visual: [Figma — Visual System](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=29-107), [hai màn Nhập liệu/Timeline](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=20-185). Figma thể hiện cách dùng; bảng token trong file này là nguồn contract. Bản chàm ở trang 01 chỉ giữ để đối chiếu, không là baseline mới.
 
-Visual Baseline v1.0 là phiên bản của tiêu chuẩn giao diện; không thay thế số phiên bản file v0.9 hoặc Design Tokens Contract v0.3. Các contract nghiệp vụ và schema giữ phiên bản hiện hành.
+Visual Baseline v1.0 là phiên bản của tiêu chuẩn giao diện; không thay thế số phiên bản file v0.10 hoặc Design Tokens Contract v0.3. Các contract nghiệp vụ và schema giữ phiên bản hiện hành.
 
 ### Nguyên tắc màu và tokens
 
@@ -595,6 +655,7 @@ Sau review: owner cập nhật section liên quan trong cùng diff, ghi version 
 | v0.6 / file; Tokens v0.3 | Phê duyệt AI Travel Visual Baseline v1.0 theo PO-2026-11-23-01; secondary/focus/info/badge/card rõ trạng thái; bảng contrast 28 cặp | Visual approved trong phạm vi nêu; mapping/platform/QA còn pending; không sửa code |
 | v0.7 / file; Tokens v0.3 | Năm tab, IA và Product Prototype v2 theo PO-2026-11-24-01; giữ visual/schema/source code | Design-only; đầu ra chờ PO review |
 | v0.8 / file; Tokens v0.3 | DS Refinement v2.1: chuẩn hóa alias/components, đối soát contrast 20/28, focus/minHeight/safe area và sáu màn kiểm chứng | PO phê duyệt có điều kiện; chưa promote hoặc rollout toàn bộ |
+| v0.10 / file; DS v2.1 | Task07 reuse 35 màn + 8 state đại diện, ba compositions; giữ palette/type/tokens/contracts | PO-2026-12-01-01; visual evidence có giới hạn, chờ PO nghiệm thu cuối |
 | v0.9 / file; DS v2.1 | Promote DS đã duyệt và rollout 35 màn, giữ archive, nối prototype và visual QA | PO-2026-11-25-02; nghiệm thu cuối chờ PO; không đổi code |
 
 
@@ -604,4 +665,20 @@ Nguồn [PO-2026-11-21-01](../product/decision-log.md#po-2026-11-21-01). Không 
 
 Storage schema "0.2" bắt buộc Activity.name, budget.currency VND, budget.groupTotalVnd; từ chối "0.1" có lỗi rõ, giữ dữ liệu. Migration/khôi phục dữ liệu cũ pending, không clear tự động. Validator này không thay thế form validation hay chứng minh lịch khả thi. Fixture hiện đã triển khai chỉ là fixture của storage tests; FX-01–05 trong báo cáo M02 còn cần chuyển thành dữ liệu tích hợp.
 
-Changelog hiện hành: v0.9 file / DS v2.1 / Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock v0.3 — DS v2.1 official, rollout 35 màn chờ PO nghiệm thu cuối; palette, typography, nghiệp vụ và schema giữ nguyên.
+Changelog hiện hành: v0.10 file / DS v2.1 / Tokens v0.3 / Components v0.2 / Screens v0.5 / Mock v0.3 — Task07 có 43 frame (35 reuse + 8 representative states), visual evidence và giới hạn ở projection dưới; chờ PO nghiệm thu cuối. Palette, typography, nghiệp vụ và schema giữ nguyên.
+
+<a id="task07-design-projection"></a>
+
+## Task07 design projection — 01/12/2026
+
+[PO-2026-12-01-01](../product/decision-log.md#po-2026-12-01-01) cho cập nhật Figma theo requirements. DS2.1 vẫn là baseline duy nhất, không palette/type/token/style/component-contract mới. Thêm reusable screen compositions FactRow190:591, CostSummary190:594, AcknowledgmentRow190:599 dựa trên semantic variables/styles/components hiện có; không technical acknowledgment schema.
+
+Official page143:1625 hiện43 frame (35gốc+8 state đại diện), archive trướcTask07 là189:2136. [Handoff/node IDs](../product/task07-design-handoff.md#task07-current-handoff), [QA/ảnh](../product/task07-design-delta-plan.md#task07-execution-evidence). Geometry390×900 chỉ mô phỏng; min48 đọc được ở components, không bằng chứng runtime safe area/touch/a11y. Cost/source vẫn sample, soft accept/save interactions chưa khóa do contract pending; không nâng contracts draft thành approved.
+
+## Final verification note — 01/12/2026
+
+PO-2026-12-01-04 chấp thuận thẩm mỹ DS3.0/43 màn. DS3-P01 vẫn OPEN sau retest, không xác nhận khắc phục hoặc full interaction PASS. [Closure QA](../product/task07-design-handoff.md#ds3-closure-qa) phân biệt graph, actual Present và native NOT RUN. DS2.1 và các phần ghi “official/active” trong nội dung lịch sử bên dưới chỉ mô tả thời điểm đó; DS3 ở đầu tài liệu là nguồn visual duy nhất.
+
+## Final PO acceptance — 01/12/2026
+
+[PO-2026-12-01-05](../product/decision-log.md#po-2026-12-01-05): DS3.0/Visual Design ACCEPTED;43 màn official. Week3 documentation ACCEPTED WITH CONDITIONS, Interaction QA PARTIAL. DS3-P01 OPEN chuyển QA Week4; không tiếp tục prototype fixes thiếu bằng chứng mới. Không cấp quyền implementation hoặc release.
