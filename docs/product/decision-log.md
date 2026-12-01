@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Decision Log — AI Travel
@@ -491,3 +491,187 @@ Quyết định này thay thế lệnh tạm dừng code trong đợt design-onl
 - github_writes_authorized: true, chỉ commit/push nhánh riêng và tạo PR/request review; không push main, force push, merge PR, đóng Issues hoặc thay đổi phân công.
 - constraints: bảo toàn local, không triển khai thêm tính năng, không thay schema hoặc nghiệp vụ; tham chiếu Issues, không tự động đóng khi merge.
 - acceptance: pending_team_review_and_PO_acceptance; native runtime chưa nghiệm thu. Bản ghi PO-2026-11-26-01 giữ nguyên để lưu quyền của đợt triển khai local trước xuất bản.
+
+
+<a id="po-2026-11-28-01"></a>
+
+## Week 3 Task 01 — nghiệm thu audit, BA Toolset và Shared Knowledge Base
+
+- record: PO-2026-11-28-01
+- status: approved
+- approved_by: M01 — Product Owner/Team Leader
+- source: thông điệp “PO APPROVAL — WEEK 3 TASK 01 & KNOWLEDGE BASE SYNCHRONIZATION”, 28/11/2026, nghiệm thu báo cáo Task 01 và nêu rõ Q01–Q03.
+- Q01: APPROVED — dùng PM Skills hiện có làm BA Toolset chính thức: deliver-prd, deliver-user-stories, deliver-acceptance-criteria, deliver-edge-cases, define-prioritization-framework, utility-pm-critic. PO/Research/Design Skills bổ trợ theo nhiệm vụ; không cài BA library, tạo BA Agent độc lập hoặc sửa vendor. Story Mapping/Traceability dùng Markdown/ASCII/ID/link.
+- Q02: APPROVED — đồng bộ có kiểm soát chỉ dẫn/trạng thái lỗi thời; dùng repo hiện tại làm Shared KB. Quy tắc nguồn/bốn trục status tại [AGENTS](../../AGENTS.md#shared-context-rules); entry point [AI Context](ai-context.md#current-state-week3) và [Knowledge Base index](../design/README.md#knowledge-base-week3). Không tạo KB thứ hai hoặc RAG/Vector Database chỉ để chia sẻ context.
+- Q03: APPROVED — [kế hoạch 5 tuần](roadmap.md#course-plan-five-weeks): W1 Research & Discovery, W2 Design System & Prototype, W3 Product Requirements, W4 Vibe Coding, W5 Present Full Product. Roadmap 12 tuần cũ giữ historical/proposed reference, không là lịch thực hiện hiện hành.
+- approved_scope: cập nhật đúng README.md, AGENTS.md, apps/mobile/AGENTS.md, docs/architecture/README.md, docs/product/ai-context.md, docs/product/README.md, docs/design/README.md, docs/planning/agent-guide.md, docs/product/roadmap.md, docs/product/decision-log.md. Tái sử dụng tài liệu, gắn historical và snapshot có ngày/commit, không sao chép KB.
+- research_constraints: giữ nguyên dữ liệu/bằng chứng Research; không bù phản hồi hoặc sửa số liệu để khớp thiết kế; nêu giới hạn/nguồn chưa xác minh, chỉ đề xuất người đối soát trong Q07. Không yêu cầu làm lại toàn bộ Week 1.
+- preservation: nhánh/worktree tài liệu riêng từ main đã xác minh; giữ nguyên các worktree/local changes. Không đưa lại report cũ/ảnh debug hoặc sửa source/Figma.
+- execution_authorized: documents_only_KB_sync_in_explicit_allowlist
+- github_writes_authorized: false — không commit/push/merge, thay Issues hoặc Pull Requests trong tác vụ này.
+- excluded: PRD/User Stories chính thức; chạy Task 02 tự động; code/frontend/backend/database/Figma; cài skill/vendor edits; tự chốt Q04–Q08.
+- next_gate: báo cáo diff/bảo toàn và dừng để PO review trước Task 02 — Product Feature Review & MVP Enhancement.
+
+Phê duyệt KB/BA methods không xác lập scope MVP cuối, không mặc định mock Week 2 là giới hạn cuối sản phẩm, không xác nhận mọi yêu cầu đã được nghiệm thu. Product Approval, Artifact Location, Implementation Status và Verification Status phải ghi riêng.
+
+### Snapshot tích hợp để đọc đúng lịch sử
+
+Ngày kiểm tra 28/11/2026: main [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) gồm docs [#29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [#30](https://github.com/AITravel-Team/ai-travel/pull/30). Các lệnh “không merge/chưa publish” ở records 25–26/11 giữ đúng quyền thời điểm đó, không phủ nhận việc M01 sau đó chỉ đạo merge #30 và đóng các PR trùng. Snapshot này ghi sự kiện đã kiểm tra, không cấp quyền GitHub mới hoặc đổi kết quả native/QA thành PASS. Code prototype tồn tại không phê duyệt mọi chức năng MVP/AI backend cuối.
+
+<a id="po-2026-11-30-01"></a>
+
+## PO-2026-11-30-01 — Task03 Final MVP Scope: Balanced MVP
+
+- status: approved_product_policy_and_conditional_scope
+- approved_by: M01 — Product Owner/Team Leader
+- source: thông điệp đính kèm “PO APPROVAL — TASK 03 FINAL MVP SCOPE”, nhận ngày 30/11/2026, nghiệm thu M03 §0.6 và Task03 Scope. Đây là nguồn PO, không phải bằng chứng nghiên cứu hoặc kết quả triển khai.
+- canonical_feature_map: [M03 §0.6](../design/m03-ux-flow-screen-specification.md#balanced-mvp-proposed), giữ FEAT-01..29; không tạo Feature Map thứ hai. [Scope/BR/VI/gates](week-03-mvp-scope.md) là tài liệu phạm vi liên kết.
+- P00 APPROVED: B — Balanced MVP, 12 Must/10 Should/5 Could/2 Won't. Must là mục tiêu core, nghiệm thu triển khai chỉ sau Release Gates; Should theo dữ liệu/capacity/QA, ưu tiên FEAT-07/13/19; Could chỉ sau core và PO xác nhận. Không cam kết triển khai cả29.
+- P01 APPROVED policy: catalog nhóm xác minh, Đà Nẵng–Hội An1–3ngày; stableID/source/quyền dùng/checkedAt/version; coverage các case release; known-zero/unknown/not-applicable riêng; không dùng AI tự sinh làm bằng chứng. Số lượng, nguồn cụ thể, freshness và coverage thực tế còn PENDING, không tự ấn định.
+- P02 APPROVED experiment policy: Gemini Developer API là ứng viên ưu tiên; thử gemini-3.1-flash-lite nếu còn khả dụng trên project; qua NestJS, key chỉ server, structured output + independent validator, POI whitelist, không gửi PII không cần. Tối đa1 retry tự động có kiểm soát cho lỗi tạm thời; không billing/paid services; không silent mock fallback. Provider/model cuối, quota/latency/retention/cost thực tế PENDING spike. Duyệt policy không cấp quyền chạy spike/code ở task đồng bộ này.
+- P03 APPROVED: ledger range [low,high], tách inputbudget và dự toán; coverage ăn uống/nội vùng/vé, loại lưu trú/đi-đến vùng/chi cá nhân; unknown không0. high<=budget là trong dự toán; low>budget là vượt; low<=budget<high là nguy cơ vượt. Required cost unknown chặn confirm. Khi đủ dữ liệu required, vượt/nguy cơ vượt là soft warning; sau review/ack được confirm nếu không hard/error/unknown/stale và các guard khác đều hợp lệ. Mã/representation taxonomy vẫn PENDING.
+- P04 APPROVED: explicit acknowledgment trước confirm soft warning, gắn checkID/draftID/revision; đổi draft hoặc check làm mất hiệu lực; enforcement ngoài UI tại apply boundary. Fields/schema/representation cụ thể PENDING PO/Technical Lead review.
+- P05 APPROVED: required checks schema/whitelist, input constraints, ngày/giờ hợp lệ, không overlap, opening hours, budget coverage/estimation P03. Ngoài giờ mở cửa đã xác minh là hard; required opening hours chưa biết là unknown. Travel-time ưu tiên cao, bắt buộc cho claim kiểm khả thi đầy đủ; thiếu chặng/mode phải nêu rõ chưa kiểm, không mặc định mode/ETA; năm input required không đổi. Không dùng nhãn chưa kiểm để bỏ qua unknown của required check. Taxonomy/contract/representation cụ thể PENDING; chưa đổi source.
+- P06 APPROVED pilot plan: 12case×3attempts khi quota cho phép; schema/whitelist/input/opening/time-overlap/budget/hallucination/latency/token-cost/errors. Không apply hard/unknown required; chưa test không PASS. Latency/cost/task-completion thresholds PENDING baseline.
+- P07 APPROVED conditional: replacePOI vẫn Could, cần PO xác nhận sau core; structural add/delete và AIrepair DEFERRED.
+- P08 APPROVED conditional: rename/delete chuyến Should; schema/backward compatibility review trước code; không tự migrate/xóa dữ liệu cũ. Snapshot metadata/behavior chi tiết chưa duyệt.
+- P09 APPROVED: năm tab + DS2.1 giữ nguyên; catalog tối thiểu Must, search/filter/recommendation Should, external map Could. Không map nhúng/booking/payment/cloudsync/auth bắt buộc release này.
+- P10 APPROVED responsibility direction: M01 product/scope/acceptance; M02/M08 dataset và AI research/validation; M03 flow/feature/design trace; M09 techlead/architecture/integration; M10 QA/coverage/releaseverification; các thành viên khác theo kế hoạch nhóm. BA author/reviewer cụ thể và availability/capacity tiếp tục PENDING; không tự assign GitHub hoặc ghi giờ chưa xác nhận.
+- historical_scope: giữ D01–D13 và PO records trước. Week2 mock/name-time prototype không giới hạn toàn bộ MVP mới; policy P03/P04/P05 ở đây làm rõ budget soft/opening hard/review cho Balanced MVP, không sửa ngược lịch sử hoặc Research.
+- execution_authorized: documents_only_Task03_approval_sync; không PRD/US chi tiết, source, Figma, vendor hoặc spike.
+- github_writes_authorized: false; không commit/push/merge/đổi Issues/PR.
+- implementation_status: prototype mock đã có trên main snapshot d7bc5c8; backend/LLM/release dataset chưa triển khai hoặc xác minh; product approval không là implementation DONE.
+- verification_status: chưa chạy AI pilot/native mới; tests/evidence cũ giữ đúng phạm vi, không suy PASS mới.
+- next_gate: PO review kết quả đồng bộ, sau đó giao Task04 PRD; không tự bắt đầu PRD.
+
+<a id="po-2026-11-30-02"></a>
+
+## PO-2026-11-30-02 — Task04 PRD Finalization, conditional acceptance
+
+- status: approved_product_behavior_and_conditional_PRD_acceptance
+- approved_by: M01 — Product Owner/Team Leader
+- source: thông điệp “PO DECISION — TASK04 PRD FINALIZATION”, ngày30/11/2026; PO chấp thuận có điều kiện Task04 và giao hoàn thiện tài liệu trước nghiệm thu PRD chính thức.
+- unchanged_scope: Balanced MVP, FEAT-01..29,12 Must/10 Should/5 Could/2 Won't,32 FR, BR-01..10 và VI-1..4 giữ nguyên; không bổ sung feature/policy ngoài nội dung đã duyệt.
+- PD-09/QR-01 APPROVED — phương án A: backend independent validation sau real-AI generation. Hard/error/unknown required chặn theo policy. Kết quả chỉ có budget soft được hiển thị **proposal trên Timeline** với estimate/input budget/cảnh báo/phạm vi dữ liệu; người dùng review và explicit acknowledgment riêng trước chấp nhận/lưu. Save không phải acknowledgment mặc định, generation/validation/ack không tự ghi đè current hoặc saved record.
+- initial_ack_binding: đúng proposal và validation hiện hành; data hoặc validation đổi thì ack cũ vô hiệu; ack không bypass hard/error/unknown required hoặc check không còn hiệu lực. Cho quay lại chỉnh sửa/tạo lại; không bắt tạo draft giả hoặc đưa mọi initial generation qua batch-confirm. Không-soft giữ Timeline → manual Save. Draft editing vẫn giữ ack check/draft/revision và atomic Confirm như PO-01.
+- technical_pending: M03/M09 tiếp tục review lifecycle/identity/contract/state representation, record intent và cảnh chỉnh proposal; không tự chốt field names/schema/API hoặc coi product behavior đã triển khai. Logical data requirements không là technical contract approved.
+- QR-02 disposition: ACCEPTED_PENDING_TECHNICAL_REVIEW; ghi nhánh blocked/dependency và giữ technical/data readiness trước Development Handoff.
+- QR-03 disposition: ACCEPTED_PENDING_EVIDENCE; không đặt quota/latency/cost/metrics thresholds/capacity chưa có căn cứ, giữ G1–G8. PRD approval không là release readiness.
+- QR-04 disposition: APPROVED_PRINCIPLE — khóa pilot manifest/expected results trước evaluation, giữ12cases×3attempts; held-out allocation cụ thể chờ M08/M10 review, pilot chưa chạy không PASS.
+- document_work:32 FR Description và Expected Outcome cụ thể; giữ IDs/mapping/priority; namespace AI-001..AI-008; phân biệt runtime dependency và thứ tự/prerequisite hiện thực, kiểm vòng/ambiguity; đồng bộ PRD/FR/Scope/Flow/VI/EC/DesignGap/register và context/roadmap theo quyết định này.
+- execution_authorized: documents_only_Task04_finalization; không US/AC chi tiết, source/Figma/Research/vendor edits, không phân công thành viên.
+- github_writes_authorized: false; không commit/push/merge hoặc thay Issues/PR. Bảo toàn local.
+- implementation_status: chưa có realAI/backend/dataset phát hành và proposal/ack lifecycle contract được triển khai/nghiệm thu từ quyết định này.
+- verification_status: documentation checks và review chỉ ở mức tài liệu; không model/native/pilot PASS mới.
+- next_gate: PO nghiệm thu PRD chính thức sau báo cáo finalization rồi mới bắt đầu Task05; Agent dừng ở tài liệu.
+
+<a id="po-2026-11-30-03"></a>
+
+## PO-2026-11-30-03 — Task04 business acceptance và Task05 documentation authorization
+
+- status: approved_business_specification_Task04_and_authorized_Task05_documents
+- approved_by: M01 — Product Owner/Team Leader
+- source: thông điệp đính kèm “TASK05 — USER STORY MAPPING, ACCEPTANCE CRITERIA & VALUE FLOW”, ngày30/11/2026; PO chính thức nghiệm thu PRD v0.2 và32 FR ở mức đặc tả nghiệp vụ.
+- accepted_baseline: Balanced MVP,29FEAT/32 FR/11NFR/8AI/11LogicalDR/21EC, BR-01..10/VI-1..4 và12 Must/10 Should/5 Could/2 Won't giữ nguyên. Ưu tiên Should FEAT-07/13/19; Could theo điều kiện đã duyệt.
+- findings: QR-01 resolved at product level; QR-02 accepted pending technical review; QR-03 accepted pending evidence; QR-04 approved principle, held-out allocation pending. Không tự đóng technical dependencies hoặc G1–G8, không có implementation/release PASS từ PRD acceptance.
+- Task05_scope: story map theo goal/activity/task/value; User Stories/INVEST; GWT Acceptance Criteria có stable IDs; Value Flow/VI plan/enablers; RTM hai chiều đủ32 FR/29FEAT và NFR/AI/DR/EC mapping; design impact Task07; quality review/pending references. Không ép một FR thành một story hoặc đặt số lượng story bắt buộc.
+- documentation_authority: PRD/FR là business specification approved, technical fields/schema/API/taxonomy/threshold/quota/cost/capacity còn pending đúng register. Stories/AC/RTM extension mới phải giữ draft/pending PO review; AC chưa test không PASS. RTM mở rộng dùng một nguồn, PRD chỉ dẫn link, không tạo FeatureMap/KB song song.
+- constraints: tiếp tục worktree/branch Week3, bảo toàn local/history/Research; không cài skill/BAAgent, không source/Figma, không chốt technical contract, không assign hoặc cam kết giờ, không chạy pilot/phát sinh chi phí.
+- github_writes_authorized: false; không Issues/PR/commit/push/merge.
+- next_gate: hoàn thành documentation verification/quality review rồi dừng PO nghiệm thu Task05 trước Task06, không tự chuyển bước.
+
+<a id="po-2026-11-30-04"></a>
+
+## PO-2026-11-30-04 — Task05 conditional business-document acceptance; Task06 review authorization
+
+- status: approved_conditional_business_documentation_Task05_and_authorized_Task06_review
+- source: thông điệp M01 “TASK06 — FINAL REQUIREMENTS REVIEW & DEVELOPMENT READINESS”, được đọc từ attachment ngày 30/11/2026; không là review độc lập của các thành viên.
+- accepted_Task05: 7 Epics, 28 User Stories, 111 AC; 102 AC có expected logical, 9 AC incomplete expected; 4 Value Increments, 7 Technical Enablers, RTM32 FR/29Feature IDs và Design Impact35 frame. Giữ Balanced12 Must/10 Should/5 Could/2 Won't và BR/VI hiện hành.
+- dispositions: T5-F01 ACCEPTED_PENDING_TECHNICAL_DATA_REVIEW; T5-F02 ACCEPTED_PENDING_EVIDENCE; T5-F03 ACCEPTED_AS_FUTURE_REFINEMENT. QR-02/03 và G1–G8 không tự đóng; QR-04 khóa manifest/expected là approved principle, held-out allocation còn pending.
+- acceptance_limits: nghiệm thu tài liệu nghiệp vụ có điều kiện, không mọi expected complete, không story code-ready, technical contract approved, implementation DONE hoặc runtime/release PASS. Chín AC-018/022/036/065/083/089/092/100/109 tiếp tục INCOMPLETE_EXPECTED/BLOCKED.
+- authorized_Task06: review toàn chuỗi KB/requirements/trace, pending resolution plan, VI review, Task07 checklist, Week4 readiness/proposed backlog và role proposals, presentation/demo outline; sửa lỗi tài liệu có nguồn và đồng bộ index/context/roadmap.
+- boundaries: tiếp tục worktree Week3, bảo toàn local; không reset/stash/clean, sửa Research/source/Figma/vendor; không tự chốt model/provider/threshold/schema/API, chạy pilot/phát sinh phí, assign thực, GitHub writes/commit/push/merge.
+- next_gate: hoàn thành Task06 rồi dừng M01 review/giải quyết quyết định thiếu và nghiệm thu trước Task07; chưa tự chuyển Task07/Week4.
+
+<a id="po-2026-11-30-05"></a>
+
+## PO-2026-11-30-05 — Task06 conditional acceptance; Task07A/design-preparation authorization
+
+- status: approved_Task06_conditional_documentation_readiness_and_authorized_Task07_first_pass
+- approved_by: M01 — Product Owner/Team Leader
+- source: thông điệp “TASK07 — UX/UI FINALIZATION & DEVELOPMENT HANDOFF”, attachment được đọc ngày 30/11/2026.
+- accepted_Task06: Final Requirements Review/Coverage, Pending Decisions & Blocker Resolution Plan, Task07 Design Handoff Checklist, Week4 Development Readiness/Proposed Backlog và Week3 Presentation/Agent Demo Outline; mức tài liệu có điều kiện, không implementation/release acceptance.
+- dispositions: T6-F01 ACCEPTED_PENDING_TECHNICAL_DATA_REVIEW; T6-F02 ACCEPTED_PENDING_EVIDENCE; T6-F03 RESOLVED_DOCUMENTATION_ONLY; T6-F04 RESOLVED_MAPPING_ONLY; T6-F05 ACCEPTED_AS_FUTURE_REFINEMENT.
+- invariants: giữ29FEAT/12 Must/10 Should/5 Could/2 Won't,32 FR,7Epic,28 US,111 AC,4 VI,7 TE và9 AC incomplete expected; QR-02/03 và G1–G8 chưa đóng. DS2.1/palette/typography/5 tabs/guest/local-first/safeguards giữ nguyên.
+- authorized_this_pass: Task07A technical dependency review, logical contract proposals/examples chưa approved, PO/Technical Review tables và Task07B Design Delta/Figma Change Plan theo actual node IDs; cập nhật checklist/trace/readiness/summary và các entry points có liên quan.
+- figma_control: được đọc actual frames/components/styles bằng MCP; **chưa được ghi vào Figma official baseline**. PO phải xác nhận danh sách thay đổi và giải quyết dependency liên quan trước mutation. Không tự chốt technical contract/schema/API/model/timeout/numeric bounds/retention/threshold/taxonomy hoặc chọn Could.
+- preservation: tiếp tục worktree Week3, giữ local/history; không reset/stash/clean, sửa Research/source/vendor, triển khai backend/database/AI, chạy pilot/phát sinh phí, commit/push/merge hoặc GitHub Issue/PR writes.
+- next_gate: dừng PO review Task07A và Design Delta; Task07B execution/Task07C chỉ sau quyền rõ ràng. Không tự chuyển Week4; design completion không bằng implementation completion.
+
+<a id="po-2026-12-01-01"></a>
+
+## PO-2026-12-01-01 — Task07A/design intent accepted; Task07B/C Figma authorization
+
+- approved_by: M01 — Product Owner/Team Leader.
+- source: thông điệp “PO APPROVAL — TASK07A & FIGMA FINALIZATION” và yêu cầu “tiếp tục hoàn thiện”; ghi nhận ngày 01/12/2026, không backdate hoặc sửa bản ghi PO-05.
+- accepted: Task07A và Design Delta Plan; TR-01..12 ở mức định hướng sản phẩm/thiết kế, DX-01..11 ở mức design intent. Không phê duyệt technical contract, field names, schema, API, dataset, provider hoặc release readiness.
+- authorized: cập nhật trực tiếp Figma phần đủ dependency, reuse35 frames/DS2.1; D3 chỉ visual proposal có annotation, chưa khóa tương tác phụ thuộc contract; D4 dùng dữ liệu mẫu có nhãn; Should có điều kiện, không tự chọn Could. Task07C render/visual critique, structural interaction checks và cập nhật checklist/summary.
+- invariants: giữ29 Features/32 FR/28 US/111 AC/4 VI, palette/typography/component library; chín AC incomplete, QR-02/03 và G1–G8 không tự đóng. Official baseline duy nhất; archive để đối chiếu.
+- boundaries: không source/backend/database/AI, Research/vendor, paid services, GitHub writes, commit/push/merge/Issue changes hoặc Week4. Không claim runtime/native/a11y PASS từ Figma.
+- next_gate: hoàn thiện phần đủ điều kiện, nêu rõ design_completed/design_proposed/blocked_technical/blocked_data/verification_not_run và evidence; dừng M01 nghiệm thu cuối Week3.
+
+<a id="po-2026-12-01-02"></a>
+
+## PO-2026-12-01-02 — Design Skill Stack accepted; Home/Explore visual pilot authorized
+
+- source: M01 “PO APPROVAL — DESIGN STACK & TASK07B PILOT”, ngày01/12/2026.
+- accepted_stack: project-local Impeccable4.12.1 cùng Mobile UI/UX Pro Max, Figma MCP, DS2.1 và Shared KB. Không thêm skill/hook/engine/live browser. Kiểm Codex discovery sau reload trước mutation.
+- authorized: chỉ Home143:1626 và Explore143:1644; archive Before, cải thiện composition/type/spacing/art direction trong DS2.1; critique/layout/distill/typeset/bolder/polish và render/critique/refine/re-render. Không tự rollout các màn khác hoặc promote pilot thành toàn bộ baseline.
+- invariant: giữ5tabs, PRD/FR/US/AC/Research, palette/type/tokens/components; không thêm feature, dữ liệu giá/giờ chưa verified hoặc search/filter interaction thiếu dependency. Supporting composition chỉ scope pilot, không technical contract mới.
+- boundaries: không source/backend/AI, không hooks/engine, không đổi pending contracts hoặc GitHub/commit/push/merge. Bảo toàn local; actual runtime/accessibility vẫn cần bằng chứng riêng.
+- next_gate: trình Before/After và critique thực tế để PO đánh giá trực quan trước rollout. Kết quả pilot (Design Skill Stack — PR phụ thuộc).
+
+<a id="po-2026-12-01-03"></a>
+
+## PO-2026-12-01-03 — Electric Getaway DS3 approved; full redesign authorized
+
+- approved_by: M01 — Product Owner/Team Leader.
+- source: thông điệp “PO APPROVAL — DESIGN SYSTEM V3.0 & FULL UI REDESIGN”, 01/12/2026.
+- approved_visual: Navy/Cobalt/Lime, Outfit/Plus Jakarta Sans, tokens/components/states; promote DS3 thành baseline thiết kế duy nhất. Chất lượng rollout/nghiệm thu cuối vẫn phải kiểm chứng.
+- supersedes: visual DS2.1 cho thiết kế mới; DS2.1/prototype cũ chuyển Archive, giữ nội dung và lịch sử.
+- authorized: redesign35 baseline +8 design delta, render/critique/refine, prototype QA và đồng bộ DS/Figma/handoff/summary.
+- preserved:29 Features/32FR/28US/111AC/4VI; MVP Đà Nẵng–Hội An/1–3 ngày/guest/5tabs và nghiệp vụ AI/budget/draft/check/ack/confirm/save. Technical/data pending không tự được duyệt.
+- boundaries: không source/backend/database/AI/Research, commit/push/merge/GitHub writes hoặc đóng AC/gates. Không tự bắt đầu Week4.
+- next_gate: PO nghiệm thu official DS3 prototype và handoff; Figma walkthrough không là native/persistence/AI evidence.
+
+<a id="week3-decision-queue"></a>
+
+## Week 3 Decision Queue — phê duyệt từng phần, không đóng toàn bộ
+
+Nguồn hiện hành: [PO-2026-11-30-01](#po-2026-11-30-01) và [PO-2026-11-30-02](#po-2026-11-30-02); [PO-2026-11-30-03](#po-2026-11-30-03) nghiệm thu business PRD; [PO-2026-11-30-04](#po-2026-11-30-04) nghiệm thu Task05 có điều kiện và cho review Task06; [PO-2026-11-30-05](#po-2026-11-30-05) nghiệm thu Task06 có điều kiện và chỉ cho Task07A/design preparation, giữ technical/evidence pending, cập nhật phần mở từ PO-2026-11-28-01. Đây là register quyết định còn lại; policy đã approved không cần chốt lại. Chi tiết kỹ thuật được đề xuất để PO/Technical Lead review, không tự cấp quyền code.
+
+| Mã | Trạng thái | Đã được duyệt | Còn pending / điều kiện đóng |
+| --- | --- | --- | --- |
+| Q04 | APPROVED policy + CONDITIONAL scope | Balanced12/10/5/2; catalog Must, search/filter/recommendation Should,5tabDS2.1; replace/externalmap Could, rename/delete Should; exclusions release | Could cần PO xác nhận sau core; Should cần data/capacity/QA; schema/interaction cụ thể và acceptance qua gates. Không biến29ứng viên thành29cam kết |
+| Q05 | APPROVED release direction + PENDING technical validation | AI thật qua NestJS, whitelist/validator; Gemini ứng viên; required checks P05; guest/local/offline | Provider/model cuối, spike/integration, data/contract/representation và travel-time capability/claim phải xác minh; không fallback mock để đóng gate |
+| Q06 | APPROVED product policy + PENDING contract | Explicit acknowledgment draft gắn check/draft/revision; initial budget-soft proposal review/ack tại Timeline gắn proposal/validation hiện hành, không Save-as-ack/draft giả/ghi đè ngầm; invalidate khi data/check đổi; budget soft và opening hard/unknown đã duyệt | Lifecycle/identity/contract/field names/enums/schema/state và apply/save boundary cần M03/M09 review và tests; PD-09 đã chốt product behavior, không để policy đó còn pending |
+| Q07 | APPROVED role direction + PENDING named assignment/capacity | M01/M02+M08/M03/M09/M10 theo P10; giữ nguyên Research | BA author/reviewer cụ thể, người đối soát raw survey, quyền dữ liệu, availability từng thành viên và mốc khả thi chưa xác nhận; không bịa giờ/assign Issues |
+| Q08 | APPROVED data/budget/pilot policy + PENDING evidence/thresholds | Dataset có nguồn/quyền/version; ledger range/unknown; Gemini experiment/retry<=1/no billing; pilot12×3 theo quota, khóa manifest/expected trước evaluation | POI count/sources/freshness/coverage thực; quota/latency/retention/cost; metrics baseline/taskcompletion thresholds; taxonomy/contract/representation; pilot chưa chạy không PASS; held-out allocation còn chờ M08/M10 review |
+
+Pending details có nguồn/ảnh hưởng/điều kiện tại [Scope §9](week-03-mvp-scope.md#pending-decision-register). Không thay trạng thái implementation/verification theo approval. Migration dữ liệu cũ tiếp tục không được tự thực hiện. [Survey Methodology](../research/survey-methodology.md) và [Evidence Register](../research/evidence-register.md) giữ nguyên.
+
+<a id="po-2026-12-01-04"></a>
+## PO-2026-12-01-04 — DS3 finalization và Week3 closure review
+
+Nguồn: yêu cầu PO REVIEW — DS3.0 FINALIZATION & WEEK 3 CLOSURE, 01/12/2026. PO nghiệm thu định hướng thẩm mỹ, DS3.0 và43 màn/trạng thái; Electric Getaway chính thức, dừng redesign/exploration. Nghiệm thu cuối còn phụ thuộc DS3-P01/Prototype QA/KB audit. Không suy thành technical contract, native/runtime PASS, đóng9 AC incomplete/G1–G8 hoặc quyền Week4. Báo cáo [closure](week-03-final-summary.md#week3-final-closure); không ghi đè lịch sử PO-03.
+
+<a id="po-2026-12-01-05"></a>
+## PO-2026-12-01-05 — Week3 Final Acceptance có điều kiện
+
+- status: APPROVED
+- source: PO FINAL ACCEPTANCE — WEEK 3, 01/12/2026, M01 Product Owner.
+- Task01–06 nghiệm thu đúng phạm vi/điều kiện; Task07A nghiệm thu định hướng; Task07B nghiệm thu DS3.0 Electric Getaway và43 màn/trạng thái chính thức; Task07C chấp nhận PARTIAL.
+- Week3 Documentation ACCEPTED WITH CONDITIONS; Design System v3.0 ACCEPTED; Visual Design ACCEPTED; Prototype Interaction QA PARTIAL; Week4 Readiness CONDITIONAL; Implementation Authorization NOT GRANTED; Release Readiness NOT READY.
+- DS3-P01 OPEN, chuyển backlog QA Week4; không tiếp tục redesign/exploration hoặc sửa prototype khi chưa có bằng chứng mới. Đây là chấp nhận ngoại lệ nghiệm thu, không xác nhận đã sửa lỗi.
+- Giữ29Features/32FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. Không tự đóng blockers hoặc coi approval là quyền code/release.
+- Chỉ đồng bộ local documentation và chuẩn bị đề xuất commit/PR. Chưa commit/push/merge, không sửa source/Figma/GitHub hoặc bắt đầu Week4.

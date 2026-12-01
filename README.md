@@ -1,40 +1,49 @@
 # AI Travel
 
-AI-powered smart travel planning platform.
+Ứng dụng hỗ trợ lập và chỉnh sửa lịch trình du lịch. Research, quyết định sản phẩm, thiết kế và requirements dùng chung một repository; không suy phạm vi cuối cùng chỉ từ code hoặc prototype.
 
-Monorepo sử dụng pnpm workspaces và Turborepo. Giai đoạn hiện tại chỉ thiết lập cấu trúc, công cụ và tài liệu; chưa có mã mobile/backend hoặc database schema.
+## Trạng thái — snapshot 28/11/2026
+
+Main đã xác minh: [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113), gồm tài liệu [PR #29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [PR #30](https://github.com/AITravel-Team/ai-travel/pull/30). Đây là snapshot nguồn, không là bảng trạng thái GitHub tự cập nhật.
+
+- Mobile Expo/React Native/TypeScript: đã có frontend prototype, luồng SC-01–SC-06 và năm mục điều hướng. Không phải sản phẩm cuối cùng hoặc bằng chứng toàn bộ yêu cầu đã nghiệm thu.
+- Figma/Design System v2.1: baseline thiết kế; xem [Design & Knowledge Base index](docs/design/README.md#knowledge-base-week3).
+- Backend NestJS, database MySQL 8.x và AI thật: chưa triển khai trong baseline này. Định hướng công nghệ không tự cấp quyền chọn provider/ORM, tạo schema hoặc tích hợp dịch vụ.
+- Native runtime, accessibility và offline cold-start: còn phần chưa nghiệm thu; dùng [evidence theo baseline](docs/testing/w2-10/frontend-v21/README.md), không suy PASS từ merge/export/web tests.
+- Week 3: Product Requirements. PO đã duyệt BA Toolset và cơ chế Shared Knowledge Base tại [PO-2026-11-28-01](docs/product/decision-log.md#po-2026-11-28-01); phạm vi MVP cuối và mức tích hợp AI/backend tiếp tục [pending](docs/product/decision-log.md#week3-decision-queue).
+
+Mock prototype Week 2 mô tả mức triển khai hiện có, không phải giới hạn cuối cùng của sản phẩm AI Travel.
 
 ## Cấu trúc
 
 ```text
-apps/mobile/                 React Native + Expo + TypeScript, chưa khởi tạo
-apps/api/                    NestJS + TypeScript, chưa khởi tạo
+apps/mobile/                 Frontend prototype Expo + React Native + TypeScript
+apps/api/                    Hướng dẫn NestJS; chưa có backend implementation
 packages/typescript-config/  Cấu hình TypeScript dùng chung
-docs/research/               Nghiên cứu Markdown theo chủ đề và bản chụp gốc
-docs/product/                Yêu cầu và quyết định sản phẩm
-docs/design/                 Thiết kế ứng dụng
-docs/architecture/           Công nghệ và quyết định kỹ thuật
-.agents/                    68 PO skill và 1 Mobile UI/UX skill hiện có
+docs/research/               Research, evidence, persona và giới hạn phương pháp
+docs/product/                Quyết định PO, context, roadmap; requirements theo task được duyệt
+docs/design/                 Knowledge Base index, Feature/Flow/Contracts và Figma
+docs/testing/                Kết quả QA theo commit/build/device
+.agents/                    68 PM Skills + 1 Mobile UI/UX Skill; giữ nguyên vendor
 ```
 
-Database chính thức: **MySQL 8.x**. Chưa lựa chọn ORM, thiết kế schema hoặc migrations.
+## Lịch môn học và công cụ
 
-## Công cụ và cài dependency
+Kế hoạch hiện hành: [5 tuần](docs/product/roadmap.md#course-plan-five-weeks) — Research & Discovery → Design System & Prototype → Product Requirements → Vibe Coding → Present Full Product. Roadmap 12 tuần cũ là historical/proposed reference, không phải lịch triển khai hiện hành hoặc cam kết ngày giao.
 
-Sử dụng Node.js 24.x và pnpm 11.25.0 như trường packageManager. Sau khi pnpm đã khả dụng:
+Monorepo dùng pnpm workspaces và Turborepo. Phiên bản công cụ lấy từ [package.json](package.json), [lockfile](pnpm-lock.yaml) và manifests ứng dụng, không từ ghi chú khởi tạo cũ.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm list -r --depth -1
-pnpm exec turbo run build lint typecheck --dry=json
+pnpm typecheck
+pnpm --filter @ai-travel/mobile test:week2
+pnpm --filter @ai-travel/mobile exec expo start --lan
 ```
 
-Turborepo được ghim ở 2.11.11. Các root script `dev`, `build`, `lint`, `typecheck` điều phối script tương ứng của workspace package khi chúng tồn tại. Hiện hai thư mục ứng dụng chưa có package.json; package TypeScript chỉ chứa JSON nên không có script build hoặc typecheck. Dry-run chưa có task ứng dụng là kết quả dự kiến, không chứng minh ứng dụng chạy được.
+Các lệnh phục vụ chạy/kiểm tra prototype; không phải kết quả test mới của đợt đồng bộ tài liệu. `pnpm lint` chỉ có ý nghĩa khi package có lint task thật. Không tự khởi tạo lại project hoặc thêm dependency vì hướng dẫn cũ nói chưa có app.
 
-Không chạy `pnpm dev` để khởi động app ở giai đoạn này. Các generator Expo/NestJS sẽ chỉ được dùng trong công việc khởi tạo được xác nhận riêng.
+## Nguồn chung cho Agent và thành viên
 
-## Tài liệu và agent
+Đọc [AGENTS.md](AGENTS.md) → [AI Context](docs/product/ai-context.md) → [Decision Log](docs/product/decision-log.md) → [Knowledge Base index](docs/design/README.md#knowledge-base-week3), rồi chọn tài liệu/skill cần cho task. [Docs index](docs/README.md) và [PO Skills](PO-SKILLS.md) tiếp tục là tài liệu tra cứu.
 
-Bắt đầu ở [docs/README.md](docs/README.md). Quy tắc chung ở [AGENTS.md](AGENTS.md); mỗi ứng dụng có AGENTS.md riêng. Hướng dẫn skill ở [PO-SKILLS.md](PO-SKILLS.md).
-
-Bắt đầu từ [tổng hợp nghiên cứu](docs/research/summary.md), rồi đọc chuyên đề qua [chỉ mục nghiên cứu](docs/research/README.md). Markdown là bản làm việc; bản chụp gốc chỉ để đối chiếu lịch sử. Các đề xuất không tự động trở thành phạm vi sản phẩm đã duyệt.
+Research Markdown là nguồn làm việc; archive là lịch sử. Dữ liệu khảo sát/nguồn chưa xác minh phải giữ giới hạn. Không có PRD/User Stories chính thức được tạo trong lần đồng bộ này. Phân biệt approval, vị trí artifact, implementation và verification theo [Shared Context Rules](AGENTS.md#shared-context-rules).
