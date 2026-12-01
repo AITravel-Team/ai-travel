@@ -431,7 +431,7 @@ Hard Confirm bị chặn và Cancel→Discard→Continue đã bấm thực tế.
 
 DS3-P01 **OPEN / NEEDS VERIFICATION**. Bốn lượt toggle được lưu nguyên PNG: lượt1/3 có unchecked đầy đủ; lượt2/4 checked còn thiếu header/chữ. Reload đã tải xong vẫn có ảnh đen. Có một capture checked đầy đủ trước đó; do đó lỗi không ổn định, chưa khắc phục. Không coi đây chỉ là preview artifact. Frame/destinations đúng official page, visibility/opacity bình thường; ack transitions đã instant, không missing destination. Không có căn cứ xác định browser/compositor hay Figma renderer là nguyên nhân gốc. Browser warnings không chứng minh causal link. Không sửa UI hoặc bypass guard để che lỗi.
 
-[Bằng chứng đầy đủ](../design/evidence/ds3-2026-12-01/closure/p01-browser-capture.png), [unchecked](../design/evidence/ds3-2026-12-01/closure/p01-toggle-1.png), [checked partial](../design/evidence/ds3-2026-12-01/closure/p01-toggle-2.png), [reload black](../design/evidence/ds3-2026-12-01/closure/p01-loaded.png). Cần đối chiếu Present trên môi trường Figma/browser khác trước khi đóng finding; hiện không đủ bằng chứng sửa design có căn cứ.
+Bằng chứng đầy đủ (evidence review lưu local; không thuộc bộ tài liệu publish), unchecked (evidence review lưu local; không thuộc bộ tài liệu publish), checked partial (evidence review lưu local; không thuộc bộ tài liệu publish), reload black (evidence review lưu local; không thuộc bộ tài liệu publish). Cần đối chiếu Present trên môi trường Figma/browser khác trước khi đóng finding; hiện không đủ bằng chứng sửa design có căn cứ.
 
 | Luồng yêu cầu | Kết quả kiểm tra / giới hạn |
 | --- | --- |

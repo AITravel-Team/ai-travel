@@ -253,14 +253,14 @@ Thêm đúng3 reusable compositions ở DS page: FactRow `190:591`, CostSummary 
 
 ### Evidence và QA thực tế
 
-- [Tổng quan43 frame](../design/evidence/task07-2026-12-01/overview.png), [Before/After Timeline–Draft–Privacy](../design/evidence/task07-2026-12-01/before-after.png), [inventory](../design/evidence/task07-2026-12-01/frame-inventory.json), [structural audit](../design/evidence/task07-2026-12-01/structural-qa.json).
+- Tổng quan43 frame (evidence review lưu local; không thuộc bộ tài liệu publish), Before/After Timeline–Draft–Privacy (evidence review lưu local; không thuộc bộ tài liệu publish), inventory (evidence review lưu local; không thuộc bộ tài liệu publish), structural audit (evidence review lưu local; không thuộc bộ tài liệu publish).
 - Screenshot Figma35before/43after lưu PNG trong thư mục evidence; đã nhìn đủ5 contact sheets và xem riêng các màn được sửa. Sau phát hiện, sửa/rerender title clipping, empty media collision, no-results copy, unsupported people limit và thiếu lối sửa initial proposal. Không lấy sốframe/token làm điểm thẩm mỹ.
 - Visual critique: hierarchy dự toán/CTA rõ hơn; giảm card/diff viền; nhãn warning/unknown khác hình và chữ; ảnh chỉ ở discovery/trips/generation, không chen vào Review. Planner/Draft dài cần cuộn, viewport chặn tràn vào CTA/nav; ảnh tĩnh không chứng minh thao tác cuộn thực tế.
 - Structural QA:232 destination references,0 missing destinations;120 tab instances được nối/active-self bỏ reaction; font thực tế chỉRoboto. Kiểm tra graph happy path, retry/back/discard/save/reopen và acknowledgment preview. Hidden inherited edit/save links trên4 node đã xóa.
 - Cost breakdown dùng BACK để quay về đúng Timeline/Updated/Reopened đã mở, không đẩy mọi ngữ cảnh về Timeline gốc.
 - Nhánh đủ dependency có graph: Home→Input→Generation→GenerationChecking→Timeline→Draft→Checking→Review→Updated→Saving→Saved→Reopened. Delay2s kế thừa walkthrough Figma, không quyết định timeout/latency backend.
 - Initial ack và draft-soft ack chỉ nối qua lại representative frames;5 Save/Confirm controls tại boundary đều0reaction, gồm enabled-look sau ack. Không khóa contract hay giả vờ persistence. No-results/rejected/soft states có thể mở trực tiếp từ canvas; chưa có engine phân nhánh thật.
-- Focus half-width: [ảnh thực tế](../design/evidence/task07-2026-12-01/focus-half-width.png) kiểm TextField hai cột với buffer4px; viền focus không bị cắt. Fixture QA tạm đã xóa khỏi Figma, không tăng số màn official. Đây không kiểm keyboard/native focus order.
+- Focus half-width: ảnh thực tế (evidence review lưu local; không thuộc bộ tài liệu publish) kiểm TextField hai cột với buffer4px; viền focus không bị cắt. Fixture QA tạm đã xóa khỏi Figma, không tăng số màn official. Đây không kiểm keyboard/native focus order.
 - **Click-through: NOT RUN/BLOCKED TOOLING** — computer-use không khởi tạo được kernel (`The system cannot find the path specified`). Structural traversal không là interaction PASS. Native/VoiceOver/TalkBack/textscale200%/keyboard/safe-area/offline cold-start/AI evaluation: NOT RUN. Không chạy lại source validators vì source không đổi; không nâng evidence cũ.
 
 ### Bàn giao và dừng

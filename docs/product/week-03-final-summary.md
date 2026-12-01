@@ -42,7 +42,7 @@ Task07A/TR-01..12 và DX-01..11 được [PO-2026-12-01-01](decision-log.md#po-2
 - [Official Figma](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626):35 frame gốc được giữ và cải thiện,8 state đại diện mới, tổng43 frame; [archive trước sửa](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=189-2136) giữ35 frame.
 - Giữ DS2.1/58 semantic variables/8 Roboto styles,5 tabs/guest; thêm3 reusable compositions FactRow/CostSummary/AcknowledgmentRow, không token/style/ActionButton variant mới.
 - Discovery/editorial sources, Planner/errors, Generation/checking/rejected, Timeline/cost breakdown, initial soft proposal/ack/stale, Draft/Review/soft ack, Trips/recovery/offline, Privacy/Help được cập nhật; dữ liệu chưa verified vẫn nhãn mẫu/unknown.
-- [Handoff theo DH/HI](task07-design-handoff.md#task07-current-handoff), [DX execution/critique/QA/node IDs](task07-design-delta-plan.md#task07-execution-evidence), [ảnh tổng quan](../design/evidence/task07-2026-12-01/overview.png), [before/after](../design/evidence/task07-2026-12-01/before-after.png).
+- [Handoff theo DH/HI](task07-design-handoff.md#task07-current-handoff), [DX execution/critique/QA/node IDs](task07-design-delta-plan.md#task07-execution-evidence), ảnh tổng quan (evidence review lưu local; không thuộc bộ tài liệu publish), before/after (evidence review lưu local; không thuộc bộ tài liệu publish).
 
 ## 3. Kiểm tra thực tế và giới hạn
 
