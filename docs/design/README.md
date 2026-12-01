@@ -81,3 +81,7 @@ Impeccable integration/audit và critique read-only (Design Skill Stack — PR p
 ## Final acceptance snapshot — 01/12/2026
 
 [PO-2026-12-01-05](../product/decision-log.md#po-2026-12-01-05): DS3/Visual ACCEPTED, Week3 documentation ACCEPTED WITH CONDITIONS; Interaction QA PARTIAL, DS3-P01 OPEN chuyển backlog QA Week4. Không redesign hoặc sửa tiếp prototype khi chưa có bằng chứng mới. Implementation NOT GRANTED; release NOT READY.
+
+## Design Skill Stack — current integration
+
+[Integration, provenance and validation](design-skill-stack.md). [Impeccable](../../.agents/skills/impeccable/SKILL.md) handles visual critique/anti-slop; [AI Travel Art Direction](../../.agents/skills/ai-travel-art-direction/SKILL.md) handles brand/composition guidance; Mobile UI/UX handles mobile usability. DS3.0 is authoritative: DS2.1 references retained in older skill guidance are historical and overridden by AGENTS/current PO decisions. No hooks, engine/live mode or implementation authorization.
