@@ -1,0 +1,1887 @@
+{
+  "date": "2026-12-01",
+  "frames": [
+    {
+      "id": "143:1626",
+      "name": "home · Official v2.1"
+    },
+    {
+      "id": "143:1644",
+      "name": "explore · Official v2.1"
+    },
+    {
+      "id": "143:1658",
+      "name": "input · Official v2.1"
+    },
+    {
+      "id": "143:1685",
+      "name": "timeline · Official v2.1"
+    },
+    {
+      "id": "143:1713",
+      "name": "draft · Official v2.1"
+    },
+    {
+      "id": "143:1750",
+      "name": "review · Official v2.1"
+    },
+    {
+      "id": "143:1768",
+      "name": "checking · Official v2.1"
+    },
+    {
+      "id": "143:1780",
+      "name": "unknown · Official v2.1"
+    },
+    {
+      "id": "143:1795",
+      "name": "updated · Official v2.1"
+    },
+    {
+      "id": "143:1824",
+      "name": "discardDraft · Official v2.1"
+    },
+    {
+      "id": "144:652",
+      "name": "detail · Official v2.1"
+    },
+    {
+      "id": "144:712",
+      "name": "detailSea · Official v2.1"
+    },
+    {
+      "id": "144:772",
+      "name": "personal · Official v2.1"
+    },
+    {
+      "id": "144:846",
+      "name": "trips · Official v2.1"
+    },
+    {
+      "id": "144:903",
+      "name": "help · Official v2.1"
+    },
+    {
+      "id": "144:954",
+      "name": "privacy · Official v2.1"
+    },
+    {
+      "id": "144:1009",
+      "name": "credits · Official v2.1"
+    },
+    {
+      "id": "144:1064",
+      "name": "inputPerson · Official v2.1"
+    },
+    {
+      "id": "144:1156",
+      "name": "inputError · Official v2.1"
+    },
+    {
+      "id": "144:1233",
+      "name": "generation · Official v2.1"
+    },
+    {
+      "id": "144:1260",
+      "name": "generationError · Official v2.1"
+    },
+    {
+      "id": "144:1284",
+      "name": "generationUnknown · Official v2.1"
+    },
+    {
+      "id": "144:1307",
+      "name": "hard · Official v2.1"
+    },
+    {
+      "id": "144:1338",
+      "name": "stale · Official v2.1"
+    },
+    {
+      "id": "144:1369",
+      "name": "checkError · Official v2.1"
+    },
+    {
+      "id": "144:1402",
+      "name": "soft · Official v2.1"
+    },
+    {
+      "id": "144:1453",
+      "name": "saving · Official v2.1"
+    },
+    {
+      "id": "144:1479",
+      "name": "saved · Official v2.1"
+    },
+    {
+      "id": "144:1541",
+      "name": "reopened · Official v2.1"
+    },
+    {
+      "id": "144:1639",
+      "name": "offline · Official v2.1"
+    },
+    {
+      "id": "144:1698",
+      "name": "empty · Official v2.1"
+    },
+    {
+      "id": "144:1747",
+      "name": "readError · Official v2.1"
+    },
+    {
+      "id": "144:1800",
+      "name": "saveError · Official v2.1"
+    },
+    {
+      "id": "144:1844",
+      "name": "discardReview · Official v2.1"
+    },
+    {
+      "id": "144:1869",
+      "name": "reading · Official v2.1"
+    },
+    {
+      "id": "197:1506",
+      "name": "generationChecking · Task07 · Design sample"
+    },
+    {
+      "id": "197:1518",
+      "name": "generationRejected · Task07 · Design sample"
+    },
+    {
+      "id": "197:1530",
+      "name": "initialSoft · Task07 · Design sample"
+    },
+    {
+      "id": "197:1561",
+      "name": "initialSoftAcknowledged · Task07 · Design sample"
+    },
+    {
+      "id": "197:1592",
+      "name": "initialSoftStale · Task07 · Design sample"
+    },
+    {
+      "id": "197:1623",
+      "name": "draftSoftAcknowledged · Task07 · Design sample"
+    },
+    {
+      "id": "197:1641",
+      "name": "costBreakdown · Task07 · Design sample"
+    },
+    {
+      "id": "197:1672",
+      "name": "exploreNoResults · Task07 · Design sample"
+    }
+  ],
+  "edges": [
+    {
+      "from": "143:1626",
+      "node": "143:1638",
+      "to": "144:652",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "143:1639",
+      "to": "144:712",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "143:1640",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "I143:1641;124:164",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "I143:1641;124:170",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "I143:1641;124:176",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "I143:1641;124:182",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1626",
+      "node": "143:1643",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "143:1654",
+      "to": "144:652",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "143:1655",
+      "to": "144:712",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "192:1510",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "I143:1657;124:189",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "I143:1657;124:201",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "I143:1657;124:207",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1644",
+      "node": "I143:1657;124:213",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "143:1675",
+      "to": "144:1064",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "I143:1682;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "I143:1682;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "I143:1682;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "I143:1682;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1658",
+      "node": "143:1684",
+      "to": "144:1233",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "194:389",
+      "to": "197:1641",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "143:1698",
+      "to": "143:1701",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "143:1699",
+      "to": "143:1704",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "143:1700",
+      "to": "143:1706",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "I143:1709;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "I143:1709;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "I143:1709;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "I143:1709;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "I143:1709;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "143:1711",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1685",
+      "node": "143:1712",
+      "to": "144:1453",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "I143:1717;140:587",
+      "to": "143:1824",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "143:1724",
+      "to": "143:1727",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "143:1725",
+      "to": "143:1737",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "143:1726",
+      "to": "143:1742",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "143:1748",
+      "to": "143:1768",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1713",
+      "node": "143:1749",
+      "to": "143:1824",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1750",
+      "node": "I143:1754;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1750",
+      "node": "143:1764",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1750",
+      "node": "143:1765",
+      "to": "144:1844",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1750",
+      "node": "143:1767",
+      "to": "143:1795",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1768",
+      "node": "143:1768",
+      "to": "143:1750",
+      "kind": "NAVIGATE",
+      "trigger": "AFTER_TIMEOUT"
+    },
+    {
+      "from": "143:1768",
+      "node": "I143:1772;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1780",
+      "node": "I143:1784;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1780",
+      "node": "143:1792",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "194:397",
+      "to": "197:1641",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "143:1809",
+      "to": "143:1812",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "143:1810",
+      "to": "143:1815",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "143:1811",
+      "to": "143:1817",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "I143:1820;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "I143:1820;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "I143:1820;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "I143:1820;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "I143:1820;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "143:1822",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1795",
+      "node": "143:1823",
+      "to": "144:1453",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1824",
+      "node": "I143:1828;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1824",
+      "node": "143:1835",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "143:1824",
+      "node": "143:1836",
+      "to": "143:1685",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:656;140:587",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "144:677",
+      "to": "144:1009",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:679;124:189",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:679;124:195",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:679;124:201",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:679;124:207",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "I144:679;124:213",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:652",
+      "node": "144:710",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:716;140:587",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "144:737",
+      "to": "144:1009",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:739;124:189",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:739;124:195",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:739;124:201",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:739;124:207",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "I144:739;124:213",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:712",
+      "node": "144:770",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "144:792",
+      "to": "144:954",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "144:801",
+      "to": "144:903",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "144:808",
+      "to": "144:1009",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "I144:816;124:282",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "I144:816;124:288",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "I144:816;124:294",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:772",
+      "node": "I144:816;124:300",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "I144:870;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "I144:870;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "I144:870;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "I144:870;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "149:1507",
+      "to": "144:1541",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:846",
+      "node": "149:1509",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:907;140:587",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:924;124:282",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:924;124:288",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:924;124:294",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:924;124:300",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:903",
+      "node": "I144:924;124:306",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:958;140:587",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:979;124:282",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:979;124:288",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:979;124:294",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:979;124:300",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:954",
+      "node": "I144:979;124:306",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1013;140:587",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1034;124:282",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1034;124:288",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1034;124:294",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1034;124:300",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1009",
+      "node": "I144:1034;124:306",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "144:1096",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "I144:1123;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "I144:1123;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "I144:1123;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "I144:1123;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "I144:1123;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1064",
+      "node": "144:1154",
+      "to": "144:1233",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "144:1198",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "I144:1200;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "I144:1200;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "I144:1200;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "I144:1200;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1156",
+      "node": "I144:1200;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1233",
+      "node": "144:1233",
+      "to": "197:1506",
+      "kind": "NAVIGATE",
+      "trigger": "AFTER_TIMEOUT"
+    },
+    {
+      "from": "144:1233",
+      "node": "144:1258",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1260",
+      "node": "I144:1264;140:587",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1260",
+      "node": "144:1280",
+      "to": "144:1233",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1260",
+      "node": "144:1282",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1284",
+      "node": "I144:1288;140:587",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1284",
+      "node": "144:1305",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1307",
+      "node": "I144:1311;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1307",
+      "node": "144:1336",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1338",
+      "node": "I144:1342;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1338",
+      "node": "144:1367",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1369",
+      "node": "I144:1373;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1369",
+      "node": "144:1395",
+      "to": "143:1768",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1369",
+      "node": "144:1400",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1402",
+      "node": "I144:1406;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1402",
+      "node": "144:1446",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1402",
+      "node": "144:1448",
+      "to": "144:1844",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1402",
+      "node": "195:264",
+      "to": "197:1623",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1453",
+      "node": "144:1453",
+      "to": "144:1479",
+      "kind": "NAVIGATE",
+      "trigger": "AFTER_TIMEOUT"
+    },
+    {
+      "from": "144:1479",
+      "node": "I144:1508;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "I144:1508;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "I144:1508;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "I144:1508;124:269",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "I144:1508;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "149:1512",
+      "to": "144:1541",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1479",
+      "node": "149:1514",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1545;140:587",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "194:405",
+      "to": "197:1641",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1604;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1604;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1604;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1604;124:269",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "I144:1604;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "144:1635",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1541",
+      "node": "144:1637",
+      "to": "144:1453",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "I144:1668;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "I144:1668;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "I144:1668;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "I144:1668;124:269",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "I144:1668;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "149:1517",
+      "to": "144:1541",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1639",
+      "node": "149:1519",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "I144:1714;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "I144:1714;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "I144:1714;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "I144:1714;124:269",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "I144:1714;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1698",
+      "node": "144:1745",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "I144:1765;124:251",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "I144:1765;124:257",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "I144:1765;124:263",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "I144:1765;124:269",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "I144:1765;124:275",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "144:1796",
+      "to": "144:1869",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1747",
+      "node": "144:1798",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1800",
+      "node": "I144:1804;140:587",
+      "to": "143:1795",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1800",
+      "node": "144:1840",
+      "to": "144:1453",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1800",
+      "node": "144:1842",
+      "to": "143:1795",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1844",
+      "node": "I144:1848;140:587",
+      "to": "143:1750",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1844",
+      "node": "144:1865",
+      "to": "143:1750",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1844",
+      "node": "144:1867",
+      "to": "143:1685",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "144:1869",
+      "node": "144:1869",
+      "to": "144:1747",
+      "kind": "NAVIGATE",
+      "trigger": "AFTER_TIMEOUT"
+    },
+    {
+      "from": "197:1506",
+      "node": "197:1506",
+      "to": "143:1685",
+      "kind": "NAVIGATE",
+      "trigger": "AFTER_TIMEOUT"
+    },
+    {
+      "from": "197:1506",
+      "node": "I197:1510;140:587",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1518",
+      "node": "I197:1522;140:587",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1518",
+      "node": "197:1528",
+      "to": "144:1233",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1518",
+      "node": "197:1529",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "202:346",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "197:1546",
+      "to": "197:1549",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "197:1547",
+      "to": "197:1552",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "197:1548",
+      "to": "197:1554",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "I197:1557;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "I197:1557;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "I197:1557;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "I197:1557;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "I197:1557;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1530",
+      "node": "198:376",
+      "to": "197:1561",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "202:348",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "197:1577",
+      "to": "197:1580",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "197:1578",
+      "to": "197:1583",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "197:1579",
+      "to": "197:1585",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "I197:1588;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "I197:1588;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "I197:1588;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "I197:1588;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "I197:1588;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1561",
+      "node": "198:388",
+      "to": "197:1530",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "202:350",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "197:1608",
+      "to": "197:1611",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "197:1609",
+      "to": "197:1614",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "197:1610",
+      "to": "197:1616",
+      "kind": "SCROLL_TO",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "I197:1619;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "I197:1619;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "I197:1619;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "I197:1619;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "I197:1619;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1592",
+      "node": "198:400",
+      "to": "197:1530",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1623",
+      "node": "I197:1627;140:587",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1623",
+      "node": "197:1636",
+      "to": "143:1713",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1623",
+      "node": "197:1637",
+      "to": "144:1844",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1623",
+      "node": "197:1640",
+      "to": "144:1402",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1641",
+      "node": "I197:1668;124:220",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1641",
+      "node": "I197:1668;124:226",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1641",
+      "node": "I197:1668;124:232",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1641",
+      "node": "I197:1668;124:238",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1641",
+      "node": "I197:1668;124:244",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "199:271",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "I197:1688;124:189",
+      "to": "143:1626",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "I197:1688;124:195",
+      "to": "143:1644",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "I197:1688;124:201",
+      "to": "143:1658",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "I197:1688;124:207",
+      "to": "144:846",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    },
+    {
+      "from": "197:1672",
+      "node": "I197:1688;124:213",
+      "to": "144:772",
+      "kind": "NAVIGATE",
+      "trigger": "ON_CLICK"
+    }
+  ],
+  "badDestinations": [],
+  "fonts": [
+    "{\"family\":\"Roboto\",\"style\":\"Regular\",\"variationSettings\":{\"wght\":400,\"wdth\":100}}",
+    "{\"family\":\"Roboto\",\"style\":\"Bold\",\"variationSettings\":{\"wght\":700,\"wdth\":100}}",
+    "{\"family\":\"Roboto\",\"style\":\"Medium\",\"variationSettings\":{\"wght\":500,\"wdth\":100}}"
+  ],
+  "imageFillCount": 12,
+  "navCount": 120,
+  "components": [
+    {
+      "id": "122:167",
+      "name": "Variant=primary, State=default",
+      "minHeight": 48,
+      "height": 56
+    },
+    {
+      "id": "124:116",
+      "name": "State=default",
+      "minHeight": 48,
+      "height": 64
+    },
+    {
+      "id": "124:121",
+      "name": "State=focus",
+      "minHeight": 48,
+      "height": 72
+    },
+    {
+      "id": "190:591",
+      "name": "AITravel/Compositions/FactRow · Task07",
+      "minHeight": 48,
+      "height": 48
+    },
+    {
+      "id": "190:594",
+      "name": "AITravel/Compositions/CostSummary · Task07",
+      "minHeight": 48,
+      "height": 112
+    },
+    {
+      "id": "190:599",
+      "name": "AITravel/Compositions/AcknowledgmentRow · Task07",
+      "minHeight": 48,
+      "height": 48
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "197:1560",
+      "reactionCount": 0,
+      "state": "disabled"
+    },
+    {
+      "id": "197:1591",
+      "reactionCount": 0,
+      "state": "default"
+    },
+    {
+      "id": "197:1622",
+      "reactionCount": 0,
+      "state": "disabled"
+    },
+    {
+      "id": "144:1451",
+      "reactionCount": 0,
+      "state": "disabled"
+    },
+    {
+      "id": "197:1639",
+      "reactionCount": 0,
+      "state": "default"
+    }
+  ],
+  "variables": 58,
+  "textStyles": 8,
+  "clickThrough": "NOT RUN — computer-use kernel unavailable",
+  "native": "NOT RUN",
+  "backActions": [
+    {
+      "node": "197:1670",
+      "kind": "BACK",
+      "reason": "return to the Timeline variant used to open the cost breakdown"
+    }
+  ]
+}

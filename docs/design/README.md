@@ -1,40 +1,57 @@
 ---
 status: draft
 version: "0.9"
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 # Design documentation
 
-[Frontend local theo DS v2.1 — ma trận 11 Issues, 35 frame và evidence](https://github.com/AITravel-Team/ai-travel/blob/feat/week2-frontend-v21/docs/testing/w2-10/frontend-v21/README.md), được cấp quyền tại PO-2026-11-26-01; chưa publish GitHub/native nghiệm thu.
+Snapshot 28/11/2026: main [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) đã có tài liệu [#29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [#30](https://github.com/AITravel-Team/ai-travel/pull/30). [Ma trận/evidence frontend](../testing/w2-10/frontend-v21/README.md) giữ kết quả theo baseline; native chưa nghiệm thu đầy đủ. Đây là snapshot có ngày, không trạng thái GitHub live.
 
 
-## Baseline chính thức — Design System và Prototype v2.1
+## Baseline chính thức — Design System và Prototype v3.0
+
+[PO-2026-12-01-03](../product/decision-log.md#po-2026-12-01-03): [DS3](design-system.md#design-system-v30), [Home](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=306-284), [library](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=304-107), [current handoff](../product/task07-design-handoff.md#ds3-current-handoff).43 frames; không tự mở Week4/đóng blockers.
+
+### Historical — link v2.1 dưới đây chỉ đối chiếu
 
 - [Mở Trang chủ prototype](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626), trang **09 · Official · High-Fidelity Prototype v2.1**. Chọn Home rồi Present; các nhánh lỗi có flow starting point riêng.
 - [Thư viện DS v2.1](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=126-241), trang 07. PO đã duyệt DS/sáu màn và promote tại [PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02).
-- [Inventory 35 màn, Visual/Prototype QA, giới hạn và pending](design-system.md#prototype-v21-final). Toàn bộ rollout mới chờ PO nghiệm thu cuối; không phải native/runtime/usability PASS.
-- Trang 03/04/06 là Archive, trang 08 là Reference kiểm chứng; không duy trì hai baseline chính thức. Không sửa source hoặc GitHub.
+- [Inventory 35 màn, Visual/Prototype QA, giới hạn và pending](design-system.md#prototype-v21-final). Không suy nghiệm thu toàn bộ requirements/MVP hoặc native/runtime/usability PASS từ việc rollout; phạm vi và verification lấy từ Decision Log/evidence.
+- Trang 03/04/06 là Archive, trang 08 là Reference kiểm chứng; không duy trì hai baseline chính thức. Task KB hiện tại không chỉnh Figma/source hoặc GitHub.
 
 <a id="knowledge-base-week3"></a>
 
-## Knowledge Base — đầu vào BA Week 3
+## Shared Knowledge Base — entry point cho PO, Design, BA, Developer và QA
 
-### Bàn giao thiết kế local ngày 25/11/2026
+Task07A snapshot30/11/2026: [PO-03](../product/decision-log.md#po-2026-11-30-03) nghiệm thu PRD/FR nghiệp vụ. Nguồn yêu cầu: [PRD](../product/prd.md)/[FR](../product/prd-functional-requirements.md); Task05 conditional acceptance [PO-04](../product/decision-log.md#po-2026-11-30-04): [Stories](../product/user-stories.md), [AC](../product/acceptance-criteria.md), [Value Flow/Design Impact](../product/story-map-and-value-flow.md), [RTM mở rộng](../product/requirements-traceability.md). [Task06 Final Review](../product/final-requirements-review.md) và [Task07 checklist](../product/task07-design-handoff.md) là đầu vào PO review. [PO-05](../product/decision-log.md#po-2026-11-30-05) nghiệm thu Task06 có điều kiện; [Task07A Technical Review](../product/task07-technical-dependency-review.md)/[Figma Change Plan](../product/task07-design-delta-plan.md) đã được PO-2026-12-01-01 chấp thuận design intent. Task07B/C đã cập nhật43 frame và render/critique; xem [handoff hiện hành](../product/task07-design-handoff.md#task07-current-handoff). Click-through/native/runtime chưa PASS.
 
-35 màn đã rollout trên trang 09, dùng components/variables/styles v2.1; đã render và review theo nhóm, kiểm tra liên kết và các trạng thái. Xem [báo cáo trong DS](design-system.md#prototype-v21-final) để tránh duy trì báo cáo song song. Source mobile được bảo toàn; không commit/push/đóng Issues. BA có thể bắt đầu PRD/US draft từ nguồn dưới đây, giữ rõ approved/design-only/pending và chờ PO nghiệm thu thiết kế cuối.
+Được PO duyệt tại [PO-2026-11-28-01](../product/decision-log.md#po-2026-11-28-01). Đây là index liên kết các nguồn hiện có, không bản sao Research/DS hoặc KB thứ hai. Đọc [AI Context](../product/ai-context.md#current-state-week3), D/PO liên quan và [Shared Context Rules](../../AGENTS.md#shared-context-rules) trước khi chọn nguồn/skill theo task.
 
-| Câu hỏi BA | Nguồn chính |
+| Cần biết | Nguồn chính |
 | --- | --- |
-| Ai gặp vấn đề gì, bằng chứng và giới hạn? | [Personas](../research/personas.md), [Problem](../product/problem-statement.md), [Synthesis](../research/research-synthesis.md), [Evidence](../research/evidence-register.md) |
-| Đã chốt điều gì, ai phê duyệt? | [Decision Log](../product/decision-log.md), đặc biệt D01–D13 và các PO records; design-only không phải MVP approval |
-| Feature thuộc đâu, đi qua màn nào? | [M03 §0](m03-ux-flow-screen-specification.md#product-architecture-v2); không tạo Feature Map thứ hai |
-| UI/data/state contract là gì? | [Design System](design-system.md): tokens/components/screens/mock; không suy enum từ màu hoặc tên frame |
-| Có thể nhìn và thử kịch bản ở đâu? | Figma v2.1, flow Trang chủ và các error starting points; chưa phải runtime evidence |
-| Cần xác nhận trước PRD/US/AC? | Soft taxonomy, unknown/recovery còn mở, route lifecycle/adaptive behavior, dữ liệu POI/giá/giờ, migration và tiêu chí usability; tham chiếu quyết định từng mục |
+| Bối cảnh/phase/baseline và quyền tác vụ | [AI Context](../product/ai-context.md#current-state-week3), root/mobile AGENTS và chỉ dẫn PO hiện hành |
+| Ai gặp vấn đề gì, bằng chứng mạnh/yếu ra sao? | [Personas](../research/personas.md), [Problem](../product/problem-statement.md), [Synthesis](../research/research-synthesis.md), [Evidence](../research/evidence-register.md), [Survey Methodology](../research/survey-methodology.md) |
+| Quyết định sản phẩm và các phần chưa chốt | [Decision Log](../product/decision-log.md), [Q04–Q08](../product/decision-log.md#week3-decision-queue); approval đúng từng mục |
+| Kế hoạch 5 tuần và roadmap cũ | [Roadmap hiện hành](../product/roadmap.md#course-plan-five-weeks); 12 tuần là historical/proposed reference |
+| Feature thuộc đâu, flow/frame nào? | [M03 §0](m03-ux-flow-screen-specification.md#product-architecture-v2): IA/Feature Map/Screen Map/User Flow nguồn duy nhất |
+| UI/data/state contract và visual | [Design System](design-system.md), Figma official ở trên; không suy nghiệp vụ/enum từ màu hoặc tên frame |
+| Dữ liệu/AI có căn cứ đến đâu? | [Data Feasibility](../research/data-feasibility.md), [AI Technology](../research/ai-technology.md), D05/D06 và Decision Queue; mock/ảnh không chứng minh POI verified |
+| BA dùng skill nào, requirements đã có chưa? | [Product README](../product/README.md), BA Toolset đã duyệt; PRD/Stories/AC chỉ soạn ở task được phép |
+| Developer/QA kiểm implementation và evidence ở đâu? | [Architecture](../architecture/README.md), [frontend report](../testing/w2-10/frontend-v21/README.md), source/commit/build và Issues/PR thực tế khi cần |
 
-Chuỗi truy vết: Research → Persona/Pain → Feature Map → Flow → DS → Figma. Chưa có PRD/User Stories approved được tạo trong tác vụ này. Prototype mới chờ PO review, source code giữ nguyên, không thay đổi Issues trên GitHub.
+```text
+Research -> Persona/Pain -> User Need -> Feature -> Flow/Figma
+                                        -> PRD -> Story -> AC -> Code/QA
+```
 
+Mapping bằng Markdown/ASCII/ID/link. Giữ nguyên INS/D/PO/PER/SC, không tự tạo FR/US để hợp thức scope; Task 02 mới đánh giá/bổ sung truy vết trong Feature Map hiện có sau PO cho phép. Mỗi mắt xích phải ghi nguồn, approval, vị trí artifact, implementation và verification; không suy một trục từ trục khác.
+
+Home/Explore/Personal và prototype năm mục không tự xác lập scope MVP cuối. Mock Week 2 không là giới hạn cuối sản phẩm; AI/backend thật, soft-review và dataset/provider/metrics còn Q04–Q08 PENDING. Research không bị chỉnh để hợp thức thiết kế; đề xuất nâng cấp không tự approved.
+
+### Historical — bàn giao thiết kế local 25/11/2026
+
+Snapshot Week2:35 màn rollout ở trang09; Historical Task07 trước DS3 có43 frame (35 reuse+8 state đại diện), dùng components/variables/styles v2.1 và có render/review theo nhóm theo [báo cáo DS](design-system.md#prototype-v21-final). Các câu “chưa publish/giữ source” trong hồ sơ đợt này mô tả thời điểm design-only; frontend về sau đã tích hợp qua #30. Figma vẫn là reference thiết kế, không bằng chứng persistence/native/usability hoặc quyết định MVP mới.
 
 Nơi lưu user flow, wireframe, screen specification, accessibility và design system riêng của AI Travel khi được yêu cầu.
 
@@ -47,7 +64,7 @@ Nơi lưu user flow, wireframe, screen specification, accessibility và design s
 
 Đầu vào: nghiên cứu liên quan từ ../research/ và yêu cầu đã duyệt từ ../product/. Phương pháp: skill mobile-uiux-pro-max hiện có ở ../../.agents/skills/.
 
-Hướng visual/font và bốn baseline đã approved theo Decision Log; mapping/visual khác và thư viện UI chưa tự được duyệt. Shell dùng Expo Router. Tài liệu M03 v0.6 dẫn chiếu contracts chung hiện hành; ưu tiên Decision Log khi có khác biệt. Tokens mẫu của skill không phải tokens đã duyệt của ứng dụng. Không sửa tài nguyên skill để lưu thiết kế sản phẩm.
+Hướng visual/font và bốn baseline đã approved theo Decision Log; mapping mới ngoài phạm vi vẫn cần quyết định tương ứng. Frontend prototype dùng Expo Router; đọc source/evidence theo snapshot. Thư viện component có implementation không có nghĩa mọi trạng thái native đã được nghiệm thu. Tài liệu M03 v0.6 dẫn chiếu contracts chung hiện hành; ưu tiên Decision Log khi có khác biệt. Tokens mẫu của skill không phải tokens đã duyệt của ứng dụng. Không sửa tài nguyên skill để lưu thiết kế sản phẩm.
 
 ## Lịch sử prototype trước v2.1 — chỉ đối chiếu
 
@@ -55,4 +72,12 @@ Hướng visual/font và bốn baseline đã approved theo Decision Log; mapping
 - [Figma Visual System v1.0](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=29-107), trang **03 · AI Travel · Visual System v1.0**. Trang 01/02 là lịch sử.
 - Visual được M01 duyệt tại [PO-2026-11-23-01](../product/decision-log.md#po-2026-11-23-01); giá trị chuẩn tại [Design Tokens v0.3](design-system.md#tokens). Figma tham chiếu giao diện; contracts/Decision Log quy định hành vi. Năm tab được duyệt bổ sung design-only tại PO-2026-11-24-01; không tự mở rộng MVP/code.
 - Lưu ý lịch sử trước rollout v2.1: chưa xác minh toàn bộ frame/states khớp token mới; nếu có khác biệt, báo M01, không tự đổi hành vi. Quyền truy cập đã kiểm tra bằng tài khoản Figma kết nối, chưa xác nhận quyền của từng thành viên.
-- Tiếp tục Issues #15/#16/#17/#18/#21, tận dụng code hiện có; không làm lại từ đầu. Ưu tiên Input → Mock Generation → Timeline rồi Draft/Review/Confirm và Save/Reopen.
+- Historical — hướng dẫn bàn giao trước tích hợp: các owner tiếp tục Issues theo phân công thời điểm đó và tận dụng code. Trạng thái hiện tại phải tra GitHub/evidence; không mở lại hoặc đóng Issue chỉ từ danh sách lịch sử này.
+
+## Design Skill Stack — project-local
+
+Impeccable integration/audit và critique read-only (Design Skill Stack — PR phụ thuộc) ghi phiên bản, provenance, trách nhiệm và giới hạn. Skill entrypoint (Design Skill Stack — PR phụ thuộc) dùng lại Shared Knowledge Base phía trên, không tạo PRODUCT.md/DESIGN.md thứ hai. Mobile UI/UX Pro Max phụ trách mobile usability/accessibility; Impeccable phụ trách visual critique/anti-slop; Figma MCP thực thi khi được phép; DS3.0 là nguồn token/component hiện hành; các tham chiếu DS2.1 trong skill/audit cũ chỉ historical, không vượt quyết định PO mới. Hooks/live/engine chưa kích hoạt; không cấp quyền code/Figma từ việc cài skill.
+
+## Final acceptance snapshot — 01/12/2026
+
+[PO-2026-12-01-05](../product/decision-log.md#po-2026-12-01-05): DS3/Visual ACCEPTED, Week3 documentation ACCEPTED WITH CONDITIONS; Interaction QA PARTIAL, DS3-P01 OPEN chuyển backlog QA Week4. Không redesign hoặc sửa tiếp prototype khi chưa có bằng chứng mới. Implementation NOT GRANTED; release NOT READY.

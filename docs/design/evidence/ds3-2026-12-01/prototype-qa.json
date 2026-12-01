@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-01",
+  "graph": {
+    "links": [
+      {
+        "source": "home",
+        "control": "Primary trip planning action",
+        "target": "input"
+      },
+      {
+        "source": "detail",
+        "control": "DS3 Proposal / ActionButton",
+        "target": "input"
+      },
+      {
+        "source": "detail",
+        "control": "Back / 48 target",
+        "target": "explore"
+      },
+      {
+        "source": "detailSea",
+        "control": "Planner",
+        "target": "input"
+      },
+      {
+        "source": "detailSea",
+        "control": "Back",
+        "target": "explore"
+      },
+      {
+        "source": "input",
+        "control": "DS3 Proposal / ActionButton",
+        "target": "generation"
+      },
+      {
+        "source": "inputPerson",
+        "control": "Generate",
+        "target": "generation"
+      },
+      {
+        "source": "inputError",
+        "control": "Valid example",
+        "target": "input"
+      },
+      {
+        "source": "timeline",
+        "control": "Edit",
+        "target": "draft"
+      },
+      {
+        "source": "timeline",
+        "control": "Save",
+        "target": "saving"
+      },
+      {
+        "source": "updated",
+        "control": "Edit",
+        "target": "draft"
+      },
+      {
+        "source": "updated",
+        "control": "Save",
+        "target": "saving"
+      },
+      {
+        "source": "reopened",
+        "control": "Edit",
+        "target": "draft"
+      },
+      {
+        "source": "reopened",
+        "control": "Save",
+        "target": "saving"
+      },
+      {
+        "source": "draft",
+        "control": "Discard",
+        "target": "discardDraft"
+      },
+      {
+        "source": "draft",
+        "control": "Check",
+        "target": "checking"
+      },
+      {
+        "source": "review",
+        "control": "Edit again",
+        "target": "draft"
+      },
+      {
+        "source": "review",
+        "control": "Discard",
+        "target": "discardReview"
+      },
+      {
+        "source": "review",
+        "control": "Confirm",
+        "target": "updated"
+      },
+      {
+        "source": "soft",
+        "control": "Edit again",
+        "target": "draft"
+      },
+      {
+        "source": "soft",
+        "control": "Discard",
+        "target": "discardReview"
+      },
+      {
+        "source": "soft",
+        "control": "Draft acknowledgment",
+        "target": "draftSoftAcknowledged"
+      },
+      {
+        "source": "draftSoftAcknowledged",
+        "control": "Draft acknowledgment",
+        "target": "soft"
+      },
+      {
+        "source": "draftSoftAcknowledged",
+        "control": "Edit again",
+        "target": "draft"
+      },
+      {
+        "source": "draftSoftAcknowledged",
+        "control": "Discard",
+        "target": "discardReview"
+      },
+      {
+        "source": "discardDraft",
+        "control": "Continue",
+        "target": "draft"
+      },
+      {
+        "source": "discardDraft",
+        "control": "Confirm discard",
+        "target": "timeline"
+      },
+      {
+        "source": "discardReview",
+        "control": "Continue",
+        "target": "review"
+      },
+      {
+        "source": "discardReview",
+        "control": "Confirm discard",
+        "target": "timeline"
+      },
+      {
+        "source": "generation",
+        "control": "Secondary recovery",
+        "target": "input"
+      },
+      {
+        "source": "generationChecking",
+        "control": "Secondary recovery",
+        "target": "input"
+      },
+      {
+        "source": "generationError",
+        "control": "Primary state action",
+        "target": "generation"
+      },
+      {
+        "source": "generationError",
+        "control": "Secondary recovery",
+        "target": "input"
+      },
+      {
+        "source": "generationUnknown",
+        "control": "Primary state action",
+        "target": "input"
+      },
+      {
+        "source": "generationRejected",
+        "control": "Primary state action",
+        "target": "generation"
+      },
+      {
+        "source": "generationRejected",
+        "control": "Secondary recovery",
+        "target": "input"
+      },
+      {
+        "source": "hard",
+        "control": "Secondary recovery",
+        "target": "draft"
+      },
+      {
+        "source": "unknown",
+        "control": "Secondary recovery",
+        "target": "draft"
+      },
+      {
+        "source": "stale",
+        "control": "Secondary recovery",
+        "target": "draft"
+      },
+      {
+        "source": "checkError",
+        "control": "Secondary recovery",
+        "target": "draft"
+      },
+      {
+        "source": "checkError",
+        "control": "Primary state action",
+        "target": "checking"
+      },
+      {
+        "source": "initialSoft",
+        "control": "Initial acknowledgment",
+        "target": "initialSoftAcknowledged"
+      },
+      {
+        "source": "initialSoftAcknowledged",
+        "control": "Initial acknowledgment",
+        "target": "initialSoft"
+      },
+      {
+        "source": "initialSoftStale",
+        "control": "Initial acknowledgment",
+        "target": "initialSoft"
+      },
+      {
+        "source": "initialSoft",
+        "control": "Adjust input",
+        "target": "input"
+      },
+      {
+        "source": "initialSoftAcknowledged",
+        "control": "Adjust input",
+        "target": "input"
+      },
+      {
+        "source": "initialSoftStale",
+        "control": "Adjust input",
+        "target": "input"
+      },
+      {
+        "source": "trips",
+        "control": "Open trip",
+        "target": "reading"
+      },
+      {
+        "source": "trips",
+        "control": "New trip",
+        "target": "input"
+      },
+      {
+        "source": "saved",
+        "control": "Open trip",
+        "target": "reading"
+      },
+      {
+        "source": "saved",
+        "control": "New trip",
+        "target": "input"
+      },
+      {
+        "source": "offline",
+        "control": "Open trip",
+        "target": "reading"
+      },
+      {
+        "source": "empty",
+        "control": "First trip",
+        "target": "input"
+      },
+      {
+        "source": "readError",
+        "control": "Retry read",
+        "target": "reading"
+      },
+      {
+        "source": "readError",
+        "control": "Home",
+        "target": "home"
+      },
+      {
+        "source": "saveError",
+        "control": "Primary state action",
+        "target": "saving"
+      },
+      {
+        "source": "saveError",
+        "control": "Return timeline",
+        "target": "timeline"
+      },
+      {
+        "source": "personal",
+        "control": "Privacy",
+        "target": "privacy"
+      },
+      {
+        "source": "personal",
+        "control": "Help",
+        "target": "help"
+      },
+      {
+        "source": "personal",
+        "control": "About",
+        "target": "credits"
+      },
+      {
+        "source": "exploreNoResults",
+        "control": "Clear search",
+        "target": "explore"
+      },
+      {
+        "source": "generation",
+        "control": "AFTER_TIMEOUT demo 2s",
+        "target": "generationChecking"
+      },
+      {
+        "source": "generationChecking",
+        "control": "AFTER_TIMEOUT demo 2s",
+        "target": "timeline"
+      },
+      {
+        "source": "checking",
+        "control": "AFTER_TIMEOUT demo 2s",
+        "target": "review"
+      },
+      {
+        "source": "saving",
+        "control": "AFTER_TIMEOUT demo 2s",
+        "target": "saved"
+      },
+      {
+        "source": "reading",
+        "control": "AFTER_TIMEOUT demo 2s",
+        "target": "reopened"
+      },
+      {
+        "source": "timeline",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "updated",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "reopened",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "initialSoft",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "initialSoftAcknowledged",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "initialSoftStale",
+        "control": "Budget detail",
+        "target": "costBreakdown"
+      },
+      {
+        "source": "explore",
+        "control": "Hội An / open destination",
+        "target": "detail"
+      },
+      {
+        "source": "explore",
+        "control": "Mỹ Khê / coast",
+        "target": "detailSea"
+      }
+    ],
+    "missing": [],
+    "unlinkedBoundaries": [
+      "initialSoftAcknowledged Save",
+      "draftSoftAcknowledged Confirm"
+    ]
+  },
+  "actualPresent": {
+    "status": "PARTIAL_WITH_PRESENT_RENDER_FINDING",
+    "tested": [
+      "Home -> Planner",
+      "Planner -> Generation -> GenerationChecking -> Timeline",
+      "Timeline -> Draft",
+      "Draft scroll to Day 3",
+      "Draft -> Checking -> Review",
+      "Review Confirm -> Updated",
+      "Updated -> Saving -> Saved",
+      "Saved -> Reading -> Reopened",
+      "Hard disabled Confirm stays on same frame",
+      "Hard -> Continue editing -> Draft",
+      "Draft -> Discard confirmation -> Continue editing",
+      "Initial acknowledgment changes to checked preview",
+      "Initial acknowledged Save remains unlinked at pending boundary"
+    ],
+    "notYetTested": "Every recovery/acknowledgment/nav branch click-through",
+    "native": "NOT RUN",
+    "limits": "Static sample data, illustrative timed transitions; no persistence, AI evaluation or native behavior tested.",
+    "openFinding": {
+      "id": "DS3-P01",
+      "status": "NEEDS_VERIFICATION",
+      "observed": "Intermittent black/partial Present canvas on initial-soft acknowledgment branch in in-app browser. Static export is complete; reloading restored it once, but subsequent retry remained intermittent.",
+      "attemptedFix": "Removed dissolve from acknowledgment transitions; not verified resolved.",
+      "impact": "Do not mark full click-through PASS; verify this branch in Figma Present before final interaction acceptance."
+    }
+  }
+}

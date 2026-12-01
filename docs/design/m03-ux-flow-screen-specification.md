@@ -1,19 +1,19 @@
 ---
 status: draft
-version: "0.6"
-updated: 2026-11-26
+version: "0.10"
+updated: 2026-12-01
 owner: M03 — UX Analyst / UX Designer (@Duy1806)
-consumers: M06 (Part A: SC-01, SC-02, SC-06), M07 (Part B: SC-03, SC-04, SC-05)
+consumers: "M06 (Part A: SC-01, SC-02, SC-06), M07 (Part B: SC-03, SC-04, SC-05)"
 reviewers: M01 (PO), M08 (AI Review), M09 (Tech Lead), M10 (QA)
-approval: pending_review
-changelog: "v0.6 — Liên kết prototype official v2.1 và PO promote; IA, Feature Map, flow và nghiệp vụ giữ nguyên."
+approval: Task03_product_policy_approved_conditional_scope
+changelog: "v0.10 — Task07 Figma state projection và handoff evidence theo PO-2026-12-01-01; giữ Feature Map/SC/routes và nghiệp vụ, contract/runtime vẫn pending."
 ---
 
-# M03 — UX Flow & Screen Specification v0.6
+# M03 — UX Flow & Screen Specification v0.10
 
 <a id="product-architecture-v2"></a>
 
-**Baseline visual hiện hành:** [PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02), [DS/rollout v2.1](design-system.md#prototype-v21-final). Trang Figma 09 chứa 35 màn chính thức; trang 06 là archive. IA/Feature/Screen Map dưới đây giữ nguyên phạm vi đã duyệt, không đổi routes code; nghiệm thu cuối rollout chờ PO.
+**Baseline visual hiện hành:** [PO-2026-11-25-02](../product/decision-log.md#po-2026-11-25-02), [DS/rollout v2.1](design-system.md#prototype-v21-final). Snapshot Week2: trang09 có35màn; sau Task07 là43 frame (35 reuse+8 state đại diện), archive trước sửa189:2136; xem projection cuối tài liệu. Trang06 là archive cũ. IA/Feature/Screen Map dưới đây giữ nguyên phạm vi đã duyệt, không đổi routes code; nghiệm thu cuối rollout chờ PO.
 
 
 ## 0. Product Architecture v2.0 — phạm vi thiết kế đã duyệt
@@ -90,6 +90,35 @@ Personal -> Trợ giúp / Dữ liệu local / Nguồn ảnh -> Personal
 
 Figma dùng kịch bản cố định và frame variants: không nhập/lưu dữ liệu thật, không chứng minh phép tính ngân sách, revision hoặc storage runtime. Các nhánh lỗi có điểm bắt đầu riêng để review, không thêm nút QA vào UI sản phẩm. Không nối unknown generation thành success tự động. Không coi yêu cầu Back rõ ràng là phê duyệt mọi biến thể R2-02/R3-05 còn mở.
 
+<a id="initial-proposal-timeline-flow"></a>
+
+#### 0.4.1. Current product flow delta — initial budget-soft proposal
+
+Nguồn: [PO-2026-11-30-02](../product/decision-log.md#po-2026-11-30-02), làm rõ phần chuyển Generation→Timeline trong sơ đồ Week2 phía trên. Giữ ba route nghiệp vụ/năm tab; không tạo mã SC/route mới, không sửa Figma. Đây là behavior/UX intent đã duyệt, không phải lifecycle/identity contract hay implementation đã hoàn thành.
+
+```text
+SC-01 -> backend AI -> independent validation
+                      |
+                      +-- hard / error / unknown required -> block theo policy, giữ dữ liệu
+                      |
+                      +-- no soft -> Timeline -> manual Save (flow hiện hành)
+                      |
+                      +-- budget soft-only -> Timeline [PROPOSAL, chưa overwrite current/record]
+                                               |
+                                               +-> xem estimate + budget + warnings + coverage
+                                               +-> explicit ACK RIÊNG đúng proposal/validation
+                                               +-> explicit chấp nhận/lưu theo intent hiện hành
+                                               |   [kiểm lại ack, validation và blockers tại boundary]
+                                               +-> quay lại chỉnh sửa / tạo lại
+
+Data hoặc validation đổi -> ACK cũ vô hiệu -> review/ack lại nếu còn soft-only
+Save không tạo ACK ngầm; ACK không tự accept/save và không bypass blockers
+```
+
+Không bắt draft giả hoặc đưa mọi initial qua batch-confirm SC-04/05. Draft editing giữ check/draft/revision, review/ack/atomic Confirm đã duyệt. Với proposal chưa chấp nhận, M03/M09 review ngữ cảnh edit/Back/regenerate, identity/validation freshness, transition vào current và record target trước triển khai; không tự dùng `current = proposal` để tái sử dụng editor. Tên nút, fields/schema/API và state representation chưa được chốt bởi flow này.
+
+Liên kết PRD: [FR-007](../product/prd-functional-requirements.md#fr-007), [FR-012](../product/prd-functional-requirements.md#fr-012), [FR-018](../product/prd-functional-requirements.md#fr-018), [FR-019](../product/prd-functional-requirements.md#fr-019), [FR-023](../product/prd-functional-requirements.md#fr-023); [PD-09 technical remainder](../product/prd.md#pending-decisions). Prototype35 frame hiện chưa là bằng chứng có ack/guard runtime.
+
 ### 0.5. Knowledge Base cho BA Week 3
 
 Chuỗi nguồn: [Research Index](../research/README.md) -> [Evidence Register](../research/evidence-register.md) / [Synthesis](../research/research-synthesis.md) -> [Personas](../research/personas.md) / [Problem](../product/problem-statement.md) -> Feature Map 0.2 -> Flow 0.4 -> [Screens / Components / Tokens](design-system.md) -> [Figma v2.1 chính thức](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626).
@@ -98,6 +127,426 @@ BA phải giữ ba mức riêng: **(a)** nghiệp vụ D01–D13 và các PO rec
 
 Chưa có usability validation cho năm tab. Đề xuất thử tác vụ tìm Planner, tìm lịch đã lưu, phân biệt Explore/Trips, sửa rồi hủy và đọc unknown; ghi thời gian, lỗi điều hướng, mức cần hỗ trợ và nhận biết mock. Cỡ mẫu/ngưỡng nghiệm thu chưa được PO chốt; không báo PASS hay tỷ lệ cải thiện.
 
+
+<a id="balanced-mvp-proposed"></a>
+
+### 0.6. Feature Map — Balanced MVP đã duyệt, Task03 ngày 30/11/2026
+
+Nguồn phê duyệt: [PO-2026-11-30-01](../product/decision-log.md#po-2026-11-30-01). Giữ FEAT-01..29 và MoSCoW12 Must/10 Should/5 Could/2 Won't, ánh xạ T2-F01..29 trong [Task02](../product/week-03-feature-review.md) đã nghiệm thu làm đầu vào. §0.2 là baseline nhóm tính năng/design Week2; §0.6 là catalog sản phẩm hiện hành cùng nguồn M03, không có Feature Map thứ hai. Anchor `balanced-mvp-proposed` giữ tương thích link cũ; status hiện hành lấy từ record trên, không từ tên anchor.
+
+**Phạm vi:** Must là mục tiêu core còn phải qua Release Gates; Should theo dữ liệu/capacity/QA, ưu tiên FEAT-07/13/19; Could chỉ sau core và PO xác nhận; Won't không thuộc release. Scope approval không là quyền code hay DONE. [Scope/Business Rules/VI/gates/pending register](../product/week-03-mvp-scope.md) chỉ dẫn chiếu ID nguồn ở đây.
+
+**Bốn trục:** policy sản phẩm approved/conditional; artifact hiện local trên `docs/week3-shared-knowledge-base`; implementation đọc main `d7bc5c8` (KB worktree HEAD3c89134); verification có nguồn theo commit, không có test realAI/native mới. Backend/dataset/LLM chưa hoàn thành. Không nâng trạng thái thực thi/kiểm thử theo phê duyệt.
+
+**Traceability:** mỗi hàng hướng tới [PER-01](../research/personas.md); mã INS dẫn [Evidence Register](../research/evidence-register.md). Persona là mô hình tổng hợp, n64 reported/raw chưa đối soát; không chứng minh hiệu quả giải pháp. [Problem](../product/problem-statement.md), [Journey](../research/user-journey.md), [Data Feasibility](../research/data-feasibility.md) bổ sung ngữ cảnh. Không tạo Vision/Feature Map thứ hai.
+
+**References:** BR/G/P ở Task03 scope; [bảng35 frame](../product/week-03-mvp-scope.md#design-impact) là impact cho Task07, chưa chỉnh Figma. §1–8 và §0.1–0.5 giữ nguyên baseline Week2/historical handoff, không phủ định policy mới; source Screen Contracts vẫn DS. MoSCoW theo PO; không tạo ICE/RICE/capacity giả.
+
+<a id="feat-01"></a>
+
+#### FEAT-01 — Nhập nhu cầu chuyến đi
+
+- **Mô tả / phạm vi:** Năm trường bắt buộc; optional chỉ ghi nhận khi người dùng chọn.
+- **Persona / Research Evidence:** PER-01; INS-02/03; D02/D11/D12.
+- **Pain Point → User Need → User Value:** Thông tin đầu vào rời rạc → Khai báo ràng buộc một lần → Lịch đầu ra có tiêu chí đối chiếu.
+- **Priority / Dependencies:** Must; BR-01/02; FEAT-06.
+- **Business Rules:** Ngày/nhóm/VND theo baseline; không tự chọn phương tiện.
+- **Flow / Screen / Figma Reference:** input, inputPerson, inputError; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — giữ input/budget policy; chi tiết contract chưa chốt giữ PENDING.
+- **Implementation Status:** Có form/validation/basis trong main; chưa nối backend.
+- **Verification Status:** Có evidence Week2; không chạy lại/native Task03.
+
+<a id="feat-02"></a>
+
+#### FEAT-02 — Danh mục và chi tiết POI kiểm soát
+
+- **Mô tả / phạm vi:** Xem POI nằm trong dataset phát hành, có nguồn và giới hạn dữ liệu; không review/rating live.
+- **Persona / Research Evidence:** PER-01; INS-01/05/09.
+- **Pain Point → User Need → User Value:** Khó tìm thông tin địa điểm đáng tin → Xem thông tin có nguồn trước lập lịch → Giảm tìm kiếm phân tán.
+- **Priority / Dependencies:** Must; G1; BR-03; dữ liệu ảnh có quyền.
+- **Business Rules:** Chỉ dữ liệu được duyệt cho release; ảnh không chứng minh giá/giờ.
+- **Flow / Screen / Figma Reference:** explore, detail, detailSea; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — catalog kiểm soát tối thiểu; dữ liệu/quyền/coverage thực chưa xác minh.
+- **Implementation Status:** Hai card/detail mẫu; không catalog verified.
+- **Verification Status:** Chưa nghiệm thu dữ liệu/khả năng tìm POI.
+
+<a id="feat-03"></a>
+
+#### FEAT-03 — Tìm kiếm và lọc catalog
+
+- **Mô tả / phạm vi:** Tìm theo tên, lọc khu vực/loại trên catalog kiểm soát; không geocoding/autocomplete ngoài.
+- **Persona / Research Evidence:** PER-01; INS-01/07; giả thuyết giải pháp.
+- **Pain Point → User Need → User Value:** Tốn công tìm POI phù hợp → Thu hẹp danh sách dễ hiểu → Tìm điểm dừng nhanh hơn, chưa có đo uplift.
+- **Priority / Dependencies:** Should; FEAT-02; G1/G7.
+- **Business Rules:** Không trả POI ngoài catalog; có không-kết-quả/reset.
+- **Flow / Screen / Figma Reference:** explore; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Chưa triển khai search/filter.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-04"></a>
+
+#### FEAT-04 — Gợi ý khám phá theo sở thích
+
+- **Mô tả / phạm vi:** Xếp thứ tự theo tag đã chọn và giải thích đơn giản; không hồ sơ theo dõi.
+- **Persona / Research Evidence:** PER-01; INS-01; PER-01; giải pháp giả định.
+- **Pain Point → User Need → User Value:** Danh sách chưa sát nhu cầu → Xem lựa chọn liên quan sở thích → Giảm công sàng lọc.
+- **Priority / Dependencies:** Should; FEAT-02/03; tag coverage.
+- **Business Rules:** Không chọn ngầm sở thích; không gọi ranking là tối ưu.
+- **Flow / Screen / Figma Reference:** explore, detail; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Chưa có ranking.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-05"></a>
+
+#### FEAT-05 — Lọc POI theo ngân sách
+
+- **Mô tả / phạm vi:** Chỉ lọc trên chi phí có đơn vị/coverage; giá chưa biết phải hiện riêng.
+- **Persona / Research Evidence:** PER-01; INS-03/09; giải pháp giả định.
+- **Pain Point → User Need → User Value:** Khó hiểu POI có phù hợp tiền dự kiến → Phân biệt giá biết/chưa biết → Tránh loại nhầm POI vì giá unknown=0.
+- **Priority / Dependencies:** Could; FEAT-02/12; policy giá.
+- **Business Rules:** Không so giá/người với tổng nhóm; không suy tổng chuyến từ vé đơn lẻ.
+- **Flow / Screen / Figma Reference:** explore; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Could/CONDITIONAL — chỉ sau core và PO xác nhận; chưa cam kết triển khai.
+- **Implementation Status:** Chưa có.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-06"></a>
+
+#### FEAT-06 — Tạo lịch bằng AI thật qua backend
+
+- **Mô tả / phạm vi:** Một pipeline NestJS gọi model với shortlist POI kiểm soát; trả lịch có ID tham chiếu.
+- **Persona / Research Evidence:** PER-01; INS-02/04/07; D03/D05; Task03 PO.
+- **Pain Point → User Need → User Value:** Lập lịch thủ công mất công → Có bản lịch theo ràng buộc → Có điểm khởi đầu để xem/sửa/lưu.
+- **Priority / Dependencies:** Must; FEAT-01/09/10/12/17/18/21/25; G1–G8.
+- **Business Rules:** Không gọi model từ app; không bịa POI; không autoapply vào current cũ. Initial budget-soft proposal: Timeline review/ack riêng đúng proposal/validation trước chấp nhận/lưu theo PO-2026-11-30-02; no Save-as-ack/overwrite ngầm/draft giả; no-soft flow giữ nguyên; lifecycle/contract pending.
+- **Flow / Screen / Figma Reference:** generation, generationError, generationUnknown, timeline; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — AI thật qua NestJS; Gemini/model chỉ ứng viên thử nghiệm, provider cuối/quota/retention/cost PENDING spike.
+- **Implementation Status:** Chỉ mock state machine; apps/api chưa triển khai.
+- **Verification Status:** Real AI/backend NOT RUN.
+
+<a id="feat-07"></a>
+
+#### FEAT-07 — Cá nhân hóa lịch theo sở thích
+
+- **Mô tả / phạm vi:** Dùng optional đã chọn để chọn POI theo tag có nguồn; nêu không đủ lựa chọn nếu cần.
+- **Persona / Research Evidence:** PER-01; INS-01/02; D11 optional; tác động chưa đo.
+- **Pain Point → User Need → User Value:** Lịch chung chung → Biết sở thích ảnh hưởng gì → Lịch phù hợp hơn có thể giải thích.
+- **Priority / Dependencies:** Should; FEAT-06; dataset tag.
+- **Business Rules:** Optional rỗng không thành một lựa chọn ngầm.
+- **Flow / Screen / Figma Reference:** input, timeline; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; ưu tiên cao theo PO; technical details còn PENDING.
+- **Implementation Status:** Có nhập optional, mock không chứng minh ảnh hưởng.
+- **Verification Status:** NOT RUN end-to-end.
+
+<a id="feat-08"></a>
+
+#### FEAT-08 — Sắp lịch theo thời gian/ngân sách/phương tiện
+
+- **Mô tả / phạm vi:** Heuristic có kiểm tra độc lập; không cam kết nghiệm tối ưu toàn cục.
+- **Persona / Research Evidence:** PER-01; INS-02/03/08.
+- **Pain Point → User Need → User Value:** Lịch khó thực hiện → Biết thời gian và chi phí phù hợp → Giảm lịch bất khả thi.
+- **Priority / Dependencies:** Should; FEAT-06/10/18/19; D11.
+- **Business Rules:** Chỉ tuyên bố các kiểm tra thực sự chạy; thiếu mode không tự mặc định.
+- **Flow / Screen / Figma Reference:** input, timeline, review; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Mock chặng cố định, chưa optimizer.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-09"></a>
+
+#### FEAT-09 — Giải thích phạm vi kiểm tra và giới hạn
+
+- **Mô tả / phạm vi:** Trình bày kiểm tra đã chạy/chưa đủ dữ liệu, nguồn/phiên bản và kết quả; không nhãn feasible bao trùm.
+- **Persona / Research Evidence:** PER-01; INS-08/09; D06/D09; Task03.
+- **Pain Point → User Need → User Value:** Không biết có nên tin lịch AI → Nhìn thấy căn cứ và giới hạn → Quyết định có thông tin.
+- **Priority / Dependencies:** Must; FEAT-06/17/18/12; BR-04/05.
+- **Business Rules:** Schema JSON hợp lệ không chứng minh lịch đúng; unknown không PASS. Initial budget-soft proposal: Timeline review/ack riêng đúng proposal/validation trước chấp nhận/lưu theo PO-2026-11-30-02; no Save-as-ack/overwrite ngầm/draft giả; no-soft flow giữ nguyên; lifecycle/contract pending.
+- **Flow / Screen / Figma Reference:** timeline, review, unknown, checkError; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — minh bạch required checks theo P05; taxonomy/representation PENDING review.
+- **Implementation Status:** Có trạng thái mock; chưa independent real-AI validator.
+- **Verification Status:** NOT RUN real data.
+
+<a id="feat-10"></a>
+
+#### FEAT-10 — Dự toán tổng chi phí
+
+- **Mô tả / phạm vi:** Tổng/range từ ledger đã biết; coverage và thiếu dữ liệu hiển thị cạnh ngân sách đầu vào.
+- **Persona / Research Evidence:** PER-01; INS-03; Task03 budget direction.
+- **Pain Point → User Need → User Value:** Nhầm tiền có thể chi với tiền sẽ chi → So sánh dự toán với ngân sách → Hiểu độ chắc chắn trước xác nhận.
+- **Priority / Dependencies:** Must; FEAT-12; BR-02/06; G1/G4.
+- **Business Rules:** Không lấy budget input làm estimated total; unknown không 0.
+- **Flow / Screen / Figma Reference:** timeline, review; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — ledger range/coverage/unknown và so sánh P03; representation/contract PENDING.
+- **Implementation Status:** Có input budget; chưa estimator.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-11"></a>
+
+#### FEAT-11 — Chi phí theo ngày
+
+- **Mô tả / phạm vi:** Tổng các khoản gắn đúng ngày; không lấy ngân sách chia đều số ngày.
+- **Persona / Research Evidence:** PER-01; INS-03; giả thuyết trình bày.
+- **Pain Point → User Need → User Value:** Khó nhận biết ngày chi nhiều → Xem phân bố dự toán → Điều chỉnh ngày tốn kém.
+- **Priority / Dependencies:** Should; FEAT-10/12.
+- **Business Rules:** Giữ cùng ledger và unknown; không nhân chi phí nhóm lặp.
+- **Flow / Screen / Figma Reference:** timeline, review; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Chưa có breakdown.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-12"></a>
+
+#### FEAT-12 — Chi phí hoạt động và chặng có nguồn
+
+- **Mô tả / phạm vi:** Vé/ăn uống/chặng theo đơn vị, số lượng/range, nguồn, ngày kiểm; không coi tên hoạt động là bằng chứng giá.
+- **Persona / Research Evidence:** PER-01; INS-03/09; PO-20/11 coverage; Task03.
+- **Pain Point → User Need → User Value:** Giá thiếu đơn vị hoặc đã cũ → Biết khoản nào được tính → Có thể kiểm và giải thích tổng.
+- **Priority / Dependencies:** Must; G1/G4; BR-03/06.
+- **Business Rules:** Bao gồm ăn uống/di chuyển nội vùng/vé; loại lưu trú/đi-đến vùng/chi cá nhân.
+- **Flow / Screen / Figma Reference:** detail, timeline, review; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — ledger/nguồn/đơn vị; dataset thực và schema representation PENDING.
+- **Implementation Status:** priceEstimate mock, không dữ liệu release.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-13"></a>
+
+#### FEAT-13 — Cảnh báo dự toán vượt ngân sách
+
+- **Mô tả / phạm vi:** Chỉ so cùng coverage/tổng nhóm khi dữ liệu đủ; không tự thêm soft code.
+- **Persona / Research Evidence:** PER-01; INS-03; policy mới.
+- **Pain Point → User Need → User Value:** Không phát hiện dự toán vượt tiền → Biết mức chênh và lựa chọn → Tránh xác nhận mù chi phí.
+- **Priority / Dependencies:** Should; FEAT-10/12; P03/P04.
+- **Business Rules:** Vượt hoặc nguy cơ vượt là soft khi đủ required costs; unknown required chặn; ack đúng check/draft/revision; code taxonomy PENDING.
+- **Flow / Screen / Figma Reference:** timeline, review, soft; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; ưu tiên cao theo PO; technical details còn PENDING.
+- **Implementation Status:** Chưa kiểm ngân sách đầu ra.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-14"></a>
+
+#### FEAT-14 — Chỉnh sửa nhiều tên và giờ trong draft
+
+- **Mô tả / phạm vi:** Giữ current; diff cả nhóm; tăng revision khi dữ liệu thực đổi; xác nhận nguyên tử.
+- **Persona / Research Evidence:** PER-01; INS-02/08; D09/D13; PO-21/11.
+- **Pain Point → User Need → User Value:** Khó điều chỉnh mà không mất lịch → Xem thay đổi trước áp dụng → Kiểm soát lịch và hủy an toàn.
+- **Priority / Dependencies:** Must; FEAT-17; BR-07/08.
+- **Business Rules:** Activity.name không đổi poiId/tên POI; Sửa tiếp không tự tăng revision.
+- **Flow / Screen / Figma Reference:** draft, review, updated, discardDraft, discardReview; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — name/time draft và current tách biệt; contract kiểm tra mới PENDING.
+- **Implementation Status:** Có prototype code draft/diff/reducer.
+- **Verification Status:** Evidence Week2; native mới NOT RUN.
+
+<a id="feat-15"></a>
+
+#### FEAT-15 — Thêm/xóa cấu trúc hoạt động
+
+- **Mô tả / phạm vi:** Thêm/bớt hoạt động làm đổi cấu trúc ngày.
+- **Persona / Research Evidence:** PER-01; INS-02; giải pháp chưa xác minh.
+- **Pain Point → User Need → User Value:** Muốn thay đổi cấu trúc lịch → Linh hoạt hơn → Giá trị chưa đủ để ưu tiên release.
+- **Priority / Dependencies:** Won't; Schema/validator/QA rộng.
+- **Business Rules:** DEFERRED theo Task03, không tạo UI/code mới.
+- **Flow / Screen / Figma Reference:** draft (không hỗ trợ); các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Won't/DEFERRED — không thuộc release này.
+- **Implementation Status:** Không có.
+- **Verification Status:** NOT RUN / ngoài release.
+
+<a id="feat-16"></a>
+
+#### FEAT-16 — Thay thế một POI
+
+- **Mô tả / phạm vi:** Đổi một-một trong draft từ catalog, tính lại giờ/chi phí/check; không thêm/xóa ngầm.
+- **Persona / Research Evidence:** PER-01; INS-01/02/08; giải pháp giả định.
+- **Pain Point → User Need → User Value:** Điểm dừng không phù hợp → Chọn phương án khác có kiểm soát → Linh hoạt mà vẫn review.
+- **Priority / Dependencies:** Could; FEAT-02/12/17/18/19; P07; G7.
+- **Business Rules:** Chỉ sau PO duyệt + rerun checks; Explore không tự mutate current.
+- **Flow / Screen / Figma Reference:** draft + picker chưa có; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Could/CONDITIONAL — chỉ sau core và PO xác nhận; chưa cam kết triển khai.
+- **Implementation Status:** Không có.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-17"></a>
+
+#### FEAT-17 — Validation và Confirmation Gate
+
+- **Mô tả / phạm vi:** Thời gian hợp lệ/không chồng; bind draft/check/revision; blocked states không apply.
+- **Persona / Research Evidence:** PER-01; INS-08; D09/D13; PO-21/11.
+- **Pain Point → User Need → User Value:** Thay đổi sai hoặc check cũ được áp dụng → Chỉ áp dụng bản đã kiểm → Ngăn mất tính toàn vẹn lịch.
+- **Priority / Dependencies:** Must; FEAT-14; BR-04/07/08; Q06.
+- **Business Rules:** Required states chặn; acknowledgment P04 và guard ngoài UI đã duyệt; taxonomy/fields cụ thể PENDING. Initial budget-soft proposal: Timeline review/ack riêng đúng proposal/validation trước chấp nhận/lưu theo PO-2026-11-30-02; no Save-as-ack/overwrite ngầm/draft giả; no-soft flow giữ nguyên; lifecycle/contract pending.
+- **Flow / Screen / Figma Reference:** checking, hard, stale, unknown, checkError, soft, review; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — guard + explicit acknowledgment P04; field/schema/representation PENDING.
+- **Implementation Status:** Có time/overlap/identity guard; chưa check dữ liệu thực đầy đủ.
+- **Verification Status:** Evidence reducer/storage cũ; Q06 chưa nghiệm thu.
+
+<a id="feat-18"></a>
+
+#### FEAT-18 — Kiểm tra giờ mở cửa
+
+- **Mô tả / phạm vi:** Kiểm cửa sổ giờ của mọi hoạt động liên quan theo ngày địa phương; cả sau sửa.
+- **Persona / Research Evidence:** PER-01; INS-08/09; Task03 kiểm tra độc lập.
+- **Pain Point → User Need → User Value:** Tới nơi lúc đóng cửa → Nhìn thấy lịch có phù hợp giờ biết được → Giảm lịch vô dụng.
+- **Priority / Dependencies:** Must; G1/G5; BR-03/04; P05.
+- **Business Rules:** Ngoài opening window đã xác minh là hard; required opening hours chưa biết là unknown; taxonomy/representation PENDING.
+- **Flow / Screen / Figma Reference:** timeline, review, unknown, hard; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — ngoài giờ đã xác minh là hard, required giờ chưa biết là unknown; taxonomy/contract PENDING.
+- **Implementation Status:** openingHours null ở mock; chưa validator.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-19"></a>
+
+#### FEAT-19 — Kiểm tra thời gian di chuyển
+
+- **Mô tả / phạm vi:** Kiểm khoảng chuyển giữa hai POI theo phương tiện đã chọn và nguồn chặng.
+- **Persona / Research Evidence:** PER-01; INS-08/09.
+- **Pain Point → User Need → User Value:** Hoạt động nối nhau không kịp → Biết thời gian chặng có căn cứ → Lịch khả thi hơn về chuyển điểm.
+- **Priority / Dependencies:** Should; G1/G5; dữ liệu chặng/mode; P05.
+- **Business Rules:** Nếu claim full feasibility thì bắt buộc vượt gate chặng; thiếu mode không tự gán.
+- **Flow / Screen / Figma Reference:** timeline, review, unknown; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; ưu tiên cao theo PO; technical details còn PENDING.
+- **Implementation Status:** travelEstimate mock cố định, không route engine.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-20"></a>
+
+#### FEAT-20 — AI tự đề xuất sửa lịch
+
+- **Mô tả / phạm vi:** AI repair sau phát hiện vấn đề.
+- **Persona / Research Evidence:** PER-01; INS-02/08; giải pháp giả định.
+- **Pain Point → User Need → User Value:** Khó tự sửa lịch lỗi → Có gợi ý mới → Có thể giảm công sửa nhưng tăng rủi ro.
+- **Priority / Dependencies:** Won't; AI/data/validator/policy nâng cao.
+- **Business Rules:** DEFERRED; không tự sửa hoặc apply.
+- **Flow / Screen / Figma Reference:** draft, review (chưa có repair); các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Won't/DEFERRED — không thuộc release này.
+- **Implementation Status:** Không có.
+- **Verification Status:** NOT RUN / ngoài release.
+
+<a id="feat-21"></a>
+
+#### FEAT-21 — Lưu và mở lại chuyến
+
+- **Mô tả / phạm vi:** Lưu thủ công từ Timeline; record mới/cập nhật đúng record đã mở; lỗi giữ dữ liệu.
+- **Persona / Research Evidence:** PER-01; INS-07; D04; PO-20/11.
+- **Pain Point → User Need → User Value:** Lịch thất lạc giữa ứng dụng → Giữ bản đã xác nhận → Tiếp tục dùng lịch sau lập kế hoạch.
+- **Priority / Dependencies:** Must; FEAT-22/25; BR-09; G6.
+- **Business Rules:** Chỉ confirmed/current, không lưu draft dài hạn; schema mới phải PO duyệt. Initial budget-soft proposal: Timeline review/ack riêng đúng proposal/validation trước chấp nhận/lưu theo PO-2026-11-30-02; no Save-as-ack/overwrite ngầm/draft giả; no-soft flow giữ nguyên; lifecycle/contract pending.
+- **Flow / Screen / Figma Reference:** saving, saved, reading, reopened, saveError, readError; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — manual Save/Reopen; snapshot metadata/schema mới PENDING review.
+- **Implementation Status:** Có AsyncStorage/queue; chưa snapshot metadata AI mới.
+- **Verification Status:** Storage 18 PASS theo #32; Task03 không chạy lại; native NOT RUN.
+
+<a id="feat-22"></a>
+
+#### FEAT-22 — Danh sách nhiều chuyến local
+
+- **Mô tả / phạm vi:** Chọn đúng record để mở/cập nhật; danh sách rỗng/lỗi đọc rõ.
+- **Persona / Research Evidence:** PER-01; INS-07; record policy PO-20/11.
+- **Pain Point → User Need → User Value:** Không tìm lại được chuyến đã lập → Quản lý các bản đã lưu → Tái sử dụng nhiều chuyến.
+- **Priority / Dependencies:** Must; FEAT-21; BR-09.
+- **Business Rules:** Không ghi đè nhầm record; lỗi phiên bản giữ nguyên dữ liệu.
+- **Flow / Screen / Figma Reference:** trips, empty, readError, reopened; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — nhiều record đúng ID; schema/compatibility review trước đổi.
+- **Implementation Status:** Có list nhiều record.
+- **Verification Status:** Evidence storage cũ; native NOT RUN.
+
+<a id="feat-23"></a>
+
+#### FEAT-23 — Đổi tên chuyến
+
+- **Mô tả / phạm vi:** Đổi tiêu đề chuyến, không đổi Activity.name hoặc nội dung lịch.
+- **Persona / Research Evidence:** PER-01; INS-07; giả thuyết hỗ trợ quản lý.
+- **Pain Point → User Need → User Value:** Khó nhận ra record → Đặt nhãn dễ nhớ → Tìm lại đúng chuyến.
+- **Priority / Dependencies:** Should; FEAT-22; P08 schema/metadata.
+- **Business Rules:** Không dùng ID làm tên; validation/title limits PENDING.
+- **Flow / Screen / Figma Reference:** trips + dialog chưa có; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Chưa có.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-24"></a>
+
+#### FEAT-24 — Xóa một chuyến
+
+- **Mô tả / phạm vi:** Chọn record, xác nhận xóa; thất bại giữ record; không clear-all.
+- **Persona / Research Evidence:** PER-01; INS-07; giả thuyết quản lý dữ liệu.
+- **Pain Point → User Need → User Value:** Danh sách thừa/không muốn giữ dữ liệu → Xóa có kiểm soát → Giảm lộn xộn và kiểm soát dữ liệu.
+- **Priority / Dependencies:** Should; FEAT-22; P08; storage QA.
+- **Business Rules:** Bảo vệ record khác; tình huống chuyến đang mở chờ policy.
+- **Flow / Screen / Figma Reference:** trips + dialog chưa có; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Không single-record delete UI.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-25"></a>
+
+#### FEAT-25 — Đọc lịch đã lưu offline
+
+- **Mô tả / phạm vi:** Cold-start mở snapshot local đã xác nhận; chỉ hiển thị dữ liệu đã lưu, có freshness.
+- **Persona / Research Evidence:** PER-01; INS-07; D04/D07; PO-20/11.
+- **Pain Point → User Need → User Value:** Mất mạng khi đang đi → Đọc được lịch trên thiết bị → Giữ giá trị trong chuyến đi.
+- **Priority / Dependencies:** Must; FEAT-21/22; G6.
+- **Business Rules:** Không hứa AI/routing/catalog live offline; không tự xóa/migrate 0.1.
+- **Flow / Screen / Figma Reference:** offline, trips, reopened, readError; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Must — đọc local/offline; native cold-start chưa được xác minh.
+- **Implementation Status:** Có storage code; Figma mô phỏng offline.
+- **Verification Status:** Native offline cold-start NOT RUN.
+
+<a id="feat-26"></a>
+
+#### FEAT-26 — Trang chủ dẫn vào luồng giá trị
+
+- **Mô tả / phạm vi:** CTA Planner, gợi ý khu vực từ catalog; không dashboard cá nhân hóa dịch vụ mới.
+- **Persona / Research Evidence:** PER-01; INS-07; giả thuyết IA PO-24/11.
+- **Pain Point → User Need → User Value:** Chưa biết bắt đầu ở đâu → Tìm Planner/Trips nhanh → Điểm vào dễ hiểu.
+- **Priority / Dependencies:** Could; FEAT-01/02/22.
+- **Business Rules:** Năm tab approved design, không thành năm dịch vụ bắt buộc.
+- **Flow / Screen / Figma Reference:** home; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Could/CONDITIONAL — chỉ sau core và PO xác nhận; chưa cam kết triển khai.
+- **Implementation Status:** Có UI đại diện.
+- **Verification Status:** Chưa usability validation.
+
+<a id="feat-27"></a>
+
+#### FEAT-27 — Liên kết bản đồ ngoài
+
+- **Mô tả / phạm vi:** Mở ứng dụng/trình duyệt bản đồ với POI/tọa độ đã kiểm; không map nhúng.
+- **Persona / Research Evidence:** PER-01; INS-08; D10; giải pháp hỗ trợ.
+- **Pain Point → User Need → User Value:** Khó tìm đường tới điểm dừng → Mở công cụ chỉ đường có sẵn → Giảm chuyển chép địa chỉ.
+- **Priority / Dependencies:** Could; FEAT-02; verified coordinates; P09.
+- **Business Rules:** External link không chứng minh ETA/kiểm chặng; không yêu cầu GPS nếu không cần.
+- **Flow / Screen / Figma Reference:** detail, timeline + link chưa có; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Could/CONDITIONAL — chỉ sau core và PO xác nhận; chưa cam kết triển khai.
+- **Implementation Status:** Chưa có link nghiệp vụ.
+- **Verification Status:** NOT RUN.
+
+<a id="feat-28"></a>
+
+#### FEAT-28 — Cá nhân chế độ khách
+
+- **Mô tả / phạm vi:** Thông tin local/privacy/help/credits; không tài khoản, cloud hoặc lịch sử đồng bộ.
+- **Persona / Research Evidence:** PER-01; D04; PO-24/11; không có insight riêng cho tab.
+- **Pain Point → User Need → User Value:** Cần hiểu dữ liệu của mình ở đâu → Dễ tìm thông tin dữ liệu/hỗ trợ → Giảm hiểu nhầm dữ liệu local.
+- **Priority / Dependencies:** Could; FEAT-29; P02 privacy AI.
+- **Business Rules:** Không nói toàn bộ dữ liệu không rời thiết bị khi đã gọi backend.
+- **Flow / Screen / Figma Reference:** personal, privacy, credits; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Could/CONDITIONAL — chỉ sau core và PO xác nhận; chưa cam kết triển khai.
+- **Implementation Status:** Có UI guest/privacy đại diện.
+- **Verification Status:** Chưa review privacy luồng AI thực.
+
+<a id="feat-29"></a>
+
+#### FEAT-29 — Trợ giúp và minh bạch AI/dữ liệu
+
+- **Mô tả / phạm vi:** Giải thích dự toán, nguồn, kiểm tra, offline, lỗi/retry; không live support/chatbot.
+- **Persona / Research Evidence:** PER-01; INS-05/09; D06; Task03.
+- **Pain Point → User Need → User Value:** Hiểu nhầm AI chính xác hoặc giá chắc chắn → Biết giới hạn và cách phục hồi → Tin có căn cứ thay vì tin mù.
+- **Priority / Dependencies:** Should; FEAT-06/09/10/25; BR-10.
+- **Business Rules:** Không biến ảnh/model thành nguồn xác minh; không tự thêm chat.
+- **Flow / Screen / Figma Reference:** help, privacy, credits; các luồng tại §0.4 và Task03 VI; không tự tạo mã SC mới.
+- **Approval Status:** APPROVED Should/CONDITIONAL — theo dữ liệu, nguồn lực và QA; technical details còn PENDING.
+- **Implementation Status:** Có trang static; chưa phản ánh AI thật.
+- **Verification Status:** Nội dung mới NOT RUN/review pending.
 
 > [!IMPORTANT]
 > **Nguồn chính thức duy nhất cho Screen Contracts SC-01 đến SC-06** là [`docs/design/design-system.md#screens`](design-system.md#screens).
@@ -631,3 +1080,20 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 | 18 | **M09 review kỹ thuật:** 3 route Expo, state lifecycle, revision increment, stale check, navigation interceptor và storage integration. | [Reviewed / Pending] | Chờ M09 review kỹ thuật đối chiếu types/routes. |
 | 19 | **M06 & M07 xác nhận consumer needs:** M06 (Part A: SC-01, SC-02, SC-06) và M07 (Part B: SC-03, SC-04, SC-05). | [Reviewed / Pending] | Chờ M06 và M07 xác nhận tài liệu đáp ứng nhu cầu code. |
 | 20 | **M01 phê duyệt chính thức tài liệu M03 v0.4.** | [PO Approved: Chưa] | **Chờ M01 xem xét phê duyệt sau khi hoàn tất.** |
+
+<a id="task07-screen-projection"></a>
+
+## Task07 — Screen/state projection cho PRD/US handoff
+
+Theo [PO-2026-12-01-01](../product/decision-log.md#po-2026-12-01-01), giữ Feature Map/35 node gốc/SC IDs/routes; bổ sung8 state đại diện trong cùng page, không screen nghiệp vụ hoặc route mới. [Inventory/FR-US-AC/DH mapping và QA](../product/task07-design-delta-plan.md#task07-execution-evidence), [handoff status](../product/task07-design-handoff.md#task07-current-handoff).
+
+Initial proposal ACK tại Timeline khác draft Review ACK; không Save-as-ack hoặc fake draft. Figma thể hiện unacked/acked/stale, nhưng Save/soft Confirm sau ack chưa nối final action tới khi contract đủ. No-soft vẫn Timeline→Manual Save; Generation→checking→Timeline là walkthrough sample, không engine validation. Search/no-results chỉ Should conditional, không tự chọn Could. Không đóng9 AC incomplete hoặc thay requirement nguồn từ screenshot.
+
+
+### Visual reference update — 01/12/2026
+
+[PO-2026-12-01-03](../product/decision-log.md#po-2026-12-01-03): [DS3 official](design-system.md#design-system-v30) thay visual DS2.1. Flow/FR/US/AC và pending contracts không đổi; [node targets hiện hành](../product/task07-design-handoff.md#ds3-current-handoff). Các nodeDS2.1 cũ là historical/reference.
+
+## Closure reference — DS3 official
+
+Nguồn visual hiện hành duy nhất: [DS3.0](design-system.md#design-system-v30), [official43 frame map](evidence/ds3-2026-12-01/frame-map.json). Node DS2.1 trong phần lịch sử không là target triển khai mới. Feature/Flow và requirements không thay đổi từ closure review; [interaction limits](../product/task07-design-handoff.md#ds3-closure-qa) giữ guard/technical pending.

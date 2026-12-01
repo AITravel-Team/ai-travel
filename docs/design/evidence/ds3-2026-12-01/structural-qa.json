@@ -1,0 +1,173 @@
+{
+  "frameCount": 43,
+  "fonts": [
+    "Plus Jakarta Sans",
+    "Outfit"
+  ],
+  "instanceCount": 379,
+  "boundNodes": 1418,
+  "variables": 60,
+  "textStyles": 9,
+  "components": 32,
+  "componentSets": [
+    {
+      "id": "305:250",
+      "name": "DS3 / ActionButton",
+      "count": 7
+    },
+    {
+      "id": "305:265",
+      "name": "DS3 / TextField",
+      "count": 4
+    },
+    {
+      "id": "306:107",
+      "name": "DS3 / BottomNavigation",
+      "count": 5
+    },
+    {
+      "id": "306:263",
+      "name": "DS3 / BudgetBasis",
+      "count": 2
+    },
+    {
+      "id": "306:268",
+      "name": "DS3 / Feedback",
+      "count": 5
+    },
+    {
+      "id": "323:371",
+      "name": "DS3 / Acknowledgment",
+      "count": 2
+    }
+  ],
+  "refs": 210,
+  "missing": [],
+  "blocked": [
+    {
+      "key": "hard",
+      "id": "327:922",
+      "reactions": 0
+    },
+    {
+      "key": "unknown",
+      "id": "327:941",
+      "reactions": 0
+    },
+    {
+      "key": "stale",
+      "id": "327:960",
+      "reactions": 0
+    },
+    {
+      "key": "inputError",
+      "id": "328:1456",
+      "reactions": 0
+    },
+    {
+      "key": "initialSoft",
+      "id": "325:624",
+      "reactions": 0
+    },
+    {
+      "key": "initialSoftStale",
+      "id": "325:798",
+      "reactions": 0
+    },
+    {
+      "key": "initialSoftAcknowledged",
+      "id": "325:711",
+      "reactions": 0
+    },
+    {
+      "key": "draftSoftAcknowledged",
+      "id": "326:863",
+      "reactions": 0
+    }
+  ],
+  "outside": [],
+  "preservation": {
+    "prototypeNormalized": "b529caa4",
+    "ds21Normalized": "933e15bb"
+  },
+  "minHeights": [
+    {
+      "id": "305:251",
+      "name": "State=Default",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:253",
+      "name": "State=Pressed",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:255",
+      "name": "State=Busy",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:257",
+      "name": "State=Disabled",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:259",
+      "name": "State=Secondary",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:261",
+      "name": "State=Focus",
+      "h": 64,
+      "min": 48
+    },
+    {
+      "id": "305:263",
+      "name": "State=Accent",
+      "h": 56,
+      "min": 48
+    },
+    {
+      "id": "305:266",
+      "name": "State=Default",
+      "h": 72,
+      "min": 48
+    },
+    {
+      "id": "305:269",
+      "name": "State=Focus",
+      "h": 74,
+      "min": 48
+    },
+    {
+      "id": "305:272",
+      "name": "State=Error",
+      "h": 94,
+      "min": 48
+    },
+    {
+      "id": "305:276",
+      "name": "State=Disabled",
+      "h": 72,
+      "min": 48
+    },
+    {
+      "id": "323:372",
+      "name": "Checked=false",
+      "h": 72,
+      "min": 48
+    },
+    {
+      "id": "323:375",
+      "name": "Checked=true",
+      "h": 72,
+      "min": 48
+    }
+  ]
+}
