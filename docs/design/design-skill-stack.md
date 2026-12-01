@@ -114,7 +114,7 @@ Không đổi Figma/source theo các findings. Thứ tự cải thiện đề ng
 
 Kiểm tra cấu trúc `SKILL.md`/frontmatter, metadata `agents/openai.yaml`, mode reference paths, provenance và toàn vẹn skill cũ. `skill-creator/quick_validate.py` chưa chạy thành công vì runtime thiếu PyYAML; dùng parser js-yaml sẵn có để kiểm YAML và assertions schema/naming/description/paths, không cài thêm dependency. Không gọi fallback này là full upstream test suite.
 
-Codex discovery ở lần tích hợp đầu chỉ được kiểm cấu trúc. Sau PO approval/pilot, đã gọi Codex app-server `skills/list` với `forceReload:true` tại worktree `ai-travel-week3-kb-sync`: tìm thấy name `impeccable`, scope `repo`, `enabled:true`, đúng path SKILL.md. [Evidence đã lọc](evidence/task07b-pilot-2026-12-01/skill-discovery.json). Đây là actual Codex discovery sau rescan, không khẳng định metadata của chat đang mở tự hot-reload; không chạy model hoặc Impeccable engine.
+Codex discovery ở lần tích hợp đầu chỉ được kiểm cấu trúc. Sau PO approval/pilot, đã gọi Codex app-server `skills/list` với `forceReload:true` tại worktree `ai-travel-week3-kb-sync`: tìm thấy name `impeccable`, scope `repo`, `enabled:true`, đúng path SKILL.md. Evidence đã lọc (historical evidence giữ local). Đây là actual Codex discovery sau rescan, không khẳng định metadata của chat đang mở tự hot-reload; không chạy model hoặc Impeccable engine.
 
 Stack đã được PO nghiệm thu tại [PO-2026-12-01-02](../product/decision-log.md#po-2026-12-01-02); Home/Explore pilot được giao riêng. Chờ PO nghiệm thu trực quan pilot trước rollout. Việc cài skill không chốt technical contract/dataset/provider và không đóng các AC/gates pending.
 
@@ -124,7 +124,7 @@ Stack đã được PO nghiệm thu tại [PO-2026-12-01-02](../product/decision
 - PASS: `node --check` đối với năm JavaScript bundle/helper được cài; đây chỉ syntax check, không chạy browser/engine hoặc security certification. Windows/POSIX launcher chưa runtime-test.
 - PASS: đối chiếu hash 69 skill cũ (68 PM/PO + 1 Mobile UI/UX), không file mất. Tổng folder skill hiện70. Trong các file tồn tại trước task, chỉ Design README được thêm đoạn liên kết; AGENTS/Research/PRD/FR/US/AC/DS/source/config/package/lockfile giữ nguyên byte.
 - PASS: 68 upstream resources được kiểm hash, gồm entrypoint gốc được lưu ở SKILL.upstream.md; metadata openai.yaml là adaptation có ghi nhận. Thêm74file gồm bundle/provenance/license/adapter và báo cáo; không tạo project hooks/provider config hoặc dependency mới.
-- Screenshot mới của [Home](evidence/task07-2026-12-01/after/home.png) và [Explore](evidence/task07-2026-12-01/after/explore.png) giống byte với evidence Task07 hiện có, nên tái sử dụng hai ảnh, không tạo bản sao trong repo. Việc này xác nhận ảnh lưu phù hợp lần render hiện tại, không chứng minh mọi node Figma giữ nguyên bằng hash toàn file.
+- Screenshot mới của Home (historical evidence giữ local) và Explore (historical evidence giữ local) giống byte với evidence Task07 hiện có, nên tái sử dụng hai ảnh, không tạo bản sao trong repo. Việc này xác nhận ảnh lưu phù hợp lần render hiện tại, không chứng minh mọi node Figma giữ nguyên bằng hash toàn file.
 - PASS: `git diff --check`; working branch và HEAD giữ nguyên, toàn bộ thay đổi chưa commit. Cài bằng helper không chạy upstream installer/hooks/engine. Logs/hash snapshot lưu ngoài repo ở `local-audit-output`.
 - BLOCKED: official quick validator thiếu PyYAML; đã kiểm schema bằng js-yaml có sẵn, không cài thêm package. Ở lượt integration ban đầu host discovery và refinement chưa thực hiện. Hiện Codex discovery sau forceReload đã xác nhận và sáu playbook áp dụng theo §7; executable detector/live/hooks và native/runtime/accessibility vẫn NOT RUN.
 
@@ -134,7 +134,7 @@ Stack đã được PO nghiệm thu tại [PO-2026-12-01-02](../product/decision
 
 **Phạm vi:** [PO-2026-12-01-02](../product/decision-log.md#po-2026-12-01-02). Giữ original IDs: [Home143:1626](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1626), [Explore143:1644](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1644). [Archive trước pilot214:2255](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=214-2255) chỉ chứa2frame Before, không là baseline official song song. Chưa PO visual acceptance hoặc rollout.
 
-[Before/After cùng viewport390×900](evidence/task07b-pilot-2026-12-01/before-after.png) · [Home comparison](evidence/task07b-pilot-2026-12-01/home-comparison.png) · [Explore comparison](evidence/task07b-pilot-2026-12-01/explore-comparison.png).
+Before/After cùng viewport390×900 (historical evidence giữ local) · Home comparison (historical evidence giữ local) · Explore comparison (historical evidence giữ local).
 
 | Playbook / thay đổi thực tế | Lý do thiết kế và critique sau sửa |
 | --- | --- |
@@ -149,7 +149,7 @@ Stack đã được PO nghiệm thu tại [PO-2026-12-01-02](../product/decision
 
 **Critique sau sửa:** Home không còn ảnh lặp, giá trị lập lịch rõ hơn và hai điểm đến có vai trò khác nhau. Explore đưa cả tên/mô tả hai điểm vào viewport, giảm cấu trúc lặp. Còn giới hạn: dùng2ảnh có sẵn nên chưa có art-direction asset mới; search vẫn visual proposal/0query reaction; nhãn nav và body dài cần text scaling/native QA. Không dùng vẻ ngoài nút/search để claim feature đã hoạt động. Không tự cho điểm usability tăng khi chưa test người dùng.
 
-**Visual checks:** Hai lần layout quan trọng đã render/quan sát; bản lỗi được loại khỏi handoff cuối. Ảnh final không thấy chữ cắt/đè ảnh/CTA che. Home content608 trong viewport612; Explore636 trong688 ở canvas390×900. Mỗi màn có đúng2visible photo fills khác hash, fontRoboto; hình chỉ là content photos, phần UI còn editable. DS collection/style/library giữ snapshot;41frame official khác không đổi trong các properties đã đối chiếu. [Structured preservation evidence](evidence/task07b-pilot-2026-12-01/figma-preservation.json) ghi rõ trường kiểm và giới hạn hash, không giả full-file digest.
+**Visual checks:** Hai lần layout quan trọng đã render/quan sát; bản lỗi được loại khỏi handoff cuối. Ảnh final không thấy chữ cắt/đè ảnh/CTA che. Home content608 trong viewport612; Explore636 trong688 ở canvas390×900. Mỗi màn có đúng2visible photo fills khác hash, fontRoboto; hình chỉ là content photos, phần UI còn editable. DS collection/style/library giữ snapshot;41frame official khác không đổi trong các properties đã đối chiếu. Structured preservation evidence (historical evidence giữ local) ghi rõ trường kiểm và giới hạn hash, không giả full-file digest.
 
 **Flow/guard:** Home CTA→Input, hero→Hội An Detail, hàng Mỹ Khê→Mỹ Khê Detail. Explore giữ Detail links/Planner và5tabs; không tạo lịch khi chỉ bấm Home CTA. Search không thêm query/filter, no-results hoặc service call; contract pending vẫn nguyên. Đã đối chiếu destinations cấu trúc, actual click-through/native/VoiceOver/TalkBack/DynamicType/safe-area runtime NOT RUN. Contrast roles giữ DS2.1, không tái gán PASS accessibility toàn sản phẩm từ hai ảnh.
 
