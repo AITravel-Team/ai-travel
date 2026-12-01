@@ -81,7 +81,8 @@
     "SKILL.md: controlled project entrypoint; original retained as SKILL.upstream.md",
     "agents/openai.yaml: project metadata and default prompt",
     "LICENSE and NOTICE.md copied from same upstream commit",
-    "UPSTREAM.json: provenance and upstream hashes"
+    "UPSTREAM.json: provenance and upstream hashes",
+    "reference/extract.md, reference/harden.md, reference/optimize.md: whitespace-only cleanup for PR34; upstream hashes above remain original source hashes"
   ],
   "notInstalled": [
     "project/global hooks",
