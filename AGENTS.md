@@ -4,7 +4,7 @@
 
 This is the repository root. Read application-specific AGENTS.md when entering apps/mobile or apps/api. Mobile targets React Native + Expo + TypeScript; API targets NestJS + TypeScript; the official database is MySQL 8.x. pnpm workspaces and Turborepo manage tooling.
 
-Current phase is Week 3 — Product Requirements. Snapshot 2026-11-28: main 3c89134 includes the Week 2 frontend prototype and DS/Figma documentation; backend, database and real AI are not implemented. See docs/product/decision-log.md#po-2026-11-28-01 and docs/product/roadmap.md#course-plan-five-weeks. The old structure-only phase is historical. Do not initialize another application, choose an ORM, create database schema/migrations, implement features, commit or push without a separately authorized task. The Week 2 mock scope is not the final product boundary.
+Current phase is Week 4 — Vibe Coding, authorized by PO-2026-12-02-01 within Issues #35–#44 and their per-task dependencies. Snapshot 2026-11-28: main 3c89134 includes the Week 2 frontend prototype and DS/Figma documentation; backend, database and real AI are not implemented. See docs/product/decision-log.md#po-2026-11-28-01 and docs/product/roadmap.md#course-plan-five-weeks. The old structure-only phase is historical. Do not initialize another application, choose an ORM, create database schema/migrations, implement features, commit or push without a separately authorized task. The Week 2 mock scope is not the final product boundary.
 
 ## Document reading order
 
@@ -153,6 +153,12 @@ Trước, trong và sau khi code:
 
 Electric Getaway DS3.0 is the sole official visual system: docs/design/design-system.md#design-system-v30. Official prototype Home306:284; library304:107. DS2.1 and prior node IDs are historical/archive only. Older references inside installed design skills do not override this PO-approved authority; preserve installed skill contents. No new exploration/redesign. Product PRD/FR/US/AC and traceability remain unchanged. See docs/product/week-03-final-summary.md#week3-final-closure for verification limits, including unresolved DS3-P01. Do not infer implementation/release authorization from design acceptance.
 
-## Week3 final acceptance — PO-2026-12-01-05
+## Historical authorization boundary at Week3 acceptance — PO-2026-12-01-05
 
 Week3 documentation ACCEPTED WITH CONDITIONS; DS3/visual ACCEPTED; Interaction QA PARTIAL. DS3-P01 stays OPEN in the proposed Week4 QA backlog. Do not repeat prototype fixes or redesign without new evidence. Week4 readiness CONDITIONAL, implementation NOT GRANTED, release NOT READY. Preserve all requirements,9 incomplete AC,technical/data dependencies,QR02/03,G1–G8. This acceptance authorizes documentation synchronization only; no commit/push/merge or Week4 execution.
+
+## Current implementation authority — PO-2026-12-02-01
+
+Read docs/product/decision-log.md#po-2026-12-02-01 and the assigned GitHub Issue35–44. PO has GRANTED WITH DEPENDENCIES Week4 source implementation within that Issue's scope/allowlist; do not ask again for already approved work with satisfied prerequisites. Earlier NOT GRANTED statements describe Week3 acceptance/history and are superseded only for this execution permission. Technical/data/provider/schema/policy pending items remain pending; do not choose them without review. Work on independent approved tasks while blocking only affected checklist items.
+
+PR34 merged47372ad: installed skills are available from main. DS3 Electric Getaway is the official visual target; existing DS2.1 frontend is legacy implementation to migrate, not a reason to restart the project. M03 owns domain/contracts/independent rules, M08 AI adapter/prompts/output, M09 API/orchestration/routes/integration; review shared boundaries before edits. Keep9incompleteAC,DS3-P01,QR02/03,G1–G8 open. Release is NOT READY. No new redesign, paid services, unapproved migration, scope expansion or automatic PR merges.
