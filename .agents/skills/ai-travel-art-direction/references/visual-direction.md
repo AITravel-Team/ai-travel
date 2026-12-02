@@ -1,4 +1,6 @@
-# Creative territory — PROPOSED
+# Creative territory — historical research / future proposals only
+
+Current official direction is Electric Getaway DS3.0. PO has closed exploration; the territories below record research ideas, not competing active directions or permission to redesign. Consult the current Decision Log before any future proposal.
 
 AI Travel can feel locally grounded, curious and trustworthy: real destination photography creates desire; practical uncertainty stays visible. These are proposed creative traits, not validated research findings or new brand approvals. Consult the actual persona/pain-point sources before claiming alignment.
 

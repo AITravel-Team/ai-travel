@@ -39,14 +39,14 @@ Giới hạn được thực thi bằng task scope và project entrypoint, **kh�
 
 ```text
 Research/Persona/Pain -> Product Decisions -> Feature/FR/US/AC/Flow
-                                      -> DS2.1 -> Figma targets/evidence
+                                      -> DS3.0 -> Figma targets/evidence
     Mobile UI/UX: mobile usability/accessibility/state/platform
     Impeccable: composition/type/layout/anti-slop/critique
     Figma MCP: read/render, write only when authorized
     Week4 RN/QA: authorized implementation and real-device verification
 ```
 
-Đọc [AI Context](../product/ai-context.md), [Decision Log](../product/decision-log.md), [Shared Context Rules](../../AGENTS.md#shared-context-rules), [KB index](README.md#knowledge-base-week3), requirements/flow liên quan và [DS2.1](design-system.md#ds-refinement-v21). Không tạo PRODUCT.md/DESIGN.md, KB hay yêu cầu song song. AGENTS.md nguyên vẹn; chỉ thêm liên kết stack vào Design README.
+Đọc [AI Context](../product/ai-context.md), [Decision Log](../product/decision-log.md), [Shared Context Rules](../../AGENTS.md#shared-context-rules), [KB index](README.md#knowledge-base-week3), requirements/flow liên quan và [DS3.0](design-system.md#design-system-v30). Electric Getaway/43 màn đã nghiệm thu; exploration kết thúc theo PO-2026-12-01-05. Chỉ critique trong phạm vi task; không tự redesign hoặc lặp sửa prototype thiếu bằng chứng mới. DS2.1 và kết quả pilot bên dưới là historical. Không tạo PRODUCT.md/DESIGN.md, KB hay yêu cầu song song; không cấp quyền code Week4 từ skill hoặc việc merge PR.
 
 Xung đột được giải quyết theo PO/Shared Context Rules hiện hành: DS giữ palette/type/tokens/components, generic recommendations không tự thay. Ví dụ iOS reference ưu tiên SF/17pt không tự thay Roboto/type scale đại diện đang duyệt; nguyên tắc distill “smart defaults” không được tự chọn sở thích/phương tiện; không bỏ required warnings, explicit acknowledgment hoặc discard confirmation để giảm bước. Guideline “≤4 choices” không là lý do xóa Bottom Navigation5 mục đã duyệt. Những vấn đề này được nêu/review theo phạm vi, không tự đổi product.
 

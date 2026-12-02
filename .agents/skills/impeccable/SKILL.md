@@ -10,21 +10,23 @@ metadata:
 
 # Impeccable — AI Travel integration
 
-This is a project adaptation of the pinned Codex skill. Original entrypoint is retained in [SKILL.upstream.md](SKILL.upstream.md); references/scripts are unmodified upstream resources. Follow this entrypoint and the selected playbook, not upstream installer/init/live setup. Nothing here authorizes UI edits, publication, new product policy, or Week4 implementation.
+This is a project adaptation of the pinned Codex skill. Original entrypoint is retained in [SKILL.upstream.md](SKILL.upstream.md); upstream references/scripts retain their source content except the whitespace adaptations recorded in UPSTREAM.json. Follow this entrypoint and the selected playbook, not upstream installer/init/live setup. Nothing here authorizes UI edits, publication, new product policy, or Week4 implementation.
 
 ## Shared context and responsibilities
 
-Resolve project document paths from the repository root. Read `docs/product/ai-context.md`, relevant `docs/product/decision-log.md` approvals, `AGENTS.md#shared-context-rules`, and the index `docs/design/README.md#knowledge-base-week3`. Then load the task's persona/evidence, Feature/FR/US/AC/flow, `docs/design/design-system.md#ds-refinement-v21`, and Figma target/handoff. Keep product approval, artifact location, implementation, and verification separate.
+Resolve project document paths from the repository root. Read `docs/product/ai-context.md`, relevant `docs/product/decision-log.md` approvals, `AGENTS.md#shared-context-rules`, and the index `docs/design/README.md#knowledge-base-week3`. Then load the task's persona/evidence, Feature/FR/US/AC/flow, `docs/design/design-system.md#design-system-v30`, and Figma target/handoff. Keep product approval, artifact location, implementation, and verification separate.
 
 - **Impeccable:** visual hierarchy, composition, typography application, spacing, art direction and anti-slop critique.
 - **mobile-uiux-pro-max:** mobile usability, accessibility, states, touch targets, keyboard, native conventions; read its skill/relevant references for mobile work.
-- **DS2.1:** authoritative palette, type roles, tokens and components. A playbook does not replace it.
+- **DS3.0 — Electric Getaway:** authoritative palette, type roles, tokens and components. DS2.1 is historical design/legacy implementation reference only. A playbook does not replace the official DS3 system.
 - **Figma MCP:** editable design execution only when authorized; actual screenshots and visual verification. Read the available Figma skills before calling their gated tools.
 - **Developer/QA:** verify real Expo/RN behavior separately. Figma geometry or a web detector result is not native accessibility/runtime evidence.
 
 Do not create PRODUCT.md, DESIGN.md, a second requirement store, new personas or survey evidence. Existing documents above fulfill those roles. Do not overwrite AGENTS.md or skill vendor libraries. Respect approved guest/local/save/check/ack behavior. Never auto-assign optional preferences, remove a required safeguard, or change typography/palette because generic guidance suggests a different default.
 
 ## Controlled execution
+
+PO-2026-12-01-05 closes visual exploration: do not initiate redesign, new concepts or repeat prototype fixes without a new authorized task and relevant evidence. Critique may identify findings; it does not authorize changing the accepted visual direction. Reading a skill does not grant Week4 source implementation permission.
 
 Guidance-only mode is the installed default for this project. Read context directly from the linked KB. Do not automatically run `scripts/impeccable context`, launch/download an engine, `npx impeccable`, init/document/doctor repair, hooks, pin/unpin, live/generate, browser injection, overlays, or upstream subagent registration. Upstream resources remain inert; enabling executable tooling requires a separate explicit task and inspection of its effects.
 

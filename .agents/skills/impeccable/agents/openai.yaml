@@ -1,6 +1,6 @@
 interface:
   display_name: "Impeccable — AI Travel"
-  short_description: "Visual critique and polish within approved DS2.1"
+  short_description: "Visual critique within approved Electric Getaway DS3.0"
   default_prompt: "Use $impeccable critique to review this AI Travel screen against the approved Design System and Shared Knowledge Base."
 policy:
   allow_implicit_invocation: true

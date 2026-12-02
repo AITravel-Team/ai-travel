@@ -79,7 +79,8 @@
   },
   "localAdaptations": [
     "SKILL.md: controlled project entrypoint; original retained as SKILL.upstream.md",
-    "agents/openai.yaml: project metadata and default prompt",
+    "agents/openai.yaml: project metadata and default prompt; DS3.0 current authority",
+    "SKILL.md: DS3.0 authority and closed-exploration boundary per PO-2026-12-01-05",
     "LICENSE and NOTICE.md copied from same upstream commit",
     "UPSTREAM.json: provenance and upstream hashes",
     "reference/extract.md, reference/harden.md, reference/optimize.md: whitespace-only cleanup for PR34; upstream hashes above remain original source hashes"
