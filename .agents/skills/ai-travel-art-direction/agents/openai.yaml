@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Travel Art Direction"
+  short_description: "Travel visual critique within approved DS3.0"
+  default_prompt: "Use $ai-travel-art-direction to review composition and photography within AI Travel's approved Electric Getaway DS3.0 and task scope. Do not reopen exploration or redesign without a new explicit PO task."
+policy:
+  allow_implicit_invocation: true
