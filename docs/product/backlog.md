@@ -1,17 +1,25 @@
 ---
 artifact: week4-development-readiness-and-proposed-backlog
-version: "0.1"
+version: "0.2"
 created: 2026-11-30
-status: conditionally_accepted_documentation_Task06
+updated: 2026-12-02
+status: implementation_authorized_with_dependencies
 approval: accepted_by_PO_with_pending_dependencies
 acceptance_record: PO-2026-11-30-05
-authority: PO-2026-11-30-04
-execution_authorized: documentation_and_readiness_review_only
+authority: PO-2026-12-02-01
+execution_authorized: scoped_week4_implementation_with_dependencies
+historical_authority: PO-2026-11-30-04
+release_readiness: NOT_READY
 ---
 
-# Week4 — Development Readiness & Proposed Backlog
+# Week4 — Development Readiness & Backlog
 
-Nguồn: [PO-04](decision-log.md#po-2026-11-30-04), [Final Review](final-requirements-review.md), [Scope/BR/Gates](week-03-mvp-scope.md), [Stories/AC](user-stories.md), [VI/TE](story-map-and-value-flow.md). Đây là **proposed backlog**, không assignment/sprint commitment/allowlist quyền code. Không tạo Issue hoặc chốt API/schema/ORM/model. Giữ feature/story definitions ở nguồn, bảng này chỉ đề xuất thứ tự và handoff.
+## Execution authorization — 02/12/2026
+
+[PO-2026-12-02-01](decision-log.md#po-2026-12-02-01) cấp GRANTED WITH DEPENDENCIES cho10Issue35–44; các bảng proposal/preparation bên dưới giữ snapshot lịch sử, không là lệnh chặn toàn bộ code. Issue GitHub hiện hành là nơi theo dõi assignment/readiness checklist; requirements vẫn ở PRD/US/AC/RTM. Không tự đóng pending expected/gates. PR34 đã merge47372ad, không còn dependency chờ Skill Stack.
+
+
+**Historical — Task06 preparation snapshot:** Nguồn [PO-04](decision-log.md#po-2026-11-30-04), [Final Review](final-requirements-review.md), [Scope/BR/Gates](week-03-mvp-scope.md), [Stories/AC](user-stories.md), [VI/TE](story-map-and-value-flow.md). Các bảng proposal bên dưới lưu kế hoạch/readiness tại thời điểm Task06, không phải assignment hiện hành hoặc lệnh cấm code Week4. Quyền hiện tại theo PO-2026-12-02-01 và checklist/allowlist Issues #35–#44; vẫn không tự chốt API/schema/ORM/model còn pending. Feature/story definitions giữ ở nguồn, không tạo bản song song.
 
 ## 1. Development readiness theo capability
 

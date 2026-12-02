@@ -675,3 +675,16 @@ Nguồn: yêu cầu PO REVIEW — DS3.0 FINALIZATION & WEEK 3 CLOSURE, 01/12/202
 - DS3-P01 OPEN, chuyển backlog QA Week4; không tiếp tục redesign/exploration hoặc sửa prototype khi chưa có bằng chứng mới. Đây là chấp nhận ngoại lệ nghiệm thu, không xác nhận đã sửa lỗi.
 - Giữ29Features/32FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. Không tự đóng blockers hoặc coi approval là quyền code/release.
 - Chỉ đồng bộ local documentation và chuẩn bị đề xuất commit/PR. Chưa commit/push/merge, không sửa source/Figma/GitHub hoặc bắt đầu Week4.
+
+<a id="po-2026-12-02-01"></a>
+## PO-2026-12-02-01 — Cho phép triển khai Week4 theo dependencies
+
+- status: APPROVED
+- source: lệnh trực tiếp M01 ngày02/12/2026: review/merge PR34, cấp quyền10Issue35–44, gỡ implementation-not-authorized và chặn toànIssue, đồng bộ Shared KB.
+- Implementation Authorization: GRANTED WITH DEPENDENCIES cho #35–#44 trong scope/file ownership/allowlist tương ứng. Không cần xin lại quyền code cho đầu việc đã duyệt và đủ dependency. Owner báo phần bắt đầu/capacity; READY không tự là In Progress/DONE.
+- M01 điều phối và code Home/Explore/Detail; M02 data; M03 domain/shared contracts/validation source; M04 foundations; M05 components; M06 Planner/Trips/storage; M07 itinerary UI; M08 AI adapter/prompt/output/eval; M09 API/orchestration/integration; M10 tests/native/offline/DS3-P01. Không mở task ngoài approved MVP.
+- PR34 đã MERGED vào main47372adf4ade85849b8b60d5f462f8cb47de7dc2; Impeccable/AI Travel Art Direction project-local có hiệu lực cùng Mobile UI/UX và DS3. Không hooks/engine/livebrowser hoặc thêm paidservice.
+- Cho thực hiện phần độc lập: DS3 foundations, components props/logic đã duyệt, existing-domain regression, data provenance/validation theo hợp đồng hiện có, nền NestJS theo stack đã duyệt, test harness. Screen style/integration chờ theme/components; phần schema/ORM/provider/API/state/ack/data chưa review giữ BLOCKED riêng.
+- Technical representation/contract/schema/provider/policy đang pending không được tự coi approved từ lệnh triển khai. M03/M08/M09 review ownership/interfaces; M01 chốt hành vi mới nếu phát sinh. Thiếu đầu vào chỉ block phần bị ảnh hưởng, tiếp tục phần độc lập.
+- Giữ29Features/32FR/28US/111AC/4VI. Không đóng9AC incomplete018/022/036/065/083/089/092/100/109, QR02/03, G1–G8 hoặc DS3-P01. Không redesign, tự migrate dữ liệu cũ hoặc đổi MVP. Release Readiness: NOT READY; native/realAI evidence không tự PASS.
+- Đợt tổ chức này không triển khai source. Thành viên làm branch/PR riêng, không tự merge. Quyền merge PR34 chỉ là ngoại lệ được nêu rõ trong lệnh PO, không là quyền tự merge mọi PR.
