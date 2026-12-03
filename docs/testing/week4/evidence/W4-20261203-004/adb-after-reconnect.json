@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-03T05:32:21.337Z",
+  "finishedAt": "2026-12-03T05:32:21.392Z",
+  "command": [
+    "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "getprop",
+    "ro.build.version.sdk"
+  ],
+  "exitCode": 0,
+  "stdout": "37\r\n",
+  "stderr": ""
+}

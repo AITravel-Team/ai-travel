@@ -1,0 +1,902 @@
+[
+  {
+    "id": "TC-W4-014-A37-01",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Empty form does not enable generation",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open AI Planner",
+      "Inspect create action without entering data"
+    ],
+    "expected": "Create action disabled; planner remains visible",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:02:42.408562+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:02:43.921662+00:00"
+  },
+  {
+    "id": "TC-W4-013-A37-01",
+    "ac": "AC-013",
+    "case": "TC-W4-013",
+    "trace": "[AC-013](../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+    "title": "Valid five required business inputs, guest",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Select region/date/days/people/budget and basis",
+      "Leave optional empty",
+      "Inspect action and group total"
+    ],
+    "expected": "Create enabled without login; total group 900000 VND",
+    "limits": "Form readiness only; generation success tested separately",
+    "startedAt": "2026-12-03T04:02:43.923242+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "visibleTextFound": "900.000"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:07.435778+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-02",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required date, blank",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace date with ''",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:07.436780+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "",
+        "actualAfterInput": "DD/MM/YYYY"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:16.338280+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-03",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required date, spaces",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace date with '   '",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:16.339294+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "   ",
+        "actualAfterInput": "   "
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:26.764362+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-04",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required days, blank",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace days with ''",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:26.764362+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "",
+        "actualAfterInput": "1–3"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:35.897034+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-05",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required days, spaces",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace days with '   '",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:35.898033+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "   ",
+        "actualAfterInput": "   "
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:46.214246+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-06",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required people, blank",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace people with ''",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:46.214246+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "",
+        "actualAfterInput": "1–10"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:03:55.029582+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-07",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required people, spaces",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace people with '   '",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:03:55.030553+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "   ",
+        "actualAfterInput": "   "
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:05.291627+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-08",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required budget, blank",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace budget with ''",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:04:05.293134+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "budget",
+        "requested": "",
+        "actualAfterInput": "Nhập số VND nguyên"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:14.041988+00:00"
+  },
+  {
+    "id": "TC-W4-014-A37-09",
+    "ac": "AC-014",
+    "case": "TC-W4-014",
+    "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+    "title": "Required budget, spaces",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "All other fields valid",
+      "Replace budget with '   '",
+      "Blur and inspect error/action",
+      "Restore valid field"
+    ],
+    "expected": "Generation disabled and textual validation error; other fields retained",
+    "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input",
+    "startedAt": "2026-12-03T04:04:14.043469+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "budget",
+        "requested": "   ",
+        "actualAfterInput": "   "
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "visibleTextFound": "! "
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:24.079457+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-01",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "days boundary 0",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter days=0",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=False; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:04:24.080371+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "0",
+        "actualAfterInput": "0"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:34.198192+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-02",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "days boundary 1",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter days=1",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=True; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:04:34.198192+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "1",
+        "actualAfterInput": "1"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:44.528474+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-03",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "days boundary 3",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter days=3",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=True; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:04:44.528474+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:04:55.568789+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-04",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "days boundary 4",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter days=4",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=False; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:04:55.569757+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "days",
+        "requested": "4",
+        "actualAfterInput": "4"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:06.710580+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-05",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "people boundary 0",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter people=0",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=False; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:06.711583+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "0",
+        "actualAfterInput": "0"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:17.551527+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-06",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "people boundary 1",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter people=1",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=True; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:17.553035+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "1",
+        "actualAfterInput": "1"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:28.257824+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-07",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "people boundary 10",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter people=10",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=True; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:28.258812+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "10",
+        "actualAfterInput": "10"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:38.998365+00:00"
+  },
+  {
+    "id": "TC-W4-015-A37-08",
+    "ac": "AC-015",
+    "case": "TC-W4-015",
+    "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+    "title": "people boundary 11",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Other inputs valid",
+      "Enter people=11",
+      "Inspect create state",
+      "Restore input"
+    ],
+    "expected": "Create enabled=False; approved range only",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:38.999325+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "people",
+        "requested": "11",
+        "actualAfterInput": "11"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:50.316738+00:00"
+  },
+  {
+    "id": "TC-W4-020-A37-01",
+    "ac": "AC-020",
+    "case": "TC-W4-020",
+    "trace": "[AC-020](../../product/acceptance-criteria.md#ac-020); FR-006 / US-006 / VI-1; Must.",
+    "title": "Budget basis 5 round trips",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Start at 900000 group, 3 people",
+      "Switch group/person five times without editing"
+    ],
+    "expected": "Group total remains 900000 VND each switch",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:50.317736+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "visibleTextFound": "900.000"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:05:59.653501+00:00"
+  },
+  {
+    "id": "TC-W4-021-A37-01",
+    "ac": "AC-021",
+    "case": "TC-W4-021",
+    "trace": "[AC-021](../../product/acceptance-criteria.md#ac-021); FR-006 / US-006 / VI-1; Must.",
+    "title": "Fractional per-person display preserves total",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Set group 1000000, people 3",
+      "Switch person then group"
+    ],
+    "expected": "Approximate per-person label; group total unchanged 1000000",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-03T04:05:59.654508+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "budget",
+        "requested": "1000000",
+        "actualAfterInput": "1000000"
+      },
+      {
+        "visibleTextFound": "xấp xỉ"
+      },
+      {
+        "visibleTextFound": "1.000.000"
+      },
+      {
+        "visibleTextFound": "1.000.000"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:06:14.307152+00:00"
+  },
+  {
+    "id": "TC-W4-016-A37-01",
+    "ac": "AC-016",
+    "case": "TC-W4-016",
+    "trace": "[AC-016](../../product/acceptance-criteria.md#ac-016); FR-005 / US-005 / VI-1; Must.",
+    "title": "Optional fields remain unselected",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Inspect optional inputs after required fields entered"
+    ],
+    "expected": "No user preference or transport automatically selected",
+    "limits": "UI only; payload mode/ETA not instrumented",
+    "startedAt": "2026-12-03T04:06:14.308027+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "label": "Sở thích · tùy chọn",
+        "actual": "Chưa chọn"
+      },
+      {
+        "label": "Phương tiện · tùy chọn",
+        "actual": "Chưa chọn"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:06:19.030334+00:00"
+  }
+]

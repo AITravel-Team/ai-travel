@@ -1,0 +1,131 @@
+{
+  "createdAt": "2026-12-03T05:11:23.879Z",
+  "baseline": "e627987e8097c11d308a31900056ac43149cc629",
+  "branch": "M10-w2-10-issue-22",
+  "moved": [
+    {
+      "from": "docs/testing/week4/android-api37-test-plan.md",
+      "to": "docs/testing/week4/planning/android-api37-test-plan.md"
+    },
+    {
+      "from": "docs/testing/week4/w4-10-readiness-review-2026-12-02.md",
+      "to": "docs/testing/week4/planning/w4-10-readiness-review-2026-12-02.md"
+    },
+    {
+      "from": "docs/testing/week4/ai-evaluation-prep.md",
+      "to": "docs/testing/week4/planning/ai-evaluation-prep.md"
+    },
+    {
+      "from": "docs/testing/week4/ac-traceability-matrix.md",
+      "to": "docs/testing/week4/traceability/ac-traceability-matrix.md"
+    },
+    {
+      "from": "docs/testing/week4/test-cases.md",
+      "to": "docs/testing/week4/test-cases/test-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/android-api37-test-cases.md",
+      "to": "docs/testing/week4/test-cases/android-api37-test-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/edge-cases.md",
+      "to": "docs/testing/week4/test-cases/edge-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/native-qa-checklist.md",
+      "to": "docs/testing/week4/test-cases/native-qa-checklist.md"
+    },
+    {
+      "from": "docs/testing/week4/issues-and-retest-log.md",
+      "to": "docs/testing/week4/issues/issues-and-retest-log.md"
+    },
+    {
+      "from": "docs/testing/week4/qa-report.md",
+      "to": "docs/testing/week4/reports/qa-report.md"
+    },
+    {
+      "from": "docs/testing/week4/demo-checklist.md",
+      "to": "docs/testing/week4/handoff/demo-checklist.md"
+    },
+    {
+      "from": "docs/testing/week4/qa-handoff.md",
+      "to": "docs/testing/week4/handoff/qa-handoff.md"
+    },
+    {
+      "from": "docs/testing/week4/pr-handoff.md",
+      "to": "docs/testing/week4/handoff/pr-handoff.md"
+    }
+  ],
+  "updated": [
+    "docs/testing/week4/evidence/README.md",
+    "docs/testing/week4/executions/README.md",
+    "docs/testing/week4/executions/W4-20261202-003.md",
+    "docs/testing/week4/executions/W4-20261203-001.md",
+    "docs/testing/week4/executions/W4-20261203-002.md",
+    "docs/testing/week4/README.md",
+    "tests/e2e/android-api37/native_suite.py",
+    "tests/e2e/android-api37/README.md",
+    "tests/e2e/android-api37/summarize.mjs"
+  ],
+  "created": [
+    "apps/mobile/tests/integration/helpers/week4ProcessStorageWorker.mjs",
+    "apps/mobile/tests/integration/week4ProcessPersistence.test.mjs",
+    "apps/mobile/tests/integration/week4Timezone.test.mjs",
+    "docs/testing/week4/evidence/PLAN-API37-20261203-001/README.md",
+    "docs/testing/week4/evidence/W4-20261202-001/README.md",
+    "docs/testing/week4/evidence/W4-20261202-002/README.md",
+    "docs/testing/week4/evidence/W4-20261202-003/README.md",
+    "docs/testing/week4/evidence/W4-20261203-001/README.md",
+    "docs/testing/week4/evidence/W4-20261203-002/README.md",
+    "docs/testing/week4/evidence/W4-20261203-003/README.md",
+    "docs/testing/week4/evidence/W4-20261203-003/audit-syntax.command.json",
+    "docs/testing/week4/evidence/W4-20261203-003/audit-syntax.stderr.log",
+    "docs/testing/week4/evidence/W4-20261203-003/audit-syntax.stdout.log",
+    "docs/testing/week4/evidence/W4-20261203-003/changes.json",
+    "docs/testing/week4/evidence/W4-20261203-003/document-validation-1.json",
+    "docs/testing/week4/evidence/W4-20261203-003/document-validation.json",
+    "docs/testing/week4/evidence/W4-20261203-003/environment.json",
+    "docs/testing/week4/evidence/W4-20261203-003/evidence-index.json",
+    "docs/testing/week4/evidence/W4-20261203-003/git-final.json",
+    "docs/testing/week4/evidence/W4-20261203-003/historical-audit.json",
+    "docs/testing/week4/evidence/W4-20261203-003/live-log-observation.json",
+    "docs/testing/week4/evidence/W4-20261203-003/logic-case-results.json",
+    "docs/testing/week4/evidence/W4-20261203-003/manifest-after.json",
+    "docs/testing/week4/evidence/W4-20261203-003/manifest-before.json",
+    "docs/testing/week4/evidence/W4-20261203-003/node-regression.command.json",
+    "docs/testing/week4/evidence/W4-20261203-003/node-regression.stderr.log",
+    "docs/testing/week4/evidence/W4-20261203-003/node-regression.stdout.log",
+    "docs/testing/week4/evidence/W4-20261203-003/plan-environment-review.json",
+    "docs/testing/week4/evidence/W4-20261203-003/python-syntax.command.json",
+    "docs/testing/week4/evidence/W4-20261203-003/python-syntax.stderr.log",
+    "docs/testing/week4/evidence/W4-20261203-003/python-syntax.stdout.log",
+    "docs/testing/week4/evidence/W4-20261203-003/relocation-manifest.json",
+    "docs/testing/week4/evidence/W4-20261203-003/review-files.json",
+    "docs/testing/week4/evidence/W4-20261203-003/secret-review.json",
+    "docs/testing/week4/evidence/W4-20261203-003/source-register.json",
+    "docs/testing/week4/evidence/W4-20261203-003/summarizer-syntax.command.json",
+    "docs/testing/week4/evidence/W4-20261203-003/summarizer-syntax.stderr.log",
+    "docs/testing/week4/evidence/W4-20261203-003/summarizer-syntax.stdout.log",
+    "docs/testing/week4/evidence/W4-20261203-003/typecheck.command.json",
+    "docs/testing/week4/evidence/W4-20261203-003/typecheck.stderr.log",
+    "docs/testing/week4/evidence/W4-20261203-003/typecheck.stdout.log",
+    "docs/testing/week4/evidence/W4-20261203-003/verification-final.json",
+    "docs/testing/week4/executions/PLAN-API37-20261203-001.md",
+    "docs/testing/week4/executions/W4-20261202-001.md",
+    "docs/testing/week4/executions/W4-20261202-002.md",
+    "docs/testing/week4/executions/W4-20261203-003.md",
+    "docs/testing/week4/reports/audit-report.md",
+    "docs/testing/week4/traceability/coverage-report.md",
+    "tests/e2e/week4-audit/README.md",
+    "tests/e2e/week4-audit/audit.mjs",
+    "tests/e2e/week4-audit/review-package.mjs"
+  ],
+  "liveExternalAppend": [
+    "docs/testing/week4/evidence/W4-20261203-002/emulator.stdout.log"
+  ],
+  "preservedUserChanges": [
+    " M docs/testing/w2-10/w2-10-qa-readiness-review.md",
+    " M docs/testing/w2-10/w2-10-qa-usability.md"
+  ],
+  "limits": "No original raw evidence deleted/moved; original Week2 kept. Two old source paths and README updated for documentation relocation; app source untouched."
+}

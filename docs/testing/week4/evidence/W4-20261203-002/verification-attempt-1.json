@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-12-03T04:31:52.893Z",
+  "kind": "documentation-scope-and-evidence-verification",
+  "checks": [
+    {
+      "name": "protected-files-preserved",
+      "ok": true,
+      "detail": {
+        "preserved": 2101,
+        "changed": [
+          "docs/testing/week4/ac-traceability-matrix.md",
+          "docs/testing/week4/android-api37-test-plan.md",
+          "docs/testing/week4/demo-checklist.md",
+          "docs/testing/week4/issues-and-retest-log.md",
+          "docs/testing/week4/native-qa-checklist.md",
+          "docs/testing/week4/pr-handoff.md",
+          "docs/testing/week4/qa-report.md",
+          "docs/testing/week4/README.md",
+          "docs/testing/week4/test-cases.md"
+        ],
+        "authorizedDocumentUpdates": [
+          "docs/testing/week4/README.md",
+          "docs/testing/week4/qa-report.md",
+          "docs/testing/week4/android-api37-test-plan.md",
+          "docs/testing/week4/test-cases.md",
+          "docs/testing/week4/ac-traceability-matrix.md",
+          "docs/testing/week4/native-qa-checklist.md",
+          "docs/testing/week4/issues-and-retest-log.md",
+          "docs/testing/week4/demo-checklist.md",
+          "docs/testing/week4/pr-handoff.md"
+        ]
+      }
+    },
+    {
+      "name": "local-links",
+      "ok": true,
+      "detail": {
+        "localLinks": 944,
+        "failures": []
+      }
+    },
+    {
+      "name": "canonical-111-case-ids",
+      "ok": true,
+      "detail": {
+        "count": 111,
+        "unique": 111
+      }
+    },
+    {
+      "name": "native-counts-derived",
+      "ok": true,
+      "detail": {
+        "attempts": 42,
+        "unique": 38,
+        "counts": {
+          "PASS": 37,
+          "FAIL": 0,
+          "NOT RUN": 1
+        }
+      }
+    },
+    {
+      "name": "expected-native-counts",
+      "ok": true
+    },
+    {
+      "name": "all-case-evidence-and-manifests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "fresh-node-81",
+      "ok": true
+    },
+    {
+      "name": "typecheck-exit-zero",
+      "ok": true
+    },
+    {
+      "name": "validator-failure-retained",
+      "ok": true
+    },
+    {
+      "name": "font-restored",
+      "ok": true
+    },
+    {
+      "name": "head-preserved",
+      "ok": true
+    },
+    {
+      "name": "expo-generated-comment-restored",
+      "ok": true
+    },
+    {
+      "name": "evidence-files-below-github-size-limit",
+      "ok": true,
+      "detail": {
+        "files": 430,
+        "totalBytes": 25703032
+      }
+    }
+  ],
+  "passed": 13,
+  "failed": []
+}

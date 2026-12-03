@@ -1,0 +1,11 @@
+﻿{
+    "startedAt":  "2026-12-03T10:53:20.0050340+07:00",
+    "pid":  7644,
+    "executable":  "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe",
+    "arguments":  [
+                      "-avd",
+                      "Medium_Phone_API_37.0",
+                      "-no-snapshot-save"
+                  ],
+    "wipeData":  false
+}

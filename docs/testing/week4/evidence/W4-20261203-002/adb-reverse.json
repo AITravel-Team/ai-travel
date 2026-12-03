@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-03T03:55:48.813Z",
+  "finishedAt": "2026-12-03T03:55:48.849Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+  "args": [
+    "-s",
+    "emulator-5554",
+    "reverse",
+    "tcp:8081",
+    "tcp:8081"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "adb-reverse.stdout.log",
+  "stderr": "adb-reverse.stderr.log"
+}

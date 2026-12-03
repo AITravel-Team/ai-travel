@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-03T03:57:04.463Z",
+  "finishedAt": "2026-12-03T03:57:04.539Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+  "args": [
+    "-s",
+    "emulator-5554",
+    "logcat",
+    "-d",
+    "-t",
+    "250",
+    "-v",
+    "threadtime",
+    "Expo:V",
+    "ReactNativeJS:V",
+    "AndroidRuntime:E",
+    "*:S"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "launch-logcat.stdout.log",
+  "stderr": "launch-logcat.stderr.log"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "TC-W4-020-A37-01",
+  "ac": "AC-020",
+  "case": "TC-W4-020",
+  "trace": "[AC-020](../../product/acceptance-criteria.md#ac-020); FR-006 / US-006 / VI-1; Must.",
+  "title": "Budget basis 5 round trips",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Start at 900000 group, 3 people",
+    "Switch group/person five times without editing"
+  ],
+  "expected": "Group total remains 900000 VND each switch",
+  "limits": "UI assertions only; not full AC acceptance",
+  "startedAt": "2026-12-03T04:05:50.317736+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "visibleTextFound": "900.000"
+    },
+    {
+      "label": "Tạo lịch trình mẫu",
+      "enabled": true,
+      "expected": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:05:59.653501+00:00"
+}

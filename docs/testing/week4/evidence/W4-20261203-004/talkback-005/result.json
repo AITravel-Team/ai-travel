@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-03T06:12:37.821970+00:00",
+  "talkBackOriginalServices": "null",
+  "accessibilityEnabledBefore": "1",
+  "scope": "Actual TalkBack accessibility-focus gestures; audible announcement correctness not verified by this collector",
+  "serviceBound": true,
+  "touchExplorationEnabled": true,
+  "notificationPermission": "declined (not needed for QA)",
+  "result": "NOT RUN",
+  "error": "TalkBack did not focus target AI Planner; actual=['AI TRAVEL']",
+  "restoredServices": "null",
+  "restoredAccessibilityEnabled": "1",
+  "finishedAt": "2026-12-03T06:13:15.214380+00:00"
+}

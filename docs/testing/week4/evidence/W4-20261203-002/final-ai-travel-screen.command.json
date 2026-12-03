@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-03T04:26:16.293Z",
+  "finishedAt": "2026-12-03T04:26:20.501Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/inspect_session.py",
+    "--evidence",
+    "D:/cd3/ai-travel/docs/testing/week4/evidence/W4-20261203-002",
+    "--name",
+    "final-ai-travel"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "final-ai-travel-screen.stdout.log",
+  "stderr": "final-ai-travel-screen.stderr.log"
+}

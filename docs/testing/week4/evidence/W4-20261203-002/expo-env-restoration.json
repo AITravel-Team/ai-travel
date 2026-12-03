@@ -1,0 +1,10 @@
+{
+  "restoredAt": "2026-12-03T04:27:18.979Z",
+  "file": "apps/mobile/expo-env.d.ts",
+  "generatedHash": "6fc02634da46d3edc5a88eec9173ba6bf709726be3cba83c73ebd8e859d5c147",
+  "restoredHash": "09464bbdd1ffa2b7a502014bdf3753b02274021d9af7ecd6237335a0313f7a4c",
+  "matchesBefore": true,
+  "byteSource": "HEAD with checkout CRLF",
+  "firstAttempt": "HEAD LF bytes did not match checkout CRLF; aborted before writing",
+  "reason": "Restore only Expo CLI generated comment and exact original checkout bytes"
+}

@@ -1,0 +1,2078 @@
+{
+  "executionId": "W4-20261202-003",
+  "startedAt": "2026-12-02T16:58:43.905Z",
+  "finishedAt": "2026-12-02T16:58:45.207Z",
+  "procedure": "Read-only checks of all Week4 local Markdown links/anchors, new-file encoding/whitespace/JSON, canonical case/trace counts, evidence summary and before/after preservation; only this derived validation output is written",
+  "exitCode": 0,
+  "checksRun": 261,
+  "linkCount": 531,
+  "failed": [],
+  "newFiles": [
+    "apps/mobile/tests/integration/week4QueuedFaults.test.mjs",
+    "docs/testing/week4/README.md",
+    "docs/testing/week4/ai-evaluation-prep.md",
+    "docs/testing/week4/demo-checklist.md",
+    "docs/testing/week4/edge-cases.md",
+    "docs/testing/week4/evidence/W4-20261202-003/adb-host.json",
+    "docs/testing/week4/evidence/W4-20261202-003/case-source.json",
+    "docs/testing/week4/evidence/W4-20261202-003/document-validation.json",
+    "docs/testing/week4/evidence/W4-20261202-003/environment.json",
+    "docs/testing/week4/evidence/W4-20261202-003/mobile-uiux-validators.json",
+    "docs/testing/week4/evidence/W4-20261202-003/node-tests-after.json",
+    "docs/testing/week4/evidence/W4-20261202-003/node-tests-before.json",
+    "docs/testing/week4/evidence/W4-20261202-003/preservation-before.json",
+    "docs/testing/week4/executions/W4-20261202-003.md",
+    "docs/testing/week4/issues-and-retest-log.md",
+    "docs/testing/week4/native-qa-checklist.md",
+    "docs/testing/week4/pr-handoff.md",
+    "docs/testing/week4/qa-handoff.md",
+    "docs/testing/week4/qa-report.md",
+    "docs/testing/week4/templates/execution.md",
+    "docs/testing/week4/test-cases.md"
+  ],
+  "checks": [
+    {
+      "name": "Local links and anchors",
+      "result": "PASS",
+      "details": {
+        "checked": 531,
+        "files": 14
+      }
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/ai-evaluation-prep.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/demo-checklist.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/edge-cases.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/adb-host.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/adb-host.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/case-source.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/case-source.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/document-validation.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/document-validation.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/environment.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/environment.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/mobile-uiux-validators.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/mobile-uiux-validators.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/node-tests-after.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/node-tests-after.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/node-tests-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/node-tests-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261202-003/preservation-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261202-003/preservation-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/executions/W4-20261202-003.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/issues-and-retest-log.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/native-qa-checklist.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/pr-handoff.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/qa-handoff.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/qa-report.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/README.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/templates/execution.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/test-cases.md",
+      "result": "PASS"
+    },
+    {
+      "name": "111 unique cases",
+      "result": "PASS",
+      "details": {
+        "count": 111,
+        "unique": 111
+      }
+    },
+    {
+      "name": "Expected and trace AC-001",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-001",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-001"
+        ],
+        "mappedFR": [
+          "FR-001"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-002",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-002",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-001"
+        ],
+        "mappedFR": [
+          "FR-001"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-003",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-003",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-001"
+        ],
+        "mappedFR": [
+          "FR-001"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-004",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-004",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-002"
+        ],
+        "mappedFR": [
+          "FR-002"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-005",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-005",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-002"
+        ],
+        "mappedFR": [
+          "FR-002"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-006",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-006",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-002"
+        ],
+        "mappedFR": [
+          "FR-002"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-007",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-007",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-003"
+        ],
+        "mappedFR": [
+          "FR-003"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-008",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-008",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-003"
+        ],
+        "mappedFR": [
+          "FR-003"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-009",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-009",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-003"
+        ],
+        "mappedFR": [
+          "FR-003"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-010",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-010",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-004"
+        ],
+        "mappedFR": [
+          "FR-004"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-011",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-011",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-004"
+        ],
+        "mappedFR": [
+          "FR-004"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-012",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-012",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-004"
+        ],
+        "mappedFR": [
+          "FR-004"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-013",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-013",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-014",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-014",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-015",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-015",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-016",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-016",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-017",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-017",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-018",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-018",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-019",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-019",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-006"
+        ],
+        "mappedFR": [
+          "FR-006"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-020",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-020",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-006"
+        ],
+        "mappedFR": [
+          "FR-006"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-021",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-021",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-006"
+        ],
+        "mappedFR": [
+          "FR-006"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-022",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-022",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-006"
+        ],
+        "mappedFR": [
+          "FR-006"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-023",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-023",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007"
+        ],
+        "mappedFR": [
+          "FR-007"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-024",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-024",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-025",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-025",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-026",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-026",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-018",
+          "FR-032"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-018",
+          "FR-032"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-027",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-027",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007"
+        ],
+        "mappedFR": [
+          "FR-007"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-028",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-028",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-029",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-029",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-008"
+        ],
+        "mappedFR": [
+          "FR-008"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-030",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-030",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-008"
+        ],
+        "mappedFR": [
+          "FR-008"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-031",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-031",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-008"
+        ],
+        "mappedFR": [
+          "FR-008"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-032",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-032",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-008"
+        ],
+        "mappedFR": [
+          "FR-008"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-033",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-033",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-008"
+        ],
+        "mappedFR": [
+          "FR-008"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-034",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-034",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-009"
+        ],
+        "mappedFR": [
+          "FR-009"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-035",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-035",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-009"
+        ],
+        "mappedFR": [
+          "FR-009"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-036",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-036",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-009"
+        ],
+        "mappedFR": [
+          "FR-009"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-037",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-037",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-012",
+          "FR-013",
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-012",
+          "FR-013",
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-038",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-038",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-012",
+          "FR-013",
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-012",
+          "FR-013",
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-039",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-039",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-040",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-040",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-041",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-041",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-042",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-042",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-013",
+          "FR-014"
+        ],
+        "mappedFR": [
+          "FR-013",
+          "FR-014"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-043",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-043",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-015"
+        ],
+        "mappedFR": [
+          "FR-015"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-044",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-044",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-015"
+        ],
+        "mappedFR": [
+          "FR-015"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-045",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-045",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-015"
+        ],
+        "mappedFR": [
+          "FR-015"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-046",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-046",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-016"
+        ],
+        "mappedFR": [
+          "FR-016"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-047",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-047",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-016"
+        ],
+        "mappedFR": [
+          "FR-016"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-048",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-048",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-016"
+        ],
+        "mappedFR": [
+          "FR-016"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-049",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-049",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-012"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-012"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-050",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-050",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-051",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-051",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-052",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-052",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019"
+        ],
+        "mappedFR": [
+          "FR-019"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-053",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-053",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-019",
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-019",
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-054",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-054",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-012"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-012"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-055",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-055",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-007",
+          "FR-019",
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-007",
+          "FR-019",
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-056",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-056",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-017"
+        ],
+        "mappedFR": [
+          "FR-017"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-057",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-057",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-017"
+        ],
+        "mappedFR": [
+          "FR-017"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-058",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-058",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-017"
+        ],
+        "mappedFR": [
+          "FR-017"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-059",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-059",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-017"
+        ],
+        "mappedFR": [
+          "FR-017"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-060",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-060",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-061",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-061",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018",
+          "FR-032"
+        ],
+        "mappedFR": [
+          "FR-018",
+          "FR-032"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-062",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-062",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018",
+          "FR-032"
+        ],
+        "mappedFR": [
+          "FR-018",
+          "FR-032"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-063",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-063",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-064",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-064",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-065",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-065",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018",
+          "FR-032"
+        ],
+        "mappedFR": [
+          "FR-018",
+          "FR-032"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-066",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-066",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-020"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-020"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-067",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-067",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-020"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-020"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-068",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-068",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-020"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-020"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-069",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-069",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-019",
+          "FR-020"
+        ],
+        "mappedFR": [
+          "FR-019",
+          "FR-020"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-070",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-070",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-020"
+        ],
+        "mappedFR": [
+          "FR-020"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-071",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-071",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-021"
+        ],
+        "mappedFR": [
+          "FR-021"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-072",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-072",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-021"
+        ],
+        "mappedFR": [
+          "FR-021"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-073",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-073",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-021"
+        ],
+        "mappedFR": [
+          "FR-021"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-074",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-074",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-022"
+        ],
+        "mappedFR": [
+          "FR-022"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-075",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-075",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-022"
+        ],
+        "mappedFR": [
+          "FR-022"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-076",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-076",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-022"
+        ],
+        "mappedFR": [
+          "FR-022"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-077",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-077",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-078",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-078",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-023"
+        ],
+        "mappedFR": [
+          "FR-023"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-079",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-079",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-024"
+        ],
+        "mappedFR": [
+          "FR-024"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-080",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-080",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-024"
+        ],
+        "mappedFR": [
+          "FR-024"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-081",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-081",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-023",
+          "FR-024"
+        ],
+        "mappedFR": [
+          "FR-023",
+          "FR-024"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-082",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-082",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-023",
+          "FR-024"
+        ],
+        "mappedFR": [
+          "FR-023",
+          "FR-024"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-083",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-083",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-024"
+        ],
+        "mappedFR": [
+          "FR-024"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-084",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-084",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-024",
+          "FR-025"
+        ],
+        "mappedFR": [
+          "FR-024",
+          "FR-025"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-085",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-085",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-025"
+        ],
+        "mappedFR": [
+          "FR-025"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-086",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-086",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-024",
+          "FR-025"
+        ],
+        "mappedFR": [
+          "FR-024",
+          "FR-025"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-087",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-087",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-026"
+        ],
+        "mappedFR": [
+          "FR-026"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-088",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-088",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-026"
+        ],
+        "mappedFR": [
+          "FR-026"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-089",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-089",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-026"
+        ],
+        "mappedFR": [
+          "FR-026"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-090",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-090",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-027"
+        ],
+        "mappedFR": [
+          "FR-027"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-091",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-091",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-027"
+        ],
+        "mappedFR": [
+          "FR-027"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-092",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-092",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-027"
+        ],
+        "mappedFR": [
+          "FR-027"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-093",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-093",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-028"
+        ],
+        "mappedFR": [
+          "FR-028"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-094",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-094",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-028"
+        ],
+        "mappedFR": [
+          "FR-028"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-095",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-095",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-029"
+        ],
+        "mappedFR": [
+          "FR-029"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-096",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-096",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-029"
+        ],
+        "mappedFR": [
+          "FR-029"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-097",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-097",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-029"
+        ],
+        "mappedFR": [
+          "FR-029"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-098",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-098",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-030"
+        ],
+        "mappedFR": [
+          "FR-030"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-099",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-099",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-030"
+        ],
+        "mappedFR": [
+          "FR-030"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-100",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-100",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-030"
+        ],
+        "mappedFR": [
+          "FR-030"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-101",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-101",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-031"
+        ],
+        "mappedFR": [
+          "FR-031"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-102",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-102",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-031"
+        ],
+        "mappedFR": [
+          "FR-031"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-103",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-103",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-010"
+        ],
+        "mappedFR": [
+          "FR-010"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-104",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-104",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-010"
+        ],
+        "mappedFR": [
+          "FR-010"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-105",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-105",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-010"
+        ],
+        "mappedFR": [
+          "FR-010"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-106",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-106",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-011"
+        ],
+        "mappedFR": [
+          "FR-011"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-107",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-107",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-011"
+        ],
+        "mappedFR": [
+          "FR-011"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-108",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-108",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-011"
+        ],
+        "mappedFR": [
+          "FR-011"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-109",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-109",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-011"
+        ],
+        "mappedFR": [
+          "FR-011"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-110",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-110",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-018"
+        ],
+        "mappedFR": [
+          "FR-018"
+        ]
+      }
+    },
+    {
+      "name": "Expected and trace AC-111",
+      "result": "PASS"
+    },
+    {
+      "name": "Source FR/US mapping AC-111",
+      "result": "PASS",
+      "details": {
+        "sourceFR": [
+          "FR-005"
+        ],
+        "mappedFR": [
+          "FR-005"
+        ]
+      }
+    },
+    {
+      "name": "9 incomplete stay incomplete",
+      "result": "PASS",
+      "details": {
+        "ids": [
+          "AC-018",
+          "AC-022",
+          "AC-036",
+          "AC-065",
+          "AC-083",
+          "AC-089",
+          "AC-092",
+          "AC-100",
+          "AC-109"
+        ]
+      }
+    },
+    {
+      "name": "32 FR / 28 US / 4 VI",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing matrix has 111 unique AC rows",
+      "result": "PASS",
+      "details": {
+        "rows": 111
+      }
+    },
+    {
+      "name": "Node before 72; after 75; zero failures",
+      "result": "PASS"
+    },
+    {
+      "name": "Heuristic failure retained separately",
+      "result": "PASS"
+    },
+    {
+      "name": "Test source hashes match evidence",
+      "result": "PASS"
+    },
+    {
+      "name": "All pre-existing files preserved",
+      "result": "PASS",
+      "details": {
+        "protected": 2074,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "HEAD/branch/index/old diff preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "Only authorized new paths",
+      "result": "PASS",
+      "details": {
+        "newFiles": [
+          "apps/mobile/tests/integration/week4QueuedFaults.test.mjs",
+          "docs/testing/week4/README.md",
+          "docs/testing/week4/ai-evaluation-prep.md",
+          "docs/testing/week4/demo-checklist.md",
+          "docs/testing/week4/edge-cases.md",
+          "docs/testing/week4/evidence/W4-20261202-003/adb-host.json",
+          "docs/testing/week4/evidence/W4-20261202-003/case-source.json",
+          "docs/testing/week4/evidence/W4-20261202-003/document-validation.json",
+          "docs/testing/week4/evidence/W4-20261202-003/environment.json",
+          "docs/testing/week4/evidence/W4-20261202-003/mobile-uiux-validators.json",
+          "docs/testing/week4/evidence/W4-20261202-003/node-tests-after.json",
+          "docs/testing/week4/evidence/W4-20261202-003/node-tests-before.json",
+          "docs/testing/week4/evidence/W4-20261202-003/preservation-before.json",
+          "docs/testing/week4/executions/W4-20261202-003.md",
+          "docs/testing/week4/issues-and-retest-log.md",
+          "docs/testing/week4/native-qa-checklist.md",
+          "docs/testing/week4/pr-handoff.md",
+          "docs/testing/week4/qa-handoff.md",
+          "docs/testing/week4/qa-report.md",
+          "docs/testing/week4/templates/execution.md",
+          "docs/testing/week4/test-cases.md"
+        ]
+      }
+    }
+  ]
+}

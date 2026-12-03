@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-03T04:07:13.627Z",
+  "finishedAt": "2026-12-03T04:07:17.298Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/flow_suite.py",
+    "--evidence",
+    "D:/cd3/ai-travel/docs/testing/week4/evidence/W4-20261203-002",
+    "--run-name",
+    "native-flow-001"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "native-flow-suite.stdout.log",
+  "stderr": "native-flow-suite.stderr.log"
+}

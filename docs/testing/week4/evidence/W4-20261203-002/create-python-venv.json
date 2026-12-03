@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-03T03:53:45.849Z",
+  "finishedAt": "2026-12-03T03:53:55.951Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "args": [
+    "-m",
+    "venv",
+    "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "create-python-venv.stdout.log",
+  "stderr": "create-python-venv.stderr.log"
+}

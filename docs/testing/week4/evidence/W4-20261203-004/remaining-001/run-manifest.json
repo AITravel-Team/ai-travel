@@ -1,0 +1,199 @@
+{
+  "createdAt": "2026-12-03T05:38:12.191758+00:00",
+  "timezone": "Asia/Bangkok",
+  "destinationToday": "2026-12-03",
+  "inputDate": "04/12/2026",
+  "sample": {
+    "days": 2,
+    "people": 3,
+    "budgetPerPersonVnd": 300000,
+    "groupTotalVnd": 900000
+  },
+  "fixture": "Existing synthetic FX-01 / qaScenario hooks; not M02 release data",
+  "capabilities": {
+    "platformName": "Android",
+    "automationName": "UiAutomator2",
+    "udid": "emulator-5554",
+    "noReset": true,
+    "fullReset": false,
+    "autoLaunch": false,
+    "appPackage": "host.exp.exponent",
+    "disableSuppressAccessibilityService": true,
+    "newCommandTimeout": 180,
+    "platform": "LINUX",
+    "webStorageEnabled": false,
+    "takesScreenshot": true,
+    "javascriptEnabled": true,
+    "databaseEnabled": false,
+    "networkConnectionEnabled": true,
+    "locationContextEnabled": false,
+    "warnings": {},
+    "desired": {
+      "platformName": "Android",
+      "automationName": "UiAutomator2",
+      "udid": "emulator-5554",
+      "noReset": true,
+      "fullReset": false,
+      "autoLaunch": false,
+      "appPackage": "host.exp.exponent",
+      "disableSuppressAccessibilityService": true,
+      "newCommandTimeout": 180
+    },
+    "deviceName": "emulator-5554",
+    "deviceUDID": "emulator-5554",
+    "appActivity": "host.exp.exponent/.experience.HomeActivity",
+    "pixelRatio": "2.625",
+    "statBarHeight": 63,
+    "viewportRect": {
+      "left": 0,
+      "top": 63,
+      "width": 1080,
+      "height": 2337
+    },
+    "deviceApiLevel": 37,
+    "platformVersion": "17",
+    "deviceManufacturer": "Google",
+    "deviceModel": "sdk_gphone64_x86_64",
+    "deviceScreenSize": "1080x2400",
+    "deviceScreenDensity": 420
+  },
+  "commit": "e627987e8097c11d308a31900056ac43149cc629",
+  "baselineManifest": "../baseline-manifest.json",
+  "harnessHashes": {
+    "tests\\e2e\\android-api37\\accessibility_suite.py": "1a0fbae47bf889afd5b58f0454bee16434a402810e6f519303307f68eb829eb8",
+    "tests\\e2e\\android-api37\\command-log.mjs": "132213d7d6255505d623a160238a78dc2d52bc2d9f3eeb7ec44eb768e3b79cea",
+    "tests\\e2e\\android-api37\\flow_suite.py": "31db68d461f198331fa9dac3ebb7962f748d616334560b9fe8f819aeeee81af7",
+    "tests\\e2e\\android-api37\\gate_suite.py": "1982225df089486341c54f8053c19dd9879f4990622b76414f22ec30e9a58615",
+    "tests\\e2e\\android-api37\\inspect_session.py": "c69c999a54920584affacd2647cb39f2b422769596c0657e6e61bb2529c137fd",
+    "tests\\e2e\\android-api37\\native_suite.py": "d3686d20a39ef9c6cbc3fc4a4f2ab640ad7b2b605f8c29c76ff9627539a69b6c",
+    "tests\\e2e\\android-api37\\recovery_suite.py": "6fb69395945b5298738da7fec26f9c744e5881eaa0cdb4a24d05cd3e8aecd826",
+    "tests\\e2e\\android-api37\\remaining_suite.py": "267a95899cf5382720cb5980e110e7ddb441bde411ab7a9d8887151a91112f1c",
+    "tests\\e2e\\android-api37\\run.ps1": "e5d3b3a7e0795a50b997ad6aa8a1d5cbd2cd44660f16a6d017220d122ce1cb69",
+    "tests\\e2e\\android-api37\\summarize.mjs": "686ea076f2b90f1e457dd9cbcc15e3cd03448275f9516f197606a6c35c956c62",
+    "tests\\e2e\\android-api37\\toolchain.json": "51c9f3f2a9beefe4a8c956557287da83c68d9c1201b41b2fa206f57596ad3a04"
+  },
+  "tasks": [
+    {
+      "id": "TC-W4-017-A37-03",
+      "ac": "AC-017",
+      "case": "TC-W4-017",
+      "trace": "[AC-017](../../../product/acceptance-criteria.md#ac-017); FR-005 / US-005 / VI-1; Must.",
+      "title": "Native label/role metadata on editable inputs and create action",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Open valid QA form",
+        "Inspect live native input/control classes and accessibility labels"
+      ],
+      "expected": "Four editable required controls have their specific labels and EditText role; create has Button role",
+      "limits": "Live metadata only; not TalkBack speech, focus order or full AC-017 acceptance"
+    },
+    {
+      "id": "TC-W4-111-A37-01",
+      "ac": "AC-111",
+      "case": "TC-W4-111",
+      "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+      "title": "Keyboard, focused error field, scrolling and dismissal",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Enable existing software IME for physical keyboard",
+        "Enter days 0 with IME open",
+        "Reach budget by native scroll and focus it",
+        "Dismiss IME, correct days and inspect action"
+      ],
+      "expected": "Error has text, focused inputs remain reachable, keyboard dismisses and valid form can continue",
+      "limits": "Input/keyboard focus, not accessibility focus; screenshot requires clipping/occlusion review"
+    },
+    {
+      "id": "TC-W4-111-A37-02",
+      "ac": "AC-111",
+      "case": "TC-W4-111",
+      "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+      "title": "Physical TAB moves real input/control focus",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Focus departure-date input",
+        "Send three Android TAB keys",
+        "Inspect actual focused node after each key"
+      ],
+      "expected": "Focus advances between reachable controls without invalidating or losing valid input",
+      "limits": "Observed keyboard focus only; no new exact auto-focus destination requirement"
+    },
+    {
+      "id": "TC-W4-072-A37-02",
+      "ac": "AC-072",
+      "case": "TC-W4-072",
+      "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+      "title": "Modal keyboard navigation and continue editing retains draft",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Open discard confirmation for a QA draft",
+        "Observe three TAB steps",
+        "Continue editing and verify value",
+        "Discard QA draft through approved UI"
+      ],
+      "expected": "Dialog can be operated, closes on Continue and unconfirmed draft data remains; explicit discard returns Timeline",
+      "limits": "Keyboard focus observed; TalkBack modal trap/restore and raw current/record snapshots not established"
+    },
+    {
+      "id": "TC-W4-111-A37-03",
+      "ac": "AC-111",
+      "case": "TC-W4-111",
+      "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+      "title": "Sample native button and navigation target bounds at font 1.0",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Read actual Android density",
+        "Measure create/budget-basis/five-navigation native bounds"
+      ],
+      "expected": "Eight sampled controls have bounds at least 48dp by 48dp",
+      "limits": "Bounds sample, not proof of every target/hitSlop/spacing; editable text hit area not inferred from parent geometry"
+    },
+    {
+      "id": "TC-W4-029-A37-01",
+      "ac": "AC-029",
+      "case": "TC-W4-029",
+      "trace": "[AC-029](../../../product/acceptance-criteria.md#ac-029); FR-008 / US-008 / VI-1; Must.",
+      "title": "Real mock loading action exposes disabled state",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Set UiAutomator waitForIdleTimeout=0 for observing short existing state",
+        "Submit once",
+        "Capture loading action before existing 700ms outcome",
+        "Wait for Timeline"
+      ],
+      "expected": "Existing busy action is observed disabled while generation is loading",
+      "limits": "Native loading/disabled subset only; duplicate request counts and spoken busy announcement not instrumented"
+    },
+    {
+      "id": "TC-W4-033-A37-01",
+      "ac": "AC-033",
+      "case": "TC-W4-033",
+      "trace": "[AC-033](../../../product/acceptance-criteria.md#ac-033); FR-008 / US-008 / VI-1; Must.",
+      "title": "Cancel mock generation without later UI navigation",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Use current mock with unchanged timer",
+        "Return during observable loading",
+        "Observe form beyond timer window"
+      ],
+      "expected": "Form remains visible after actual cancellation",
+      "limits": "Retest same native case ID; source cancels timer, not a delivered late network response"
+    },
+    {
+      "id": "TC-W4-084-A37-01",
+      "ac": "AC-084",
+      "case": "TC-W4-084",
+      "trace": "[AC-084](../../../product/acceptance-criteria.md#ac-084); FR-024, FR-025 / US-020 / VI-1; Must.",
+      "title": "Existing QA saved content opens with Wi-Fi off and Metro reverse removed",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Select existing QA record",
+        "Disable Wi-Fi and remove dev-server reverse",
+        "Open local saved record",
+        "Restore original Wi-Fi and reverse in finally"
+      ],
+      "expected": "Existing QA content opens in already-loaded native runtime without Wi-Fi or dev-server tunnel",
+      "limits": "Warm native offline subset; not process restart/cold-start or independent schema/record-ID verification"
+    }
+  ]
+}

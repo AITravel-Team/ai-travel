@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-03T04:13:49.105Z",
+  "finishedAt": "2026-12-03T04:14:05.234Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/gate_suite.py",
+    "--evidence",
+    "D:/cd3/ai-travel/docs/testing/week4/evidence/W4-20261203-002",
+    "--run-name",
+    "native-gate-002"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "native-gate-precondition-corrected.stdout.log",
+  "stderr": "native-gate-precondition-corrected.stderr.log"
+}

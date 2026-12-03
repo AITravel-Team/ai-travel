@@ -1,0 +1,386 @@
+[
+  {
+    "id": "TC-W4-111-A37-01",
+    "ac": "AC-111",
+    "case": "TC-W4-111",
+    "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+    "title": "Keyboard, focused error field, scrolling and dismissal",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Enable existing software IME for physical keyboard",
+      "Enter days 0 with IME open",
+      "Reach budget by native scroll and focus it",
+      "Dismiss IME, correct days and inspect action"
+    ],
+    "expected": "Error has text, focused inputs remain reachable, keyboard dismisses and valid form can continue",
+    "limits": "Input/keyboard focus, not accessibility focus; screenshot requires clipping/occlusion review",
+    "startedAt": "2026-12-03T05:56:31.947525+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:56:46.991357+00:00"
+  },
+  {
+    "id": "TC-W4-111-A37-02",
+    "ac": "AC-111",
+    "case": "TC-W4-111",
+    "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+    "title": "Physical TAB moves real input/control focus",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Focus departure-date input",
+      "Send three Android TAB keys",
+      "Inspect actual focused node after each key"
+    ],
+    "expected": "Focus advances between reachable controls without invalidating or losing valid input",
+    "limits": "Observed keyboard focus only; no new exact auto-focus destination requirement",
+    "startedAt": "2026-12-03T05:56:46.993877+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      },
+      {
+        "label": "Tạo lịch trình mẫu",
+        "enabled": true,
+        "expected": true
+      },
+      {
+        "observedKeyboardTabOrder": [
+          [
+            {
+              "class": "android.widget.EditText",
+              "text": "04/12/2026",
+              "content-desc": "Ngày khởi hành, bắt buộc",
+              "bounds": "[107,1018][973,1081]"
+            }
+          ],
+          [
+            {
+              "class": "android.widget.EditText",
+              "text": "2",
+              "content-desc": "Số ngày, bắt buộc",
+              "bounds": "[107,1234][475,1297]"
+            }
+          ],
+          [
+            {
+              "class": "android.widget.EditText",
+              "text": "3",
+              "content-desc": "Số người, bắt buộc",
+              "bounds": "[605,1234][973,1297]"
+            }
+          ],
+          [
+            {
+              "class": "android.widget.RadioButton",
+              "text": "",
+              "content-desc": "Ngân sách Cả nhóm",
+              "bounds": "[63,1362][522,1515]"
+            }
+          ]
+        ],
+        "talkBackFocusTested": false
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:58:05.096879+00:00"
+  },
+  {
+    "id": "TC-W4-072-A37-02",
+    "ac": "AC-072",
+    "case": "TC-W4-072",
+    "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+    "title": "Modal keyboard navigation and continue editing retains draft",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open discard confirmation for a QA draft",
+      "Observe three TAB steps",
+      "Continue editing and verify value",
+      "Discard QA draft through approved UI"
+    ],
+    "expected": "Dialog can be operated, closes on Continue and unconfirmed draft data remains; explicit discard returns Timeline",
+    "limits": "Keyboard focus observed; TalkBack modal trap/restore and raw current/record snapshots not established",
+    "startedAt": "2026-12-03T05:58:05.098289+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên hoạt động 1",
+        "requested": "QA44 focus draft",
+        "actualAfterInput": "QA44 focus draft"
+      },
+      {
+        "modalKeyboardFocusObserved": [
+          [
+            {
+              "class": "android.widget.Button",
+              "text": "",
+              "content-desc": "Tiếp tục sửa",
+              "bounds": "[126,1171][954,1324]"
+            }
+          ],
+          [
+            {
+              "class": "android.widget.Button",
+              "text": "",
+              "content-desc": "Bỏ thay đổi",
+              "bounds": "[126,1365][954,1512]"
+            }
+          ],
+          [
+            {
+              "class": "android.widget.Button",
+              "text": "",
+              "content-desc": "Tiếp tục sửa",
+              "bounds": "[126,1171][954,1324]"
+            }
+          ]
+        ],
+        "draftRetainedOnContinue": true,
+        "focusAfterDismiss": []
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:59:03.829646+00:00"
+  },
+  {
+    "id": "TC-W4-111-A37-03",
+    "ac": "AC-111",
+    "case": "TC-W4-111",
+    "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+    "title": "Sample native button and navigation target bounds at font 1.0",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Read actual Android density",
+      "Measure create/budget-basis/five-navigation native bounds"
+    ],
+    "expected": "Eight sampled controls have bounds at least 48dp by 48dp",
+    "limits": "Bounds sample, not proof of every target/hitSlop/spacing; editable text hit area not inferred from parent geometry",
+    "startedAt": "2026-12-03T05:59:03.830644+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "density": "Physical density: 420",
+        "sampledControlBounds": [
+          {
+            "label": "Tạo lịch trình mẫu",
+            "px": {
+              "height": 147,
+              "width": 954,
+              "x": 63,
+              "y": 1946
+            },
+            "dpWidth": 363.42857142857144,
+            "dpHeight": 56.0
+          },
+          {
+            "label": "Ngân sách Cả nhóm",
+            "px": {
+              "height": 153,
+              "width": 459,
+              "x": 63,
+              "y": 1362
+            },
+            "dpWidth": 174.85714285714286,
+            "dpHeight": 58.285714285714285
+          },
+          {
+            "label": "Ngân sách Mỗi người",
+            "px": {
+              "height": 147,
+              "width": 453,
+              "x": 564,
+              "y": 1362
+            },
+            "dpWidth": 172.57142857142858,
+            "dpHeight": 56.0
+          },
+          {
+            "label": "Trang chủ",
+            "px": {
+              "height": 157,
+              "width": 191,
+              "x": 21,
+              "y": 2159
+            },
+            "dpWidth": 72.76190476190476,
+            "dpHeight": 59.80952380952381
+          },
+          {
+            "label": "Khám phá",
+            "px": {
+              "height": 157,
+              "width": 191,
+              "x": 233,
+              "y": 2159
+            },
+            "dpWidth": 72.76190476190476,
+            "dpHeight": 59.80952380952381
+          },
+          {
+            "label": "AI Planner",
+            "px": {
+              "height": 157,
+              "width": 190,
+              "x": 445,
+              "y": 2159
+            },
+            "dpWidth": 72.38095238095238,
+            "dpHeight": 59.80952380952381
+          },
+          {
+            "label": "Chuyến đi",
+            "px": {
+              "height": 157,
+              "width": 191,
+              "x": 656,
+              "y": 2159
+            },
+            "dpWidth": 72.76190476190476,
+            "dpHeight": 59.80952380952381
+          },
+          {
+            "label": "Cá nhân",
+            "px": {
+              "height": 157,
+              "width": 191,
+              "x": 868,
+              "y": 2159
+            },
+            "dpWidth": 72.76190476190476,
+            "dpHeight": 59.80952380952381
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:59:22.233377+00:00"
+  },
+  {
+    "id": "TC-W4-029-A37-01",
+    "ac": "AC-029",
+    "case": "TC-W4-029",
+    "trace": "[AC-029](../../../product/acceptance-criteria.md#ac-029); FR-008 / US-008 / VI-1; Must.",
+    "title": "Real mock loading action exposes disabled state",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Set UiAutomator waitForIdleTimeout=0 for observing short existing state",
+      "Submit once",
+      "Capture loading action before existing 700ms outcome",
+      "Wait for Timeline"
+    ],
+    "expected": "Existing busy action is observed disabled while generation is loading",
+    "limits": "Native loading/disabled subset only; duplicate request counts and spoken busy announcement not instrumented",
+    "startedAt": "2026-12-03T05:59:22.235388+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "700ms loading window not observed; no app delay or timer change allowed",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 167, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\remaining_suite.py\", line 183, in busy\n    raise RuntimeError('700ms loading window not observed; no app delay or timer change allowed')\nRuntimeError: 700ms loading window not observed; no app delay or timer change allowed\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:59:33.574420+00:00"
+  },
+  {
+    "id": "TC-W4-033-A37-01",
+    "ac": "AC-033",
+    "case": "TC-W4-033",
+    "trace": "[AC-033](../../../product/acceptance-criteria.md#ac-033); FR-008 / US-008 / VI-1; Must.",
+    "title": "Cancel mock generation without later UI navigation",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Use current mock with unchanged timer",
+      "Return during observable loading",
+      "Observe form beyond timer window"
+    ],
+    "expected": "Form remains visible after actual cancellation",
+    "limits": "Retest same native case ID; source cancels timer, not a delivered late network response",
+    "startedAt": "2026-12-03T05:59:33.576419+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Cancellation window not observed; retain NOT RUN",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 167, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\remaining_suite.py\", line 199, in cancel\n    raise RuntimeError('Cancellation window not observed; retain NOT RUN')\nRuntimeError: Cancellation window not observed; retain NOT RUN\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T05:59:55.142254+00:00"
+  },
+  {
+    "id": "TC-W4-084-A37-01",
+    "ac": "AC-084",
+    "case": "TC-W4-084",
+    "trace": "[AC-084](../../../product/acceptance-criteria.md#ac-084); FR-024, FR-025 / US-020 / VI-1; Must.",
+    "title": "Existing QA saved content opens with Wi-Fi off and Metro reverse removed",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Select existing QA record",
+      "Disable Wi-Fi and remove dev-server reverse",
+      "Open local saved record",
+      "Restore original Wi-Fi and reverse in finally"
+    ],
+    "expected": "Existing QA content opens in already-loaded native runtime without Wi-Fi or dev-server tunnel",
+    "limits": "Warm native offline subset; not process restart/cold-start or independent schema/record-ID verification",
+    "startedAt": "2026-12-03T05:59:55.143760+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "QA API37"
+      },
+      {
+        "wifiOff": true,
+        "metroReverseRemoved": true,
+        "selectedOpenLabel": "Mở lịch trình 2026-12-04",
+        "existingQaContentVisible": true,
+        "processRestarted": false,
+        "schemaIndependentlyRead": false
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T06:00:47.306862+00:00"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "id": "TC-W4-033-A37-01",
+  "ac": "AC-033",
+  "case": "TC-W4-033",
+  "trace": "[AC-033](../../../product/acceptance-criteria.md#ac-033); FR-008 / US-008 / VI-1; Must.",
+  "title": "Cancel mock generation without later UI navigation",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Use current mock with unchanged timer",
+    "Return during observable loading",
+    "Observe form beyond timer window"
+  ],
+  "expected": "Form remains visible after actual cancellation",
+  "limits": "Retest same native case ID; source cancels timer, not a delivered late network response",
+  "startedAt": "2026-12-03T05:59:33.576419+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "Cancellation window not observed; retain NOT RUN",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 167, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\remaining_suite.py\", line 199, in cancel\n    raise RuntimeError('Cancellation window not observed; retain NOT RUN')\nRuntimeError: Cancellation window not observed; retain NOT RUN\n",
+  "actual": [],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T05:59:55.142254+00:00"
+}

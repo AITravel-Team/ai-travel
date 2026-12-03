@@ -1,0 +1,14 @@
+﻿{
+    "checkedAt":  "2026-12-03T11:33:34.1911238+07:00",
+    "services":  [
+                     {
+                         "pid":  5324,
+                         "running":  false
+                     },
+                     {
+                         "pid":  7736,
+                         "running":  false
+                     }
+                 ],
+    "emulatorRunning":  true
+}

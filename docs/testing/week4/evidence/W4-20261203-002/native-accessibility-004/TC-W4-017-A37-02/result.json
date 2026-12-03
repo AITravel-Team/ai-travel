@@ -1,0 +1,38 @@
+{
+  "id": "TC-W4-017-A37-02",
+  "ac": "AC-017",
+  "case": "TC-W4-017",
+  "trace": "[AC-017](../../product/acceptance-criteria.md#ac-017); FR-005 / US-005 / VI-1; Must.",
+  "title": "Error text and native semantics at font scale 2.0",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Set font_scale=2.0",
+    "Set days=0",
+    "Inspect error text, disabled action, keyboard and semantics",
+    "Restore days=2"
+  ],
+  "expected": "Error has textual signal and input label/state remains exposed",
+  "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion",
+  "startedAt": "2026-12-03T04:22:52.091173+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "Visible accessibility label not found: Số ngày, bắt buộc",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 161, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\accessibility_suite.py\", line 44, in <lambda>\n    \"Error has textual signal and input label/state remains exposed\", lambda scale=scale: layout(scale),\n                                                                                          ^^^^^^^^^^^^^\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\accessibility_suite.py\", line 23, in layout\n    s.fill()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 116, in fill\n    self.set_field(field, value)\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 75, in set_field\n    element = self.find(FIELDS.get(field, field))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 64, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Số ngày, bắt buộc\n",
+  "actual": [
+    {
+      "fontScaleRequested": "2.0",
+      "fontScaleActual": "2.0"
+    },
+    {
+      "field": "date",
+      "requested": "04/12/2026",
+      "actualAfterInput": "04/12/2026"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:23:18.289604+00:00"
+}

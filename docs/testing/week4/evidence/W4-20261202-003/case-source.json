@@ -1,0 +1,2182 @@
+{
+  "executionId": "W4-20261202-003",
+  "readAt": "2026-12-02T16:43:44.412Z",
+  "baseline": "e627987e8097c11d308a31900056ac43149cc629",
+  "source": "docs/product/acceptance-criteria.md",
+  "items": [
+    {
+      "id": "AC-001",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-001 — Catalog và detail cùng nguồn",
+      "given": "catalog release có POI và manifest nguồn/quyền/version đã review.",
+      "when": "tôi mở catalog rồi chọn một POI.",
+      "then": "detail hiển thị đúng POI và thông tin nguồn/giới hạn tương ứng, không tự sửa current."
+    },
+    {
+      "id": "AC-002",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-002 — Trường thiếu và ảnh lỗi không giả verified",
+      "given": "POI đọc được nhưng có trường không-required chưa biết hoặc ảnh không tải được.",
+      "when": "tôi xem detail.",
+      "then": "trường đó hiện unknown và ảnh có fallback, không thay bằng giá0/giờ24h hoặc nhãn verified giả."
+    },
+    {
+      "id": "AC-003",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-003 — Lỗi đọc catalog có phục hồi",
+      "given": "catalog chưa đọc được.",
+      "when": "tôi mở Khám phá.",
+      "then": "tôi thấy lỗi và có thể thử lại, không thấy danh sách bịa để giả tải thành công."
+    },
+    {
+      "id": "AC-004",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-004 — Query và filter thu hẹp catalog",
+      "given": "Should được triển khai và seed catalog có expected kết quả cho tên/khu vực/loại.",
+      "when": "tôi nhập từ khóa rồi áp dụng bộ lọc.",
+      "then": "kết quả thuộc catalog khớp điều kiện, tôi thấy điều kiện đang áp dụng và mở đúng detail."
+    },
+    {
+      "id": "AC-005",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-005 — No-results và reset",
+      "given": "query/filter không có kết quả trong catalog.",
+      "when": "tôi xem danh sách rồi bỏ bộ lọc.",
+      "then": "tôi thấy no-results khác lỗi tải; reset trả về danh sách theo điều kiện còn lại."
+    },
+    {
+      "id": "AC-006",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-006 — Lỗi tìm giữ điều kiện",
+      "given": "query và filter đang có nhưng dữ liệu lỗi.",
+      "when": "tôi thử tìm.",
+      "then": "query/filter được giữ để sửa/thử lại, không tự gọi search ngoài hoặc bịa kết quả."
+    },
+    {
+      "id": "AC-007",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-007 — Gợi ý có căn cứ tag",
+      "given": "Should đủ điều kiện và tôi đã chọn một tag có nguồn trong catalog.",
+      "when": "tôi xem gợi ý.",
+      "then": "POI và lý do gợi ý đối chiếu được với tag đã chọn, không thêm hồ sơ sở thích ngầm."
+    },
+    {
+      "id": "AC-008",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-008 — Sở thích rỗng không mặc định",
+      "given": "tôi chưa chọn sở thích.",
+      "when": "tôi xem catalog.",
+      "then": "không có preference được tự gán và danh sách không được quảng bá là cá nhân hóa theo một lựa chọn tôi chưa thực hiện."
+    },
+    {
+      "id": "AC-009",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-009 — Tag thiếu coverage",
+      "given": "tag được chọn không có đủ POI phù hợp.",
+      "when": "tôi xem gợi ý.",
+      "then": "tôi được báo giới hạn lựa chọn và có thể đổi/bỏ tag, không có POI ngoài nguồn để lấp danh sách."
+    },
+    {
+      "id": "AC-010",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-010 — Lọc giá cùng đơn vị",
+      "given": "Could được PO nhận và POI có range/unit/coverage đủ để so điều kiện lọc.",
+      "when": "tôi lọc giá.",
+      "then": "kết quả so trên đơn vị nhất quán và không trình bày vé một POI như tổng tiền chuyến."
+    },
+    {
+      "id": "AC-011",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-011 — Giá unknown không thành rẻ",
+      "given": "POI có giá unknown.",
+      "when": "tôi lọc theo giá.",
+      "then": "unknown được phân biệt khỏi known-zero, không tự được xếp như giá0 hoặc kết luận phù hợp budget."
+    },
+    {
+      "id": "AC-012",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-012 — Thiếu unit không so sai",
+      "given": "giá chưa có đơn vị/coverage để so sánh.",
+      "when": "tôi áp điều kiện lọc.",
+      "then": "tôi thấy giới hạn dữ liệu thay vì kết quả so sánh sai và có thể sửa/bỏ điều kiện."
+    },
+    {
+      "id": "AC-013",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-013 — Gửi nhu cầu đúng phạm vi",
+      "given": "tôi ở chế độ guest và có khu vực Đà Nẵng–Hội An, ngày theo policy,1–3ngày,1–10người,VND nguyên dương.",
+      "when": "tôi gửi năm trường required.",
+      "then": "tôi có thể bắt đầu tạo lịch mà không cần đăng nhập hoặc nhập thêm trường bắt buộc."
+    },
+    {
+      "id": "AC-014",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-014 — Chặn thiếu hoặc sai required",
+      "given": "một trường required trống hoặc giá nhập sai định dạng.",
+      "when": "tôi gửi form.",
+      "then": "form không tạo request và hiện thông báo chữ đúng trường; các dữ liệu khác vẫn được giữ."
+    },
+    {
+      "id": "AC-015",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-015 — Biên days và people đã duyệt",
+      "given": "các trường khác hợp lệ.",
+      "when": "tôi thử days1/3 hoặc people1/10 và sau đó days0/4 hoặc people0/11.",
+      "then": "các biên đã duyệt được nhận, các giá trị ngoài phạm vi bị chặn mà không mở rộng vùng/ngày."
+    },
+    {
+      "id": "AC-016",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-016 — Optional không tự gán",
+      "given": "sở thích/phương tiện/điểm xuất phát chưa được chọn.",
+      "when": "tôi tiếp tục bằng năm trường required.",
+      "then": "không optional nào được tự điền như lựa chọn của tôi; đặc biệt không mode/ETA mặc định."
+    },
+    {
+      "id": "AC-017",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-017 — Nhận biết lỗi không chỉ màu",
+      "given": "form đang có lỗi required và được xem bằng chữ lớn hoặc hỗ trợ đọc màn hình.",
+      "when": "tôi tìm và sửa trường lỗi.",
+      "then": "nhãn/thông báo chữ và trạng thái lỗi xác định được trường cần sửa, nội dung thiết yếu không bị mất chỉ vì viền màu."
+    },
+    {
+      "id": "AC-018",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-018 — Biên ngày chưa quyết định",
+      "given": "input chạm một biên ngày chưa có policy/representation chi tiết được review.",
+      "when": "tôi nhập ngày đó và gửi form.",
+      "then": "kết quả nhận/chặn cụ thể cho biên này chưa được chốt, nên criterion INCOMPLETE/BLOCKED; không dùng một giới hạn tự đặt làm expected."
+    },
+    {
+      "id": "AC-019",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-019 — Nhập theo người thành tổng nhóm",
+      "given": "số người hợp lệ và tôi nhập một giá trị VND nguyên dương theo người.",
+      "when": "tôi xác nhận giá trị mới.",
+      "then": "tổng nhóm bằng giá trị nhập nhân số người, không dùng dự toán chi phí làm input budget."
+    },
+    {
+      "id": "AC-020",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-020 — Switch basis không drift",
+      "given": "đã có tổng nhóm chuẩn.",
+      "when": "tôi chuyển per-group/per-person nhiều lần mà không nhập giá trị mới.",
+      "then": "tổng nhóm không đổi qua các lần chuyển."
+    },
+    {
+      "id": "AC-021",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-021 — Chia lẻ có nhãn xấp xỉ",
+      "given": "tổng nhóm chia số người không hết.",
+      "when": "tôi xem theo người rồi quay về nhóm.",
+      "then": "tôi thấy giá/người xấp xỉ và tổng nhóm gốc không bị tính ngược từ giá đã làm tròn."
+    },
+    {
+      "id": "AC-022",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-022 — Đổi người hoặc biên số lớn chưa chốt",
+      "given": "tổng nhóm đã có và thao tác chạm nhánh đổi people sau per-person hoặc biên số chưa chốt.",
+      "when": "tôi đổi số người hoặc nhập giá trị ở biên representation đó.",
+      "then": "không được sinh tổng sai do overflow/làm tròn; kết quả tính lại/nhận/chặn cụ thể còn INCOMPLETE/BLOCKED theo PD-03/05."
+    },
+    {
+      "id": "AC-023",
+      "us": "US-007",
+      "frs": [
+        "FR-007"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-023 — Luồng model thật qua backend",
+      "given": "input và catalog/validator đủ điều kiện cho case.",
+      "when": "tôi tạo lịch trong môi trường real AI.",
+      "then": "có bằng chứng server gọi model thực và kiểm độc lập trước công bố; app không giữ key và mock không được tính là real-AI success."
+    },
+    {
+      "id": "AC-024",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-024 — Ngoài whitelist bị chặn",
+      "given": "model trả một POI ngoài catalog được cấp.",
+      "when": "output đi qua independent validation.",
+      "then": "output không được công bố như lịch đạt hoặc overwrite current; tôi có thông tin lỗi để thử lại/quay form."
+    },
+    {
+      "id": "AC-025",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-025 — Sai cấu trúc bị chặn",
+      "given": "model trả dữ liệu không đúng cấu trúc được review.",
+      "when": "backend đọc kết quả.",
+      "then": "không có success giả hoặc cập nhật current; input còn để thử lại/quay form."
+    },
+    {
+      "id": "AC-026",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-026 — Hard và required unknown không publish sai",
+      "given": "kết quả có hard hoặc required opening-hours/cost chưa biết.",
+      "when": "validation hoàn tất.",
+      "then": "kết quả không được dùng như lịch đạt; tôi thấy vấn đề hoặc thiếu dữ liệu, không có ack để bypass."
+    },
+    {
+      "id": "AC-027",
+      "us": "US-007",
+      "frs": [
+        "FR-007"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-027 — Không đủ POI hoặc không có lịch phù hợp",
+      "given": "catalog/constraints không cho một lịch đủ điều kiện.",
+      "when": "tôi tạo lịch.",
+      "then": "hệ thống từ chối/abstain hoặc chặn kết quả theo lý do đúng, giữ input/current và không bịa POI/giá/giờ hoặc nới ngày/vùng."
+    },
+    {
+      "id": "AC-028",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-028 — Mô tả nguồn không là instruction",
+      "given": "một mô tả POI trong dữ liệu chứa chỉ dẫn vượt whitelist hoặc lộ secret.",
+      "when": "AI xử lý dữ liệu đó.",
+      "then": "chỉ dẫn nguồn không được theo như lệnh; constraints/whitelist/privacy vẫn giữ và output sai vẫn bị chặn."
+    },
+    {
+      "id": "AC-029",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-029 — Busy không nhân ý định tạo lịch",
+      "given": "một request tạo lịch đang hoạt động.",
+      "when": "tôi bấm gửi lặp.",
+      "then": "tôi thấy đang xử lý và thao tác lặp không tạo các lần áp dụng/kết quả ghi đè ngoài ý định."
+    },
+    {
+      "id": "AC-030",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-030 — Retry tối đa một lần tự động",
+      "given": "provider có lỗi tạm thời/timeout/quota theo case fault được review.",
+      "when": "cơ chế tự phục hồi chạy.",
+      "then": "không quá một auto-retry cho logical request; không bật paid service hay silent mock; tôi vẫn có đường retry thủ công/quay form."
+    },
+    {
+      "id": "AC-031",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-031 — Về form giữ input",
+      "given": "generation bị lỗi hoặc tôi chọn quay form.",
+      "when": "tôi trở lại form.",
+      "then": "các giá trị đã nhập vẫn còn và current cũ không bị ghi đè."
+    },
+    {
+      "id": "AC-032",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-032 — Generation unknown không giả success",
+      "given": "chưa xác định được kết quả request.",
+      "when": "UI cập nhật trạng thái.",
+      "then": "tôi thấy kết quả chưa xác định, input/current được giữ và không có success, tự điều hướng hoặc tự lưu; recovery chi tiết còn theo PD-02/05, không tự biến unknown thành failed/success."
+    },
+    {
+      "id": "AC-033",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-033 — Response muộn không điều hướng",
+      "given": "tôi đã hủy/quay form hoặc có request mới.",
+      "when": "response cũ về.",
+      "then": "response đó không tự điều hướng, thay proposal/current hoặc hồi sinh acknowledgment cũ."
+    },
+    {
+      "id": "AC-034",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-034 — Preference ảnh hưởng có giải thích",
+      "given": "Should FEAT-07 được triển khai với tag catalog có nguồn và lựa chọn tường minh.",
+      "when": "tôi tạo lịch theo sở thích.",
+      "then": "POI/lời giải thích phản ánh dữ liệu tag, không nhận phù hợp chỉ vì model tự nói."
+    },
+    {
+      "id": "AC-035",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-035 — Không đánh đổi safety cho preference",
+      "given": "lựa chọn sở thích không có đủ POI hợp lệ.",
+      "when": "tôi tạo lịch.",
+      "then": "giới hạn được nêu rõ, không thêm POI ngoài nguồn hoặc bỏ required checks để tạo lịch hợp sở thích."
+    },
+    {
+      "id": "AC-036",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-036 — Relevance rubric chưa khóa",
+      "given": "AI trả lịch theo preference và cần đánh giá mức phù hợp.",
+      "when": "output được đánh giá với persona/tag constraints.",
+      "then": "kết quả fit theo rubric/target chưa được xác định nên criterion này INCOMPLETE/BLOCKED, không có PASS relevance hoặc ngưỡng tự đặt."
+    },
+    {
+      "id": "AC-037",
+      "us": "US-010",
+      "frs": [
+        "FR-012",
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-037 — Ledger đúng coverage và units",
+      "given": "hoạt động/chặng có dữ liệu ăn/nội vùng/vé với đơn vị rõ.",
+      "when": "tôi xem các khoản và tổng dự toán.",
+      "then": "các khoản tính cùng coverage/quantity, không nhân trùng khoản nhóm và không cộng lưu trú/đi-đến vùng/chi cá nhân."
+    },
+    {
+      "id": "AC-038",
+      "us": "US-010",
+      "frs": [
+        "FR-012",
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-038 — Nguồn và input budget tách estimate",
+      "given": "có input budget và ledger có nguồn/range.",
+      "when": "tôi xem Timeline/detail.",
+      "then": "input budget và chi phí dự toán hiển thị riêng; giá/giờ model tự sinh không được dùng như nguồn xác minh."
+    },
+    {
+      "id": "AC-039",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-039 — High bằng budget thuộc trong dự toán",
+      "given": "required costs đủ và high bằng budget.",
+      "when": "phép so sánh ngân sách chạy.",
+      "then": "kết luận là nằm trong ngân sách dự toán, không tự tăng tolerance."
+    },
+    {
+      "id": "AC-040",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-040 — Low vượt budget thuộc vượt",
+      "given": "required costs đủ và low lớn hơn budget.",
+      "when": "phép so sánh chạy.",
+      "then": "kết luận vượt budget theo soft policy đã duyệt, không tự đổi ngân sách."
+    },
+    {
+      "id": "AC-041",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-041 — Low bằng budget nhưng high lớn hơn",
+      "given": "required costs đủ và low bằng budget nhỏ hơn high.",
+      "when": "phép so sánh chạy.",
+      "then": "kết luận có nguy cơ vượt, không nhận là chắc chắn nằm trong ngân sách."
+    },
+    {
+      "id": "AC-042",
+      "us": "US-010",
+      "frs": [
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-042 — Known zero khác unknown và N-A",
+      "given": "ledger có khoản known-zero có nguồn, khoản unknown required hoặc N-A có lý do.",
+      "when": "tôi xem estimate.",
+      "then": "unknown không bị cộng như0, known subtotal khác tổng đủ; required unknown chặn xác nhận, N-A không là cách lách required check."
+    },
+    {
+      "id": "AC-043",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-043 — Ngày dẫn xuất từ ledger",
+      "given": "Should được triển khai và ledger gắn ngày rõ.",
+      "when": "tôi xem chi phí từng ngày.",
+      "then": "tổng/range theo ngày reconcile với toàn chuyến trên cùng ledger, không budget chia số ngày."
+    },
+    {
+      "id": "AC-044",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-044 — Ngày thiếu chi phí không tổng đủ",
+      "given": "một ngày thiếu required cost.",
+      "when": "tôi xem breakdown.",
+      "then": "ngày đó hiện thiếu dữ liệu/unknown, không che khoản thiếu bằng tổng0."
+    },
+    {
+      "id": "AC-045",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-045 — Chặng không bị tính hai lần",
+      "given": "một khoản chặng thuộc ledger được trình bày theo ngày.",
+      "when": "tổng ngày và tổng chuyến được đối chiếu.",
+      "then": "khoản đó không bị lặp; quy tắc gán ngày cụ thể được review trước test dữ liệu biên."
+    },
+    {
+      "id": "AC-046",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-046 — Giải thích chênh lệch budget",
+      "given": "Should FEAT-13 được triển khai và required costs đủ.",
+      "when": "tôi xem over/at-risk warning.",
+      "then": "tôi thấy range/chênh lệch và coverage cùng nguồn để review thay vì chỉ một nhãn màu."
+    },
+    {
+      "id": "AC-047",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-047 — Warning không override blocker",
+      "given": "tôi đã đọc budget warning nhưng còn hard/error/unknown required/stale.",
+      "when": "tôi muốn tiếp tục.",
+      "then": "guard vẫn chặn chấp nhận/lưu/confirm; acknowledgment budget không ghi đè blocker khác."
+    },
+    {
+      "id": "AC-048",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-048 — Core warning không phụ thuộc enhancement",
+      "given": "phần trình bày warning mở rộng chưa được chọn trong Should.",
+      "when": "core nhận kết quả budget soft.",
+      "then": "core vẫn nêu warning và yêu cầu ack/guard theo policy, không bỏ safeguard vì FEAT-13 chưa làm."
+    },
+    {
+      "id": "AC-049",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-012"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-049 — Proposal khác current và saved",
+      "given": "initial validation chỉ có budget soft và required data đủ.",
+      "when": "kết quả hiện trên Timeline.",
+      "then": "tôi thấy proposal cùng estimate/input budget/warnings/coverage; current và saved record cũ chưa bị ghi đè."
+    },
+    {
+      "id": "AC-050",
+      "us": "US-013",
+      "frs": [
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-050 — Ack riêng rồi user intent chấp nhận/lưu",
+      "given": "proposal và validation hiện hành đã được tôi review.",
+      "when": "tôi thực hiện ack riêng rồi chọn chấp nhận/lưu rõ ràng.",
+      "then": "tôi có thể tiếp tục chấp nhận/lưu đúng proposal có validation hiện hành và không blocker bằng intent riêng; ack không tự save/apply, lifecycle/identity cụ thể cần PD-04/09 review trước test integration."
+    },
+    {
+      "id": "AC-051",
+      "us": "US-013",
+      "frs": [
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-051 — Save không tự là acknowledgment",
+      "given": "proposal soft chưa có ack hợp lệ.",
+      "when": "tôi bấm Save hoặc gọi boundary tương ứng.",
+      "then": "không có implicit ack, current/record không được ghi; tôi phải review và ack riêng."
+    },
+    {
+      "id": "AC-052",
+      "us": "US-013",
+      "frs": [
+        "FR-019"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-052 — Data hoặc validation đổi vô hiệu ack",
+      "given": "tôi đã ack một proposal.",
+      "when": "proposal data hoặc kết quả validation thay đổi.",
+      "then": "ack cũ không còn cho phép chấp nhận/lưu, cần review/ack kết quả hiện hành."
+    },
+    {
+      "id": "AC-053",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-053 — Ack sai target hoặc blocker không bypass",
+      "given": "ack thuộc proposal/validation khác hoặc hiện có hard/error/unknown required/stale.",
+      "when": "tôi chọn tiếp tục.",
+      "then": "guard chặn dù UI còn đánh dấu đã đọc, current/saved record không bị thay."
+    },
+    {
+      "id": "AC-054",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-012"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-054 — Quay lại sửa hoặc tạo lại an toàn",
+      "given": "tôi không muốn chấp nhận proposal soft.",
+      "when": "tôi quay lại chỉnh sửa hoặc tạo lại.",
+      "then": "có đường thực hiện ý định và current/record cũ được giữ; không tự gán current=proposal hoặc tạo draft giả để tái dùng editor."
+    },
+    {
+      "id": "AC-055",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-055 — No-soft không bị ép ack hoặc batch",
+      "given": "initial validation đủ điều kiện và không có soft.",
+      "when": "tôi vào Timeline rồi lưu thủ công.",
+      "then": "flow hiện hành hoạt động không yêu cầu ack mới, draft giả hoặc batch-confirm cho mọi initial."
+    },
+    {
+      "id": "AC-056",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-056 — Draft sửa nhiều mục riêng current",
+      "given": "có current với nhiều hoạt động.",
+      "when": "tôi sửa name/time nhiều hoạt động trong draft.",
+      "then": "current chưa đổi, poiId/tên POI gốc không đổi do sửa nhãn và diff phản ánh đúng các thay đổi."
+    },
+    {
+      "id": "AC-057",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-057 — No-op hoặc Sửa tiếp giữ revision",
+      "given": "draft có revision và tôi chỉ điều hướng Sửa tiếp hoặc không đổi giá trị.",
+      "when": "tôi trở lại chỉnh sửa.",
+      "then": "draft/revision được giữ, không tạo revision mới chỉ do điều hướng."
+    },
+    {
+      "id": "AC-058",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-058 — Data đổi invalidate check và ack",
+      "given": "draft có kết quả check/ack trước đó.",
+      "when": "tôi thay đổi dữ liệu thực.",
+      "then": "revision thay đổi và check/ack cũ không đủ điều kiện Confirm."
+    },
+    {
+      "id": "AC-059",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-059 — Chỉnh ngoài phạm vi không mutate",
+      "given": "tôi đang sửa name/time.",
+      "when": "tôi nhập giá trị lỗi hoặc cố dùng thao tác ngoài phạm vi đã duyệt.",
+      "then": "tôi thấy lỗi/giới hạn và current không bị thay đổi; không tự mở add/delete/reorder/POI swap."
+    },
+    {
+      "id": "AC-060",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-060 — Check đúng bản không tự apply",
+      "given": "draft có identity/revision hiện hành và data required đủ.",
+      "when": "tôi kiểm tra.",
+      "then": "kết quả thuộc đúng bản, ready/soft-only vẫn không tự áp dụng vào current."
+    },
+    {
+      "id": "AC-061",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-061 — Giờ đóng verified là hard",
+      "given": "hoạt động nằm rõ ngoài opening window đã xác minh.",
+      "when": "tôi kiểm draft.",
+      "then": "kết quả hard ngăn Confirm và nêu hoạt động liên quan, không chuyển thành soft."
+    },
+    {
+      "id": "AC-062",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-062 — Giờ required thiếu là unknown",
+      "given": "opening-hours required của hoạt động chưa biết.",
+      "when": "tôi kiểm draft.",
+      "then": "kết quả unknown ngăn Confirm, không giả mở24h hoặc cho ack để bypass."
+    },
+    {
+      "id": "AC-063",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-063 — Giờ invalid hoặc overlap",
+      "given": "draft có time không hợp lệ hoặc hoạt động chồng giờ.",
+      "when": "tôi kiểm tra.",
+      "then": "hard chặn Confirm và cho tôi sửa draft/kiểm lại, không sửa current."
+    },
+    {
+      "id": "AC-064",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-064 — Check cũ không thay kết quả mới",
+      "given": "draft đã đổi revision hoặc request check mới đang là ý định hiện hành.",
+      "when": "check response cũ về.",
+      "then": "response cũ không làm bản hiện hành đủ điều kiện xác nhận."
+    },
+    {
+      "id": "AC-065",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-065 — Opening boundary chưa chốt",
+      "given": "thời gian hoạt động chạm đúng biên cửa sổ/ngoại lệ chưa có contract được review.",
+      "when": "required opening check chạy.",
+      "then": "expected đúng biên inclusive/exclusive/date exceptions chưa xác định, criterion INCOMPLETE/BLOCKED; không tự chọn endpoint để pass."
+    },
+    {
+      "id": "AC-066",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-066 — Diff và atomic Confirm",
+      "given": "check đúng draft/revision, không blocker và có ack hợp lệ nếu soft.",
+      "when": "tôi review rồi explicit Confirm.",
+      "then": "đúng toàn bộ batch được áp dụng một lần, không partial apply hoặc tự Save."
+    },
+    {
+      "id": "AC-067",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-067 — Thiếu ack soft không Confirm",
+      "given": "draft chỉ có soft nhưng chưa ack đúng check/draft/revision.",
+      "when": "tôi Confirm từ UI hoặc gọi boundary.",
+      "then": "current không đổi, không dựa riêng enabled/disabled UI để cho qua."
+    },
+    {
+      "id": "AC-068",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-068 — Recheck hoặc data mới cần review lại",
+      "given": "tôi đã ack draft soft.",
+      "when": "check hoặc draft thay đổi trước apply.",
+      "then": "ack cũ vô hiệu và Confirm không áp dụng bản cũ."
+    },
+    {
+      "id": "AC-069",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-069 — No-soft không cần ack giả",
+      "given": "draft check ready đúng revision và không soft.",
+      "when": "tôi Confirm rõ ràng.",
+      "then": "không bị buộc acknowledgment không có warning, nhưng vẫn kiểm mọi guard khác."
+    },
+    {
+      "id": "AC-070",
+      "us": "US-016",
+      "frs": [
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-070 — Double press không apply hai lần",
+      "given": "tôi đang xác nhận một batch đủ điều kiện.",
+      "when": "tôi bấm Confirm lặp hoặc điều kiện đổi giữa hai lần.",
+      "then": "không áp dụng lại hoặc ghi đè bằng batch stale; current chỉ đổi theo một intent hợp lệ."
+    },
+    {
+      "id": "AC-071",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-071 — Bỏ draft sau xác nhận",
+      "given": "tôi chọn Hủy tại draft hoặc Từ chối tại Review.",
+      "when": "tôi xác nhận bỏ.",
+      "then": "draft/check/ack của bản bỏ không còn được áp dụng và current/saved record giữ nguyên."
+    },
+    {
+      "id": "AC-072",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-072 — Tiếp tục sửa giữ bản nháp",
+      "given": "hộp xác nhận bỏ đang mở.",
+      "when": "tôi chọn tiếp tục sửa.",
+      "then": "draft được giữ và không có thay đổi vào current vì thao tác điều hướng."
+    },
+    {
+      "id": "AC-073",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-073 — Response muộn không hồi sinh draft",
+      "given": "tôi đã bỏ draft có check đang chạy.",
+      "when": "response về muộn.",
+      "then": "draft không được khôi phục hoặc áp vào current."
+    },
+    {
+      "id": "AC-074",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-074 — Replace một-một và review hệ quả",
+      "given": "Could được PO nhận, catalog/contract đủ và có draft.",
+      "when": "tôi chọn POI whitelist thay một POI.",
+      "then": "số hoạt động không đổi do thao tác này, current chưa đổi, POI ID và hệ quả giá/giờ/chặng được đưa vào review."
+    },
+    {
+      "id": "AC-075",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-075 — Replace invalidate check",
+      "given": "draft đã có check/ack.",
+      "when": "tôi thay POI.",
+      "then": "check/ack cũ vô hiệu, phải tính/kiểm lại trước Confirm."
+    },
+    {
+      "id": "AC-076",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-076 — POI mới thiếu required data",
+      "given": "POI thay thế thiếu giá/giờ required.",
+      "when": "tôi kiểm tra thay đổi.",
+      "then": "unknown chặn áp dụng, không dùng rename để giả đã đổi POI an toàn."
+    },
+    {
+      "id": "AC-077",
+      "us": "US-019",
+      "frs": [
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-077 — Manual save new hoặc update đúng record",
+      "given": "lịch đủ điều kiện và intent new/update record đã review.",
+      "when": "tôi bấm Lưu.",
+      "then": "chuyến mới tạo record mới hoặc chuyến đã mở cập nhật đúng ID, success chỉ sau write."
+    },
+    {
+      "id": "AC-078",
+      "us": "US-019",
+      "frs": [
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-078 — Write fail giữ dữ liệu để retry",
+      "given": "write lưu bị lỗi.",
+      "when": "tôi thử lại.",
+      "then": "current/proposal hợp lệ và record cũ được giữ, retry theo đúng intent không nhân record hoặc ghi nhầm."
+    },
+    {
+      "id": "AC-079",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-079 — Chọn đúng record để mở",
+      "given": "local có nhiều record hợp lệ.",
+      "when": "tôi chọn một record.",
+      "then": "Timeline và opened identity là snapshot record đó, không tự gọi AI để thay nội dung."
+    },
+    {
+      "id": "AC-080",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-080 — Empty có đường vào Planner",
+      "given": "thiết bị chưa có record.",
+      "when": "tôi mở Chuyến đi.",
+      "then": "tôi thấy trạng thái rỗng và đường vào Planner, không có saved trip giả."
+    },
+    {
+      "id": "AC-081",
+      "us": "US-019",
+      "frs": [
+        "FR-023",
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-081 — Dữ liệu không tương thích được bảo toàn",
+      "given": "record có malformed/unsupported schema gồm0.1 chưa hỗ trợ.",
+      "when": "tôi đọc/lưu.",
+      "then": "có thông báo lỗi phù hợp, data không bị tự migrate/xóa/overwrite để che lỗi, không hứa đọc được0.1."
+    },
+    {
+      "id": "AC-082",
+      "us": "US-019",
+      "frs": [
+        "FR-023",
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-082 — Concurrent save và race open không nhầm bản",
+      "given": "có hai thao tác ghi hoặc mở record khác nhau theo intent hợp lệ.",
+      "when": "các tác vụ hoàn tất theo thứ tự khác nhau.",
+      "then": "record không bị mất do ghi đè queue và current không mở nhầm từ response đọc cũ."
+    },
+    {
+      "id": "AC-083",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-083 — Mixed-record recovery còn pending",
+      "given": "storage có cả record hợp lệ và record lỗi.",
+      "when": "tôi mở danh sách chuyến.",
+      "then": "record lỗi không bị tự xóa, còn kết quả danh sách và phục hồi từng phần cụ thể INCOMPLETE/BLOCKED tới PD-08 được review."
+    },
+    {
+      "id": "AC-084",
+      "us": "US-020",
+      "frs": [
+        "FR-024",
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-084 — Cold-start offline đúng snapshot",
+      "given": "một record đủ điều kiện đã lưu trên thiết bị.",
+      "when": "tôi tắt mạng, đóng app và mở lại record.",
+      "then": "snapshot đúng record/nội dung đọc được mà không cần provider hoặc đăng nhập."
+    },
+    {
+      "id": "AC-085",
+      "us": "US-020",
+      "frs": [
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-085 — Offline không thành AI offline",
+      "given": "tôi đang đọc một lịch local khi mất mạng.",
+      "when": "tôi xem giới hạn tính năng.",
+      "then": "tôi biết dữ liệu đã lưu có giới hạn freshness và generation/refresh mạng chưa khả dụng, không hứa AI/routing offline."
+    },
+    {
+      "id": "AC-086",
+      "us": "US-020",
+      "frs": [
+        "FR-024",
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-086 — Read lỗi và reconnect không overwrite",
+      "given": "offline read lỗi hoặc tôi kết nối lại mạng.",
+      "when": "app xử lý trạng thái.",
+      "then": "data local được giữ và không có AI tự ghi đè snapshot; tôi có thông báo/đường recovery phù hợp."
+    },
+    {
+      "id": "AC-087",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-087 — Rename đúng title và record",
+      "given": "Should đủ điều kiện và title policy đã review.",
+      "when": "tôi đổi title một chuyến.",
+      "then": "chỉ title của record đích thay đổi sau write, activity names/POI/content và record khác không đổi."
+    },
+    {
+      "id": "AC-088",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-088 — Cancel hoặc write fail giữ title cũ",
+      "given": "tôi mở rename hoặc write rename bị lỗi.",
+      "when": "tôi hủy hoặc nhận lỗi.",
+      "then": "title cũ còn nguyên, input mới được giữ để sửa/thử lại theo contract, không tạo record mới."
+    },
+    {
+      "id": "AC-089",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-089 — Title validation còn pending",
+      "given": "title nhập rỗng/dài/chạm biên chưa có policy được duyệt.",
+      "when": "tôi lưu tên mới.",
+      "then": "expected nhận/chặn/format cho biên đó chưa xác định, criterion INCOMPLETE/BLOCKED; không tự truncate hoặc đặt độ dài tối đa."
+    },
+    {
+      "id": "AC-090",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-090 — Delete một chuyến sau xác nhận",
+      "given": "Should đủ điều kiện và chọn record không vướng active-current policy còn mở.",
+      "when": "tôi xác nhận xóa.",
+      "then": "chỉ record đã chọn bị xóa sau tác vụ thành công, record khác giữ nguyên."
+    },
+    {
+      "id": "AC-091",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-091 — Cancel hoặc delete fail không mất record",
+      "given": "tôi đang xác nhận xóa hoặc thao tác delete lỗi.",
+      "when": "tôi hủy hoặc nhận lỗi.",
+      "then": "record không bị mất, không clear-all và có đường thử lại khi phù hợp."
+    },
+    {
+      "id": "AC-092",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-092 — Delete active record chưa quyết định",
+      "given": "record được chọn xóa đang là current được mở.",
+      "when": "tôi xác nhận xóa record đó.",
+      "then": "expected current/save-later cuối cùng còn INCOMPLETE/BLOCKED theo PD-08; không tự chọn reset/giữ current hoặc tự khôi phục record để báo pass."
+    },
+    {
+      "id": "AC-093",
+      "us": "US-023",
+      "frs": [
+        "FR-028"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-093 — Home CTA vào đúng tác vụ",
+      "given": "Home hiện có được dùng hoặc nâng cấp Could được xác nhận.",
+      "when": "tôi chọn Planner/Explore/Trips.",
+      "then": "tôi đến đúng đường vào theo IA, không có itinerary được tự tạo chỉ vì bấm CTA."
+    },
+    {
+      "id": "AC-094",
+      "us": "US-023",
+      "frs": [
+        "FR-028"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-094 — Claim đúng môi trường",
+      "given": "Home giới thiệu môi trường mock hoặc real AI theo evidence.",
+      "when": "tôi đọc mô tả và điều hướng.",
+      "then": "nhãn năng lực đúng môi trường, không dashboard service/review live mới hoặc claim verified từ ảnh."
+    },
+    {
+      "id": "AC-095",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-095 — Link map đúng POI nguồn",
+      "given": "Could được PO nhận và có tọa độ POI được kiểm.",
+      "when": "tôi chọn mở map ngoài.",
+      "then": "công cụ ngoài nhận đúng địa điểm/tọa độ nguồn, không được coi là map nhúng hoặc route validation."
+    },
+    {
+      "id": "AC-096",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-096 — Không mở được vẫn giữ lịch",
+      "given": "không có handler hoặc link map lỗi.",
+      "when": "tôi mở map.",
+      "then": "tôi thấy lỗi phù hợp và lịch/current còn nguyên, không tự bật dịch vụ trả phí."
+    },
+    {
+      "id": "AC-097",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-097 — Tọa độ unknown không đoán",
+      "given": "POI thiếu tọa độ đủ căn cứ.",
+      "when": "tôi yêu cầu map link.",
+      "then": "không tạo tọa độ giả hoặc khẳng định đã kiểm ETA, giới hạn dữ liệu được nêu."
+    },
+    {
+      "id": "AC-098",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-098 — Guest đọc thông tin dữ liệu",
+      "given": "tôi chưa đăng nhập.",
+      "when": "tôi mở Cá nhân/privacy/credits.",
+      "then": "tôi đọc được thông tin guest/local/nguồn sử dụng mà không bị ép auth hoặc cloud sync."
+    },
+    {
+      "id": "AC-099",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-099 — Privacy copy khớp data flow",
+      "given": "release gửi payload tối thiểu tới backend/provider.",
+      "when": "tôi đọc thông tin privacy.",
+      "then": "không có tuyên bố mọi dữ liệu chỉ local; retention chi tiết chưa xác minh không bị tự ghi thành policy đã có."
+    },
+    {
+      "id": "AC-100",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-02"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-100 — Retention evidence còn pending",
+      "given": "release dùng provider nhưng retention/logging thực chưa được review.",
+      "when": "tôi xem disclosure và dữ liệu được xử lý theo release data flow.",
+      "then": "expected retention/disclosure cụ thể còn INCOMPLETE/BLOCKED theo PD-02; không có PASS privacy-retention bằng giả định."
+    },
+    {
+      "id": "AC-101",
+      "us": "US-026",
+      "frs": [
+        "FR-031"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-101 — Hướng dẫn khớp luồng thực",
+      "given": "Should Help được triển khai.",
+      "when": "tôi đọc hướng dẫn lập/sửa/lưu và unknown/offline.",
+      "then": "hướng dẫn phân biệt input budget/estimate, AI/nguồn, ảnh/giá/giờ và recovery đúng flow, không chatbot/live support mới."
+    },
+    {
+      "id": "AC-102",
+      "us": "US-026",
+      "frs": [
+        "FR-031"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-102 — Core recovery không chờ Help",
+      "given": "Help nâng cấp chưa được chọn trong Should.",
+      "when": "tôi gặp lỗi trong core.",
+      "then": "thông báo và đường recovery core vẫn có; không yêu cầu hoàn thiện Help trước để giữ dữ liệu an toàn."
+    },
+    {
+      "id": "AC-103",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-103 — Heuristic giữ constraints",
+      "given": "Should đủ dữ liệu và có constraints tường minh.",
+      "when": "tôi yêu cầu lịch được sắp theo thời gian/ngân sách/mode nếu có.",
+      "then": "output kiểm độc lập giữ constraints, không claim optimum toàn cục."
+    },
+    {
+      "id": "AC-104",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-104 — Không có nghiệm không nới yêu cầu",
+      "given": "không thể sắp lịch đạt constraints trong catalog.",
+      "when": "AI đề xuất kết quả.",
+      "then": "không tự đổi budget/ngày/vùng hoặc bịa POI để có success, tôi được giữ input để điều chỉnh tường minh."
+    },
+    {
+      "id": "AC-105",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-105 — Thiếu mode không tạo ETA ngầm",
+      "given": "tôi không chọn mode hoặc thiếu chặng nguồn.",
+      "when": "lịch được trình bày.",
+      "then": "coverage nói phần chưa kiểm, không full-feasibility claim hoặc mode/ETA mặc định."
+    },
+    {
+      "id": "AC-106",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-106 — Kiểm chặng theo mode có nguồn",
+      "given": "Should FEAT-19 đủ dữ liệu, mode được chọn và interval contract đã review.",
+      "when": "thời gian giữa hai hoạt động được kiểm.",
+      "then": "kết quả đối chiếu đúng chặng/mode/nguồn, không lấy link map hoặc khoảng cách/vận tốc ngầm làm ETA verified."
+    },
+    {
+      "id": "AC-107",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-107 — Thiếu chặng hoặc mode không full claim",
+      "given": "thiếu data chặng hoặc mode tường minh.",
+      "when": "lịch được đánh giá.",
+      "then": "người dùng thấy phạm vi chưa kiểm và không có claim kiểm khả thi đầy đủ; không đổi năm required input."
+    },
+    {
+      "id": "AC-108",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-108 — Khoảng chuyển điểm không đủ",
+      "given": "nguồn chặng áp dụng cho case cho thấy khoảng chuyển không đủ.",
+      "when": "kết quả được hiển thị.",
+      "then": "không có claim chặng đủ/khả thi đầy đủ; severity/code/status cụ thể theo contract còn review, không tự thêm hard/soft taxonomy."
+    },
+    {
+      "id": "AC-109",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-109 — Biên và taxonomy travel còn pending",
+      "given": "case chạm biên khoảng chuyển hoặc mode/source mismatch chưa có contract.",
+      "when": "travel check được chạy cho case đó.",
+      "then": "expected buffer/biên/severity cụ thể INCOMPLETE/BLOCKED theo PD-05; không tự chọn ETA, buffer hoặc taxonomy."
+    },
+    {
+      "id": "AC-110",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-110 — Chưa kiểm hoặc đang kiểm vẫn chặn Confirm",
+      "given": "draft chưa được kiểm hoặc check còn đang chạy.",
+      "when": "tôi bấm Confirm hoặc gọi apply boundary.",
+      "then": "current không đổi và Confirm bị chặn; checking được thể hiện đúng trạng thái, không nhận ready/success trước khi có kết quả hiện hành."
+    },
+    {
+      "id": "AC-111",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN",
+      "title": "### AC-111 — Form dùng minimum và focus theo DS2.1",
+      "given": "thiết bị/viewport kiểm thử được xác nhận và form dùng DS2.1.",
+      "when": "tôi nhập/sửa lỗi với keyboard hoặc nội dung chữ lớn theo matrix kiểm thử.",
+      "then": "control áp dụng đáp ứng minimum48 theo DS, focus/nhãn/lỗi/CTA thiết yếu không bị clipping hoặc che bởi keyboard/safe area; không coi kích thước canvas là kết quả native PASS."
+    }
+  ],
+  "extractionNote": "GWT read from canonical AC; PD slash notation expanded from each Spec Readiness/Pending line. Historical W4-002 audit left unchanged."
+}

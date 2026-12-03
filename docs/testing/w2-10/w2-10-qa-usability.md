@@ -11,7 +11,7 @@ source_commit: fe24f9baa7d534b6e63c4cc5c676f2782410d6cc
 
 # W2-10 — Kế hoạch kiểm thử QA & Usability
 
-M10 phụ trách xây dựng kịch bản, chạy test, theo dõi lỗi, retest và lập QA Report theo [W2-10 trong kế hoạch Tuần 2](../../planning/week-02-plan.md#backlog).
+Phụ trách xây dựng kịch bản, chạy test, theo dõi lỗi, retest và lập QA Report theo [W2-10 trong kế hoạch Tuần 2](../../planning/week-02-plan.md#backlog).
 
 File này gồm 16 test case, cách ghi kết quả, theo dõi lỗi và mẫu QA Report. [Báo cáo chuẩn bị kiểm thử](w2-10-qa-readiness-review.md#delivery) ghi 30 biến thể, dữ liệu cần nhận và câu hỏi cho PO. **Hiện các case đều NOT RUN**; phần đã làm là chuẩn bị tài liệu và kiểm tra công cụ.
 

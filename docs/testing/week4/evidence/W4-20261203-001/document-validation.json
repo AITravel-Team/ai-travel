@@ -1,0 +1,665 @@
+{
+  "executionId": "W4-20261203-001",
+  "attempt": 2,
+  "startedAt": "2026-12-02T17:11:05.616Z",
+  "finishedAt": "2026-12-02T17:11:06.999Z",
+  "procedure": "ASCII-safe Node validation via PowerShell; local links, exact GWT/trace/steps, matrix reversibility except allowed EOF normalization, TAP/actual evidence and protected-file hashes; only this derived output written",
+  "exitCode": 0,
+  "checksRun": 150,
+  "totalLinks": 673,
+  "failed": [],
+  "newFiles": [
+    "apps/mobile/tests/integration/week4RequiredFields.test.mjs",
+    "docs/testing/week4/evidence/W4-20261203-001/adb-host.json",
+    "docs/testing/week4/evidence/W4-20261203-001/document-validation-1.json",
+    "docs/testing/week4/evidence/W4-20261203-001/document-validation.json",
+    "docs/testing/week4/evidence/W4-20261203-001/environment.json",
+    "docs/testing/week4/evidence/W4-20261203-001/logic-case-results.json",
+    "docs/testing/week4/evidence/W4-20261203-001/matrix-links.json",
+    "docs/testing/week4/evidence/W4-20261203-001/node-after.json",
+    "docs/testing/week4/evidence/W4-20261203-001/node-before.json",
+    "docs/testing/week4/evidence/W4-20261203-001/preservation-before.json",
+    "docs/testing/week4/executions/W4-20261203-001.md"
+  ],
+  "mutableDocs": [
+    "docs/testing/week4/ac-traceability-matrix.md",
+    "docs/testing/week4/test-cases.md",
+    "docs/testing/week4/qa-report.md",
+    "docs/testing/week4/README.md",
+    "docs/testing/week4/pr-handoff.md",
+    "docs/testing/week4/issues-and-retest-log.md",
+    "docs/testing/week4/demo-checklist.md"
+  ],
+  "checks": [
+    {
+      "name": "Pre-existing source/evidence/skill and unrelated files unchanged",
+      "result": "PASS",
+      "details": {
+        "protected": 2088,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "HEAD/branch/index/old tracked diff unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "New paths in allowlist",
+      "result": "PASS",
+      "details": {
+        "newFiles": [
+          "apps/mobile/tests/integration/week4RequiredFields.test.mjs",
+          "docs/testing/week4/evidence/W4-20261203-001/adb-host.json",
+          "docs/testing/week4/evidence/W4-20261203-001/document-validation-1.json",
+          "docs/testing/week4/evidence/W4-20261203-001/document-validation.json",
+          "docs/testing/week4/evidence/W4-20261203-001/environment.json",
+          "docs/testing/week4/evidence/W4-20261203-001/logic-case-results.json",
+          "docs/testing/week4/evidence/W4-20261203-001/matrix-links.json",
+          "docs/testing/week4/evidence/W4-20261203-001/node-after.json",
+          "docs/testing/week4/evidence/W4-20261203-001/node-before.json",
+          "docs/testing/week4/evidence/W4-20261203-001/preservation-before.json",
+          "docs/testing/week4/executions/W4-20261203-001.md"
+        ]
+      }
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/ac-traceability-matrix.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/demo-checklist.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/adb-host.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/adb-host.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/document-validation-1.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/document-validation-1.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/document-validation.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/document-validation.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/environment.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/environment.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/logic-case-results.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/logic-case-results.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/matrix-links.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/matrix-links.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/node-after.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/node-after.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/node-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/node-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/evidence/W4-20261203-001/preservation-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON docs/testing/week4/evidence/W4-20261203-001/preservation-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/executions/W4-20261203-001.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/issues-and-retest-log.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/pr-handoff.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/qa-report.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/README.md",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8/whitespace docs/testing/week4/test-cases.md",
+      "result": "PASS"
+    },
+    {
+      "name": "All local links/anchors",
+      "result": "PASS",
+      "details": {
+        "links": 673
+      }
+    },
+    {
+      "name": "111 direct matrix-case links",
+      "result": "PASS"
+    },
+    {
+      "name": "Original matrix cell content preserved",
+      "result": "PASS",
+      "details": {
+        "beforeSha256": "3d8689bdf46dc21f76e5199fe806557811a88c37bb0e5151a8bd468173f09fbf",
+        "matchedOriginalTrailingNewlines": {
+          "eol": "LF",
+          "count": 2
+        },
+        "authorizedChanges": "Case column, AC-014 automated source/evidence link; normalized trailing whitespace"
+      }
+    },
+    {
+      "name": "111 unique cases; 9 incomplete unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-001",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-002",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-003",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-004",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-005",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-006",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-007",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-008",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-009",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-010",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-011",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-012",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-013",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-014",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-015",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-016",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-017",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-018",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-019",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-020",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-021",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-022",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-023",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-024",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-025",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-026",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-027",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-028",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-029",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-030",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-031",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-032",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-033",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-034",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-035",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-036",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-037",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-038",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-039",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-040",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-041",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-042",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-043",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-044",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-045",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-046",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-047",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-048",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-049",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-050",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-051",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-052",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-053",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-054",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-055",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-056",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-057",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-058",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-059",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-060",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-061",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-062",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-063",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-064",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-065",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-066",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-067",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-068",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-069",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-070",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-071",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-072",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-073",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-074",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-075",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-076",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-077",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-078",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-079",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-080",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-081",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-082",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-083",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-084",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-085",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-086",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-087",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-088",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-089",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-090",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-091",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-092",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-093",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-094",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-095",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-096",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-097",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-098",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-099",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-100",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-101",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-102",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-103",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-104",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-105",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-106",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-107",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-108",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-109",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-110",
+      "result": "PASS"
+    },
+    {
+      "name": "Case fields and expected AC-111",
+      "result": "PASS"
+    },
+    {
+      "name": "6 tests / 12 logic variants source-backed PASS",
+      "result": "PASS"
+    },
+    {
+      "name": "81 test suite output",
+      "result": "PASS"
+    },
+    {
+      "name": "Raw TAP matches each variant",
+      "result": "PASS"
+    },
+    {
+      "name": "Test hashes match run",
+      "result": "PASS"
+    },
+    {
+      "name": "PR stage list includes new test",
+      "result": "PASS"
+    },
+    {
+      "name": "First failed document-validation attempt retained",
+      "result": "PASS"
+    }
+  ]
+}

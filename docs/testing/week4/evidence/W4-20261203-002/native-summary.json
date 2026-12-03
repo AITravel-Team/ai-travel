@@ -1,0 +1,426 @@
+{
+  "createdAt": "2026-12-03T04:25:51.541Z",
+  "execution": "W4-20261203-002",
+  "scope": "Native UI assertion groups against legacy mock; not complete AC acceptance",
+  "attempts": 42,
+  "attemptCounts": {
+    "PASS": 37,
+    "FAIL": 2,
+    "NOT RUN": 3
+  },
+  "uniqueVariants": 38,
+  "latestCounts": {
+    "PASS": 37,
+    "FAIL": 0,
+    "NOT RUN": 1
+  },
+  "sourceAcCount": 19,
+  "sourceAcs": [
+    "AC-013",
+    "AC-014",
+    "AC-015",
+    "AC-016",
+    "AC-017",
+    "AC-020",
+    "AC-021",
+    "AC-031",
+    "AC-032",
+    "AC-033",
+    "AC-056",
+    "AC-060",
+    "AC-063",
+    "AC-064",
+    "AC-069",
+    "AC-071",
+    "AC-072",
+    "AC-077",
+    "AC-079"
+  ],
+  "startupErrorsExcludedFromCaseCounts": [
+    "native-flow-suite",
+    "native-gate-suite",
+    "native-gate-precondition-corrected",
+    "native-accessibility-suite",
+    "native-accessibility-form-precondition"
+  ],
+  "attemptsByRun": [
+    {
+      "run": "native-input-001",
+      "variants": 21,
+      "counts": {
+        "PASS": 21,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    },
+    {
+      "run": "native-flow-001",
+      "variants": 10,
+      "counts": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    },
+    {
+      "run": "native-recovery-001",
+      "variants": 4,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2,
+        "NOT RUN": 1
+      }
+    },
+    {
+      "run": "native-recovery-002",
+      "variants": 2,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    },
+    {
+      "run": "native-gate-003",
+      "variants": 1,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    },
+    {
+      "run": "native-accessibility-003",
+      "variants": 2,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "NOT RUN": 1
+      }
+    },
+    {
+      "run": "native-accessibility-004",
+      "variants": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 1
+      }
+    },
+    {
+      "run": "native-accessibility-005",
+      "variants": 1,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    }
+  ],
+  "latest": [
+    {
+      "id": "TC-W4-013-A37-01",
+      "ac": "AC-013",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-013-A37-01/result.json",
+      "limits": "Form readiness only; generation success tested separately"
+    },
+    {
+      "id": "TC-W4-013-A37-02",
+      "ac": "AC-013",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-013-A37-02/result.json",
+      "limits": "No claim of real AI or full feasibility"
+    },
+    {
+      "id": "TC-W4-014-A37-01",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-01/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-014-A37-02",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-02/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-03",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-03/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-04",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-04/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-05",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-05/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-06",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-06/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-07",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-07/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-08",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-08/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-09",
+      "ac": "AC-014",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-014-A37-09/result.json",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-015-A37-01",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-01/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-02",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-02/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-03",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-03/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-04",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-04/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-05",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-05/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-06",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-06/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-07",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-07/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-08",
+      "ac": "AC-015",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-015-A37-08/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-016-A37-01",
+      "ac": "AC-016",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-016-A37-01/result.json",
+      "limits": "UI only; payload mode/ETA not instrumented"
+    },
+    {
+      "id": "TC-W4-017-A37-01",
+      "ac": "AC-017",
+      "status": "PASS",
+      "run": "native-accessibility-003",
+      "evidence": "native-accessibility-003/TC-W4-017-A37-01/result.json",
+      "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion"
+    },
+    {
+      "id": "TC-W4-017-A37-02",
+      "ac": "AC-017",
+      "status": "PASS",
+      "run": "native-accessibility-005",
+      "evidence": "native-accessibility-005/TC-W4-017-A37-02/result.json",
+      "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion"
+    },
+    {
+      "id": "TC-W4-020-A37-01",
+      "ac": "AC-020",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-020-A37-01/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-021-A37-01",
+      "ac": "AC-021",
+      "status": "PASS",
+      "run": "native-input-001",
+      "evidence": "native-input-001/TC-W4-021-A37-01/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-031-A37-01",
+      "ac": "AC-031",
+      "status": "PASS",
+      "run": "native-recovery-002",
+      "evidence": "native-recovery-002/TC-W4-031-A37-01/result.json",
+      "limits": "Mock error UI and input retention only; current snapshot and real provider not instrumented"
+    },
+    {
+      "id": "TC-W4-031-A37-02",
+      "ac": "AC-031",
+      "status": "PASS",
+      "run": "native-recovery-001",
+      "evidence": "native-recovery-001/TC-W4-031-A37-02/result.json",
+      "limits": "No network retry count assertion; mock retry remaining error is not a provider recovery failure"
+    },
+    {
+      "id": "TC-W4-032-A37-01",
+      "ac": "AC-032",
+      "status": "PASS",
+      "run": "native-recovery-002",
+      "evidence": "native-recovery-002/TC-W4-032-A37-01/result.json",
+      "limits": "No raw current/storage observer; no conclusion for pending unknown recovery policy"
+    },
+    {
+      "id": "TC-W4-033-A37-01",
+      "ac": "AC-033",
+      "status": "NOT RUN",
+      "run": "native-recovery-001",
+      "evidence": "native-recovery-001/TC-W4-033-A37-01/result.json",
+      "limits": "Cancellation variant only; source clears timer, so does not establish a late response was delivered"
+    },
+    {
+      "id": "TC-W4-056-A37-01",
+      "ac": "AC-056",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-056-A37-01/result.json",
+      "limits": "UI draft values observed; current/poiId internal snapshot not supplied"
+    },
+    {
+      "id": "TC-W4-060-A37-01",
+      "ac": "AC-060",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-060-A37-01/result.json",
+      "limits": "UI review only; current identity/revision not exposed"
+    },
+    {
+      "id": "TC-W4-063-A37-01",
+      "ac": "AC-063",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-063-A37-01/result.json",
+      "limits": "UI guard only; not a call to the apply boundary"
+    },
+    {
+      "id": "TC-W4-064-A37-01",
+      "ac": "AC-064",
+      "status": "PASS",
+      "run": "native-gate-003",
+      "evidence": "native-gate-003/TC-W4-064-A37-01/result.json",
+      "limits": "Synthetic wrong-revision response; does not establish a real out-of-order network response"
+    },
+    {
+      "id": "TC-W4-069-A37-01",
+      "ac": "AC-069",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-069-A37-01/result.json",
+      "limits": "No-soft UI apply; no observer for number of reducer invocations or auto-save writes"
+    },
+    {
+      "id": "TC-W4-071-A37-01",
+      "ac": "AC-071",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-071-A37-01/result.json",
+      "limits": "Timeline UI state only; no raw saved record snapshot"
+    },
+    {
+      "id": "TC-W4-072-A37-01",
+      "ac": "AC-072",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-072-A37-01/result.json",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-077-A37-01",
+      "ac": "AC-077",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-077-A37-01/result.json",
+      "limits": "Feedback/list only; write completion/record ID/schema not independently observed"
+    },
+    {
+      "id": "TC-W4-077-A37-02",
+      "ac": "AC-077",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-077-A37-02/result.json",
+      "limits": "UI content persistence only; unchanged record ID/count requires raw storage snapshot"
+    },
+    {
+      "id": "TC-W4-079-A37-01",
+      "ac": "AC-079",
+      "status": "PASS",
+      "run": "native-flow-001",
+      "evidence": "native-flow-001/TC-W4-079-A37-01/result.json",
+      "limits": "Warm reopen within Expo Go, not offline cold-start; record identity not exposed"
+    }
+  ]
+}

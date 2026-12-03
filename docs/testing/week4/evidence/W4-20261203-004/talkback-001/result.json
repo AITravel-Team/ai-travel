@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-03T06:01:45.092906+00:00",
+  "talkBackOriginalServices": "null",
+  "accessibilityEnabledBefore": "1",
+  "scope": "Actual TalkBack accessibility-focus gestures; audible announcement correctness not verified by this collector",
+  "serviceBound": true,
+  "touchExplorationEnabled": false,
+  "result": "NOT RUN",
+  "error": "TalkBack service did not bind with touch exploration; no screen-reader PASS",
+  "restoredServices": "null",
+  "restoredAccessibilityEnabled": "1",
+  "finishedAt": "2026-12-03T06:01:56.098855+00:00"
+}

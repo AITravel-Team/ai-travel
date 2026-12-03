@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-03T04:30:56.729Z",
+  "hashes": {
+    "accessibility_suite.py": "1a0fbae47bf889afd5b58f0454bee16434a402810e6f519303307f68eb829eb8",
+    "command-log.mjs": "132213d7d6255505d623a160238a78dc2d52bc2d9f3eeb7ec44eb768e3b79cea",
+    "flow_suite.py": "31db68d461f198331fa9dac3ebb7962f748d616334560b9fe8f819aeeee81af7",
+    "gate_suite.py": "1982225df089486341c54f8053c19dd9879f4990622b76414f22ec30e9a58615",
+    "inspect_session.py": "c69c999a54920584affacd2647cb39f2b422769596c0657e6e61bb2529c137fd",
+    "native_suite.py": "af9228a8aa494b06da41fa1f2983117f75b2c60f8d85b9429b54908a7334e621",
+    "README.md": "f57ad43d8016479cbca762bc200d305e470063f0a5a4227687d07fe166facac8",
+    "recovery_suite.py": "6fb69395945b5298738da7fec26f9c744e5881eaa0cdb4a24d05cd3e8aecd826",
+    "run.ps1": "e5d3b3a7e0795a50b997ad6aa8a1d5cbd2cd44660f16a6d017220d122ce1cb69",
+    "summarize.mjs": "4ad23ee3b8be90f356d9b836e26f471ed5d44e92b7f0376535fcd320b0fb833e",
+    "toolchain.json": "51c9f3f2a9beefe4a8c956557287da83c68d9c1201b41b2fa206f57596ad3a04"
+  },
+  "note": "Final tooling source snapshot; earlier runs used the version at their execution time, see collector notes"
+}

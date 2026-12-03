@@ -1,0 +1,61 @@
+{
+  "id": "TC-W4-072-A37-02",
+  "ac": "AC-072",
+  "case": "TC-W4-072",
+  "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+  "title": "Modal keyboard navigation and continue editing retains draft",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Open discard confirmation for a QA draft",
+    "Observe three TAB steps",
+    "Continue editing and verify value",
+    "Discard QA draft through approved UI"
+  ],
+  "expected": "Dialog can be operated, closes on Continue and unconfirmed draft data remains; explicit discard returns Timeline",
+  "limits": "Keyboard focus observed; TalkBack modal trap/restore and raw current/record snapshots not established",
+  "startedAt": "2026-12-03T05:58:05.098289+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên hoạt động 1",
+      "requested": "QA44 focus draft",
+      "actualAfterInput": "QA44 focus draft"
+    },
+    {
+      "modalKeyboardFocusObserved": [
+        [
+          {
+            "class": "android.widget.Button",
+            "text": "",
+            "content-desc": "Tiếp tục sửa",
+            "bounds": "[126,1171][954,1324]"
+          }
+        ],
+        [
+          {
+            "class": "android.widget.Button",
+            "text": "",
+            "content-desc": "Bỏ thay đổi",
+            "bounds": "[126,1365][954,1512]"
+          }
+        ],
+        [
+          {
+            "class": "android.widget.Button",
+            "text": "",
+            "content-desc": "Tiếp tục sửa",
+            "bounds": "[126,1171][954,1324]"
+          }
+        ]
+      ],
+      "draftRetainedOnContinue": true,
+      "focusAfterDismiss": []
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T05:59:03.829646+00:00"
+}

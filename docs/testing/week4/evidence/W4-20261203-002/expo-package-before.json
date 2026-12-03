@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-03T03:55:14.734Z",
+  "finishedAt": "2026-12-03T03:55:14.799Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+  "args": [
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "package",
+    "host.exp.exponent"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "expo-package-before.stdout.log",
+  "stderr": "expo-package-before.stderr.log"
+}

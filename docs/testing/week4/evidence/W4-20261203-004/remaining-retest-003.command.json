@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-03T05:55:37.360Z",
+  "finishedAt": "2026-12-03T05:55:53.391Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/remaining_suite.py",
+    "--evidence",
+    "D:\\cd3\\ai-travel\\docs\\testing\\week4\\evidence\\W4-20261203-004",
+    "--run-name",
+    "remaining-003",
+    "--case",
+    "TC-W4-111-A37-01",
+    "TC-W4-111-A37-02",
+    "TC-W4-072-A37-02",
+    "TC-W4-111-A37-03",
+    "TC-W4-029-A37-01",
+    "TC-W4-033-A37-01",
+    "TC-W4-084-A37-01"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "remaining-retest-003.stdout.log",
+  "stderr": "remaining-retest-003.stderr.log"
+}

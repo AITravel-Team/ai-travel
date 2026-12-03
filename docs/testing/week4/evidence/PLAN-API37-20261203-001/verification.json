@@ -1,0 +1,300 @@
+{
+  "checkedAt": "2026-12-03T03:50:33.412Z",
+  "kind": "plan-document-verification-not-app-test",
+  "checks": [
+    {
+      "name": "local-link-1",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md"
+    },
+    {
+      "name": "local-link-2",
+      "ok": true,
+      "detail": "docs/testing/week4/ac-traceability-matrix.md"
+    },
+    {
+      "name": "local-link-3",
+      "ok": true,
+      "detail": "docs/product/acceptance-criteria.md"
+    },
+    {
+      "name": "local-link-4",
+      "ok": true,
+      "detail": "docs/product/decision-log.md#po-2026-12-02-01"
+    },
+    {
+      "name": "local-link-5",
+      "ok": true,
+      "detail": "docs/testing/[W4-10 · M10].md"
+    },
+    {
+      "name": "local-link-6",
+      "ok": true,
+      "detail": "docs/testing/week4/executions/W4-20261203-001.md"
+    },
+    {
+      "name": "local-link-7",
+      "ok": true,
+      "detail": "docs/testing/week4/evidence/PLAN-API37-20261203-001/preflight.json"
+    },
+    {
+      "name": "local-link-8",
+      "ok": true,
+      "detail": "docs/testing/week4/evidence/PLAN-API37-20261203-001/environment.json"
+    },
+    {
+      "name": "local-link-9",
+      "ok": true,
+      "detail": ".agents/skills/deliver-acceptance-criteria/SKILL.md"
+    },
+    {
+      "name": "local-link-10",
+      "ok": true,
+      "detail": ".agents/skills/deliver-edge-cases/SKILL.md"
+    },
+    {
+      "name": "local-link-11",
+      "ok": true,
+      "detail": ".agents/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "name": "local-link-12",
+      "ok": true,
+      "detail": ".agents/skills/mobile-uiux-pro-max/SKILL.md"
+    },
+    {
+      "name": "local-link-13",
+      "ok": true,
+      "detail": "apps/mobile/src/mocks/fixtures.ts"
+    },
+    {
+      "name": "local-link-14",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md"
+    },
+    {
+      "name": "local-link-15",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-013"
+    },
+    {
+      "name": "local-link-16",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-014"
+    },
+    {
+      "name": "local-link-17",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-015"
+    },
+    {
+      "name": "local-link-18",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-016"
+    },
+    {
+      "name": "local-link-19",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-019"
+    },
+    {
+      "name": "local-link-20",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-020"
+    },
+    {
+      "name": "local-link-21",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-021"
+    },
+    {
+      "name": "local-link-22",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-029"
+    },
+    {
+      "name": "local-link-23",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-031"
+    },
+    {
+      "name": "local-link-24",
+      "ok": true,
+      "detail": "apps/mobile/src/app/trip-input.tsx"
+    },
+    {
+      "name": "local-link-25",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-032"
+    },
+    {
+      "name": "local-link-26",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-033"
+    },
+    {
+      "name": "local-link-27",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-056"
+    },
+    {
+      "name": "local-link-28",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-060"
+    },
+    {
+      "name": "local-link-29",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-063"
+    },
+    {
+      "name": "local-link-30",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-110"
+    },
+    {
+      "name": "local-link-31",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-064"
+    },
+    {
+      "name": "local-link-32",
+      "ok": true,
+      "detail": "apps/mobile/src/app/timeline.tsx"
+    },
+    {
+      "name": "local-link-33",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-066"
+    },
+    {
+      "name": "local-link-34",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-069"
+    },
+    {
+      "name": "local-link-35",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-070"
+    },
+    {
+      "name": "local-link-36",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-071"
+    },
+    {
+      "name": "local-link-37",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-072"
+    },
+    {
+      "name": "local-link-38",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-077"
+    },
+    {
+      "name": "local-link-39",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-079"
+    },
+    {
+      "name": "local-link-40",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-084"
+    },
+    {
+      "name": "local-link-41",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-085"
+    },
+    {
+      "name": "local-link-42",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-017"
+    },
+    {
+      "name": "local-link-43",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-111"
+    },
+    {
+      "name": "local-link-44",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-017"
+    },
+    {
+      "name": "local-link-45",
+      "ok": true,
+      "detail": "docs/testing/week4/native-qa-checklist.md"
+    },
+    {
+      "name": "local-link-46",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-078"
+    },
+    {
+      "name": "local-link-47",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-081"
+    },
+    {
+      "name": "local-link-48",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-082"
+    },
+    {
+      "name": "local-link-49",
+      "ok": true,
+      "detail": "docs/testing/week4/test-cases.md#tc-w4-086"
+    },
+    {
+      "name": "local-link-50",
+      "ok": true,
+      "detail": "docs/testing/week4/native-qa-checklist.md"
+    },
+    {
+      "name": "local-link-51",
+      "ok": true,
+      "detail": "docs/testing/week4/ai-evaluation-prep.md"
+    },
+    {
+      "name": "existing-files-preserved",
+      "ok": true,
+      "detail": {
+        "same": 2106,
+        "changed": []
+      }
+    },
+    {
+      "name": "head-preserved",
+      "ok": true
+    },
+    {
+      "name": "plan-is-draft",
+      "ok": true
+    },
+    {
+      "name": "planned-groups-complete",
+      "ok": true
+    },
+    {
+      "name": "pending-acs-preserved",
+      "ok": true
+    },
+    {
+      "name": "no-trailing-spaces",
+      "ok": true
+    },
+    {
+      "name": "utf8-intact",
+      "ok": true
+    },
+    {
+      "name": "native-not-executed",
+      "ok": true
+    }
+  ],
+  "passed": 59,
+  "failed": [],
+  "localLinks": 51
+}

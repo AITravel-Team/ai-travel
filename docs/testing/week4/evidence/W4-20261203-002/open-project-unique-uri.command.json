@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-03T03:58:44.672Z",
+  "finishedAt": "2026-12-03T03:58:45.699Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+  "args": [
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "start",
+    "-W",
+    "-a",
+    "android.intent.action.VIEW",
+    "-d",
+    "exp://127.0.0.1:8081?qaRun=W4-20261203-002",
+    "host.exp.exponent"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "open-project-unique-uri.stdout.log",
+  "stderr": "open-project-unique-uri.stderr.log"
+}

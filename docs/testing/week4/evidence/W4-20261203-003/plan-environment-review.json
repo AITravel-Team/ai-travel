@@ -1,0 +1,81 @@
+{
+  "derivedAt": "2026-12-03T05:08:27.095Z",
+  "kind": "Lossless extraction of selected environment fields; original raw preserved locally",
+  "original": {
+    "path": "docs/testing/week4/evidence/PLAN-API37-20261203-001/environment.json",
+    "bytes": 15159086,
+    "sha256": "1bb43b76ac4d841da282b43906f4258da87b902e5e84af06c4976fefc502d228"
+  },
+  "capturedAt": "2026-12-03T10:47:44.5012989+07:00",
+  "commands": [
+    {
+      "name": "node",
+      "found": true,
+      "source": "C:\\Program Files\\nodejs\\node.exe"
+    },
+    {
+      "name": "npm",
+      "found": true,
+      "source": "C:\\Program Files\\nodejs\\npm.ps1"
+    },
+    {
+      "name": "pnpm",
+      "found": false,
+      "source": null
+    },
+    {
+      "name": "python",
+      "found": true,
+      "source": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+    },
+    {
+      "name": "java",
+      "found": true,
+      "source": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe"
+    },
+    {
+      "name": "adb",
+      "found": true,
+      "source": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe"
+    },
+    {
+      "name": "emulator",
+      "found": true,
+      "source": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe"
+    },
+    {
+      "name": "appium",
+      "found": false,
+      "source": null
+    },
+    {
+      "name": "maestro",
+      "found": false,
+      "source": null
+    }
+  ],
+  "npmVersion": "11.19.0",
+  "npmExit": 0,
+  "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\",
+  "ANDROID_HOME": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk",
+  "avdIndexValues": [
+    "avd.ini.encoding=UTF-8",
+    "path=C:\\Users\\Admin\\.android\\avd\\Medium_Phone.avd",
+    "path.rel=avd\\Medium_Phone.avd",
+    "target=android-37.0"
+  ],
+  "avdConfig": [
+    "abi.type=x86_64",
+    "avd.ini.displayname=Medium Phone API 37.0",
+    "hw.device.name=medium_phone",
+    "hw.lcd.density=420",
+    "hw.lcd.height=2400",
+    "hw.lcd.width=1080",
+    "image.sysdir.1=system-images\\android-37.0\\google_apis_playstore\\x86_64\\",
+    "tag.id=google_apis_playstore",
+    "tag.ids=google_apis_playstore,ai_glasses_compatible"
+  ],
+  "nativeTestsRun": false,
+  "emulatorStarted": false,
+  "omitted": "PowerShell PSDrive/PSProvider object graph on each avdIndex item; no command or AVD value replaced."
+}

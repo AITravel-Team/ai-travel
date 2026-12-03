@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-12-03T05:11:24.145Z",
+  "checks": [
+    {
+      "name": "branch",
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "M10-w2-10-issue-22\n",
+      "stderr": ""
+    },
+    {
+      "name": "head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "e627987e8097c11d308a31900056ac43149cc629\n",
+      "stderr": ""
+    },
+    {
+      "name": "diffCheck",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "diffStat",
+      "command": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "exitCode": 0,
+      "stdout": " docs/testing/w2-10/w2-10-qa-readiness-review.md | 2 +-\n docs/testing/w2-10/w2-10-qa-usability.md        | 2 +-\n 2 files changed, 2 insertions(+), 2 deletions(-)\n",
+      "stderr": ""
+    },
+    {
+      "name": "status",
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "stdout": " M docs/testing/w2-10/w2-10-qa-readiness-review.md\n M docs/testing/w2-10/w2-10-qa-usability.md\n?? .agents/skills/verification-before-completion/\n?? apps/mobile/tests/e2e/week4DateHarness.mjs\n?? apps/mobile/tests/integration/helpers/\n?? apps/mobile/tests/integration/week4ProcessPersistence.test.mjs\n?? apps/mobile/tests/integration/week4QueuedFaults.test.mjs\n?? apps/mobile/tests/integration/week4RegressionHarness.test.mjs\n?? apps/mobile/tests/integration/week4RequiredFields.test.mjs\n?? apps/mobile/tests/integration/week4Timezone.test.mjs\n?? \"docs/testing/[W4-10 \\302\\267 M10].md\"\n?? docs/testing/issue10\n?? docs/testing/week4/\n?? package-lock.json\n?? tests/\n",
+      "stderr": ""
+    }
+  ],
+  "mutationPerformed": false,
+  "notes": "git diff omits untracked files; manifest and QA validator cover those separately.",
+  "handoffChecks": {
+    "checkedAt": "2026-12-03T05:12:33.156Z",
+    "commandContext": "Read-only final review package, ID, source SHA and Git checks; no Git mutation",
+    "checks": [
+      {
+        "name": "review package has no missing files",
+        "status": "PASS",
+        "details": {
+          "files": 348,
+          "png": 46
+        }
+      },
+      {
+        "name": "large diagnostic PLAN object graph excluded",
+        "status": "PASS"
+      },
+      {
+        "name": "only selected QA logs need force-add",
+        "status": "PASS",
+        "details": {
+          "ignoredFiles": 28
+        }
+      },
+      {
+        "name": "case anchors unique: docs/testing/week4/test-cases/test-cases.md",
+        "status": "PASS",
+        "details": {
+          "caseAnchors": 115
+        }
+      },
+      {
+        "name": "case anchors unique: docs/testing/week4/test-cases/android-api37-test-cases.md",
+        "status": "PASS",
+        "details": {
+          "caseAnchors": 38
+        }
+      },
+      {
+        "name": "source matches final validation inventory",
+        "status": "PASS",
+        "details": {
+          "files": 31,
+          "changedSource": []
+        }
+      },
+      {
+        "name": "final document validation",
+        "status": "PASS",
+        "details": {
+          "checks": 726,
+          "activeLinks": 1614,
+          "historicalLinks": 464,
+          "historicalFindings": 2
+        }
+      },
+      {
+        "name": "HEAD and branch preserved",
+        "status": "PASS"
+      }
+    ]
+  }
+}

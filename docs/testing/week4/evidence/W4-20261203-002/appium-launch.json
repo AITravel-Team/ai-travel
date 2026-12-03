@@ -1,0 +1,11 @@
+﻿{
+    "startedAt":  "2026-12-03T10:55:50.7247375+07:00",
+    "pid":  7736,
+    "address":  "127.0.0.1",
+    "port":  4723,
+    "APPIUM_HOME":  "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\appium-home",
+    "ANDROID_HOME":  "C:/Users/Admin/AppData/Local/Android/Sdk",
+    "JAVA_HOME":  "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+    "appiumVersion":  "4.0.2",
+    "driverVersion":  "10.4.2"
+}

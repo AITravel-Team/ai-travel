@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-03T04:24:29.674Z",
+  "finishedAt": "2026-12-03T04:25:41.449Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/accessibility_suite.py",
+    "--evidence",
+    "D:/cd3/ai-travel/docs/testing/week4/evidence/W4-20261203-002",
+    "--run-name",
+    "native-accessibility-005",
+    "--adb",
+    "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "--case",
+    "TC-W4-017-A37-02"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "native-accessibility-scroll-container.stdout.log",
+  "stderr": "native-accessibility-scroll-container.stderr.log"
+}

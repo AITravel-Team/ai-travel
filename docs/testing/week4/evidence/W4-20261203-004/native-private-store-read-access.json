@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-03T05:43:13.741Z",
+  "command": [
+    "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "run-as",
+    "host.exp.exponent",
+    "ls",
+    "databases"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "run-as: package not debuggable: host.exp.exponent\r\n"
+}

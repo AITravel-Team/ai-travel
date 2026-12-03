@@ -1,0 +1,28 @@
+{
+  "id": "TC-W4-017-A37-02",
+  "ac": "AC-017",
+  "case": "TC-W4-017",
+  "trace": "[AC-017](../../product/acceptance-criteria.md#ac-017); FR-005 / US-005 / VI-1; Must.",
+  "title": "Error text and native semantics at font scale 2.0",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Set font_scale=2.0",
+    "Set days=0",
+    "Inspect error text, disabled action, keyboard and semantics",
+    "Restore days=2"
+  ],
+  "expected": "Error has textual signal and input label/state remains exposed",
+  "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion",
+  "startedAt": "2026-12-03T04:20:43.751590+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "Message: \n",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 158, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\accessibility_suite.py\", line 37, in <lambda>\n    \"Error has textual signal and input label/state remains exposed\", lambda scale=scale: layout(scale),\n                                                                                          ^^^^^^^^^^^^^\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\accessibility_suite.py\", line 16, in layout\n    s.wait_label(CREATE)\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 86, in wait_label\n    return WebDriverWait(self.driver, timeout, poll_frequency=.25).until(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 121, in until\n    raise TimeoutException(message, screen, stacktrace)\nselenium.common.exceptions.TimeoutException: Message: \n\n",
+  "actual": [],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:21:04.568897+00:00"
+}

@@ -1,0 +1,107 @@
+{
+  "createdAt": "2026-12-03T04:20:29.031511+00:00",
+  "timezone": "Asia/Bangkok",
+  "destinationToday": "2026-12-03",
+  "inputDate": "04/12/2026",
+  "sample": {
+    "days": 2,
+    "people": 3,
+    "budgetPerPersonVnd": 300000,
+    "groupTotalVnd": 900000
+  },
+  "fixture": "Existing synthetic FX-01 / qaScenario hooks; not M02 release data",
+  "capabilities": {
+    "platformName": "Android",
+    "automationName": "UiAutomator2",
+    "udid": "emulator-5554",
+    "noReset": true,
+    "fullReset": false,
+    "autoLaunch": false,
+    "appPackage": "host.exp.exponent",
+    "disableSuppressAccessibilityService": true,
+    "newCommandTimeout": 180,
+    "platform": "LINUX",
+    "webStorageEnabled": false,
+    "takesScreenshot": true,
+    "javascriptEnabled": true,
+    "databaseEnabled": false,
+    "networkConnectionEnabled": true,
+    "locationContextEnabled": false,
+    "warnings": {},
+    "desired": {
+      "platformName": "Android",
+      "automationName": "UiAutomator2",
+      "udid": "emulator-5554",
+      "noReset": true,
+      "fullReset": false,
+      "autoLaunch": false,
+      "appPackage": "host.exp.exponent",
+      "disableSuppressAccessibilityService": true,
+      "newCommandTimeout": 180
+    },
+    "deviceName": "emulator-5554",
+    "deviceUDID": "emulator-5554",
+    "appActivity": "host.exp.exponent/.experience.HomeActivity",
+    "pixelRatio": "2.625",
+    "statBarHeight": 63,
+    "viewportRect": {
+      "left": 0,
+      "top": 63,
+      "width": 1080,
+      "height": 2337
+    },
+    "deviceApiLevel": 37,
+    "platformVersion": "17",
+    "deviceManufacturer": "Google",
+    "deviceModel": "sdk_gphone64_x86_64",
+    "deviceScreenSize": "1080x2400",
+    "deviceScreenDensity": 420
+  },
+  "commit": "e627987e8097c11d308a31900056ac43149cc629",
+  "baselineManifest": "../baseline-manifest.json",
+  "harnessHashes": {
+    "tests\\e2e\\android-api37\\accessibility_suite.py": "adde51dec7ce0d67d1c1002478f9329c6cb9d0c13560ff3dbb99e2ce3de4f728",
+    "tests\\e2e\\android-api37\\command-log.mjs": "132213d7d6255505d623a160238a78dc2d52bc2d9f3eeb7ec44eb768e3b79cea",
+    "tests\\e2e\\android-api37\\flow_suite.py": "31db68d461f198331fa9dac3ebb7962f748d616334560b9fe8f819aeeee81af7",
+    "tests\\e2e\\android-api37\\gate_suite.py": "1982225df089486341c54f8053c19dd9879f4990622b76414f22ec30e9a58615",
+    "tests\\e2e\\android-api37\\inspect_session.py": "c69c999a54920584affacd2647cb39f2b422769596c0657e6e61bb2529c137fd",
+    "tests\\e2e\\android-api37\\native_suite.py": "79e6bcf6c21d7f8594b2f2578582f3c8d8b215b9bb09ed23ab0671a66e159e49",
+    "tests\\e2e\\android-api37\\recovery_suite.py": "6fb69395945b5298738da7fec26f9c744e5881eaa0cdb4a24d05cd3e8aecd826",
+    "tests\\e2e\\android-api37\\run.ps1": "e5d3b3a7e0795a50b997ad6aa8a1d5cbd2cd44660f16a6d017220d122ce1cb69",
+    "tests\\e2e\\android-api37\\toolchain.json": "51c9f3f2a9beefe4a8c956557287da83c68d9c1201b41b2fa206f57596ad3a04"
+  },
+  "tasks": [
+    {
+      "id": "TC-W4-017-A37-01",
+      "ac": "AC-017",
+      "case": "TC-W4-017",
+      "trace": "[AC-017](../../product/acceptance-criteria.md#ac-017); FR-005 / US-005 / VI-1; Must.",
+      "title": "Error text and native semantics at font scale 1.0",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Set font_scale=1.0",
+        "Set days=0",
+        "Inspect error text, disabled action, keyboard and semantics",
+        "Restore days=2"
+      ],
+      "expected": "Error has textual signal and input label/state remains exposed",
+      "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion"
+    },
+    {
+      "id": "TC-W4-017-A37-02",
+      "ac": "AC-017",
+      "case": "TC-W4-017",
+      "trace": "[AC-017](../../product/acceptance-criteria.md#ac-017); FR-005 / US-005 / VI-1; Must.",
+      "title": "Error text and native semantics at font scale 2.0",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Set font_scale=2.0",
+        "Set days=0",
+        "Inspect error text, disabled action, keyboard and semantics",
+        "Restore days=2"
+      ],
+      "expected": "Error has textual signal and input label/state remains exposed",
+      "limits": "Screenshot review separate; no TalkBack audio, contrast measurement, full focus order or complete 48dp hit-area assertion"
+    }
+  ]
+}

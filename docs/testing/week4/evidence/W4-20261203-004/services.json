@@ -1,0 +1,10 @@
+﻿{
+    "startedAt":  "2026-12-03T12:33:11.7761279+07:00",
+    "metroPid":  14036,
+    "appiumPid":  14580,
+    "appiumEntry":  "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\server\\node_modules\\appium\\build\\lib\\main.js",
+    "appiumHome":  "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\appium-home",
+    "androidHome":  "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk",
+    "javaHome":  "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot",
+    "newDependencyInstalled":  false
+}

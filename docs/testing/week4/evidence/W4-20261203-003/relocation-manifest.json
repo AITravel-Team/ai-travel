@@ -1,0 +1,160 @@
+{
+  "createdAt": "2026-12-03T04:46:27.655Z",
+  "moves": [
+    {
+      "from": "docs/testing/week4/android-api37-test-plan.md",
+      "to": "docs/testing/week4/planning/android-api37-test-plan.md"
+    },
+    {
+      "from": "docs/testing/week4/w4-10-readiness-review-2026-12-02.md",
+      "to": "docs/testing/week4/planning/w4-10-readiness-review-2026-12-02.md"
+    },
+    {
+      "from": "docs/testing/week4/ai-evaluation-prep.md",
+      "to": "docs/testing/week4/planning/ai-evaluation-prep.md"
+    },
+    {
+      "from": "docs/testing/week4/ac-traceability-matrix.md",
+      "to": "docs/testing/week4/traceability/ac-traceability-matrix.md"
+    },
+    {
+      "from": "docs/testing/week4/test-cases.md",
+      "to": "docs/testing/week4/test-cases/test-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/android-api37-test-cases.md",
+      "to": "docs/testing/week4/test-cases/android-api37-test-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/edge-cases.md",
+      "to": "docs/testing/week4/test-cases/edge-cases.md"
+    },
+    {
+      "from": "docs/testing/week4/native-qa-checklist.md",
+      "to": "docs/testing/week4/test-cases/native-qa-checklist.md"
+    },
+    {
+      "from": "docs/testing/week4/issues-and-retest-log.md",
+      "to": "docs/testing/week4/issues/issues-and-retest-log.md"
+    },
+    {
+      "from": "docs/testing/week4/qa-report.md",
+      "to": "docs/testing/week4/reports/qa-report.md"
+    },
+    {
+      "from": "docs/testing/week4/demo-checklist.md",
+      "to": "docs/testing/week4/handoff/demo-checklist.md"
+    },
+    {
+      "from": "docs/testing/week4/qa-handoff.md",
+      "to": "docs/testing/week4/handoff/qa-handoff.md"
+    },
+    {
+      "from": "docs/testing/week4/pr-handoff.md",
+      "to": "docs/testing/week4/handoff/pr-handoff.md"
+    }
+  ],
+  "linkUpdates": [
+    {
+      "oldFile": "docs\\testing\\week4\\ac-traceability-matrix.md",
+      "newFile": "docs/testing/week4/traceability/ac-traceability-matrix.md",
+      "beforeSha256": "337fe1abdaadb8820e072ff611b00d68ac5e725b09ce4c35661299a26759f56a"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\ai-evaluation-prep.md",
+      "newFile": "docs/testing/week4/planning/ai-evaluation-prep.md",
+      "beforeSha256": "aa39396b31d965be7a711a3d270583553b71a2a909f6afcca8002e29b52733db"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\android-api37-test-cases.md",
+      "newFile": "docs/testing/week4/test-cases/android-api37-test-cases.md",
+      "beforeSha256": "1d75cdeef8e2ebc8803820be084744196de8e32466b989a8961ab19ac3a479cf"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\android-api37-test-plan.md",
+      "newFile": "docs/testing/week4/planning/android-api37-test-plan.md",
+      "beforeSha256": "1150e081afe296ea2c4626291b17e9ac5f72198672a6783e2a943c8cb277369e"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\demo-checklist.md",
+      "newFile": "docs/testing/week4/handoff/demo-checklist.md",
+      "beforeSha256": "97557f2f484b8baa3c1ce75735d431cf68399f66e105341bc30db10423a3f016"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\edge-cases.md",
+      "newFile": "docs/testing/week4/test-cases/edge-cases.md",
+      "beforeSha256": "9976dd7ef537626942259ddfa4b7dbf7ebf21072be8e9d6c26513a162a64d1d0"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\executions\\README.md",
+      "newFile": "docs/testing/week4/executions/README.md",
+      "beforeSha256": "348453ecb8b49d109fea06f0d372815d2b4352b1ecf7b0e8f683b020ecb89188"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\executions\\W4-20261202-003.md",
+      "newFile": "docs/testing/week4/executions/W4-20261202-003.md",
+      "beforeSha256": "e19d0be5e00483572a0d16a5a6ee34c6c31e8bfe91043d9bee1d888f44fccd98"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\executions\\W4-20261203-001.md",
+      "newFile": "docs/testing/week4/executions/W4-20261203-001.md",
+      "beforeSha256": "102ed092bd8750996c719e8f7ffe424ceaab13884f0825691f4a414a56656468"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\executions\\W4-20261203-002.md",
+      "newFile": "docs/testing/week4/executions/W4-20261203-002.md",
+      "beforeSha256": "a414f1ca844f21ea4cac181f3feb85fde4747c4d325217107cdd2cb5082e4ea2"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\issues-and-retest-log.md",
+      "newFile": "docs/testing/week4/issues/issues-and-retest-log.md",
+      "beforeSha256": "3cd2f661ad4f909fd3952025b857c7d8740e1e48828837b348b38468d7c2e6d9"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\native-qa-checklist.md",
+      "newFile": "docs/testing/week4/test-cases/native-qa-checklist.md",
+      "beforeSha256": "0f9fa4747dc26643528451eb1ee26f7c24e0f000597db19cfbfd067bd33d0a58"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\pr-handoff.md",
+      "newFile": "docs/testing/week4/handoff/pr-handoff.md",
+      "beforeSha256": "0cd9b28518b366d1d18b13146867aa51f7013baf2129d2c4e7608a74cfc08b4b"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\qa-handoff.md",
+      "newFile": "docs/testing/week4/handoff/qa-handoff.md",
+      "beforeSha256": "297ae67277109fdb694bc76696c999db3e27932d8041bcfbe480ad415d9a5d56"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\qa-report.md",
+      "newFile": "docs/testing/week4/reports/qa-report.md",
+      "beforeSha256": "1167d0a854bbcf6ab6c5f53fbf3a1034b84a76918b6f4950992615a947a9d89a"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\README.md",
+      "newFile": "docs/testing/week4/README.md",
+      "beforeSha256": "c5e71cf8971dd731a351fa48a8f88b99f306aa28752c55b76f477c940d277cb4"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\test-cases.md",
+      "newFile": "docs/testing/week4/test-cases/test-cases.md",
+      "beforeSha256": "2c40c8bfdd86c2e94df9b3116f855b90407ae17a005a1df3af665ab50ad52c2f"
+    },
+    {
+      "oldFile": "docs\\testing\\week4\\w4-10-readiness-review-2026-12-02.md",
+      "newFile": "docs/testing/week4/planning/w4-10-readiness-review-2026-12-02.md",
+      "beforeSha256": "139235f2319c6b0f01e8798d6b8c802ec05d6987008ff13586ec6d1707d7e5ff"
+    },
+    {
+      "oldFile": "docs/testing/week4/evidence/README.md",
+      "newFile": "docs/testing/week4/evidence/README.md",
+      "beforeSha256": "23e0a518aec8292be934a15b76a9966ad6e89da1a6829a1eaa6234e9d6bde19f"
+    },
+    {
+      "oldFile": "tests/e2e/android-api37/README.md",
+      "newFile": "tests/e2e/android-api37/README.md",
+      "beforeSha256": "f57ad43d8016479cbca762bc200d305e470063f0a5a4227687d07fe166facac8"
+    }
+  ],
+  "historicalEvidenceMoved": false
+}

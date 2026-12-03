@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "appium": "^4.0.2"
+  }
+}

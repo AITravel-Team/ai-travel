@@ -1,0 +1,1 @@
+{"status":"NOT RUN","startedAt":"2026-12-03T07:21:13.568Z","finishedAt":"2026-12-03T07:21:13Z","reason":"Validator was invoked before review-files.json existed; it exited on ENOENT. No audit checks completed. Rerun recorded separately as document-validation-10.json."}

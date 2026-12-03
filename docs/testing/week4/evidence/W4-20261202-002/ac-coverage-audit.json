@@ -1,0 +1,1767 @@
+{
+  "executionId": "W4-20261202-002",
+  "generatedAt": "2026-12-02T16:39:13.596Z",
+  "baseline": "e627987e8097c11d308a31900056ac43149cc629",
+  "totals": {
+    "acCount": 111,
+    "uniqueAcIds": 111,
+    "frCount": 32,
+    "usCount": 28,
+    "byVi": {
+      "VI-1": 48,
+      "VI-3": 22,
+      "VI-4": 22,
+      "VI-2": 19
+    },
+    "byPriority": {
+      "Must": 67,
+      "Should": 30,
+      "Could": 14
+    },
+    "specifiedLogicalCount": 102,
+    "incompleteExpectedCount": 9,
+    "incompleteAcIds": [
+      "AC-018",
+      "AC-022",
+      "AC-036",
+      "AC-065",
+      "AC-083",
+      "AC-089",
+      "AC-092",
+      "AC-100",
+      "AC-109"
+    ],
+    "executionNotRunCount": 111,
+    "executionPassCount": 0
+  },
+  "items": [
+    {
+      "id": "AC-001",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-002",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-003",
+      "us": "US-001",
+      "frs": [
+        "FR-001"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-004",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-005",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-006",
+      "us": "US-002",
+      "frs": [
+        "FR-002"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-007",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-008",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-009",
+      "us": "US-003",
+      "frs": [
+        "FR-003"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-010",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-011",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-012",
+      "us": "US-004",
+      "frs": [
+        "FR-004"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-013",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-014",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-015",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-016",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-017",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-018",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-019",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-020",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-021",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-022",
+      "us": "US-006",
+      "frs": [
+        "FR-006"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-023",
+      "us": "US-007",
+      "frs": [
+        "FR-007"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-024",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-025",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-026",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-027",
+      "us": "US-007",
+      "frs": [
+        "FR-007"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-028",
+      "us": "US-007",
+      "frs": [
+        "FR-007",
+        "FR-018"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-029",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-030",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-031",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-032",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-033",
+      "us": "US-008",
+      "frs": [
+        "FR-008"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-034",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-035",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-036",
+      "us": "US-009",
+      "frs": [
+        "FR-009"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-037",
+      "us": "US-010",
+      "frs": [
+        "FR-012",
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-038",
+      "us": "US-010",
+      "frs": [
+        "FR-012",
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-039",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-040",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-041",
+      "us": "US-010",
+      "frs": [
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-042",
+      "us": "US-010",
+      "frs": [
+        "FR-013",
+        "FR-014"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-043",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-044",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-045",
+      "us": "US-011",
+      "frs": [
+        "FR-015"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-046",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-047",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-048",
+      "us": "US-012",
+      "frs": [
+        "FR-016"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-03",
+        "PD-04",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-049",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-012"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-050",
+      "us": "US-013",
+      "frs": [
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-051",
+      "us": "US-013",
+      "frs": [
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-052",
+      "us": "US-013",
+      "frs": [
+        "FR-019"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-053",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-054",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-012"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-055",
+      "us": "US-013",
+      "frs": [
+        "FR-007",
+        "FR-019",
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-056",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-057",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-058",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-059",
+      "us": "US-014",
+      "frs": [
+        "FR-017"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-060",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-061",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-062",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-063",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-064",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-065",
+      "us": "US-015",
+      "frs": [
+        "FR-018",
+        "FR-032"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-066",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-067",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-068",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-069",
+      "us": "US-016",
+      "frs": [
+        "FR-019",
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-070",
+      "us": "US-016",
+      "frs": [
+        "FR-020"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-071",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-072",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-073",
+      "us": "US-017",
+      "frs": [
+        "FR-021"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-074",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-075",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-076",
+      "us": "US-018",
+      "frs": [
+        "FR-022"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05",
+        "PD-07",
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-077",
+      "us": "US-019",
+      "frs": [
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-078",
+      "us": "US-019",
+      "frs": [
+        "FR-023"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-079",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-080",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-081",
+      "us": "US-019",
+      "frs": [
+        "FR-023",
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-082",
+      "us": "US-019",
+      "frs": [
+        "FR-023",
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-04",
+        "PD-08",
+        "PD-09"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-083",
+      "us": "US-019",
+      "frs": [
+        "FR-024"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-084",
+      "us": "US-020",
+      "frs": [
+        "FR-024",
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-085",
+      "us": "US-020",
+      "frs": [
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-086",
+      "us": "US-020",
+      "frs": [
+        "FR-024",
+        "FR-025"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-087",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-088",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-089",
+      "us": "US-021",
+      "frs": [
+        "FR-026"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-090",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-091",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-092",
+      "us": "US-022",
+      "frs": [
+        "FR-027"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-08"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-093",
+      "us": "US-023",
+      "frs": [
+        "FR-028"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-094",
+      "us": "US-023",
+      "frs": [
+        "FR-028"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-095",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-096",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-097",
+      "us": "US-024",
+      "frs": [
+        "FR-029"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-098",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-099",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-07"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-100",
+      "us": "US-025",
+      "frs": [
+        "FR-030"
+      ],
+      "vi": "VI-4",
+      "priority": "Could",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-02"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-101",
+      "us": "US-026",
+      "frs": [
+        "FR-031"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-102",
+      "us": "US-026",
+      "frs": [
+        "FR-031"
+      ],
+      "vi": "VI-4",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-02",
+        "PD-06"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-103",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-104",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-105",
+      "us": "US-027",
+      "frs": [
+        "FR-010"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-106",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-107",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-108",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-109",
+      "us": "US-028",
+      "frs": [
+        "FR-011"
+      ],
+      "vi": "VI-3",
+      "priority": "Should",
+      "specReadiness": "INCOMPLETE_EXPECTED / BLOCKED",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-110",
+      "us": "US-015",
+      "frs": [
+        "FR-018"
+      ],
+      "vi": "VI-2",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-01",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    },
+    {
+      "id": "AC-111",
+      "us": "US-005",
+      "frs": [
+        "FR-005"
+      ],
+      "vi": "VI-1",
+      "priority": "Must",
+      "specReadiness": "SPECIFIED_LOGICAL",
+      "pds": [
+        "PD-05"
+      ],
+      "executionStatus": "NOT RUN"
+    }
+  ]
+}

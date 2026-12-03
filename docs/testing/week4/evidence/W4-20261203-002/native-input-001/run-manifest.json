@@ -1,0 +1,388 @@
+{
+  "createdAt": "2026-12-03T04:02:42.408562+00:00",
+  "timezone": "Asia/Bangkok",
+  "destinationToday": "2026-12-03",
+  "inputDate": "04/12/2026",
+  "sample": {
+    "days": 2,
+    "people": 3,
+    "budgetPerPersonVnd": 300000,
+    "groupTotalVnd": 900000
+  },
+  "fixture": "Existing synthetic FX-01 / qaScenario hooks; not M02 release data",
+  "capabilities": {
+    "platformName": "Android",
+    "automationName": "UiAutomator2",
+    "udid": "emulator-5554",
+    "noReset": true,
+    "fullReset": false,
+    "autoLaunch": false,
+    "appPackage": "host.exp.exponent",
+    "disableSuppressAccessibilityService": true,
+    "newCommandTimeout": 180,
+    "platform": "LINUX",
+    "webStorageEnabled": false,
+    "takesScreenshot": true,
+    "javascriptEnabled": true,
+    "databaseEnabled": false,
+    "networkConnectionEnabled": true,
+    "locationContextEnabled": false,
+    "warnings": {},
+    "desired": {
+      "platformName": "Android",
+      "automationName": "UiAutomator2",
+      "udid": "emulator-5554",
+      "noReset": true,
+      "fullReset": false,
+      "autoLaunch": false,
+      "appPackage": "host.exp.exponent",
+      "disableSuppressAccessibilityService": true,
+      "newCommandTimeout": 180
+    },
+    "deviceName": "emulator-5554",
+    "deviceUDID": "emulator-5554",
+    "appActivity": "host.exp.exponent/.experience.HomeActivity",
+    "pixelRatio": "2.625",
+    "statBarHeight": 63,
+    "viewportRect": {
+      "left": 0,
+      "top": 63,
+      "width": 1080,
+      "height": 2337
+    },
+    "deviceApiLevel": 37,
+    "platformVersion": "17",
+    "deviceManufacturer": "Google",
+    "deviceModel": "sdk_gphone64_x86_64",
+    "deviceScreenSize": "1080x2400",
+    "deviceScreenDensity": 420
+  },
+  "tasks": [
+    {
+      "id": "TC-W4-014-A37-01",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Empty form does not enable generation",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Open AI Planner",
+        "Inspect create action without entering data"
+      ],
+      "expected": "Create action disabled; planner remains visible",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-013-A37-01",
+      "ac": "AC-013",
+      "case": "TC-W4-013",
+      "trace": "[AC-013](../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+      "title": "Valid five required business inputs, guest",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Select region/date/days/people/budget and basis",
+        "Leave optional empty",
+        "Inspect action and group total"
+      ],
+      "expected": "Create enabled without login; total group 900000 VND",
+      "limits": "Form readiness only; generation success tested separately"
+    },
+    {
+      "id": "TC-W4-014-A37-02",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required date, blank",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace date with ''",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-03",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required date, spaces",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace date with '   '",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-04",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required days, blank",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace days with ''",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-05",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required days, spaces",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace days with '   '",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-06",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required people, blank",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace people with ''",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-07",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required people, spaces",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace people with '   '",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-08",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required budget, blank",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace budget with ''",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-014-A37-09",
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "trace": "[AC-014](../../product/acceptance-criteria.md#ac-014); FR-005 / US-005 / VI-1; Must.",
+      "title": "Required budget, spaces",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "All other fields valid",
+        "Replace budget with '   '",
+        "Blur and inspect error/action",
+        "Restore valid field"
+      ],
+      "expected": "Generation disabled and textual validation error; other fields retained",
+      "limits": "Cannot prove zero request count from UI; formatter may normalize whitespace; observation includes actual input"
+    },
+    {
+      "id": "TC-W4-015-A37-01",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "days boundary 0",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter days=0",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=False; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-02",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "days boundary 1",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter days=1",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=True; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-03",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "days boundary 3",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter days=3",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=True; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-04",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "days boundary 4",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter days=4",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=False; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-05",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "people boundary 0",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter people=0",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=False; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-06",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "people boundary 1",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter people=1",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=True; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-07",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "people boundary 10",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter people=10",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=True; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-015-A37-08",
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+      "title": "people boundary 11",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Other inputs valid",
+        "Enter people=11",
+        "Inspect create state",
+        "Restore input"
+      ],
+      "expected": "Create enabled=False; approved range only",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-020-A37-01",
+      "ac": "AC-020",
+      "case": "TC-W4-020",
+      "trace": "[AC-020](../../product/acceptance-criteria.md#ac-020); FR-006 / US-006 / VI-1; Must.",
+      "title": "Budget basis 5 round trips",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Start at 900000 group, 3 people",
+        "Switch group/person five times without editing"
+      ],
+      "expected": "Group total remains 900000 VND each switch",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-021-A37-01",
+      "ac": "AC-021",
+      "case": "TC-W4-021",
+      "trace": "[AC-021](../../product/acceptance-criteria.md#ac-021); FR-006 / US-006 / VI-1; Must.",
+      "title": "Fractional per-person display preserves total",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Set group 1000000, people 3",
+        "Switch person then group"
+      ],
+      "expected": "Approximate per-person label; group total unchanged 1000000",
+      "limits": "UI assertions only; not full AC acceptance"
+    },
+    {
+      "id": "TC-W4-016-A37-01",
+      "ac": "AC-016",
+      "case": "TC-W4-016",
+      "trace": "[AC-016](../../product/acceptance-criteria.md#ac-016); FR-005 / US-005 / VI-1; Must.",
+      "title": "Optional fields remain unselected",
+      "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+      "steps": [
+        "Inspect optional inputs after required fields entered"
+      ],
+      "expected": "No user preference or transport automatically selected",
+      "limits": "UI only; payload mode/ETA not instrumented"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-03T06:09:07.930Z",
+  "finishedAt": "2026-12-03T06:10:11.457Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "tests/e2e/android-api37/talkback_probe.py",
+    "--evidence",
+    "D:\\cd3\\ai-travel\\docs\\testing\\week4\\evidence\\W4-20261203-004\\talkback-004"
+  ],
+  "exitCode": 2,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "talkback-probe-004.stdout.log",
+  "stderr": "talkback-probe-004.stderr.log"
+}

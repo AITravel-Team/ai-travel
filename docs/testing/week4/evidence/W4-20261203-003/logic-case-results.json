@@ -1,0 +1,145 @@
+{
+  "createdAt": "2026-12-03T04:51:10.433Z",
+  "execution": "W4-20261203-003",
+  "testCommand": "node-regression.command.json",
+  "suite": {
+    "tests": 85,
+    "pass": 85,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "limits": "QA process/file adapter and explicit clock contexts, not native runtime",
+  "cases": [
+    {
+      "caseId": "TC-W4-079-L01",
+      "ac": [
+        "AC-077",
+        "AC-079"
+      ],
+      "layer": "Node process + QA file",
+      "expected": "Exact 0.2 snapshots after process restart; update same ID, sibling unchanged",
+      "actual": {
+        "ids": [
+          "process-b",
+          "process-a"
+        ],
+        "freshReaderPid": 16244,
+        "writerPid": 16076,
+        "recordsEqual": true,
+        "siblingUnchanged": true
+      },
+      "limits": "Not Android/offline cold-start",
+      "status": "PASS"
+    },
+    {
+      "caseId": "TC-W4-081-L01",
+      "ac": [
+        "AC-081"
+      ],
+      "layer": "Node process + QA file",
+      "expected": "list/get/save reject unsupported 0.1; zero writes/removals; original bytes retained",
+      "actual": {
+        "runs": [
+          {
+            "pid": 15896,
+            "records": null,
+            "writes": 0,
+            "removals": 0,
+            "errors": [
+              {
+                "operation": "list",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              },
+              {
+                "operation": "get",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              },
+              {
+                "operation": "save",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              }
+            ]
+          },
+          {
+            "pid": 15532,
+            "records": null,
+            "writes": 0,
+            "removals": 0,
+            "errors": [
+              {
+                "operation": "list",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              },
+              {
+                "operation": "get",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              },
+              {
+                "operation": "save",
+                "rejected": true,
+                "message": "Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"
+              }
+            ]
+          }
+        ],
+        "rawBytesPreserved": true
+      },
+      "limits": "Synthetic legacy QA record; not official M02 fixture or native error UI",
+      "status": "PASS"
+    },
+    {
+      "caseId": "TC-W4-014-L07",
+      "ac": [
+        "AC-014"
+      ],
+      "expected": "Accepted on destination today; rejected as past immediately after local midnight",
+      "actual": {
+        "before": "2026-12-31",
+        "after": "2027-01-01",
+        "fieldErrors": {
+          "startDate": "date-in-past"
+        },
+        "inputPreserved": true
+      },
+      "limits": "Deterministic clock context, not device timezone UI",
+      "status": "PASS"
+    },
+    {
+      "caseId": "TC-W4-014-L08",
+      "ac": [
+        "AC-014"
+      ],
+      "expected": "Destination calendar stays UTC+07 regardless of host TZ",
+      "actual": [
+        {
+          "tz": "UTC",
+          "dates": [
+            "2026-12-31",
+            "2027-01-01"
+          ]
+        },
+        {
+          "tz": "Pacific/Honolulu",
+          "dates": [
+            "2026-12-31",
+            "2027-01-01"
+          ]
+        },
+        {
+          "tz": "Asia/Tokyo",
+          "dates": [
+            "2026-12-31",
+            "2027-01-01"
+          ]
+        }
+      ],
+      "limits": "QA date helper/clock contexts; no system or emulator timezone changes",
+      "status": "PASS"
+    }
+  ]
+}

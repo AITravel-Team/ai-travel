@@ -1,0 +1,28 @@
+{
+  "id": "TC-W4-029-A37-01",
+  "ac": "AC-029",
+  "case": "TC-W4-029",
+  "trace": "[AC-029](../../../product/acceptance-criteria.md#ac-029); FR-008 / US-008 / VI-1; Must.",
+  "title": "Real mock loading action exposes disabled state",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Set UiAutomator waitForIdleTimeout=0 for observing short existing state",
+    "Submit once",
+    "Capture loading action before existing 700ms outcome",
+    "Wait for Timeline"
+  ],
+  "expected": "Existing busy action is observed disabled while generation is loading",
+  "limits": "Native loading/disabled subset only; duplicate request counts and spoken busy announcement not instrumented",
+  "startedAt": "2026-12-03T05:59:22.235388+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "700ms loading window not observed; no app delay or timer change allowed",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 167, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\remaining_suite.py\", line 183, in busy\n    raise RuntimeError('700ms loading window not observed; no app delay or timer change allowed')\nRuntimeError: 700ms loading window not observed; no app delay or timer change allowed\n",
+  "actual": [],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T05:59:33.574420+00:00"
+}
