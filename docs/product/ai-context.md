@@ -1,13 +1,23 @@
 ---
 status: draft
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 # AI Travel — AI Context
 
+<a id="week4-current-authorization"></a>
+## Hiện hành — Week4 execution authorized, 02/12/2026
+
+[PO-2026-12-02-01](decision-log.md#po-2026-12-02-01) **GRANTED WITH DEPENDENCIES** cho toàn bộ10Issue [#35–#44](https://github.com/AITravel-Team/ai-travel/issues?q=is%3Aissue%20is%3Aopen%20label%3Aweek4). Làm source đúng scope/allowlist khi phần việc đủ đầu vào; không xin lại quyền code đã được duyệt. Chặn riêng schema/provider/contracts/data/AC chưa chốt, không chặn cả Issue. Không tự coi READY là đang làm hoặc DONE.
+
+PR34 đã merge main47372ad; DS3/Impeccable/ArtDirection/MobileUIUX cùng Shared KB hiện hành. M04/M05 chuẩn bị foundations/components; M02/M03/M08/M09 data/domain/AI/API; M01/M06/M07 tích hợp màn theo dependency; M10 QA xuyên suốt4VI. Không redesign, tự approve contracts/schema/provider, paidservice hoặc mở scope mới.
+
+Week3 vẫn ACCEPTED WITH CONDITIONS; interaction PARTIAL, DS3-P01 OPEN ở#44;9AC incomplete/QR02/03/G1–G8 giữ nguyên. Release NOT READY. Các dòng NOT GRANTED trong snapshot Week3 dưới đây chỉ là lịch sử, không phủ định quyền mới này.
+
+
 <a id="current-state-week3"></a>
 
-## Trạng thái hiện hành — snapshot 01/12/2026
+## Historical — trạng thái nghiệm thu Week3 ngày01/12/2026
 
 ## Final acceptance — PO-2026-12-01-05
 
