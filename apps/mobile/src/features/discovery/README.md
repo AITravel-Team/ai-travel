@@ -36,8 +36,9 @@ Dynamic Type, focus clipping, full navigation or API integration PASS.
 
 ## Remaining dependencies
 
-- M05 #39 / PR #54: final shared component mapping; Home uses existing primary
-  button until the approved lime CTA variant is available. Detail back uses the
+- M05 #39 / PR #54 merged: screens consume shared DS3 components and typography
+  provider. Home uses existing primary
+  button because no lime CTA runtime variant is approved. Detail back uses the
   existing secondary button. No new shared variant is invented here.
 - M09: route integration, font loading (system fallback remains), Catalog API.
 - M02/M03: release catalog, provenance, price units and reviewed contracts.

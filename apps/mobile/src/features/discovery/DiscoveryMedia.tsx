@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, Linking, Text, View } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 import { TextAction } from '../../components/ui/TextAction';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 import { discoveryPhotos } from './discoveryImages';
 import type { DiscoveryPhoto } from './discoveryImages';
 export function DiscoveryMedia({
@@ -16,6 +16,7 @@ export function DiscoveryMedia({
   aspectRatio?: number;
   fullBleed?: boolean;
 }) {
+  const s = useDiscoveryStyles();
   const [failedPhoto, setFailedPhoto] = useState<DiscoveryPhoto | null>(null);
   const asset = photo ? discoveryPhotos[photo] : undefined;
   return (
@@ -37,6 +38,7 @@ export function DiscoveryMedia({
   );
 }
 export function DiscoveryPhotoCredits({ photos }: { photos: readonly DiscoveryPhoto[] }) {
+  const s = useDiscoveryStyles();
   const [expanded, setExpanded] = useState(false);
   const [linkError, setLinkError] = useState(false);
   const unique = [...new Set(photos)];

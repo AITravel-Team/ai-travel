@@ -6,7 +6,7 @@ import { DiscoveryFrame } from './DiscoveryFrame';
 import { DiscoveryCatalogStatus, DiscoveryTile } from './DiscoveryCatalog';
 import { DiscoveryPhotoCredits } from './DiscoveryMedia';
 import { presentDiscoveryCatalog } from './discoveryPresentation';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 import type { DiscoveryCatalogState } from './discoveryState';
 export interface ExploreScreenProps {
   state: DiscoveryCatalogState;
@@ -23,6 +23,7 @@ export function ExploreScreen({
   navigation,
   search,
 }: ExploreScreenProps) {
+  const s = useDiscoveryStyles();
   const places = state.status === 'ready' ? presentDiscoveryCatalog(state.catalog) : [];
   return (
     <DiscoveryFrame navigation={navigation}>

@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
 import { LoadingIndicator } from '../../components/ui/LoadingIndicator';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 import { DiscoveryMedia } from './DiscoveryMedia';
 import type { DiscoveryPlace } from './discoveryPresentation';
 import type { DiscoveryCatalogState } from './discoveryState';
@@ -50,6 +50,7 @@ export function DiscoveryTile({
   explore?: boolean;
   large?: boolean;
 }) {
+  const s = useDiscoveryStyles();
   const [focus, setFocus] = useState(false);
   const photo = explore && place.photoKey === 'hoi-an' ? 'hoi-an-explore' : place.photoKey;
   return (

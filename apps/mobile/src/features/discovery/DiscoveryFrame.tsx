@@ -3,7 +3,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { semanticTheme as t } from '../../theme';
 import { BottomNavigation } from '../../components/ui/BottomNavigation';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 export function DiscoveryFrame({
   children,
   navigation,
@@ -12,6 +12,7 @@ export function DiscoveryFrame({
   navigation?: ReactNode;
   darkTop?: boolean;
 }>) {
+  const s = useDiscoveryStyles();
   return (
     <SafeAreaView
       edges={['top', 'bottom']}

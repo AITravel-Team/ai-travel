@@ -8,7 +8,7 @@ import { DiscoveryFrame } from './DiscoveryFrame';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { DiscoveryMedia, DiscoveryPhotoCredits } from './DiscoveryMedia';
 import { selectDiscoveryPlace } from './discoveryPresentation';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 import type { DiscoveryCatalogState } from './discoveryState';
 export interface DestinationDetailScreenProps {
   state: DiscoveryCatalogState;
@@ -26,6 +26,7 @@ export function DestinationDetailScreen({
   onOpenPlanner,
   navigation,
 }: DestinationDetailScreenProps) {
+  const s = useDiscoveryStyles();
   const place =
     state.status === 'ready' ? selectDiscoveryPlace(state.catalog, destinationId) : undefined;
   if (!place)

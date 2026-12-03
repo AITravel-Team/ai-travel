@@ -7,7 +7,7 @@ import { DiscoveryFrame } from './DiscoveryFrame';
 import { DiscoveryCatalogStatus, DiscoveryTile } from './DiscoveryCatalog';
 import { DiscoveryMedia, DiscoveryPhotoCredits } from './DiscoveryMedia';
 import { presentDiscoveryCatalog } from './discoveryPresentation';
-import { discoveryStyles as s } from './discoveryStyles';
+import { useDiscoveryStyles } from './discoveryStyles';
 import type { DiscoveryCatalogState, DiscoveryCallbacks } from './discoveryState';
 export interface HomeScreenProps extends DiscoveryCallbacks {
   state: DiscoveryCatalogState;
@@ -23,6 +23,7 @@ export function HomeScreen({
   onOpenExplore,
   navigation,
 }: HomeScreenProps) {
+  const s = useDiscoveryStyles();
   const places = state.status === 'ready' ? presentDiscoveryCatalog(state.catalog) : [];
   const order = ['hoi-an', 'my-khe'];
   const priority = (id: string) => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadComponent, renderComponent } from './renderHost.mjs';
+import { React, loadComponent, renderComponent } from './renderHost.mjs';
 const get = (n) => loadComponent('src/features/discovery/' + n + '.tsx')[n];
 const catalog = [
   {
@@ -86,4 +86,20 @@ test('Detail preserves unknown price and hours and offers explicit back', () => 
   assert.ok(!r.html.includes('0 VND'));
   r.records.find((x) => x.accessibilityLabel === 'Quay lại').onPress();
   assert.equal(back, 1);
+});
+
+test('M01 headings consume registered M05 font faces after provider handoff', () => {
+  const { ComponentFontProvider } = loadComponent('src/components/ui/ComponentTypography.tsx');
+  const fonts = {
+    displaySemiBold: 'RegisteredDisplay',
+    bodyRegular: 'RegisteredBody',
+    bodySemiBold: 'RegisteredSemibold',
+    bodyBold: 'RegisteredBold',
+  };
+  const r = renderComponent(get('HomeScreen'), props, (children) =>
+    React.createElement(ComponentFontProvider, { fonts }, children),
+  );
+  const heading = r.records.find((x) => x.host === 'Text' && x.accessibilityRole === 'header');
+  assert.equal(heading.style.fontFamily, 'RegisteredDisplay');
+  assert.equal(heading.style.fontWeight, '400');
 });
