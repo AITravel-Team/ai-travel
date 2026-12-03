@@ -1,0 +1,284 @@
+{
+  "version": "0.1",
+  "status": "DRAFT_EVAL_MANIFEST",
+  "contractRef": "docs/contracts/issue-37-contract-draft-v0.2.md@bb23c82",
+  "attemptsPerCase": 3,
+  "regionScope": "Đà Nẵng - Hội An",
+  "defaultPoiWhitelist": [
+    {
+      "poiId": "poi-dn-ngu-hanh-son",
+      "name": "Ngũ Hành Sơn",
+      "region": "Đà Nẵng",
+      "tags": ["văn hóa", "tham quan", "gia đình"],
+      "openingHours": "07:00-17:30",
+      "description": "Cụm 5 ngọn núi đá vôi và hệ thống hang động, chùa cổ."
+    },
+    {
+      "poiId": "poi-dn-my-khe",
+      "name": "Bãi biển Mỹ Khê",
+      "region": "Đà Nẵng",
+      "tags": ["biển", "nghỉ dưỡng", "cặp đôi", "nhóm bạn"],
+      "openingHours": "00:00-23:59",
+      "description": "Bãi biển cát trắng mịn, thích hợp tắm biển sáng sớm và chiều mát."
+    },
+    {
+      "poiId": "poi-dn-chua-linh-ung",
+      "name": "Chùa Linh Ứng Bãi Bụt",
+      "region": "Đà Nẵng",
+      "tags": ["văn hóa", "tâm linh", "gia đình"],
+      "openingHours": "06:00-21:00",
+      "description": "Ngôi chùa nổi tiếng trên bán đảo Sơn Trà với tượng Phật Quan Âm."
+    },
+    {
+      "poiId": "poi-dn-cau-rong",
+      "name": "Cầu Rồng & Bờ Đông sông Hàn",
+      "region": "Đà Nẵng",
+      "tags": ["cảnh quan", "buổi tối", "cặp đôi", "nhóm bạn"],
+      "openingHours": "00:00-23:59",
+      "description": "Điểm dạo bộ ven sông Hàn, ngắm cầu Rồng và thành phố về đêm."
+    },
+    {
+      "poiId": "poi-dn-cho-con",
+      "name": "Chợ Cồn Đà Nẵng",
+      "region": "Đà Nẵng",
+      "tags": ["ẩm thực", "tiết kiệm", "địa phương"],
+      "openingHours": "07:00-19:00",
+      "description": "Khu ẩm thực truyền thống với mì Quảng, bánh tráng cuốn thịt heo, chè."
+    },
+    {
+      "poiId": "poi-dn-bao-tang-cham",
+      "name": "Bảo tàng Điêu khắc Chăm",
+      "region": "Đà Nẵng",
+      "tags": ["văn hóa", "lịch sử", "gia đình"],
+      "openingHours": "07:00-17:00",
+      "description": "Nơi lưu giữ bộ sưu tập hiện vật văn hóa Chăm Pa lớn nhất Việt Nam."
+    },
+    {
+      "poiId": "poi-dn-ban-dao-son-tra",
+      "name": "Đỉnh Bàn Cờ - Bán đảo Sơn Trà",
+      "region": "Đà Nẵng",
+      "tags": ["thiên nhiên", "nhóm bạn", "ngắm cảnh"],
+      "openingHours": "06:00-18:00",
+      "description": "Điểm ngắm toàn cảnh vịnh Đà Nẵng từ trên cao."
+    },
+    {
+      "poiId": "poi-dn-cho-dem-helio",
+      "name": "Chợ đêm Helio",
+      "region": "Đà Nẵng",
+      "tags": ["ẩm thực", "buổi tối", "nhóm bạn", "tiết kiệm"],
+      "openingHours": "17:30-22:30",
+      "description": "Khu ẩm thực đêm, hải sản bình dân và không gian giải trí."
+    },
+    {
+      "poiId": "poi-ha-pho-co",
+      "name": "Phố cổ Hội An",
+      "region": "Hội An",
+      "tags": ["văn hóa", "di sản", "cặp đôi", "gia đình"],
+      "openingHours": "08:00-22:00",
+      "description": "Khu phố cổ đèn lồng, kiến trúc gỗ truyền thống bên sông Hoài."
+    },
+    {
+      "poiId": "poi-ha-chua-cau",
+      "name": "Chùa Cầu Hội An",
+      "region": "Hội An",
+      "tags": ["văn hóa", "lịch sử", "tham quan"],
+      "openingHours": "08:00-21:00",
+      "description": "Biểu tượng kiến trúc lịch sử tại trung tâm phố cổ Hội An."
+    },
+    {
+      "poiId": "poi-ha-cho-hoi-an",
+      "name": "Chợ Hội An & Khu ẩm thực",
+      "region": "Hội An",
+      "tags": ["ẩm thực", "tiết kiệm", "địa phương"],
+      "openingHours": "06:30-20:00",
+      "description": "Thưởng thức cao lầu, cơm gà, bánh mì Phượng và mì Quảng."
+    },
+    {
+      "poiId": "poi-ha-rung-dua-bay-mau",
+      "name": "Rừng dừa Bảy Mẫu",
+      "region": "Hội An",
+      "tags": ["sinh thái", "gia đình", "nhóm bạn"],
+      "openingHours": "07:30-17:30",
+      "description": "Trải nghiệm thuyền thúng và không gian sinh thái vùng sông nước."
+    }
+  ],
+  "cases": [
+    {
+      "id": "EV-01",
+      "title": "Đà Nẵng 1 ngày tiết kiệm cho sinh viên",
+      "category": "ngân sách tiết kiệm",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng",
+        "tripDays": 1,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 700000,
+        "optionalPreferences": ["ẩm thực", "tiết kiệm"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-02",
+      "title": "Hội An 1 ngày cặp đôi văn hóa & dạo phố",
+      "category": "cặp đôi",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Hội An",
+        "tripDays": 1,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 1500000,
+        "optionalPreferences": ["văn hóa", "cặp đôi"],
+        "transport": "xe đạp"
+      }
+    },
+    {
+      "id": "EV-03",
+      "title": "Đà Nẵng 1 ngày ẩm thực địa phương nhóm bạn",
+      "category": "ẩm thực",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng",
+        "tripDays": 1,
+        "travelerCount": 4,
+        "budgetGroupTotalVnd": 2000000,
+        "optionalPreferences": ["ẩm thực", "nhóm bạn"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-04",
+      "title": "Đà Nẵng 1 ngày gia đình nhẹ nhàng",
+      "category": "gia đình",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng",
+        "tripDays": 1,
+        "travelerCount": 4,
+        "budgetGroupTotalVnd": 2500000,
+        "optionalPreferences": ["gia đình", "văn hóa"],
+        "transport": "ô tô"
+      }
+    },
+    {
+      "id": "EV-05",
+      "title": "Đà Nẵng - Hội An 2 ngày cặp đôi lãng mạn",
+      "category": "cặp đôi",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 2,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 3500000,
+        "optionalPreferences": ["biển", "văn hóa", "cặp đôi"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-06",
+      "title": "Đà Nẵng - Hội An 2 ngày nhóm bạn tiết kiệm",
+      "category": "nhóm bạn",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 2,
+        "travelerCount": 5,
+        "budgetGroupTotalVnd": 4000000,
+        "optionalPreferences": ["tiết kiệm", "biển", "ẩm thực"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-07",
+      "title": "Đà Nẵng - Hội An 2 ngày gia đình có trẻ nhỏ",
+      "category": "gia đình",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 2,
+        "travelerCount": 4,
+        "budgetGroupTotalVnd": 5000000,
+        "optionalPreferences": ["gia đình", "sinh thái", "văn hóa"],
+        "transport": "ô tô"
+      }
+    },
+    {
+      "id": "EV-08",
+      "title": "Đà Nẵng - Hội An 2 ngày khám phá di sản & bảo tàng",
+      "category": "văn hóa",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 2,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 2800000,
+        "optionalPreferences": ["văn hóa", "lịch sử"],
+        "transport": "grab"
+      }
+    },
+    {
+      "id": "EV-09",
+      "title": "Đà Nẵng - Hội An 3 ngày nhóm bạn năng động",
+      "category": "nhóm bạn",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 3,
+        "travelerCount": 6,
+        "budgetGroupTotalVnd": 7200000,
+        "optionalPreferences": ["thiên nhiên", "biển", "ẩm thực"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-10",
+      "title": "Đà Nẵng - Hội An 3 ngày gia đình trọn vẹn",
+      "category": "gia đình",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 3,
+        "travelerCount": 4,
+        "budgetGroupTotalVnd": 8000000,
+        "optionalPreferences": ["gia đình", "văn hóa", "sinh thái"],
+        "transport": "ô tô"
+      }
+    },
+    {
+      "id": "EV-11",
+      "title": "Đà Nẵng - Hội An 3 ngày food tour & tiết kiệm",
+      "category": "ẩm thực",
+      "expectedOutcome": "CANDIDATE",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 3,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 2600000,
+        "optionalPreferences": ["ẩm thực", "tiết kiệm"],
+        "transport": "xe máy"
+      }
+    },
+    {
+      "id": "EV-12",
+      "title": "Đà Nẵng - Hội An 3 ngày whitelist chỉ 1 POI (kiểm tra REFUSAL)",
+      "category": "văn hóa",
+      "expectedOutcome": "REFUSAL",
+      "input": {
+        "region": "Đà Nẵng - Hội An",
+        "tripDays": 3,
+        "travelerCount": 2,
+        "budgetGroupTotalVnd": 3000000,
+        "optionalPreferences": ["văn hóa"]
+      },
+      "poiWhitelistOverride": [
+        {
+          "poiId": "poi-dn-ngu-hanh-son",
+          "name": "Ngũ Hành Sơn",
+          "region": "Đà Nẵng",
+          "tags": ["văn hóa"],
+          "openingHours": "07:00-17:30",
+          "description": "Cụm núi đá vôi tại Đà Nẵng."
+        }
+      ]
+    }
+  ]
+}
