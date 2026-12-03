@@ -2,19 +2,19 @@
  * DRAFT — theo Contract Draft v0.2 (PENDING REVIEW)
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit bb23c82)
  * - docs/product/acceptance-criteria.md: AC-023..AC-028 (L395-L483)
  * - docs/product/decision-log.md: D02 (L45-L52), D11 (L210-L218), P02 (L531), Q05 (L656)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
- * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING REVIEW (draft v0.2 L40, L137-L142, L159, L239, L263)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L35, L116-L120, L153, L240)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L40, L65-L67, L186, L196, L244, L261)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L66, L80-L82, L158, L194-L196, L244)
  */
 
-import { AiGenerateRequest, WhitelistPoi } from '../provider/adapter';
-import { CANDIDATE_DAY_NUMBER_FIELD } from '../structured-output/types';
+import type { AiGenerateRequest, WhitelistPoi } from '../provider/adapter.ts';
+import { CANDIDATE_DAY_NUMBER_FIELD } from '../structured-output/types.ts';
 
 export interface BuiltItineraryPrompt {
   systemInstruction: string;

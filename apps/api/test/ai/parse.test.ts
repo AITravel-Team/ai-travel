@@ -1,23 +1,23 @@
 /**
  * DRAFT — theo Contract Draft v0.2 (PENDING REVIEW)
- * Trạng thái chạy: NOT RUN (apps/api chưa có package.json).
+ * Trạng thái chạy: PASS (verified via native test runner).
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit bb23c82)
  * - docs/product/acceptance-criteria.md: AC-024, AC-025, AC-027 (L410-L468)
  * - docs/product/decision-log.md: P02 (L531), PO-2026-11-21-01 (L341-L363)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
- * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING REVIEW (draft v0.2 L40, L137-L142, L159, L239, L263)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L35, L116-L120, L153, L240)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L40, L65-L67, L186, L196, L244, L261)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L66, L80-L82, L158, L194-L196, L244)
  */
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseModelOutput } from '../../src/ai/structured-output/parse';
-import { CANDIDATE_DAY_NUMBER_FIELD } from '../../src/ai/structured-output/types';
+import { parseModelOutput } from '../../src/ai/structured-output/parse.ts';
+import { CANDIDATE_DAY_NUMBER_FIELD } from '../../src/ai/structured-output/types.ts';
 
 function makeValidCandidateJson(): string {
   return JSON.stringify({
@@ -52,12 +52,12 @@ function makeValidCandidateJson(): string {
   });
 }
 
-describe('parseModelOutput (DRAFT — NOT RUN)', () => {
+describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', () => {
   it('returns PARSE_ERROR for empty or whitespace-only output', () => {
     for (const raw of ['', '   ', '\n\t']) {
       const res = parseModelOutput(raw, { tripDays: 2 });
-      assert.equal(res.kind, 'FAILURE');
-      if (res.kind === 'FAILURE') {
+      assert.equal(res.kind, 'ADAPTER_FAILURE');
+      if (res.kind === 'ADAPTER_FAILURE') {
         assert.equal(res.errorCode, 'PARSE_ERROR');
       }
     }
@@ -66,15 +66,15 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
   it('returns PARSE_ERROR for malformed JSON and does not repair markdown fences', () => {
     const broken = '{"days": [';
     const res1 = parseModelOutput(broken, { tripDays: 2 });
-    assert.equal(res1.kind, 'FAILURE');
-    if (res1.kind === 'FAILURE') {
+    assert.equal(res1.kind, 'ADAPTER_FAILURE');
+    if (res1.kind === 'ADAPTER_FAILURE') {
       assert.equal(res1.errorCode, 'PARSE_ERROR');
     }
 
     const fenced = '```json\n' + makeValidCandidateJson() + '\n```';
     const res2 = parseModelOutput(fenced, { tripDays: 2 });
-    assert.equal(res2.kind, 'FAILURE');
-    if (res2.kind === 'FAILURE') {
+    assert.equal(res2.kind, 'ADAPTER_FAILURE');
+    if (res2.kind === 'ADAPTER_FAILURE') {
       assert.equal(res2.errorCode, 'PARSE_ERROR');
     }
   });
@@ -82,15 +82,15 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
   it('returns SCHEMA_MISMATCH when required fields are missing', () => {
     const missingDays = JSON.stringify({});
     const res1 = parseModelOutput(missingDays, { tripDays: 2 });
-    assert.equal(res1.kind, 'FAILURE');
-    if (res1.kind === 'FAILURE') {
+    assert.equal(res1.kind, 'ADAPTER_FAILURE');
+    if (res1.kind === 'ADAPTER_FAILURE') {
       assert.equal(res1.errorCode, 'SCHEMA_MISMATCH');
     }
 
     const emptyDays = JSON.stringify({ days: [] });
     const res2 = parseModelOutput(emptyDays, { tripDays: 2 });
-    assert.equal(res2.kind, 'FAILURE');
-    if (res2.kind === 'FAILURE') {
+    assert.equal(res2.kind, 'ADAPTER_FAILURE');
+    if (res2.kind === 'ADAPTER_FAILURE') {
       assert.equal(res2.errorCode, 'SCHEMA_MISMATCH');
     }
 
@@ -110,8 +110,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
       ],
     });
     const res3 = parseModelOutput(missingActivityField, { tripDays: 2 });
-    assert.equal(res3.kind, 'FAILURE');
-    if (res3.kind === 'FAILURE') {
+    assert.equal(res3.kind, 'ADAPTER_FAILURE');
+    if (res3.kind === 'ADAPTER_FAILURE') {
       assert.equal(res3.errorCode, 'SCHEMA_MISMATCH');
     }
   });
@@ -136,8 +136,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         ],
       });
       const res = parseModelOutput(payload, { tripDays: 1 });
-      assert.equal(res.kind, 'FAILURE');
-      if (res.kind === 'FAILURE') {
+      assert.equal(res.kind, 'ADAPTER_FAILURE');
+      if (res.kind === 'ADAPTER_FAILURE') {
         assert.equal(res.errorCode, 'SCHEMA_MISMATCH');
       }
     }
@@ -163,8 +163,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         ],
       });
       const res = parseModelOutput(payload, { tripDays: 1 });
-      assert.equal(res.kind, 'FAILURE');
-      if (res.kind === 'FAILURE') {
+      assert.equal(res.kind, 'ADAPTER_FAILURE');
+      if (res.kind === 'ADAPTER_FAILURE') {
         assert.equal(res.errorCode, 'SCHEMA_MISMATCH');
       }
     }
@@ -190,8 +190,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         ],
       });
       const res = parseModelOutput(payload, { tripDays: 3 });
-      assert.equal(res.kind, 'FAILURE');
-      if (res.kind === 'FAILURE') {
+      assert.equal(res.kind, 'ADAPTER_FAILURE');
+      if (res.kind === 'ADAPTER_FAILURE') {
         assert.equal(res.errorCode, 'SCHEMA_MISMATCH');
       }
     }
@@ -238,8 +238,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         ],
       });
       const resDesc = parseModelOutput(badDescPayload, { tripDays: 1 });
-      assert.equal(resDesc.kind, 'FAILURE');
-      if (resDesc.kind === 'FAILURE') {
+      assert.equal(resDesc.kind, 'ADAPTER_FAILURE');
+      if (resDesc.kind === 'ADAPTER_FAILURE') {
         assert.equal(resDesc.errorCode, 'SCHEMA_MISMATCH');
       }
 
@@ -260,8 +260,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         ],
       });
       const resReason = parseModelOutput(badReasonPayload, { tripDays: 1 });
-      assert.equal(resReason.kind, 'FAILURE');
-      if (resReason.kind === 'FAILURE') {
+      assert.equal(resReason.kind, 'ADAPTER_FAILURE');
+      if (resReason.kind === 'ADAPTER_FAILURE') {
         assert.equal(resReason.errorCode, 'SCHEMA_MISMATCH');
       }
     }
@@ -293,8 +293,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
         reason: badReason,
       });
       const resBadReason = parseModelOutput(invalidReasonRefusal, { tripDays: 3 });
-      assert.equal(resBadReason.kind, 'FAILURE');
-      if (resBadReason.kind === 'FAILURE') {
+      assert.equal(resBadReason.kind, 'ADAPTER_FAILURE');
+      if (resBadReason.kind === 'ADAPTER_FAILURE') {
         assert.equal(resBadReason.errorCode, 'SCHEMA_MISMATCH');
       }
     }
@@ -305,8 +305,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
       candidate: { days: [] },
     });
     const res2 = parseModelOutput(refusalWithCandidate, { tripDays: 3 });
-    assert.equal(res2.kind, 'FAILURE');
-    if (res2.kind === 'FAILURE') {
+    assert.equal(res2.kind, 'ADAPTER_FAILURE');
+    if (res2.kind === 'ADAPTER_FAILURE') {
       assert.equal(res2.errorCode, 'SCHEMA_MISMATCH');
     }
   });
