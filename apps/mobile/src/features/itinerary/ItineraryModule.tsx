@@ -10,6 +10,7 @@ import { SC03_TimelineView } from './SC03_TimelineView';
 import { SC04_DraftEditingView } from './SC04_DraftEditingView';
 import { SC05_ReviewConfirmationView } from './SC05_ReviewConfirmationView';
 import { ActionButton } from '../../components/ui/ActionButton';
+
 export interface ItineraryModuleProps {
   itinerary: Itinerary;
   saving?: boolean;
@@ -20,6 +21,7 @@ export interface ItineraryModuleProps {
   dispatch: (action: ItineraryReducerAction) => void;
   checkDraft?: (draft: Draft) => MockCheck;
 }
+
 export function ItineraryModule({
   onSaveTrip,
   state,
@@ -32,18 +34,30 @@ export function ItineraryModule({
   usePreventRemove(!!state.draft, () => {
     if (stateRef.current.draft) setDiscard(true);
   });
+
   const [view, setView] = useState<'SC03' | 'SC04' | 'SC05'>('SC03');
   const [day, setDay] = useState(1);
   const [discard, setDiscard] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const confirmLock = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
+
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
     },
     [],
   );
+
+  // Đồng bộ lại view khi draft đóng hoặc reset từ bên ngoài để tránh màn hình trống
+  useEffect(() => {
+    confirmLock.current = false;
+    if (!state.draft && view !== 'SC03') {
+      setView('SC03');
+      setDiscard(false);
+    }
+  }, [state.draft, state.draft?.revision, view]);
 
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -58,7 +72,8 @@ export function ItineraryModule({
       return false;
     });
     return () => sub.remove();
-  }, [state.draft, view]);
+  }, [state.draft, view, dispatch]);
+
   function review() {
     const draft = state.draft;
     if (!draft) return;
@@ -80,14 +95,44 @@ export function ItineraryModule({
         dispatch({ type: 'SET_CHECK_RESULT', checkResult: checkDraft(draft) });
     }, 350);
   }
+
   function confirm() {
+    if (confirmLock.current) return;
+    confirmLock.current = true;
     const next = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
     dispatch({ type: 'CONFIRM_BATCH' });
-    if (!next.draft) setView('SC03');
+    if (!next.draft) {
+      setView('SC03');
+    } else {
+      confirmLock.current = false;
+    }
   }
+
   return (
     <View style={{ flex: 1 }}>
-      {view === 'SC03' ? (
+      {view === 'SC04' && state.draft ? (
+        <SC04_DraftEditingView
+          draft={state.draft}
+          selectedDayIndex={day}
+          onSelectDay={setDay}
+          onUpdateActivity={(dayIndex, activity) =>
+            dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
+          }
+          onNavigateToReview={review}
+          onDiscard={() => setDiscard(true)}
+        />
+      ) : view === 'SC05' && state.draft ? (
+        <SC05_ReviewConfirmationView
+          draft={state.draft}
+          checkResult={state.checkResult}
+          onConfirmBatch={confirm}
+          onReject={() => setDiscard(true)}
+          onBackToEdit={() => {
+            dispatch({ type: 'KEEP_EDITING' });
+            setView('SC04');
+          }}
+        />
+      ) : (
         <SC03_TimelineView
           itinerary={state.currentItinerary}
           saving={saving}
@@ -104,29 +149,8 @@ export function ItineraryModule({
             setView('SC04');
           }}
         />
-      ) : view === 'SC04' && state.draft ? (
-        <SC04_DraftEditingView
-          draft={state.draft}
-          selectedDayIndex={day}
-          onSelectDay={setDay}
-          onUpdateActivity={(dayIndex, activity) =>
-            dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
-          }
-          onNavigateToReview={review}
-          onDiscard={() => setDiscard(true)}
-        />
-      ) : state.draft ? (
-        <SC05_ReviewConfirmationView
-          draft={state.draft}
-          checkResult={state.checkResult}
-          onConfirmBatch={confirm}
-          onReject={() => setDiscard(true)}
-          onBackToEdit={() => {
-            dispatch({ type: 'KEEP_EDITING' });
-            setView('SC04');
-          }}
-        />
-      ) : null}
+      )}
+
       <Modal
         visible={discard && !!state.draft}
         transparent
