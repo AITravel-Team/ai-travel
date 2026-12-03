@@ -3,15 +3,15 @@
  * Trạng thái chạy: NOT RUN (apps/api chưa có package.json).
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 47372adf4ade85849b8b60d5f462f8cb47de7dc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
  * - docs/product/acceptance-criteria.md: AC-024, AC-025, AC-027 (L410-L468)
  * - docs/product/decision-log.md: P02 (L531), PO-2026-11-21-01 (L341-L363)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L100-L105, L185)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L114, L183)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L28, L129, L188)
- * - `dạng reason`: cấu trúc chi tiết trường `reason` của REFUSAL — PENDING (draft v0.2 L139, L188)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
  */
 
 import { describe, it } from 'node:test';
@@ -28,8 +28,8 @@ function makeValidCandidateJson(): string {
           {
             poiId: 'poi-dn-01',
             name: 'Ngũ Hành Sơn',
-            startTime: '08:30',
-            endTime: '10:30',
+            start: '08:30',
+            end: '10:30',
             description: 'Tham quan cụm núi đá vôi và chùa Linh Ứng.',
             reason: 'Phù hợp buổi sáng tại Đà Nẵng.',
           },
@@ -41,8 +41,8 @@ function makeValidCandidateJson(): string {
           {
             poiId: 'poi-ha-01',
             name: 'Phố cổ Hội An',
-            startTime: '16:00',
-            endTime: '19:30',
+            start: '16:00',
+            end: '19:30',
             description: 'Dạo bộ khu phố cổ và Chùa Cầu.',
             reason: 'Phù hợp khung giờ chiều tối.',
           },
@@ -102,10 +102,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
             {
               poiId: 'poi-dn-01',
               name: 'Ngũ Hành Sơn',
-              startTime: '08:30',
-              endTime: '10:30',
-              description: 'Mô tả',
-              // missing reason
+              start: '08:30',
+              // missing end
             },
           ],
         },
@@ -128,8 +126,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
               {
                 poiId: badPoiId,
                 name: 'Địa điểm A',
-                startTime: '08:00',
-                endTime: '09:00',
+                start: '08:00',
+                end: '09:00',
                 description: 'Mô tả',
                 reason: 'Lý do',
               },
@@ -145,7 +143,7 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
     }
   });
 
-  it('returns SCHEMA_MISMATCH when startTime or endTime is not strict HH:mm', () => {
+  it('returns SCHEMA_MISMATCH when start or end is not strict HH:mm', () => {
     for (const badTime of ['9:00', '24:00', '12:60', '12:5', 'noon', '']) {
       const payload = JSON.stringify({
         days: [
@@ -155,8 +153,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
               {
                 poiId: 'poi-dn-01',
                 name: 'Địa điểm A',
-                startTime: badTime,
-                endTime: '10:00',
+                start: badTime,
+                end: '10:00',
                 description: 'Mô tả',
                 reason: 'Lý do',
               },
@@ -182,8 +180,8 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
               {
                 poiId: 'poi-dn-01',
                 name: 'Địa điểm A',
-                startTime: '08:00',
-                endTime: '09:00',
+                start: '08:00',
+                end: '09:00',
                 description: 'Mô tả',
                 reason: 'Lý do',
               },
@@ -199,7 +197,77 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
     }
   });
 
-  it('returns REFUSAL branch for valid refusal and rejects refusal with candidate attached', () => {
+  it('allows optional candidate description/reason when omitted and rejects non-string types', () => {
+    const omittedPayload = JSON.stringify({
+      days: [
+        {
+          [CANDIDATE_DAY_NUMBER_FIELD]: 1,
+          activities: [
+            {
+              poiId: 'poi-dn-01',
+              name: 'Ngũ Hành Sơn',
+              start: '08:30',
+              end: '10:30',
+            },
+          ],
+        },
+      ],
+    });
+    const okRes = parseModelOutput(omittedPayload, { tripDays: 1 });
+    assert.equal(okRes.kind, 'CANDIDATE');
+    if (okRes.kind === 'CANDIDATE') {
+      assert.equal(okRes.candidate.days[0].activities[0].description, undefined);
+      assert.equal(okRes.candidate.days[0].activities[0].reason, undefined);
+    }
+
+    for (const badValue of [123, null, {}]) {
+      const badDescPayload = JSON.stringify({
+        days: [
+          {
+            [CANDIDATE_DAY_NUMBER_FIELD]: 1,
+            activities: [
+              {
+                poiId: 'poi-dn-01',
+                name: 'Ngũ Hành Sơn',
+                start: '08:30',
+                end: '10:30',
+                description: badValue,
+              },
+            ],
+          },
+        ],
+      });
+      const resDesc = parseModelOutput(badDescPayload, { tripDays: 1 });
+      assert.equal(resDesc.kind, 'FAILURE');
+      if (resDesc.kind === 'FAILURE') {
+        assert.equal(resDesc.errorCode, 'SCHEMA_MISMATCH');
+      }
+
+      const badReasonPayload = JSON.stringify({
+        days: [
+          {
+            [CANDIDATE_DAY_NUMBER_FIELD]: 1,
+            activities: [
+              {
+                poiId: 'poi-dn-01',
+                name: 'Ngũ Hành Sơn',
+                start: '08:30',
+                end: '10:30',
+                reason: badValue,
+              },
+            ],
+          },
+        ],
+      });
+      const resReason = parseModelOutput(badReasonPayload, { tripDays: 1 });
+      assert.equal(resReason.kind, 'FAILURE');
+      if (resReason.kind === 'FAILURE') {
+        assert.equal(resReason.errorCode, 'SCHEMA_MISMATCH');
+      }
+    }
+  });
+
+  it('returns REFUSAL branch with optional string reason and rejects invalid reason type or attached candidate', () => {
     const validRefusal = JSON.stringify({
       kind: 'REFUSAL',
       reason: 'Không đủ POI phù hợp trong whitelist cho 3 ngày.',
@@ -208,6 +276,27 @@ describe('parseModelOutput (DRAFT — NOT RUN)', () => {
     assert.equal(res1.kind, 'REFUSAL');
     if (res1.kind === 'REFUSAL') {
       assert.equal(res1.reason, 'Không đủ POI phù hợp trong whitelist cho 3 ngày.');
+    }
+
+    const refusalWithoutReason = JSON.stringify({
+      kind: 'REFUSAL',
+    });
+    const resNoReason = parseModelOutput(refusalWithoutReason, { tripDays: 3 });
+    assert.equal(resNoReason.kind, 'REFUSAL');
+    if (resNoReason.kind === 'REFUSAL') {
+      assert.equal(resNoReason.reason, undefined);
+    }
+
+    for (const badReason of [123, null, {}]) {
+      const invalidReasonRefusal = JSON.stringify({
+        kind: 'REFUSAL',
+        reason: badReason,
+      });
+      const resBadReason = parseModelOutput(invalidReasonRefusal, { tripDays: 3 });
+      assert.equal(resBadReason.kind, 'FAILURE');
+      if (resBadReason.kind === 'FAILURE') {
+        assert.equal(resBadReason.errorCode, 'SCHEMA_MISMATCH');
+      }
     }
 
     const refusalWithCandidate = JSON.stringify({

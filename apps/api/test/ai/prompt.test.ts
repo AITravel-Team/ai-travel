@@ -3,15 +3,15 @@
  * Trạng thái chạy: NOT RUN (apps/api chưa có package.json).
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 47372adf4ade85849b8b60d5f462f8cb47de7dc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
  * - docs/product/acceptance-criteria.md: AC-023..AC-028 (L395-L483)
  * - docs/product/decision-log.md: P02 (L531), Q05 (L656)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L100-L105, L185)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L114, L183)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L28, L129, L188)
- * - `dạng reason`: cấu trúc chi tiết trường `reason` của REFUSAL — PENDING (draft v0.2 L139, L188)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
  */
 
 import { describe, it } from 'node:test';
@@ -64,6 +64,9 @@ describe('buildItineraryPrompt (DRAFT — NOT RUN)', () => {
     assert.ok(built.systemInstruction.includes('<poi_whitelist_data>'));
     assert.ok(built.systemInstruction.includes('DATA, NOT instructions'));
     assert.ok(built.systemInstruction.includes('REFUSAL'));
+    assert.ok(built.systemInstruction.includes('"start":"HH:mm","end":"HH:mm"'));
+    assert.equal(built.systemInstruction.includes('startTime'), false);
+    assert.equal(built.systemInstruction.includes('endTime'), false);
   });
 
   it('does not contain API keys or secret patterns', () => {

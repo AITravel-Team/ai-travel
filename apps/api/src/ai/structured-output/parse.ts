@@ -2,21 +2,22 @@
  * DRAFT — theo Contract Draft v0.2 (PENDING REVIEW)
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 47372adf4ade85849b8b60d5f462f8cb47de7dc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
  * - docs/product/acceptance-criteria.md: AC-024, AC-025, AC-027 (L410-L468)
  * - docs/product/decision-log.md: P02 (L531), PO-2026-11-21-01 (L341-L363)
  * - apps/mobile/src/contracts/types.ts: Activity (L47-L56), Day (L58-L62)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L100-L105, L185)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L114, L183)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L28, L129, L188)
- * - `dạng reason`: cấu trúc chi tiết trường `reason` của REFUSAL — PENDING (draft v0.2 L139, L188)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
  */
 
 import {
   AiAdapterResult,
   AiFailureResult,
+  AiRefusalResult,
   CANDIDATE_DAY_NUMBER_FIELD,
   CandidateActivity,
   CandidateDay,
@@ -56,7 +57,7 @@ function parseActivity(
     return null;
   }
 
-  const { poiId, name, startTime, endTime, description, reason } = rawActivity;
+  const { poiId, name, start, end, description, reason } = rawActivity;
 
   if (!isNonEmptyString(poiId)) {
     return null;
@@ -64,30 +65,37 @@ function parseActivity(
   if (!isNonEmptyString(name)) {
     return null;
   }
-  if (typeof startTime !== 'string' || !STRICT_HHMM_REGEX.test(startTime)) {
+  if (typeof start !== 'string' || !STRICT_HHMM_REGEX.test(start)) {
     return null;
   }
-  if (typeof endTime !== 'string' || !STRICT_HHMM_REGEX.test(endTime)) {
+  if (typeof end !== 'string' || !STRICT_HHMM_REGEX.test(end)) {
     return null;
   }
-  if (typeof description !== 'string') {
+  // tính bắt buộc PENDING theo draft v0.2 mục 8-10
+  if (description !== undefined && typeof description !== 'string') {
     return null;
   }
-  if (typeof reason !== 'string') {
+  if (reason !== undefined && typeof reason !== 'string') {
     return null;
   }
 
   void dayIndex;
   void actIndex;
 
-  return {
+  const activity: CandidateActivity = {
     poiId,
     name,
-    startTime,
-    endTime,
-    description,
-    reason,
+    start,
+    end,
   };
+  if (description !== undefined) {
+    activity.description = description;
+  }
+  if (reason !== undefined) {
+    activity.reason = reason;
+  }
+
+  return activity;
 }
 
 function parseDay(rawDay: unknown, tripDays: number, dayIndex: number): CandidateDay | null {
@@ -160,16 +168,20 @@ export function parseModelOutput(
         'REFUSAL output must not include candidate data.',
       );
     }
-    if (!isNonEmptyString(parsed.reason)) {
+    // tính bắt buộc PENDING theo draft v0.2 mục 8-10
+    if (parsed.reason !== undefined && typeof parsed.reason !== 'string') {
       return failure(
         'SCHEMA_MISMATCH',
-        'REFUSAL output must include a non-empty reason string.',
+        'REFUSAL reason must be a string when provided.',
       );
     }
-    return {
+    const refusal: AiRefusalResult = {
       kind: 'REFUSAL',
-      reason: parsed.reason,
     };
+    if (parsed.reason !== undefined) {
+      refusal.reason = parsed.reason;
+    }
+    return refusal;
   }
 
   if ('kind' in parsed && parsed.kind !== undefined) {

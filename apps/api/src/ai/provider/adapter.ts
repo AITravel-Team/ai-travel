@@ -2,22 +2,22 @@
  * DRAFT — theo Contract Draft v0.2 (PENDING REVIEW)
  *
  * Nguồn tham chiếu:
- * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 47372adf4ade85849b8b60d5f462f8cb47de7dc2)
+ * - Contract Draft v0.2 (origin/feat/week4-m03-domain-logic:docs/contracts/issue-37-contract-draft-v0.2.md, commit 284734e864cf79f41f31a82910c6f9c80bad9cc2)
  * - docs/product/acceptance-criteria.md: AC-023..AC-033 (L395-L562)
  * - docs/product/decision-log.md: P02 (L531), Q05 (L656), PO-2026-11-20-02 (L330), PO-2026-12-02-01 (L679-L690)
  *
  * Các mục PENDING (chưa tự chốt, không triển khai ngoài phạm vi CONFIRMED):
- * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L100-L105, L185)
- * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L114, L183)
- * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L28, L129, L188)
- * - `dạng reason`: cấu trúc chi tiết trường `reason` của REFUSAL — PENDING (draft v0.2 L139, L188)
+ * - `date` (Day.date): nguồn và quy tắc ánh xạ ngày — PENDING (draft v0.2 L34, L117-L121, L137, L196, L212)
+ * - `Activity.id`: quyền cấp phát / nguồn sinh Activity.id cho candidate — PENDING (draft v0.2 L34, L131, L197, L210)
+ * - `wrapper` (adapter result envelope): cấu trúc bọc kết quả chính thức — PENDING (draft v0.2 L34, L150, L201, L217)
+ * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L60, L76, L136, L160, L201, L209, L217)
  */
 
 import { AiAdapterResult, AiFailureResult } from '../structured-output/types';
 
 /**
  * POI đã được kiểm tra/cung cấp từ catalog whitelist để truyền vào AI adapter.
- * Adapter không tự tra cứu catalog hay xác nhận `FOREIGN_POI_ID` (thuộc M09, draft v0.2 L34, L141-L150).
+ * Adapter không tự tra cứu catalog hay xác nhận `FOREIGN_POI_ID` (thuộc M09, draft v0.2 L31, L70, L102, L154, L215).
  */
 export interface WhitelistPoi {
   poiId: string;
