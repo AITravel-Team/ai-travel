@@ -1,17 +1,16 @@
 import type { PropsWithChildren } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { foundationTheme as theme } from '@/theme';
-
+import { semanticTheme as t } from '../../theme';
 export function Screen({ children }: PropsWithChildren) {
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
+    <SafeAreaView style={{ flex: 1, backgroundColor: t.color.surface.canvas }}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ flexGrow: 1, padding: t.spacing.screenInset, gap: t.spacing.lg }}
+      >
+        {children}
+      </ScrollView>
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: theme.color.surface },
-  content: { flexGrow: 1, padding: theme.spacing.screenInset, gap: theme.spacing.contentGap },
-});
