@@ -39,7 +39,8 @@ Changed source files:
 | `pnpm --filter @ai-travel/mobile typecheck` | FAIL — exit 2 | Diagnostics are in untouched Expo route files and `src/components/ui/BottomNavigation.tsx`; none are reported in `TripInputScreen.tsx`. |
 | `git diff --check` | PASS | Current worktree only. |
 | Mobile UI/UX source validator | PASS with findings | Readiness 96/100; it does not detect loading and suggests an offline state. `isSubmitting` / `ActionButton` busy handles form submission; offline generation is not in this form's approved scope. Static analysis is not device/accessibility evidence. |
-| Native, screen-reader, Dynamic Type, safe-area, offline cold-reopen | NOT RUN | Requires device/runtime QA; do not report as PASS. |
+| M10 Android API 37 report in open PR #51 | PARTIAL — 41 PASS, 1 FAIL, 2 NOT RUN across 44 assertion groups | PR is not merged; its keyboard finding is unresolved and not yet attributed to an application defect. It does not establish M06 offline cold-reopen or accessibility acceptance. |
+| M06-specific native input/save, screen-reader, Dynamic Type, safe-area, offline cold-reopen | NOT RUN | Requires device/runtime QA for the M06 flows; do not report as PASS based on the separate PR #51 suite. |
 
 Historical Week 2 web evidence is documented in [frontend-v21 QA](../w2-10/frontend-v21/README.md). It does not replace Week 4 integration review or native/offline evidence.
 
