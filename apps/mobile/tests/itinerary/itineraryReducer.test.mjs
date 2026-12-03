@@ -314,6 +314,46 @@ test('Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or ha
   assert.equal(blockedState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
 });
 
+test('Reducer: CONFIRM_BATCH does not apply a ready check from another draft', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng đã sửa',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const currentBeforeConfirm = state.currentItinerary;
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: {
+      draftId: 'draft-other',
+      draftRevision: state.draft.revision,
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+    },
+  });
+
+  const blockedState = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+
+  assert.match(blockedState.error, /bản nháp khác/);
+  assert.deepEqual(blockedState.currentItinerary, currentBeforeConfirm);
+  assert.equal(blockedState.draft.id, 'draft-test-01');
+});
+
 test('Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when valid', () => {
   let state = itineraryReducer(createInitialState(createSampleItinerary()), {
     type: 'START_EDITING',
