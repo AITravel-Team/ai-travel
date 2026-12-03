@@ -1,13 +1,15 @@
 import { Image, View, Text } from 'react-native';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from './ComponentTypography';
 // Exact Figma image fill from AITravel/DestinationHero, not an exported screen.
 export function DestinationHero() {
+  const type = useComponentTypography();
   return (
     <View
       style={{
-        borderRadius: t.radius.panel,
+        borderRadius: t.radius.readingSurface,
         overflow: 'hidden',
-        backgroundColor: t.color.action.selectedSurface,
+        backgroundColor: t.color.surface.selected,
       }}
     >
       <Image
@@ -18,7 +20,7 @@ export function DestinationHero() {
       />
       <View
         style={{
-          paddingHorizontal: t.spacing.md,
+          paddingHorizontal: t.spacing.lg,
           paddingVertical: t.spacing.sm,
           flexDirection: 'row',
           justifyContent: 'space-between',
@@ -26,13 +28,11 @@ export function DestinationHero() {
           flexWrap: 'wrap',
         }}
       >
-        <Text style={{ ...t.typography.bodyStrong, color: t.color.action.selectedText }}>
-          Đà Nẵng – Hội An
-        </Text>
+        <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>Đà Nẵng – Hội An</Text>
         <Text
           style={{
-            ...t.typography.caption,
-            color: t.color.action.selectedText,
+            ...type.caption,
+            color: t.color.text.primary,
             alignSelf: 'center',
           }}
         >

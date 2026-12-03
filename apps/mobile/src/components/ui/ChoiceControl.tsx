@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { FocusRing } from './FocusRing';
+import { useComponentTypography } from './ComponentTypography';
 export function ChoiceControl({
   label,
   options,
@@ -13,45 +16,69 @@ export function ChoiceControl({
   onSelect: (v: string) => void;
   disabled?: boolean;
 }) {
+  const type = useComponentTypography();
+  const [focused, setFocused] = useState('');
   return (
     <View style={{ gap: t.spacing.sm }}>
-      <Text style={{ ...t.typography.label, color: t.color.text.primary }}>{label}</Text>
+      <Text style={{ ...type.label, color: t.color.text.primary }}>{label}</Text>
       <View
         accessibilityRole="radiogroup"
-        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm }}
+        accessibilityLabel={label}
+        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.lg }}
       >
-        {options.map((o) => (
-          <Pressable
-            key={o.value}
-            accessibilityRole="radio"
-            accessibilityLabel={o.label}
-            accessibilityState={{ checked: selectedValue === o.value, disabled }}
-            aria-checked={selectedValue === o.value}
-            disabled={disabled}
-            onPress={() => onSelect(o.value)}
-            style={{
-              flexGrow: 1,
-              minHeight: t.layout.controlMinHeight,
-              padding: 12,
-              borderRadius: t.radius.control,
-              borderWidth: 1,
-              borderColor: t.color.border.default,
-              backgroundColor:
-                selectedValue === o.value ? t.color.action.primary : t.color.surface.canvas,
-            }}
-          >
-            <Text
-              style={{
-                ...t.typography.bodyStrong,
-                textAlign: 'center',
-                color: selectedValue === o.value ? t.color.text.inverse : t.color.text.primary,
-              }}
-            >
-              {selectedValue === o.value ? '✓ ' : ''}
-              {o.label}
-            </Text>
-          </Pressable>
-        ))}
+        {options.map((o) => {
+          const selected = selectedValue === o.value;
+          return (
+            <View key={o.value} style={{ flex: 1, minWidth: t.layout.controlMinHeight }}>
+              <FocusRing visible={focused === o.value && !disabled} />
+              <Pressable
+                accessibilityRole="radio"
+                accessibilityLabel={o.label}
+                accessibilityState={{ checked: selected, disabled }}
+                aria-checked={selected}
+                disabled={disabled}
+                onFocus={() => setFocused(o.value)}
+                onBlur={() => setFocused('')}
+                onPress={() => {
+                  if (!disabled && !selected) onSelect(o.value);
+                }}
+                style={({ pressed }) => ({
+                  minHeight: t.layout.controlMinHeight,
+                  padding: t.spacing.md,
+                  justifyContent: 'center',
+                  borderRadius: t.radius.control,
+                  borderWidth: 1,
+                  borderColor: selected ? t.color.action.primary : t.color.border.control,
+                  backgroundColor: disabled
+                    ? t.color.surface.disabled
+                    : selected
+                      ? pressed
+                        ? t.color.action.primaryPressed
+                        : t.color.action.primary
+                      : pressed
+                        ? t.color.surface.selected
+                        : t.color.surface.default,
+                })}
+              >
+                <Text
+                  style={{
+                    ...type.action,
+                    textAlign: 'center',
+                    flexShrink: 1,
+                    color: disabled
+                      ? t.color.text.disabled
+                      : selected
+                        ? t.color.surface.default
+                        : t.color.text.primary,
+                  }}
+                >
+                  {selected ? '✓ ' : ''}
+                  {o.label}
+                </Text>
+              </Pressable>
+            </View>
+          );
+        })}
       </View>
     </View>
   );
