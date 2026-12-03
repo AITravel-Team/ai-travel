@@ -1,0 +1,20 @@
+info Doctor ### Starting doctor diagnostics  ###
+info Doctor  ✔ ANDROID_HOME is set to: C:/Users/Admin/AppData/Local/Android/Sdk
+info Doctor    Checking adb, emulator
+info Doctor      'adb' exists in C:\Users\Admin\AppData\Local\Android\Sdk\platform-tools\adb.exe
+info Doctor      'emulator' exists in C:\Users\Admin\AppData\Local\Android\Sdk\emulator\emulator.exe
+info Doctor  ✔ adb, emulator exist in 'C:/Users/Admin/AppData/Local/Android/Sdk'
+info Doctor  ✔ JAVA_HOME is set to: C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+info Doctor  ✔ 'bin\java.exe' exists under 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
+WARN Doctor  ✖ bundletool.jar cannot be found
+info Doctor  ✔ ffmpeg.exe exists at 'C:\Users\Admin\AppData\Local\Programs\FFmpeg\bin\ffmpeg.exe'
+WARN Doctor  ✖ gst-launch-1.0.exe and/or gst-inspect-1.0.exe cannot be found
+info Doctor ### Diagnostic completed, 0 required fixes needed, 2 optional fixes possible. ###
+info Doctor
+info Doctor ### Optional Manual Fixes ###
+info Doctor To fix these optional issues, please do the following manually:
+WARN Doctor  ➜ bundletool.jar is used to handle Android App bundles. Please download the binary from https://github.com/google/bundletool/releases/ and store it to any folder listed in the PATH environment variable. Folders that are currently present in PATH: C:\Users\Admin\.codex\tmp\arg0\codex-arg0fxj4sb;C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\Admin\.local\bin;C:\Users\Admin\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Admin\AppData\Local\Programs\Python\Python312\;C:\Users\Admin\AppData\Local\agy\bin;C:\Users\Admin\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Admin\AppData\Local\Programs\Python\Python310\;C:\Users\Admin\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Java\jdk-17.0.20.1\bin;C:\Users\Admin\AppData\Roaming\npm;C:\Users\Admin\AppData\Local\Unity\bin;C:\Users\Admin\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Admin\.dotnet\tools;C:\Users\Admin\AppData\Local\Programs\FFmpeg\bin;C:\Users\Admin\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Admin\AppData\Local\GitHubDesktop\bin;C:\Users\Admin\AppData\Local\Android\Sdk\cmdline-tools\latest\bin;C:\Users\Admin\AppData\Local\Android\Sdk\platform-tools;C:\Users\Admin\AppData\Local\Android\Sdk\emulator;c:\Users\Admin\.vscode\extensions\openai.chatgpt-26.1007.21434-win32-x64\bin\windows-x86_64
+WARN Doctor  ➜ gst-launch-1.0.exe and gst-inspect-1.0.exe are only used by the deprecated 'mobile: startScreenStreaming' extension. Prefer 'mobile: startMediaStream', which does not need GStreamer. If you still need the legacy extension, please read https://gstreamer.freedesktop.org/documentation/installing/index.html?gi-language=c.
+info Doctor
+info Doctor Bye! All issues have been fixed!
+info Doctor

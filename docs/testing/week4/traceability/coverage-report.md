@@ -187,4 +187,3 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-107](../../../product/acceptance-criteria.md#ac-107) | FR-011 / US-028 / VI-3 | [TC-W4-107](../test-cases/test-cases.md#tc-w4-107) / DESIGNED | NOT RUN | — |
 | [AC-108](../../../product/acceptance-criteria.md#ac-108) | FR-011 / US-028 / VI-3 | [TC-W4-108](../test-cases/test-cases.md#tc-w4-108) / DESIGNED | NOT RUN | — |
 | [AC-109](../../../product/acceptance-criteria.md#ac-109) | FR-011 / US-028 / VI-3 | [TC-W4-109](../test-cases/test-cases.md#tc-w4-109) / BLOCKED_EXPECTED | NOT RUN | — |
-

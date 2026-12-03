@@ -11,7 +11,7 @@ review_status: pending
 
 # W2-10 — Báo cáo chuẩn bị kiểm thử
 
-Đã chuẩn bị 16 test case, tách thành 30 biến thể, kèm danh sách dữ liệu cần nhận và câu hỏi cần chốt. **Chưa chạy kiểm thử ứng dụng.** Báo cáo này đi cùng [Test Plan v0.2](w2-10-qa-usability.md#qa), phục vụ task [W2-10](../../planning/week-02-plan.md#backlog).
+M10 đã chuẩn bị 16 test case, tách thành 30 biến thể, kèm danh sách dữ liệu cần nhận và câu hỏi cần chốt. **Chưa chạy kiểm thử ứng dụng.** Báo cáo này đi cùng [Test Plan v0.2](w2-10-qa-usability.md#qa), phục vụ task [W2-10](../../planning/week-02-plan.md#backlog).
 
 Căn cứ: [D03/D04/D06/D08/D09–D13](../../product/decision-log.md); D01/D02/D07 xác định người dùng, khu vực và giới hạn offline. [Screen/Mock Contracts v0.1](../../design/design-system.md#screens) đang ở trạng thái draft; [OQ-01–04 và OQ-07](../../research/open-questions.md) chưa có quyết định.
 

@@ -576,4 +576,3 @@ PASS áp dụng đúng assertion đã ghi; giữ giới hạn từng mục. Mộ
 - **Then / expected:** nội dung record đã lưu mở được trong warm process không có Wi-Fi hay đường Metro reverse.
 - **Actual / kết quả:** **PASS cho warm offline subset**; `QA API37` hiển thị. [Raw](../evidence/W4-20261203-004/remaining-004/TC-W4-084-A37-01/result.json), [ảnh](../evidence/W4-20261203-004/remaining-004/TC-W4-084-A37-01/after.png).
 - **Giới hạn:** Process không khởi động lại; không xác minh cold-start bundle, schema 0.2, raw bytes hoặc record ID. Không phải full AC-084.
-

@@ -1,6 +1,0 @@
-﻿{
-    "checkedAt":  "2026-12-03T12:31:54.9816351+07:00",
-    "ProcessId":  11228,
-    "CommandLine":  "adb -L tcp:5037 fork-server server --reply-fd 676",
-    "action":  "Stop only identified unresponsive ADB server; no emulator/app reset"
-}
