@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   getGroupTotalVnd,
+  prepareTripInputForValidation,
   selectBudgetBasis,
   validateTripInput,
 } from '../validateTripInput.ts';
@@ -51,6 +52,26 @@ test('requires all five fields and does not synthesize optional fields', () => {
     assert.equal('optionalPreferences' in valid.value, false);
     assert.equal('transport' in valid.value, false);
     assert.equal('startAnchor' in valid.value, false);
+  }
+});
+
+test('rejects unsupported regions and invalid budget basis values', () => {
+  const unsupportedRegion = validateTripInput({
+    ...validValues,
+    region: 'Hà Nội',
+  }, dateContext);
+  assert.equal(unsupportedRegion.ready, false);
+  if (!unsupportedRegion.ready) {
+    assert.equal(unsupportedRegion.fieldErrors.region, 'unsupported-region');
+  }
+
+  const invalidBasis = validateTripInput({
+    ...validValues,
+    budgetBasis: 'invalid',
+  }, dateContext);
+  assert.equal(invalidBasis.ready, false);
+  if (!invalidBasis.ready) {
+    assert.equal(invalidBasis.fieldErrors.budgetBasis, 'invalid-basis');
   }
 });
 
@@ -152,4 +173,39 @@ test('switches budget basis without recalculating the canonical group total', ()
     basis: 'group',
     groupTotalVnd: 1_000,
   }, 'person', 0), /Traveler count/);
+});
+
+test('canonical group total cannot make a missing or invalid budget basis valid', () => {
+  const missingBasis = prepareTripInputForValidation({
+    ...validValues,
+    budgetAmount: '',
+    budgetBasis: '',
+  }, 1_000_000);
+  assert.equal(missingBasis.budgetAmount, '');
+  assert.equal(missingBasis.budgetBasis, '');
+
+  const invalidBasis = prepareTripInputForValidation({
+    ...validValues,
+    budgetAmount: '',
+    budgetBasis: 'invalid',
+  }, 1_000_000);
+  assert.equal(invalidBasis.budgetAmount, '');
+  assert.equal(invalidBasis.budgetBasis, 'invalid');
+  const invalidResult = validateTripInput(invalidBasis, dateContext);
+  assert.equal(invalidResult.ready, false);
+  if (!invalidResult.ready) {
+    assert.equal(invalidResult.fieldErrors.budgetBasis, 'invalid-basis');
+    assert.equal(invalidResult.fieldErrors.budgetAmount, 'required');
+  }
+
+  const validBasis = prepareTripInputForValidation({
+    ...validValues,
+    budgetAmount: '1',
+    budgetBasis: 'person',
+  }, 1_000_000);
+  assert.equal(validBasis.budgetBasis, 'group');
+  assert.equal(validBasis.budgetAmount, '1000000');
+  const validResult = validateTripInput(validBasis, dateContext);
+  assert.equal(validResult.ready, true);
+  if (validResult.ready) assert.equal(validResult.value.budget.groupTotalVnd, 1_000_000);
 });
