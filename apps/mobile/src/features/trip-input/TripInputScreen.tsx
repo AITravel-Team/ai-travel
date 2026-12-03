@@ -14,7 +14,7 @@ import {
   Platform,
 } from 'react-native';
 import type { BudgetBasis, TripInput } from '../../contracts/types';
-import { theme } from '../../theme';
+import { semanticTheme, theme } from '../../theme';
 import {
   getGroupTotalVnd,
   prepareTripInputForValidation,
@@ -295,7 +295,7 @@ export function TripInputScreen({
       subtitle="Bắt đầu với năm thông tin cần thiết. Những lựa chọn khác có thể để trống."
       actions={<ActionButton label="Tạo lịch trình mẫu" busy={isSubmitting} disabled={!validation.ready} onPress={submit} />}
     >
-      <View style={{ gap: theme.spacing.xs }}>
+      <View style={{ gap: semanticTheme.spacing.xs }}>
         <Pressable
           ref={regionRef}
           accessibilityRole="button"
@@ -358,7 +358,7 @@ export function TripInputScreen({
           />
         </View>
       </View>
-      <View style={{ gap: theme.spacing.xs }}>
+      <View style={{ gap: semanticTheme.spacing.xs }}>
         <View
           accessibilityRole="radiogroup"
           accessibilityLabel="Cơ sở ngân sách"
@@ -382,17 +382,19 @@ export function TripInputScreen({
                   styles.basis,
                   {
                     backgroundColor: selected
-                      ? theme.color.action.primary
-                      : theme.color.surface.subtle,
+                      ? semanticTheme.color.action.primary
+                      : semanticTheme.color.surface.default,
                     borderWidth: selected ? 0 : 1,
                   },
                 ]}
               >
                 <Text
                   style={[
-                    theme.typography.button,
+                    semanticTheme.typography.action,
                     {
-                      color: selected ? theme.color.text.inverse : theme.color.text.link,
+                      color: selected
+                        ? theme.color.action.onPrimary
+                        : semanticTheme.color.action.primary,
                       textAlign: 'center',
                     },
                   ]}
@@ -423,7 +425,12 @@ export function TripInputScreen({
         errorText={budgetError}
         onSubmitEditing={submit}
       />
-      <Text style={{ ...theme.typography.bodyStrong, color: theme.color.text.link }}>
+      <Text
+        style={{
+          ...semanticTheme.typography.bodyStrong,
+          color: semanticTheme.color.action.primary,
+        }}
+      >
         Tổng nhóm: {total === undefined ? 'Chưa xác định' : formatVnd(total)}
       </Text>
       {values.budgetBasis === 'person' && canonicalGroupTotalVnd !== undefined && (
@@ -433,7 +440,15 @@ export function TripInputScreen({
         Gồm ăn uống, di chuyển nội vùng, vé tham quan. Không gồm lưu trú, đi/đến khu vực và chi cá
         nhân.
       </Text>
-      <Text accessibilityRole="header" style={{ ...theme.typography.day, color: theme.color.text.primary }}>Thêm lựa chọn của bạn</Text>
+      <Text
+        accessibilityRole="header"
+        style={{
+          ...semanticTheme.typography.section,
+          color: semanticTheme.color.text.primary,
+        }}
+      >
+        Thêm lựa chọn của bạn
+      </Text>
       <Text style={styles.meta}>Không bắt buộc, không tự gán giá trị.</Text>
       <TextField label="Sở thích · tùy chọn" placeholder="Chưa chọn" value={values.optionalPreferences || ''} onChangeText={(v) => updateField('optionalPreferences', v)} />
       <TextField label="Phương tiện · tùy chọn" placeholder="Chưa chọn" value={values.transport || ''} onChangeText={(v) => updateField('transport', v)} />
@@ -447,27 +462,39 @@ export function TripInputScreen({
   );
 }
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: theme.spacing.md },
+  row: { flexDirection: 'row', alignItems: 'flex-start', gap: semanticTheme.spacing.md },
   half: { flex: 1, minWidth: 0 },
   region: {
-    minHeight: 66,
+    minHeight: semanticTheme.layout.controlMinHeight,
     borderWidth: 1,
-    borderColor: theme.color.border.default,
-    borderRadius: theme.radius.control,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    gap: theme.spacing.xs,
+    borderColor: semanticTheme.color.border.control,
+    borderRadius: semanticTheme.radius.control,
+    paddingHorizontal: semanticTheme.spacing.lg,
+    paddingVertical: semanticTheme.spacing.sm,
+    gap: semanticTheme.spacing.xs,
   },
-  label: { ...theme.typography.label, color: theme.color.text.secondary },
-  value: { ...theme.typography.bodyStrong, color: theme.color.text.primary },
+  label: {
+    ...semanticTheme.typography.label,
+    color: semanticTheme.color.text.secondary,
+  },
+  value: {
+    ...semanticTheme.typography.bodyStrong,
+    color: semanticTheme.color.text.primary,
+  },
   basis: {
     flex: 1,
-    minHeight: 56,
-    padding: theme.spacing.md,
-    borderColor: theme.color.border.default,
-    borderRadius: theme.radius.control,
+    minHeight: semanticTheme.layout.controlMinHeight,
+    padding: semanticTheme.spacing.lg,
+    borderColor: semanticTheme.color.border.control,
+    borderRadius: semanticTheme.radius.control,
     justifyContent: 'center',
   },
-  error: { ...theme.typography.label, color: theme.color.feedback.onError },
-  meta: { ...theme.typography.caption, color: theme.color.text.secondary },
+  error: {
+    ...semanticTheme.typography.label,
+    color: semanticTheme.color.feedback.error.foreground,
+  },
+  meta: {
+    ...semanticTheme.typography.caption,
+    color: semanticTheme.color.text.secondary,
+  },
 });

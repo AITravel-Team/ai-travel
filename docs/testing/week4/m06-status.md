@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 task: W4-06
 owner: M06
 review_status: pending
@@ -8,7 +8,7 @@ review_status: pending
 
 # W4-06 / M06 — implementation status and evidence
 
-This is an implementation handoff for [Issue #40](https://github.com/AITravel-Team/ai-travel/issues/40), not PO/QA acceptance or a claim that the issue is done. It records work on branch `feat/week4-m06-form-validation`, based on `origin/main` at `e627987`.
+This is an implementation handoff for [Issue #40](https://github.com/AITravel-Team/ai-travel/issues/40), not PO/QA acceptance or a claim that the issue is done. The current branch is `feat/week4-m06-ds3-form`, based on `origin/main` at `9b98d2b`. Issue #40 remains Open / In progress.
 
 ## Requirement boundary
 
@@ -18,28 +18,27 @@ Issue mapping: FR-001–FR-011, FR-018, FR-023–FR-027, FR-032; US-005–US-009
 
 DS3 styling, shared contract/schema decisions, real AI/API integration, and unresolved policies are not inferred from the existing mock or approved by this report. Source authority is conditional on the dependencies listed by Issue #40.
 
-## Completed locally
+## Completed or progressed
+
+- PR #46 (`21812c8`) merged the input-validation correction into main on 2026-12-03. It keeps invalid-form feedback visible, disables generation until validation succeeds, and adds regression tests. This closes only the code-level validation slice, not the combined DS3 form checklist.
+- PR #52 (`4469f16`) merged the M04 DS3 theme foundations into main on 2026-12-03. The current branch applies those tokens to the form's local layout, region control, budget-basis choices, totals, section heading, errors, and metadata.
+- `theme.color.action.onPrimary` remains the one compatibility token used for selected budget-basis text, as directed by M04. Shared `TextField` and `ActionButton` DS3 migration remains dependent on M05 / Issue #39; the screen is therefore not yet fully DS3-integrated.
 
 - Audited the integrated M06 input, mock-generation, saved-trips, and local-storage code/tests; reused the existing implementation rather than re-merging superseded PRs.
-- Fixed input validation so a canonical group total cannot mask a missing or invalid budget basis. The same preparation rule is used for screen validation and submission.
-- Kept invalid-form feedback visible and the generate action disabled until validation succeeds.
-- Added regression coverage for unsupported region, invalid basis, and canonical totals with missing/invalid basis. Existing tests also cover required fields, date format/past dates, days/traveler bounds, positive whole-VND and unsafe totals, budget-basis switching, mock states/retry/late results, and local save/read/error/schema behavior.
+- Existing regression coverage includes unsupported region, invalid basis, and canonical totals with missing/invalid basis, plus required fields, date format/past dates, days/traveler bounds, positive whole-VND and unsafe totals, budget-basis switching, mock states/retry/late results, and local save/read/error/schema behavior.
 
 Changed source files:
 
 - [TripInputScreen.tsx](../../../apps/mobile/src/features/trip-input/TripInputScreen.tsx)
-- [validateTripInput.ts](../../../apps/mobile/src/features/trip-input/validateTripInput.ts)
-- [validateTripInput.test.mjs](../../../apps/mobile/src/features/trip-input/__tests__/validateTripInput.test.mjs)
 
 ## Verification
 
 | Check | Result | Limit |
 | --- | --- | --- |
 | `pnpm --filter @ai-travel/mobile test:week2` | PASS — 68 tests | Node emitted the package engine warning: required `>=24 <25`, current `26.13.0`. |
-| Isolated TypeScript check of `TripInputScreen.tsx` using mobile project compiler options | PASS | Does not substitute for the package-wide check. |
-| `pnpm --filter @ai-travel/mobile typecheck` | FAIL — exit 2 | Route-type errors in untouched Expo routes (`src/app/credits.tsx`, `destination.tsx`, `explore.tsx`, `help.tsx`, `index.tsx`, `personal.tsx`, `privacy.tsx`) and `src/components/ui/BottomNavigation.tsx`. |
+| `pnpm --filter @ai-travel/mobile typecheck` | FAIL — exit 2 | Diagnostics are in untouched Expo route files and `src/components/ui/BottomNavigation.tsx`; none are reported in `TripInputScreen.tsx`. |
 | `git diff --check` | PASS | Current worktree only. |
-| Mobile UI/UX source validator | PASS with findings | Readiness 93/100; spacing `66` warning, no loading-state warning, offline-state suggestion. Static source analysis is not device/accessibility evidence. |
+| Mobile UI/UX source validator | PASS with findings | Readiness 96/100; it does not detect loading and suggests an offline state. `isSubmitting` / `ActionButton` busy handles form submission; offline generation is not in this form's approved scope. Static analysis is not device/accessibility evidence. |
 | Native, screen-reader, Dynamic Type, safe-area, offline cold-reopen | NOT RUN | Requires device/runtime QA; do not report as PASS. |
 
 Historical Week 2 web evidence is documented in [frontend-v21 QA](../w2-10/frontend-v21/README.md). It does not replace Week 4 integration review or native/offline evidence.
@@ -50,14 +49,14 @@ The recommendations below are for updating the GitHub checklist after reviewing 
 
 | Issue item | Recommendation | Reason |
 | --- | --- | --- |
-| READY-PREP: audit prior M06 code/tests and reuse PR28–30/PR32 work | Tick after this handoff is committed/reviewed | The current code/test audit is recorded above; existing work was reused. |
-| MIXED: DS3 form and required-input validation | Leave unchecked | Validation behavior is implemented/tested, but the combined item also requires DS3 UI; M04/M05 (#38/#39) are dependencies. |
-| BLOCKED-DEPENDENCY: canonical total/basis/count/approximation/optional semantics | Leave unchecked | Existing code/tests cover part of this; shared technical representation and AC-022 remain pending M03/M09 review. |
-| BLOCKED-INTEGRATION: real API generation and recovery | Leave unchecked | Current generation is explicitly mock; M08/M09 (#42/#43) integration and contracts are not complete. |
-| BLOCKED-STORAGE: manual save/new-vs-update/retry/schema preservation | Leave unchecked | Local core and automated tests exist, but required contract review and integrated QA evidence are outstanding. |
+| READY-PREP: audit prior M06 code/tests and reuse PR28–30/PR32 work | Already checked in Issue #40 | Existing implementation and tests were audited and reused. |
+| MIXED: DS3 form and required-input validation | Leave unchecked | Validation is merged, but current work only migrates screen-local styles. Shared DS3 components remain pending M05 / #39. |
+| BLOCKED-DEPENDENCY: canonical total/basis/count/approximation/optional semantics | Leave unchecked | Existing code/tests cover approved behavior; AC-022 and shared technical representation remain pending M03/M09 review. |
+| BLOCKED-INTEGRATION: real API generation and recovery | Leave unchecked | Current generation is explicitly mock; M08/M09 (#42/#43) integration and reviewed contracts are not complete. |
+| BLOCKED-STORAGE: manual save/new-vs-update/retry/schema preservation | Leave unchecked | Local core and automated tests exist, but contract review and integrated QA evidence are outstanding. |
 | BLOCKED-NATIVE: Trips list and offline cold reopen | Leave unchecked | Native/offline cold-start has not been run; M10 evidence is missing. |
 | BLOCKED-CONDITIONAL: rename/delete | Leave unchecked | PD-08 and AC-089/AC-092 are unresolved; do not invent title or active-record policy. |
-| VERIFY: PR28 invalid-submit/budget/SC-06 findings | Tick for code-level verification only, if that is the intended scope | Current code and automated tests were reviewed; native/offline evidence remains NOT RUN and must stay separately blocked. |
-| Section 11: regression tests for invalid fields/dates/count/unsafe integer/basis/late result | Tick | The focused tests exist and the relevant suite passes. This does not close incomplete product ACs. |
+| VERIFY: PR28 invalid-submit/budget/SC-06 findings | Existing code-level work is recorded; do not claim native acceptance | Automated tests do not establish native/offline evidence. |
+| Section 11: regression tests for invalid fields/dates/count/unsafe integer/basis/late result | Already checked in Issue #40 | The relevant automated suite passes; this does not close incomplete product ACs. |
 
 Do not mark the carry-over runtime/native acceptance, M10 handoff, or full Definition of Done as complete based only on these local automated tests. AC-018, AC-022, AC-083, AC-089, and AC-092 remain incomplete until their expected behavior is approved.
