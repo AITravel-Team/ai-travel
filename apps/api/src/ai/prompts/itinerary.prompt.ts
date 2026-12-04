@@ -13,8 +13,8 @@
  * - `dạng reason` / tính bắt buộc của `reason` (REFUSAL & candidate) — PENDING (draft v0.2 mục 8-10: L66, L80-L82, L158, L194-L196, L244)
  */
 
-import type { AiGenerateRequest, WhitelistPoi } from '../provider/adapter.ts';
-import { CANDIDATE_DAY_NUMBER_FIELD } from '../structured-output/types.ts';
+import type { AiGenerateRequest, WhitelistPoi } from '../provider/adapter';
+import { CANDIDATE_DAY_NUMBER_FIELD } from '../structured-output/types';
 
 export interface BuiltItineraryPrompt {
   systemInstruction: string;

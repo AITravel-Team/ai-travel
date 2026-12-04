@@ -20,8 +20,8 @@ import type {
   AiRefusalResult,
   CandidateActivity,
   CandidateDay,
-} from './types.ts';
-import { CANDIDATE_DAY_NUMBER_FIELD } from './types.ts';
+} from './types';
+import { CANDIDATE_DAY_NUMBER_FIELD } from './types';
 
 export interface ParseModelOutputContext {
   tripDays: number;

@@ -16,8 +16,8 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseModelOutput } from '../../src/ai/structured-output/parse.ts';
-import { CANDIDATE_DAY_NUMBER_FIELD } from '../../src/ai/structured-output/types.ts';
+import { parseModelOutput } from '../../src/ai/structured-output/parse';
+import { CANDIDATE_DAY_NUMBER_FIELD } from '../../src/ai/structured-output/types';
 
 function makeValidCandidateJson(): string {
   return JSON.stringify({

@@ -12,14 +12,14 @@
  * - Mọi lỗi mạng, timeout (mặc định 15s), hoặc HTTP/provider error trả về `ADAPTER_FAILURE` (`PROVIDER_FAILURE`), tuyệt đối không fallback mock ngầm.
  */
 
-import { buildItineraryPrompt } from '../prompts/itinerary.prompt.ts';
-import { parseCandidateItinerary } from '../structured-output/parse.ts';
-import type { AiAdapterResult } from '../structured-output/types.ts';
+import { buildItineraryPrompt } from '../prompts/itinerary.prompt';
+import { parseCandidateItinerary } from '../structured-output/parse';
+import type { AiAdapterResult } from '../structured-output/types';
 import {
   createProviderFailure,
   type AiAdapter,
   type AiGenerateRequest,
-} from './adapter.ts';
+} from './adapter';
 
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 const DEFAULT_TIMEOUT_MS = 15_000;

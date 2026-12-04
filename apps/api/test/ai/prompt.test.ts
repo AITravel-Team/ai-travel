@@ -16,8 +16,8 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildItineraryPrompt } from '../../src/ai/prompts/itinerary.prompt.ts';
-import type { AiGenerateRequest } from '../../src/ai/provider/adapter.ts';
+import { buildItineraryPrompt } from '../../src/ai/prompts/itinerary.prompt';
+import type { AiGenerateRequest } from '../../src/ai/provider/adapter';
 
 function makeSampleRequest(): AiGenerateRequest {
   return {

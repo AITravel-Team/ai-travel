@@ -16,13 +16,13 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildItineraryPrompt } from '../../apps/api/src/ai/prompts/itinerary.prompt.ts';
+import { buildItineraryPrompt } from '../../apps/api/src/ai/prompts/itinerary.prompt';
 import type {
   AiGenerateRequest,
   ValidatedTripInput,
   WhitelistPoi,
-} from '../../apps/api/src/ai/provider/adapter.ts';
-import { GeminiProvider } from '../../apps/api/src/ai/provider/gemini.provider.ts';
+} from '../../apps/api/src/ai/provider/adapter';
+import { GeminiProvider } from '../../apps/api/src/ai/provider/gemini.provider';
 
 interface EvalCase {
   id: string;

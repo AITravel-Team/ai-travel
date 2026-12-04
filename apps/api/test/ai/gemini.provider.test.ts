@@ -8,8 +8,8 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { GeminiProvider } from '../../src/ai/provider/gemini.provider.ts';
-import type { AiGenerateRequest } from '../../src/ai/provider/adapter.ts';
+import { GeminiProvider } from '../../src/ai/provider/gemini.provider';
+import type { AiGenerateRequest } from '../../src/ai/provider/adapter';
 
 function makeRequest(): AiGenerateRequest {
   return {
