@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Text } from 'react-native';
 import type { Itinerary, LocalRecord } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { TravelMedia } from '../../components/ui/TravelMedia';
 import { useOfflineStatus } from '../../prototype/useOfflineStatus';
@@ -128,8 +128,8 @@ export function SavedItineraryScreen({
                   {tripDateRange(current)}/{current.inputSnapshot.startDate.slice(0, 4)} ·{' '}
                   {current.days.length} ngày · {current.inputSnapshot.travelerCount} người
                 </Text>
-                <Text accessibilityRole="header" style={{ ...t.typography.day, color: t.color.text.primary }}>{current.inputSnapshot.region}</Text>
-                <Text style={{ ...t.typography.bodyStrong, color: t.color.text.link }}>
+                <Text accessibilityRole="header" style={{ ...t.typography.section, color: t.color.text.primary }}>{current.inputSnapshot.region}</Text>
+                <Text style={{ ...t.typography.bodyStrong, color: t.color.action.primary }}>
                   Ngân sách cả nhóm ·{' '}
                   {current.inputSnapshot.budget.groupTotalVnd.toLocaleString('vi-VN')} VND
                 </Text>

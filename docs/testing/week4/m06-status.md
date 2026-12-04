@@ -22,6 +22,7 @@ DS3 styling, shared contract/schema decisions, real AI/API integration, and unre
 
 - PR #46 (`21812c8`) merged the input-validation correction into main on 2026-12-03. It keeps invalid-form feedback visible, disables generation until validation succeeds, and adds regression tests. This closes only the code-level validation slice, not the combined DS3 form checklist.
 - PR #52 (`4469f16`) merged the M04 DS3 theme foundations into main on 2026-12-03. The current branch applies those tokens to the form's local layout, region control, budget-basis choices, totals, section heading, errors, and metadata.
+- Applied the merged semantic DS3 tokens independently to the M06 generation and saved-trips screens. This is visual migration of existing behavior only; it does not infer or implement a real API, contract, schema, or provider.
 - `theme.color.action.onPrimary` remains the one compatibility token used for selected budget-basis text, as directed by M04. Shared `TextField` and `ActionButton` DS3 migration remains dependent on M05 / Issue #39; the screen is therefore not yet fully DS3-integrated.
 
 - Audited the integrated M06 input, mock-generation, saved-trips, and local-storage code/tests; reused the existing implementation rather than re-merging superseded PRs.
@@ -30,6 +31,8 @@ DS3 styling, shared contract/schema decisions, real AI/API integration, and unre
 Changed source files:
 
 - [TripInputScreen.tsx](../../../apps/mobile/src/features/trip-input/TripInputScreen.tsx)
+- [GenerationScreen.tsx](../../../apps/mobile/src/features/generation/GenerationScreen.tsx)
+- [SavedItineraryScreen.tsx](../../../apps/mobile/src/features/saved-itinerary/SavedItineraryScreen.tsx)
 
 ## Verification
 
@@ -38,7 +41,7 @@ Changed source files:
 | `pnpm --filter @ai-travel/mobile test:week2` | PASS — 68 tests | Node emitted the package engine warning: required `>=24 <25`, current `26.13.0`. |
 | `pnpm --filter @ai-travel/mobile typecheck` | FAIL — exit 2 | Diagnostics are in untouched Expo route files and `src/components/ui/BottomNavigation.tsx`; none are reported in `TripInputScreen.tsx`. |
 | `git diff --check` | PASS | Current worktree only. |
-| Mobile UI/UX source validator | PASS with findings | Readiness 96/100; it does not detect loading and suggests an offline state. `isSubmitting` / `ActionButton` busy handles form submission; offline generation is not in this form's approved scope. Static analysis is not device/accessibility evidence. |
+| Mobile UI/UX source validator | PASS with findings | Readiness 89/100; findings cover empty/loading/offline state coverage. Static analysis is not device/accessibility evidence. |
 | M10 Android API 37 report in open PR #51 | PARTIAL — 41 PASS, 1 FAIL, 2 NOT RUN across 44 assertion groups | PR is not merged; its keyboard finding is unresolved and not yet attributed to an application defect. It does not establish M06 offline cold-reopen or accessibility acceptance. |
 | M06-specific native input/save, screen-reader, Dynamic Type, safe-area, offline cold-reopen | NOT RUN | Requires device/runtime QA for the M06 flows; do not report as PASS based on the separate PR #51 suite. |
 

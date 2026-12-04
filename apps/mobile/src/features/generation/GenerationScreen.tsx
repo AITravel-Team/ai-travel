@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 import type { Itinerary, TripInput } from '../../contracts/types';
 import type { MockGenerationAttempt } from './mockGenerationState';
 import { retryMockGeneration } from './mockGenerationState';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { TravelMedia } from '../../components/ui/TravelMedia';
 import { ActionButton } from '../../components/ui/ActionButton';
@@ -109,8 +109,8 @@ export function GenerationScreen({
           style={{
             padding: t.spacing.md,
             gap: t.spacing.md,
-            borderRadius: t.radius.card,
-            backgroundColor: t.color.surface.subtle,
+            borderRadius: t.radius.readingSurface,
+            backgroundColor: t.color.surface.default,
           }}
         >
           {[0.71, 1, 0.84].map((width, i) => (
