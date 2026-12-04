@@ -79,3 +79,5 @@ Model hiện có và timeout 15s được giữ như cấu hình sandbox thử n
 ### Verification của bản hỗ trợ sửa (không gọi AI thật)
 
 Snapshot main `7cb36c0`: API 20 tests PASS (15 AI cũ + 4 runner tests + 1 health test), API build/typecheck PASS, mobile typecheck PASS và 149 mobile tests PASS. Dry-run đủ 12 cases đạt, kể cả khi môi trường có key giả. Fetch giả kiểm chứng EV-01 kỳ vọng CANDIDATE nhưng trả REFUSAL: parse success true, expected match false; JSON report chỉ lưu metadata/mã lỗi, không raw output/key. Đây là bằng chứng kỹ thuật runner, không thay live evaluation hoặc nghiệm thu pilot/AI quality.
+
+Contract alignment recheck: REFUSAL.reason được yêu cầu theo Contract v0.3 §2.4 đã xác nhận; Candidate.reason vẫn optional theo phần chưa chốt. Parser/tests/types đã đồng bộ. Wrapper/API integration và các pending khác giữ nguyên.

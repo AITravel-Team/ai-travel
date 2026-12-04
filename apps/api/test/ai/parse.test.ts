@@ -267,7 +267,7 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
     }
   });
 
-  it('returns REFUSAL branch with optional string reason and rejects invalid reason type or attached candidate', () => {
+  it('requires REFUSAL reason per contract v0.3 and rejects invalid type or attached candidate', () => {
     const validRefusal = JSON.stringify({
       kind: 'REFUSAL',
       reason: 'Không đủ POI phù hợp trong whitelist cho 3 ngày.',
@@ -282,9 +282,9 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
       kind: 'REFUSAL',
     });
     const resNoReason = parseModelOutput(refusalWithoutReason, { tripDays: 3 });
-    assert.equal(resNoReason.kind, 'REFUSAL');
-    if (resNoReason.kind === 'REFUSAL') {
-      assert.equal(resNoReason.reason, undefined);
+    assert.equal(resNoReason.kind, 'ADAPTER_FAILURE');
+    if (resNoReason.kind === 'ADAPTER_FAILURE') {
+      assert.equal(resNoReason.errorCode, 'SCHEMA_MISMATCH');
     }
 
     for (const badReason of [123, null, {}]) {
