@@ -15,7 +15,7 @@ updated: 2026-12-04
 
 Bản nháp này ghi nhận các ranh giới đã được xác nhận qua đánh giá và các phát hiện về khả năng tương thích. Đây không phải contract kỹ thuật đã được phê duyệt, không thay thế contract `Activity` hiện có và không cấp quyền triển khai các trường hoặc hành vi vòng đời đang PENDING.
 
-Mốc source đã commit được xem xét: branch `feat/week4-m03-domain-logic`, HEAD `7723991ddc3224d59b7ab9c61b8d9666bec8c135`. Các M03 changes được mô tả dưới đây hiện ở local worktree, chưa nằm trong commit hoặc PR #49 trên GitHub; trạng thái implementation không đồng nghĩa review/approval.
+Mốc source implementation: branch `feat/week4-m03-domain-logic`, commit `ae194f371fcd7af07f588ded1977b96e69de1f9b`, đã push trong [PR #49](https://github.com/AITravel-Team/ai-travel/pull/49). Các helper M03 có trong PR đang review, chưa được coi là đã merge, tích hợp API hoặc nghiệm thu contract. Snapshot kiểm tra ngày 04/12/2026: ghép thử với main `11bcaed`, mobile typecheck và 110 tests đạt; đây không phải native/runtime acceptance.
 
 Đã đối chiếu các thay đổi từ điểm phân nhánh `47372adf4ade85849b8b60d5f462f8cb47de7dc2` đến `origin/main` tại commit `4341008cba863e34d7e9ba50292947225a091750` (fetch ngày 03/12/2026). [PO-2026-12-02-01](https://github.com/AITravel-Team/ai-travel/blob/4341008cba863e34d7e9ba50292947225a091750/docs/product/decision-log.md#po-2026-12-02-01) cấp quyền triển khai Week4 theo phạm vi và dependencies; quyết định này không phê duyệt các technical contract/schema đang pending.
 
@@ -23,7 +23,7 @@ Mốc source đã commit được xem xét: branch `feat/week4-m03-domain-logic`
 
 Hành vi sản phẩm được ràng buộc bởi D09/D13, PO-2026-11-21-01 và PO-2026-11-30-01/02. Các yêu cầu liên quan gồm FR-017 đến FR-021, US-014 đến US-017 và AC-056 đến AC-073. Yêu cầu nghiệp vụ được phê duyệt trong đúng phạm vi đã nêu; cách biểu diễn kỹ thuật chi tiết vẫn PENDING.
 
-Các xác nhận và đề xuất M06/M07/M08/M09 được ghi riêng theo trạng thái trong bản này. Các nội dung **CONFIRMED** phản ánh phản hồi review mới nhất được cung cấp; chúng không làm toàn bộ contract thành đã duyệt và không xác nhận PR #50. M03 đã triển khai mapper/validator và correlation core helper trong local worktree. Candidate API schema/wrapper và tích hợp liên module, lifecycle/Soft Ack, các chi tiết kỹ thuật của Request Lifecycle vẫn **PENDING** như được nêu tại các mục tương ứng.
+Các xác nhận và đề xuất M06/M07/M08/M09 được ghi riêng theo trạng thái trong bản này. Các nội dung **CONFIRMED** phản ánh phản hồi review mới nhất được cung cấp; chúng không làm toàn bộ contract thành đã duyệt và không xác nhận PR #50. M03 đã triển khai mapper/validator và correlation core helper trong PR #49 đang review. Candidate API schema/wrapper và tích hợp liên module, lifecycle/Soft Ack, các chi tiết kỹ thuật của Request Lifecycle vẫn **PENDING** như được nêu tại các mục tương ứng.
 
 ## 1. Tóm tắt
 
@@ -40,7 +40,7 @@ Các xác nhận và đề xuất M06/M07/M08/M09 được ghi riêng theo trạ
 - **CONFIRMED (M08):** Ba nhánh là `CANDIDATE`, `REFUSAL` và `ADAPTER_FAILURE`. `REFUSAL` có `reason`, không kèm Candidate; các mã lỗi Adapter gồm `PARSE_ERROR`, `SCHEMA_MISMATCH`, `PROVIDER_FAILURE`.
 - **CONFIRMED (M08):** Adapter kiểm tra `dayNumber` là số nguyên trong khoảng từ 1 đến tổng số ngày yêu cầu; giá trị không hợp lệ dẫn đến `SCHEMA_MISMATCH`.
 - **CONFIRMED (M06):** Persistence lưu LocalRecord schema 0.2 và serialize trực tiếp itinerary; không chuyển Candidate sang Domain.
-- **IMPLEMENTED IN LOCAL WORKTREE — M03, NOT INTEGRATED:** Mapper nhận M03 `CandidateMappingInput`, tạo Domain `Day[]` bằng mapping tường minh; không cast trực tiếp Candidate `days[]`.
+- **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03, NOT INTEGRATED:** Mapper nhận M03 `CandidateMappingInput`, tạo Domain `Day[]` bằng mapping tường minh; không cast trực tiếp Candidate `days[]`.
 - **PENDING / BLOCKED AT MODULE BOUNDARY:** Candidate API schema/wrapper, Activity field requiredness, orchestration/catalog checks, Soft Acknowledgment representation và các chi tiết kỹ thuật/tích hợp của Request Lifecycle chưa được chốt.
 
 Các kiểm tra thuần hiện có (`HH:mm` nghiêm ngặt, `start < end`, chồng lấn và định danh giữa draft/check) có thể được giữ và kiểm thử độc lập. Điều này không có nghĩa contract, toàn bộ Issue #37 hoặc các tiêu chí chấp nhận đã READY/DONE.
@@ -135,15 +135,15 @@ Kiểu dữ liệu Domain hiện tại là `Draft.proposedDays: Day[]`. `Day` c�
 | Candidate M08 | Domain hiện tại | Trạng thái |
 |---|---|---|
 | `days[]` | `Day[]` | Cùng khái niệm nhóm ngày |
-| `dayNumber` | `Day.dayIndex` | Quy ước M03: cả hai bắt đầu từ 1; local mapper dùng `dayIndex = dayNumber`, không trừ 1. Mapping M03 đã triển khai trong worktree; tích hợp với Candidate API còn **PENDING** |
+| `dayNumber` | `Day.dayIndex` | Quy ước M03: cả hai bắt đầu từ 1; mapper trong PR #49 dùng `dayIndex = dayNumber`, không trừ 1. Mapping M03 đã triển khai trong PR #49 đang review; tích hợp với Candidate API còn **PENDING** |
 | `activities[]` | `Day.activities: Activity[]` | M03 mapper ánh xạ từ projection nội bộ `CandidateMappingInput`; Candidate API Activity schema chưa chốt |
 | Nhóm ngày Candidate có `dayNumber`, không có `date` | `Day.date: string` | Local mapper tính ngày ISO `YYYY-MM-DD` từ `startDate` và `dayNumber - 1`; hỗ trợ kiểm tra ngày lịch thật. Tích hợp API còn **PENDING** |
 
 Đây là quy ước Domain và implementation M03, không phải xác nhận rằng các module đã hoàn tất tích hợp. Mapper kiểm tra ngày thiếu/trùng/ngoài phạm vi, thứ tự hóa kết quả theo `dayNumber`, kiểm tra shape cơ bản của Activity và yêu cầu ID hệ thống không rỗng/không trùng. Không ép kiểu Candidate thành `Day[]`; mapping và validation phải hoàn tất trước khi lưu trữ. Adapter không tự tạo `Domain.Day[]` hoặc `Day.date`; Storage không tự ánh xạ Candidate sang Domain.
 
-`TripInput.startDate` hiện là chuỗi ([types.ts](../../apps/mobile/src/contracts/types.ts#L17-L26)). Fixture hiện dùng `dayIndex = i + 1` và tạo `date` theo dạng `YYYY-MM-DD` ([fixtures.ts](../../apps/mobile/src/mocks/fixtures.ts#L45-L56)); `tripStorageCore.ts` chỉ kiểm tra `dayIndex` là số hữu hạn và `date` là chuỗi, không thực thi quy ước 1-based hoặc định dạng ISO ([tripStorageCore.ts](../../apps/mobile/src/services/storage/tripStorageCore.ts#L111-L120)). Mapper M03 ở local worktree chưa được gọi từ Adapter/API hoặc lưu trữ.
+`TripInput.startDate` hiện là chuỗi ([types.ts](../../apps/mobile/src/contracts/types.ts#L17-L26)). Fixture hiện dùng `dayIndex = i + 1` và tạo `date` theo dạng `YYYY-MM-DD` ([fixtures.ts](../../apps/mobile/src/mocks/fixtures.ts#L45-L56)); `tripStorageCore.ts` chỉ kiểm tra `dayIndex` là số hữu hạn và `date` là chuỗi, không thực thi quy ước 1-based hoặc định dạng ISO ([tripStorageCore.ts](../../apps/mobile/src/services/storage/tripStorageCore.ts#L111-L120)). Mapper M03 trong PR #49 đang review chưa được gọi từ Adapter/API hoặc lưu trữ.
 
-**PENDING:** Candidate API schema/wrapper và tích hợp giữa M03 với M08/M09. M03 local tests bao phủ ngày đầu (`dayNumber = 1`), ngày cuối (`dayNumber = totalDays`), ngày thiếu/trùng/ngoài phạm vi và ID Activity không hợp lệ. Mapper cho phép `activities: []`; contract chưa xác định ngày Candidate bắt buộc có ít nhất một hoạt động.
+**PENDING:** Candidate API schema/wrapper và tích hợp giữa M03 với M08/M09. Tests M03 trong PR #49 bao phủ ngày đầu (`dayNumber = 1`), ngày cuối (`dayNumber = totalDays`), ngày thiếu/trùng/ngoài phạm vi và ID Activity không hợp lệ. Mapper cho phép `activities: []`; contract chưa xác định ngày Candidate bắt buộc có ít nhất một hoạt động.
 
 Nếu đổi cấu trúc Domain, reducer, validator, màn hình sửa draft, các thành phần sử dụng itinerary và schema bản ghi cục bộ sẽ bị ảnh hưởng. Reducer hiện sao chép `currentItinerary.days` vào draft rồi áp dụng `proposedDays` về `Itinerary.days` ([itineraryReducer.ts](../../apps/mobile/src/features/itinerary/itineraryReducer.ts#L70), [itineraryReducer.ts](../../apps/mobile/src/features/itinerary/itineraryReducer.ts#L212)). Màn hình sửa draft và lưu trữ đang sử dụng `Day.dayIndex`/`Day.date` ([SC04_DraftEditingView.tsx](../../apps/mobile/src/features/itinerary/SC04_DraftEditingView.tsx#L27), [tripStorageCore.ts](../../apps/mobile/src/services/storage/tripStorageCore.ts#L113)).
 
@@ -153,14 +153,14 @@ Contract `Activity` hiện tại có các trường bắt buộc `id`, `name`, `
 
 | Trường/khái niệm | Contract hiện tại và nội dung M08 | Trạng thái |
 |---|---|---|
-| `Activity.id` | Hệ thống cấp ID để định danh Activity trong itinerary; khác với `poiId`. | **CONFIRMED**; local mapper nhận ID generator từ caller và kiểm tra kết quả không rỗng/không trùng. Chính sách/generator cụ thể ngoài mapper chưa chốt |
+| `Activity.id` | Hệ thống cấp ID để định danh Activity trong itinerary; khác với `poiId`. | **CONFIRMED**; mapper trong PR #49 nhận ID generator từ caller và kiểm tra kết quả không rỗng/không trùng. Chính sách/generator cụ thể ngoài mapper chưa chốt |
 | `Activity.poiId` | Tham chiếu POI của Activity. Adapter giữ nguyên `poiId` nhận được; không tra catalog hoặc tự diễn giải. | **CONFIRMED**; M03 projection yêu cầu chuỗi không rỗng và giữ nguyên giá trị; nghiệp vụ POI Catalog thuộc M09/orchestration |
 | `name` | Trường nhãn Activity bắt buộc và có thể chỉnh sửa trong Domain. | M03 projection yêu cầu chuỗi không rỗng và giữ nguyên giá trị; Candidate API field mapping/requiredness vẫn **PENDING** |
 | `start`, `end` | Trường Domain hiện có là chuỗi có thể nhận `null`. M03 projection nhận chuỗi hoặc `null`; M08 đề xuất Candidate bắt buộc có cả hai theo định dạng `HH:mm`. | Candidate API requiredness/mapping **PENDING**. Domain validator tiếp tục kiểm tra định dạng và quy tắc thời gian |
 | `duration`, `travelEstimate`, `priceEstimate` | Các trường ước tính hiện có trong Domain, có thể nhận `null` và có kiểu số. M08 đề xuất Candidate không chứa các trường này; giá trị được lấy từ catalog hoặc validator. | Nguồn, đơn vị, phương pháp, đơn vị tiền tệ và bên phụ trách cụ thể **PENDING** |
 | `description`, `reason` | Trên Candidate, chỉ phục vụ hiển thị; không phải trường của `Activity` Domain hiện tại. `reason` của `REFUSAL` là lý do từ chối, không kèm Candidate. | Ý nghĩa từng nhánh **CONFIRMED**; các trường hiển thị có thuộc Candidate chính thức và cấu trúc wrapper **PENDING** |
-| `date` | Trường thuộc `Day`; Candidate theo đề xuất chỉ có `dayNumber`. M03 mapper tạo `Day.date` dạng `YYYY-MM-DD` từ ngày bắt đầu chuyến đi. | M03 implementation có trong local worktree; Candidate API integration **PENDING** |
-| `dayNumber` | Thuộc nhóm ngày Candidate; Domain dùng `Day.dayIndex`. M03 chọn quy ước bắt đầu từ 1, `dayIndex = dayNumber`. | M03 implementation có trong local worktree; Candidate API integration **PENDING** |
+| `date` | Trường thuộc `Day`; Candidate theo đề xuất chỉ có `dayNumber`. M03 mapper tạo `Day.date` dạng `YYYY-MM-DD` từ ngày bắt đầu chuyến đi. | M03 implementation có trong PR #49 đang review; Candidate API integration **PENDING** |
+| `dayNumber` | Thuộc nhóm ngày Candidate; Domain dùng `Day.dayIndex`. M03 chọn quy ước bắt đầu từ 1, `dayIndex = dayNumber`. | M03 implementation có trong PR #49 đang review; Candidate API integration **PENDING** |
 
 `CandidateMappingInput`, `CandidateMappingDayInput` và `CandidateMappingActivityInput` trong `types.ts` là projection nội bộ được dùng bởi mapper M03, không phải M08 wire/API response schema. Projection hiện yêu cầu `name`, `poiId`, `start` và `end` (hai trường giờ có thể `null`); adapter M08 phải được đối chiếu/chuyển đổi sau khi schema được chốt. M08 đề xuất `start` và `end` bắt buộc trong Candidate, nhưng Domain hiện vẫn cho phép `null`. Chưa được tự đổi tính bắt buộc trong `Activity` hoặc suy ra quy tắc dữ liệu Domain mới. M03 giữ kiểm tra `HH:mm` nghiêm ngặt trong Domain validator; mapper không tự chuẩn hóa nội dung `name`/`poiId` hay validate taxonomy/catalog.
 
@@ -184,7 +184,7 @@ Không dùng `poiId` thay `Activity.id`; không đổi `start`/`end` thành tên
 
 **CONFIRMED:** Candidate được nhóm bằng `days[]`; mỗi nhóm có `dayNumber` và `activities[]`. Adapter kiểm tra `dayNumber` là số nguyên từ 1 đến tổng số ngày người dùng yêu cầu; nếu không hợp lệ, Adapter trả `SCHEMA_MISMATCH`.
 
-M03 local mapper hiện ánh xạ qua projection nội bộ, gán `dayIndex = dayNumber`, tạo `Day.date` từ `startDate`, kiểm tra đủ ngày và ID; đây chưa phải Adapter hoặc orchestration tích hợp. Adapter không tự tạo `Domain.Day[]`, `Day.date` hoặc `Activity.id`.
+M03 mapper trong PR #49 hiện ánh xạ qua projection nội bộ, gán `dayIndex = dayNumber`, tạo `Day.date` từ `startDate`, kiểm tra đủ ngày và ID; đây chưa phải Adapter hoặc orchestration tích hợp. Adapter không tự tạo `Domain.Day[]`, `Day.date` hoặc `Activity.id`.
 
 **PENDING:** Bộ trường/requiredness chính thức của Activity trong Candidate, cấu trúc wrapper và chuyển đổi từ API response sang `CandidateMappingInput`. Không tạo schema wrapper chính thức trong bản nháp này.
 
@@ -238,7 +238,7 @@ PO-2026-11-30-01 P02 đã duyệt ở cấp product policy tối đa một lần
 
 ### 7.5. Response Correlation core thuộc M03
 
-`responseCorrelation.ts` cung cấp helper local để chỉ cho phép áp dụng khi có pending request và `requestId`, `draftId`, `draftRevision` khớp; request ID đã xử lý và response không có pending request bị từ chối. Helper apply đồng bộ gọi callback trước, chỉ đánh dấu request ID sau khi callback trả về thành công; nếu callback ném lỗi, ID không bị đánh dấu. Unit tests bao phủ các nhánh này.
+`responseCorrelation.ts` cung cấp helper thuần để chỉ cho phép áp dụng khi có pending request và `requestId`, `draftId`, `draftRevision` khớp; request ID đã xử lý và response không có pending request bị từ chối. Helper apply đồng bộ gọi callback trước, chỉ đánh dấu request ID sau khi callback trả về thành công; nếu callback ném lỗi, ID không bị đánh dấu. Unit tests bao phủ các nhánh này.
 
 Đây là helper/contract M03, chưa có consumer ở API/orchestration hoặc call site trong ứng dụng. Không bổ sung retry, timeout, backoff, in-flight lifecycle, Soft Ack hoặc điều phối response trễ. Việc tích hợp, đặc biệt nếu apply bất đồng bộ, thuộc M08/M09 contract/orchestration và vẫn **PENDING**.
 
@@ -246,13 +246,13 @@ PO-2026-11-30-01 P02 đã duyệt ở cấp product policy tối đa một lần
 
 | Chủ đề | Nội dung đã đề xuất/xác định | Điều còn chưa thống nhất | Trạng thái |
 |---|---|---|---|
-| `date` | Candidate chỉ có `dayNumber`; M03 mapper trong local worktree tạo `Day.date` là `YYYY-MM-DD` bằng phép tính ngày lịch từ `startDate`. | Định dạng API đầu vào, múi giờ/lifecycle và phối hợp tích hợp M08/M09. | M03 **IMPLEMENTED LOCALLY**; integration **PENDING** |
-| `Activity.id` | M03 mapper nhận callback cấp ID và kiểm tra ID không rỗng/không trùng; không dùng `poiId` thay thế. | Generator/policy tại caller và tích hợp Candidate API. | M03 guard **IMPLEMENTED LOCALLY**; policy/integration **PENDING** |
+| `date` | Candidate chỉ có `dayNumber`; M03 mapper trong PR #49 đang review tạo `Day.date` là `YYYY-MM-DD` bằng phép tính ngày lịch từ `startDate`. | Định dạng API đầu vào, múi giờ/lifecycle và phối hợp tích hợp M08/M09. | M03 **IMPLEMENTED IN PR #49 — PENDING REVIEW**; integration **PENDING** |
+| `Activity.id` | M03 mapper nhận callback cấp ID và kiểm tra ID không rỗng/không trùng; không dùng `poiId` thay thế. | Generator/policy tại caller và tích hợp Candidate API. | M03 guard **IMPLEMENTED IN PR #49 — PENDING REVIEW**; policy/integration **PENDING** |
 | Giá trị ước tính | M08 đề xuất Candidate không chứa `duration`, `travelEstimate`, `priceEstimate`; giá trị lấy từ catalog hoặc validator. | Nguồn xác thực, bên phụ trách, đơn vị, độ mới và trường hợp thiếu dữ liệu; cần M02/M03/M09 thống nhất. | **PENDING** |
 | `start`, `end` | M08 đề xuất Candidate bắt buộc có cả hai theo định dạng `HH:mm`; Adapter kiểm tra hình thức/định dạng, M03 kiểm tra hợp lệ nghiệp vụ. | Tính bắt buộc và mapping vào Domain hiện có thể nhận `null`; không thay đổi Validation M03 hiện tại trước khi thống nhất. | **PENDING** |
-| `dayNumber` → `dayIndex` | M03 dùng quy ước 1-based, `dayIndex = dayNumber`; mapper kiểm tra đủ ngày, duplicate, range và biên ngày. | Candidate API schema/wrapper và tích hợp M08/M09. | M03 **IMPLEMENTED LOCALLY**; integration **PENDING** |
-| Domain day validation | Kiểm tra ngày lịch thật, số ngày kỳ vọng, dayIndex liên tục/đúng thứ tự/không thiếu; giữ nguyên giờ và overlap. | Expected day count từ caller phải tiếp tục là số ngày của chuyến đi. | M03 **IMPLEMENTED LOCALLY** |
-| Response correlation | So khớp requestId/draftId/revision, từ chối duplicate/no-pending; chỉ đánh dấu processed sau apply callback đồng bộ thành công. | Không có API/orchestration consumer; lifecycle/apply async, retries/timeouts và stale-response policy. | M03 core **IMPLEMENTED LOCALLY**; integration/policy **PENDING** |
+| `dayNumber` → `dayIndex` | M03 dùng quy ước 1-based, `dayIndex = dayNumber`; mapper kiểm tra đủ ngày, duplicate, range và biên ngày. | Candidate API schema/wrapper và tích hợp M08/M09. | M03 **IMPLEMENTED IN PR #49 — PENDING REVIEW**; integration **PENDING** |
+| Domain day validation | Kiểm tra ngày lịch thật, số ngày kỳ vọng, dayIndex liên tục/đúng thứ tự/không thiếu; giữ nguyên giờ và overlap. | Expected day count từ caller phải tiếp tục là số ngày của chuyến đi. | M03 **IMPLEMENTED IN PR #49 — PENDING REVIEW** |
+| Response correlation | So khớp requestId/draftId/revision, từ chối duplicate/no-pending; chỉ đánh dấu processed sau apply callback đồng bộ thành công. | Không có API/orchestration consumer; lifecycle/apply async, retries/timeouts và stale-response policy. | M03 core **IMPLEMENTED IN PR #49 — PENDING REVIEW**; integration/policy **PENDING** |
 | `REFUSAL` và wrapper | `REFUSAL` phải có `reason`, không kèm Candidate; đây không phải lỗi kỹ thuật. | Tên field và cấu trúc wrapper chính thức cho `CANDIDATE`, `REFUSAL`, `ADAPTER_FAILURE`. | Nội dung nhánh **CONFIRMED**; wrapper **PENDING** |
 | Soft Acknowledgment và Draft Lifecycle | SC-03 acknowledgment khác SC-05 Draft Soft Acknowledgment; Save không đồng nghĩa acknowledgment; acknowledgment gắn `draftId`, `draftRevision`, `checkResult`, mất hiệu lực khi Draft/check đổi. Chỉ soft warning đã xác nhận mới qua Apply Boundary; hard/error/unknown/chưa check vẫn bị chặn. | Tên field, enum, state machine, payload và phối hợp M03/M09/M01; không tự chốt lifecycle. | **PENDING** |
 | Request Lifecycle | M09 tạo `requestId`; Adapter nhận và trả lại nguyên vẹn, không tự retry. P02 duyệt product policy tối đa một lần retry có kiểm soát cho lỗi tạm thời; đề xuất cùng idempotency key của M09 chưa là API contract. | Timeout/backoff cụ thể, idempotency implementation, loại trùng yêu cầu, response trễ, logical request so với attempt và chi tiết tích hợp. | Product policy **APPROVED**; technical contract **PENDING** |
@@ -264,9 +264,9 @@ Không tạo schema wrapper hoặc payload chính thức từ các nội dung c�
 
 | Nội dung | Trạng thái | Ghi chú |
 |---|---|---|
-| Candidate → Domain mapping | **IMPLEMENTED IN LOCAL WORKTREE — M03, NOT INTEGRATED** | Projection riêng của mapper, kiểm tra ngày và Activity ID; chưa phải Candidate API schema, chưa được Adapter/API gọi |
-| Domain validation ngày và dayIndex | **IMPLEMENTED IN LOCAL WORKTREE — M03** | Ngày lịch thực tế; chuỗi dayIndex 1-based theo expectedDayCount; ngày phải liên tục/đúng thứ tự |
-| Response correlation helper | **IMPLEMENTED IN LOCAL WORKTREE — M03, NOT INTEGRATED** | Match request/draft/revision và processed gate; chưa có consumer orchestration/API |
+| Candidate → Domain mapping | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03, NOT INTEGRATED** | Projection riêng của mapper, kiểm tra ngày và Activity ID; chưa phải Candidate API schema, chưa được Adapter/API gọi |
+| Domain validation ngày và dayIndex | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03** | Ngày lịch thực tế; chuỗi dayIndex 1-based theo expectedDayCount; ngày phải liên tục/đúng thứ tự |
+| Response correlation helper | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03, NOT INTEGRATED** | Match request/draft/revision và processed gate; chưa có consumer orchestration/API |
 | M09 phụ trách orchestration, POI Catalog và `FOREIGN_POI_ID` | **CONFIRMED** | Không đồng nghĩa đã xác định quy tắc xử lý chi tiết hoặc chứng minh catalog tương thích |
 | Adapter giữ nguyên `poiId`, không tra catalog hoặc mapping POI | **CONFIRMED** | Adapter chỉ kiểm tra `poiId` là chuỗi không rỗng |
 | `Activity.id` do hệ thống cấp, khác `poiId` | **CONFIRMED** | Hai trường giữ riêng trong Domain và Persistence |
@@ -274,9 +274,9 @@ Không tạo schema wrapper hoặc payload chính thức từ các nội dung c�
 | Ba nhánh `CANDIDATE`, `REFUSAL`, `ADAPTER_FAILURE` | **CONFIRMED** | Cấu trúc wrapper chính thức vẫn PENDING |
 | Adapter validate `dayNumber` và trả `SCHEMA_MISMATCH` nếu sai | **CONFIRMED** | Kiểu Candidate và đầu vào liên quan phải được thống nhất trước khi triển khai độc lập |
 | Wrapper và cấu trúc `REFUSAL` | **PENDING** | Nội dung nhánh đã xác nhận; tên field/cấu trúc payload chưa chốt |
-| Quy ước Domain `dayIndex` 1-based và `dayIndex = dayNumber` | **IMPLEMENTED IN LOCAL WORKTREE — M03** | Mapping được test; Candidate API integration vẫn pending |
-| Mapping ngày và tạo `Day.date` | **IMPLEMENTED IN LOCAL WORKTREE — M03, NOT INTEGRATED** | No direct cast; M08 Candidate schema/wrapper chưa chốt |
-| Response correlation core | **IMPLEMENTED IN LOCAL WORKTREE — M03, NOT INTEGRATED** | Actual request lifecycle/API apply vẫn pending |
+| Quy ước Domain `dayIndex` 1-based và `dayIndex = dayNumber` | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03** | Mapping được test; Candidate API integration vẫn pending |
+| Mapping ngày và tạo `Day.date` | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03, NOT INTEGRATED** | No direct cast; M08 Candidate schema/wrapper chưa chốt |
+| Response correlation core | **IMPLEMENTED IN PR #49 — PENDING REVIEW — M03, NOT INTEGRATED** | Actual request lifecycle/API apply vẫn pending |
 | Soft Acknowledgment và Draft Lifecycle | **PENDING** | Nguyên tắc hành vi được ghi nhận; representation/lifecycle chưa chốt |
 | `requestId`, idempotency, timeout/retry và xử lý response trễ | **PENDING** | P02 duyệt product policy tối đa một lần retry có kiểm soát cho lỗi tạm thời; chi tiết kỹ thuật/contract và integration còn pending |
 | Nguồn và tính tương thích POI Catalog | **PENDING** | Chờ M02 cung cấp bằng chứng; không suy từ fixtures |
@@ -287,10 +287,10 @@ Không tạo schema wrapper hoặc payload chính thức từ các nội dung c�
 | Phạm vi | Mức độ | Ghi chú |
 |---|---|---|
 | Quy tắc thuần `HH:mm` nghiêm ngặt, `start < end` và chồng lấn trong ngày | **READY** | Có thể giữ và kiểm thử hồi quy hành vi hiện có; không cần bổ sung hệ phân loại |
-| Kiểm tra ngày lịch và chuỗi dayIndex Domain | **IMPLEMENTED — LOCAL WORKTREE** | Calendar-valid dates, expected 1–3 days, continuous/ordered indexes; chưa so ngày với startDate trong validator |
+| Kiểm tra ngày lịch và chuỗi dayIndex Domain | **IMPLEMENTED IN PR #49 — PENDING REVIEW** | Calendar-valid dates, expected 1–3 days, continuous/ordered indexes; chưa so ngày với startDate trong validator |
 | Draft/check ID, revision guard và kiểm tra điều kiện hiện có tại Reducer | **READY WITH CONDITIONS** | Có thể tái sử dụng kiểm tra hiện tại; chưa chứng minh atomic batch qua Persistence/Storage |
-| Candidate → Domain mapping M03 | **IMPLEMENTED IN LOCAL WORKTREE — NOT INTEGRATED** | M03 mapper dùng internal projection và ID generator callback; Candidate API schema/wrapper, Activity requiredness và M08/M09 integration còn pending |
-| Response correlation M03 core | **IMPLEMENTED IN LOCAL WORKTREE — NOT INTEGRATED** | Có pure matching predicate và sync apply/processed helper; không có API/orchestration consumer |
+| Candidate → Domain mapping M03 | **IMPLEMENTED IN PR #49 — PENDING REVIEW — NOT INTEGRATED** | M03 mapper dùng internal projection và ID generator callback; Candidate API schema/wrapper, Activity requiredness và M08/M09 integration còn pending |
+| Response correlation M03 core | **IMPLEMENTED IN PR #49 — PENDING REVIEW — NOT INTEGRATED** | Có pure matching predicate và sync apply/processed helper; không có API/orchestration consumer |
 | Tương thích POI Catalog và xác minh `FOREIGN_POI_ID` | **BLOCKED** | Ranh giới M09 đã xác nhận; phụ thuộc bằng chứng catalog từ M02 và quy tắc chi tiết chưa chốt |
 | Apply Boundary và atomic batch tại Persistence | **BLOCKED** | Yêu cầu nguyên tử đã xác nhận; implementation Storage/transaction chưa được xác minh hoặc chỉ định |
 | Soft Acknowledgment và Draft Lifecycle | **BLOCKED** | Chờ thống nhất representation và lifecycle; không tự tạo trạng thái |
@@ -306,3 +306,11 @@ Không tạo schema wrapper hoặc payload chính thức từ các nội dung c�
 - [M06 implementation status](https://github.com/AITravel-Team/ai-travel/blob/4341008cba863e34d7e9ba50292947225a091750/docs/testing/week4/m06-status.md) trên `origin/main` ghi nhận thay đổi kiểm tra đầu vào M06, nhưng nêu rõ shared contract/schema chưa được quyết định và Storage còn phụ thuộc contract review; tài liệu này không bổ sung bằng chứng thay đổi LocalRecord schema hoặc Candidate mapping.
 
 Bảng này chỉ đánh giá mức độ sẵn sàng theo từng phạm vi. Không đánh dấu danh sách kiểm tra Issue #37 hoặc tiêu chí chấp nhận là DONE, không phê duyệt contract và không chuyển trạng thái tổng thể khỏi **DRAFT — PENDING REVIEW**.
+
+## 11. Bàn giao review theo snapshot 04/12/2026
+
+- Chỉ kết quả source/typecheck/tests được kiểm tra: 110 tests Node, mobile `tsc --noEmit` và diff check đạt trên bản ghép thử với main `11bcaed`. Không suy ra API, native, dữ liệu hoặc release PASS.
+- `timeline.tsx` chỉ cập nhật callback QA để truyền expectedDayCount; không đổi route hoặc policy. M09 cần xác nhận phần route do mình sở hữu khi review head mới; chưa ghi nhận approval thay M09.
+- `ItineraryModule` cập nhật chữ ký check callback và lấy số ngày từ inputSnapshot. M07 cần xác nhận handoff khi đồng bộ #48; các call/test ở #48 phải truyền số ngày kỳ vọng, không suy từ số ngày hiện có trong draft.
+- Title/body PR phải mô tả đủ mapping, correlation, validation và Contract v0.3. Contract v0.2 giữ để đối chiếu lịch sử, không trở thành nguồn approved song song.
+- Issue #37 tiếp tục mở. Các phần PENDING/BLOCKED trong tài liệu giữ nguyên; việc merge source helper không phê duyệt Candidate API/schema, acknowledgment lifecycle hoặc release gates.
