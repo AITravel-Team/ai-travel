@@ -1,4 +1,5 @@
 import type { Activity, Conflict, Draft, MockCheck } from '../../contracts/types.ts';
+import { isValidCalendarDate } from './calendarDate.ts';
 
 /**
  * Chuyển đổi định dạng giờ HH:mm sang số phút từ đầu ngày để so sánh.
@@ -30,9 +31,67 @@ function parseTimeToMinutes(timeStr: string | null): number {
  * - Soft taxonomy/heuristics chưa duyệt giữ BLOCKED riêng, không tự ý thêm rule.
  * - Kết quả luôn được đóng dấu draftId và draftRevision của bản nháp được kiểm tra.
  */
-export function validateDraft(draft: Draft): MockCheck {
+export function validateDraft(draft: Draft, expectedDayCount: number): MockCheck {
   const conflicts: Conflict[] = [];
   const consequences: string[] = [];
+  const validExpectedDayCount =
+    Number.isInteger(expectedDayCount) && expectedDayCount >= 1 && expectedDayCount <= 3;
+
+  const seenDayIndexes = new Set<number>();
+  for (const [position, day] of (draft.proposedDays || []).entries()) {
+    const duplicateDayIndex = seenDayIndexes.has(day.dayIndex);
+    if (
+      !Number.isInteger(day.dayIndex) ||
+      day.dayIndex < 1 ||
+      day.dayIndex > expectedDayCount ||
+      duplicateDayIndex
+    ) {
+      conflicts.push({
+        code: duplicateDayIndex ? 'HARD_DUPLICATE_DAY_INDEX' : 'HARD_INVALID_DAY_INDEX',
+        severity: 'hard',
+        message: `dayIndex không hợp lệ hoặc trùng: ${day.dayIndex}.`,
+        activityIds: day.activities.map((activity) => activity.id),
+      });
+    }
+    if (day.dayIndex !== position + 1) {
+      conflicts.push({
+        code: 'HARD_DAY_ORDER',
+        severity: 'hard',
+        message: `Ngày tại vị trí ${position + 1} phải có dayIndex ${position + 1}.`,
+        activityIds: day.activities.map((activity) => activity.id),
+      });
+    }
+    seenDayIndexes.add(day.dayIndex);
+
+    if (!isValidCalendarDate(day.date)) {
+      conflicts.push({
+        code: 'HARD_INVALID_DAY_DATE',
+        severity: 'hard',
+        message: `Ngày ${day.dayIndex} không đúng định dạng YYYY-MM-DD.`,
+        activityIds: day.activities.map((activity) => activity.id),
+      });
+    }
+  }
+
+  if (!validExpectedDayCount) {
+    conflicts.push({
+      code: 'HARD_INVALID_EXPECTED_DAY_COUNT',
+      severity: 'hard',
+      message: 'Số ngày chuyến đi phải là số nguyên từ 1 đến 3.',
+      activityIds: [],
+    });
+  }
+
+  for (let dayIndex = 1; validExpectedDayCount && dayIndex <= expectedDayCount; dayIndex += 1) {
+    if (!seenDayIndexes.has(dayIndex)) {
+      conflicts.push({
+        code: 'HARD_MISSING_DAY_INDEX',
+        severity: 'hard',
+        message: `Thiếu ngày ${dayIndex} trong bản nháp.`,
+        activityIds: [],
+      });
+    }
+  }
 
   // 1. Kiểm tra từng ngày và các hoạt động bên trong
   for (const day of draft.proposedDays || []) {

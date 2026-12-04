@@ -21,5 +21,10 @@ export function createScenarioFixture(id: typeof scenarios[number]['id'], input:
   const second = state.draft!.proposedDays[0]!.activities[1]!;
   state = itineraryReducer(state, { type: 'UPDATE_ACTIVITY', dayIndex: 1, activity: { ...first, name: 'Hoạt động mẫu đã sửa', start: '10:00', end: '12:00' } });
   state = itineraryReducer(state, { type: 'UPDATE_ACTIVITY', dayIndex: 1, activity: { ...second, name: 'Hoạt động mẫu thứ hai', start: '11:30', end: '12:30' } });
-  return { scenario, current: state.currentItinerary, draft: state.draft, check: validateDraft(state.draft!) };
+  return {
+    scenario,
+    current: state.currentItinerary,
+    draft: state.draft,
+    check: validateDraft(state.draft!, input.numberOfDays),
+  };
 }

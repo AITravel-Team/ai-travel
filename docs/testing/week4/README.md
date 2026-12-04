@@ -18,4 +18,17 @@ Baseline app `e627987e8097c11d308a31900056ac43149cc629`, nhánh `M10-w2-10-issue
 
 Source automation: [Android/Appium](../../../tests/e2e/android-api37/README.md), [validator hồ sơ](../../../tests/e2e/week4-audit/README.md), regression trong `apps/mobile/tests/`. Snapshot harness dưới evidence là bằng chứng phiên đã chạy, không phải source chính thức cho lượt mới.
 
-Đọc theo việc cần làm: chọn case → kiểm expected/build/fixture → chạy nhóm đủ điều kiện → ghi execution/evidence mới → cập nhật issue/retest/report. Không cần chờ cả project; API/AI/pilot/offline native chỉ chặn đúng phần còn thiếu đầu vào. Gói file hiện hành để review là [review-files.json](evidence/W4-20261203-005/review-files.json), kèm [kiểm kê package](evidence/W4-20261203-005/package-audit.json); chưa stage, commit, push hoặc tạo PR.
+Đọc theo việc cần làm: chọn case → kiểm expected/build/fixture → chạy nhóm đủ điều kiện → ghi execution/evidence mới → cập nhật issue/retest/report. Không cần chờ cả project; API/AI/pilot/offline native chỉ chặn đúng phần còn thiếu đầu vào. Gói file hiện hành để review là [review-files.json](evidence/W4-20261203-005/review-files.json), kèm [kiểm kê package](evidence/W4-20261203-005/package-audit.json); đây là manifest snapshot của gói 53a4fcb đã push trong PR #51, không phải tuyên bố trạng thái Git hiện hành.
+
+
+## Review recheck — 04/12/2026
+
+Đồng bộ main `b644e29` (đã merge #56/#49/#48). Cập nhật 6 call validator ở hai regression files để truyền expectedDayCount từ inputSnapshot của itinerary; không thay expected hoặc source ứng dụng. Các call cũ thiếu tham số gây 3 failures khi ghép main mới; sau sửa: **149 tests Node PASS / 0 FAIL**, mobile `tsc --noEmit` PASS, diff check PASS. Đây là kết quả mới trên code tích hợp, không thay raw evidence lịch sử.
+
+Đã sửa link Issue local thành GitHub Issue #44; skill local không được phân phối được ghi rõ là tham chiếu lịch sử thay vì link file không tồn tại. Kiểm tra 1.691 relative file links trong Markdown QA: 0 missing targets (không kiểm mọi anchor/external URL).
+
+Gói vẫn có 433 file thay đổi so với main; review-files/package-audit ở trên là snapshot lịch sử 53a4fcb, không sửa manifest evidence cũ để khớp lượt mới. Lượt này chỉ cập nhật plan, README và hai tests trong allowlist; không thêm cache/lockfile/skill/dependency.
+
+Android 41 PASS / 1 FAIL / 2 NOT RUN và các blocker trước đó giữ nguyên. Không chạy lại Android/iOS/TalkBack/offline/native storage/AI evaluation, không đóng DS3-P01, 9 AC incomplete, QR02/03 hoặc G1–G8. Không suy 149 tests thành 111 parent cases đạt.
+
+Trước merge PR #51: gỡ liên kết tự đóng Issue #44 và review lại Changes requested trên gói mới. Issue #44 tiếp tục mở cho QA/integration còn thiếu.

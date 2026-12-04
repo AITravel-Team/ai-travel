@@ -16,10 +16,10 @@ const edit=(state,name)=>itineraryReducer(state,{type:'UPDATE_ACTIVITY',dayIndex
 test('TC-W4-064-L01: late check for discarded draft A cannot apply fresh draft B with the same revision',t=>{
   const original=trip('late-current');
   let state=edit(itineraryReducer(createInitialState(original),{type:'START_EDITING',draftId:'draft-a'}),'Discarded A');
-  const oldCheck=validateDraft(state.draft);
+  const oldCheck=validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   state=itineraryReducer(state,{type:'DISCARD_DRAFT'});
   state=edit(itineraryReducer(state,{type:'START_EDITING',draftId:'draft-b'}),'Current B');
-  const newCheck=validateDraft(state.draft);
+  const newCheck=validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(newCheck.draftRevision,oldCheck.draftRevision);
   assert.notEqual(newCheck.draftId,oldCheck.draftId);
   state=itineraryReducer(state,{type:'SET_CHECK_RESULT',checkResult:newCheck});
@@ -43,7 +43,7 @@ test('TC-W4-077-L01: edit and confirm do not mutate saved bytes before explicit 
   const before=values.get(SAVED_TRIPS_KEY),writesBefore=writes,sibling=await storage.get(b.id);
   let state=edit(itineraryReducer(createInitialState((await storage.get(a.id)).itinerary),{type:'START_EDITING',draftId:'manual-draft'}),'Unsaved edit');
   assert.deepEqual(state.currentItinerary,a);assert.equal(values.get(SAVED_TRIPS_KEY),before);
-  state=itineraryReducer(state,{type:'SET_CHECK_RESULT',checkResult:validateDraft(state.draft)});
+  state=itineraryReducer(state,{type:'SET_CHECK_RESULT',checkResult:validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays)});
   assert.deepEqual(state.currentItinerary,a);assert.equal(values.get(SAVED_TRIPS_KEY),before);
   state=itineraryReducer(state,{type:'CONFIRM_BATCH'});
   assert.equal(state.currentItinerary.days[0].activities[0].name,'Unsaved edit');

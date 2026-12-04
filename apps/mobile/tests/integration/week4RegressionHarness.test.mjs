@@ -272,7 +272,7 @@ test('W4-10 [AC-047, AC-056..073, AC-110]: multi-day atomic batch confirm, hard+
       },
     ],
   };
-  const zeroLenCheck = validateDraft(zeroLenDraft);
+  const zeroLenCheck = validateDraft(zeroLenDraft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(zeroLenCheck.status, 'conflict');
   assert.ok(zeroLenCheck.conflicts.some((c) => c.code === 'HARD_INVALID_TIME_RANGE'));
 
@@ -297,7 +297,7 @@ test('W4-10 [AC-047, AC-056..073, AC-110]: multi-day atomic batch confirm, hard+
   assert.deepEqual(blockedMixed.currentItinerary, baseTrip);
 
   // Valid check -> atomic multi-day CONFIRM_BATCH -> immediate duplicate CONFIRM_BATCH (AC-066, AC-070)
-  const validCheck = validateDraft(state.draft);
+  const validCheck = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(validCheck.status, 'ready');
   const readyState = itineraryReducer(state, { type: 'SET_CHECK_RESULT', checkResult: validCheck });
   const confirmedOnce = itineraryReducer(readyState, { type: 'CONFIRM_BATCH' });
@@ -319,7 +319,7 @@ test('W4-10 [AC-047, AC-056..073, AC-110]: multi-day atomic batch confirm, hard+
     dayIndex: 1,
     activity: { ...discardFlow.draft.proposedDays[0].activities[0], name: 'Bản nháp đã hủy' },
   });
-  const staleInFlightCheck = validateDraft(discardFlow.draft);
+  const staleInFlightCheck = validateDraft(discardFlow.draft, discardFlow.currentItinerary.inputSnapshot.numberOfDays);
   discardFlow = itineraryReducer(discardFlow, { type: 'DISCARD_DRAFT' });
   const afterLateCheck = itineraryReducer(discardFlow, {
     type: 'SET_CHECK_RESULT',

@@ -17,7 +17,7 @@ Kế hoạch này để người dùng duyệt trước khi cài công cụ, kh�
 
 Kiểm tra các luồng frontend mock đang có trên AVD `Medium_Phone_API_37.0`, trước hết tìm lỗi form, ngân sách, generation, draft và lưu/mở lại. Chạy từng phần đủ điều kiện; không đợi backend hoặc toàn bộ Week4 hoàn thiện.
 
-Nguồn expected vẫn là [111 case hiện có](../test-cases/test-cases.md), [matrix](../traceability/ac-traceability-matrix.md), [AC chính thức](../../../product/acceptance-criteria.md), D/PO theo từng case và [PO-2026-12-02-01](../../../product/decision-log.md#po-2026-12-02-01). Kế hoạch không bổ sung yêu cầu sản phẩm hoặc đổi expected cho khớp code legacy. Phạm vi và allowlist theo [Issue W4-10, mục 9](../../[W4-10 · M10].md).
+Nguồn expected vẫn là [111 case hiện có](../test-cases/test-cases.md), [matrix](../traceability/ac-traceability-matrix.md), [AC chính thức](../../../product/acceptance-criteria.md), D/PO theo từng case và [PO-2026-12-02-01](../../../product/decision-log.md#po-2026-12-02-01). Kế hoạch không bổ sung yêu cầu sản phẩm hoặc đổi expected cho khớp code legacy. Phạm vi và allowlist theo [Issue W4-10, mục 9](https://github.com/AITravel-Team/ai-travel/issues/44).
 
 Mỗi biến thể native sẽ dùng ID `TC-W4-NNN-A37-NN`, dẫn về case gốc có FR/US/AC/VI. Các mã `P01–P20` bên dưới chỉ là thứ tự công việc trong kế hoạch, không phải AC mới. Case gốc chỉ kết luận khi đủ toàn bộ expected; một assertion UI thành công không làm cả AC thành PASS.
 
@@ -47,7 +47,7 @@ Bằng chứng chuẩn bị: [preflight](../evidence/PLAN-API37-20261203-001/pre
 | --- | --- |
 | [deliver-acceptance-criteria](../../../../.agents/skills/deliver-acceptance-criteria/SKILL.md) | Dùng Given/When/Then từ AC đã duyệt để viết biến thể có dữ liệu, bước và assertion quan sát được; đã đọc TEMPLATE |
 | [deliver-edge-cases](../../../../.agents/skills/deliver-edge-cases/SKILL.md) | Chọn biên, lỗi, thao tác lặp, response cũ và recovery; đã đọc TEMPLATE; không tự chốt policy pending |
-| [verification-before-completion](../../../../.agents/skills/verification-before-completion/SKILL.md) | Lưu lệnh, exit code và output trước mọi kết luận; không lấy kết quả cũ thay lần chạy mới |
+| `verification-before-completion` (tham chiếu skill local tại thời điểm lập kế hoạch; không được phân phối trong repository) | Lưu lệnh, exit code và output trước mọi kết luận; không lấy kết quả cũ thay lần chạy mới |
 | [mobile-uiux-pro-max](../../../../.agents/skills/mobile-uiux-pro-max/SKILL.md) | Checklist React Native/accessibility và audit-screen cho phần UI; tách validator source, cây accessibility và trải nghiệm TalkBack |
 
 **Runner đề xuất: Appium + UiAutomator2, client Python trong môi trường riêng.** Đây là công cụ chạy test, khác với skill hướng dẫn thiết kế case. UiAutomator2 hỗ trợ host Windows và kiểm tra prerequisite bằng `appium driver doctor uiautomator2`. Tài liệu liệt kê Android tối thiểu API 26 cho driver mới; điều đó chưa chứng minh API 37 tương thích trên máy này. Bước smoke session bên dưới phải xác nhận trước khi chạy suite. [Nguồn driver](https://appium.github.io/appium-uiautomator2-driver/latest/getting-started/).

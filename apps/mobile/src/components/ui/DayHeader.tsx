@@ -1,5 +1,6 @@
 import { View, Text } from 'react-native';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from './ComponentTypography';
 export function shortDate(date: string) {
   const [, m, d] = date.split('-');
   return `${d}/${m}`;
@@ -13,6 +14,7 @@ export function DayHeader({
   date: string;
   subtitle?: string;
 }) {
+  const type = useComponentTypography();
   return (
     <View
       style={{
@@ -27,17 +29,14 @@ export function DayHeader({
           width: 4,
           height: 28,
           borderRadius: 2,
-          backgroundColor: t.color.decoration.lantern,
+          backgroundColor: t.color.action.accent,
         }}
       />
       <View style={{ flex: 1, gap: t.spacing.xs }}>
-        <Text
-          accessibilityRole="header"
-          style={{ ...t.typography.day, color: t.color.text.primary }}
-        >
+        <Text accessibilityRole="header" style={{ ...type.section, color: t.color.text.primary }}>
           Ngày {dayIndex} · {shortDate(date)}
         </Text>
-        <Text style={{ ...t.typography.label, color: t.color.text.secondary }}>{subtitle}</Text>
+        <Text style={{ ...type.label, color: t.color.text.secondary }}>{subtitle}</Text>
       </View>
     </View>
   );

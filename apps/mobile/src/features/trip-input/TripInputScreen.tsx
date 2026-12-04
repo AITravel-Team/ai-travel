@@ -15,7 +15,12 @@ import {
 } from 'react-native';
 import type { BudgetBasis, TripInput } from '../../contracts/types';
 import { theme } from '../../theme';
-import { getGroupTotalVnd, selectBudgetBasis, validateTripInput } from './validateTripInput';
+import {
+  getGroupTotalVnd,
+  prepareTripInputForValidation,
+  selectBudgetBasis,
+  validateTripInput,
+} from './validateTripInput';
 import type {
   BudgetBasisSelection,
   TripInputField,
@@ -85,8 +90,6 @@ export function TripInputScreen({
   onBudgetAmountEdited,
   onGenerate,
 }: TripInputScreenProps) {
-  const [submitted, setSubmitted] = useState(false);
-  const [touched, setTouched] = useState<Partial<Record<TripInputField, boolean>>>({});
   const [budgetFocused, setBudgetFocused] = useState(false);
   const daysInputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const regionRef = useRef<ComponentRef<typeof Pressable>>(null);
@@ -98,13 +101,16 @@ export function TripInputScreen({
   });
   const budgetAmountInputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const context = useMemo(() => ({ todayAtDestination }), [todayAtDestination]);
-  const validation = useMemo(() => validateTripInput(
-    canonicalGroupTotalVnd === undefined ? values : { ...values, budgetAmount: String(canonicalGroupTotalVnd), budgetBasis: 'group' },
-    context,
-  ), [values, context, canonicalGroupTotalVnd]);
+  const validation = useMemo(
+    () => validateTripInput(
+      prepareTripInputForValidation(values, canonicalGroupTotalVnd),
+      context,
+    ),
+    [values, context, canonicalGroupTotalVnd],
+  );
 
   function getError(field: TripInputField): string | undefined {
-    if ((!submitted && !touched[field]) || validation.ready) return undefined;
+    if (validation.ready) return undefined;
     const code = validation.fieldErrors[field];
     return code === undefined ? undefined : issueMessage(code);
   }
@@ -113,7 +119,6 @@ export function TripInputScreen({
     field: K,
     value: TripInputFormValues[K],
   ) {
-    setTouched(current => ({ ...current, [field]: true }));
     if (
       field === 'travelerCount' &&
       typeof value === 'string' &&
@@ -229,21 +234,13 @@ export function TripInputScreen({
 
   function submit() {
     if (isSubmitting) return;
-    setSubmitted(true);
 
-    if (values.budgetBasis === '') {
+    if (values.budgetBasis !== 'person' && values.budgetBasis !== 'group') {
       focusFirstInvalid();
       return;
     }
 
-    const inputValues =
-      canonicalGroupTotalVnd === undefined
-        ? values
-        : {
-            ...values,
-            budgetAmount: String(canonicalGroupTotalVnd),
-            budgetBasis: 'group' as const,
-          };
+    const inputValues = prepareTripInputForValidation(values, canonicalGroupTotalVnd);
     const result = validateTripInput(inputValues, context);
     if (!result.ready) {
       focusFirstInvalid(result.fieldErrors, result.contextError);
@@ -271,6 +268,10 @@ export function TripInputScreen({
   const basisError = getError('budgetBasis');
   const dateContextError =
     !validation.ready && validation.contextError === 'destination-date-unavailable';
+  const validationErrorCount = validation.ready
+    ? 0
+    : Object.keys(validation.fieldErrors).length
+      + (validation.contextError === undefined ? 0 : 1);
 
   const total =
     canonicalGroupTotalVnd ??
@@ -437,9 +438,9 @@ export function TripInputScreen({
       <TextField label="Sở thích · tùy chọn" placeholder="Chưa chọn" value={values.optionalPreferences || ''} onChangeText={(v) => updateField('optionalPreferences', v)} />
       <TextField label="Phương tiện · tùy chọn" placeholder="Chưa chọn" value={values.transport || ''} onChangeText={(v) => updateField('transport', v)} />
       <Text style={styles.meta}>Kết quả ở giai đoạn này là lịch trình mẫu.</Text>
-      {submitted && !validation.ready && (
+      {!validation.ready && (
         <Text accessibilityLiveRegion="polite" style={styles.error}>
-          Kiểm tra các trường được đánh dấu để tiếp tục.
+          {validationErrorCount} mục cần hoàn thiện hoặc sửa trước khi tạo lịch trình.
         </Text>
       )}
     </PrototypeLayout>

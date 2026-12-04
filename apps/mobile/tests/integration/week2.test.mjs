@@ -31,7 +31,7 @@ function edit(state, patch) {
 function checked(state) {
   return itineraryReducer(state, {
     type: 'SET_CHECK_RESULT',
-    checkResult: validateDraft(state.draft),
+    checkResult: validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays),
   });
 }
 test('fixtures cover 1–3 days, stable POI references and exact budget snapshot', () => {
