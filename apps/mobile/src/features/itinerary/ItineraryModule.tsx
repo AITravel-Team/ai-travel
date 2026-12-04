@@ -18,7 +18,7 @@ export interface ItineraryModuleProps {
   onSaveTrip?: (itinerary: Itinerary) => void;
   state: ItineraryReducerState;
   dispatch: (action: ItineraryReducerAction) => void;
-  checkDraft?: (draft: Draft) => MockCheck;
+  checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck;
 }
 export function ItineraryModule({
   onSaveTrip,
@@ -27,7 +27,7 @@ export function ItineraryModule({
   saving = false,
   onViewSaved,
   saveFeedback,
-  checkDraft = validateDraft,
+  checkDraft,
 }: ItineraryModuleProps) {
   usePreventRemove(!!state.draft, () => {
     if (stateRef.current.draft) setDiscard(true);
@@ -38,6 +38,7 @@ export function ItineraryModule({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const runCheck = checkDraft ?? validateDraft;
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -77,7 +78,10 @@ export function ItineraryModule({
     timer.current = setTimeout(() => {
       const current = stateRef.current.draft;
       if (current?.id === draft.id && current.revision === draft.revision)
-        dispatch({ type: 'SET_CHECK_RESULT', checkResult: checkDraft(draft) });
+        dispatch({
+          type: 'SET_CHECK_RESULT',
+          checkResult: runCheck(draft, stateRef.current.currentItinerary.inputSnapshot.numberOfDays),
+        });
     }, 350);
   }
   function confirm() {

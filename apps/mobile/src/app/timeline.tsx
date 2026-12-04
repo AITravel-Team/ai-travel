@@ -22,9 +22,9 @@ export default function TimelineRoute() {
       itinerary={p.itinerary}
       state={p.itineraryState!}
       dispatch={p.dispatchItinerary}
-      checkDraft={__DEV__ && ['unknown', 'error', 'stale'].includes(qaCheck || '') ? draft => {
+      checkDraft={__DEV__ && ['unknown', 'error', 'stale'].includes(qaCheck || '') ? (draft, expectedDayCount) => {
         // Development-only fault injection; never introduces a production conflict rule.
-        const result = validateDraft(draft);
+        const result = validateDraft(draft, expectedDayCount);
         return qaCheck === 'stale' ? { ...result, draftRevision: draft.revision - 1 }
           : { ...result, status: qaCheck === 'error' ? 'error' : 'unknown' };
       } : undefined}
