@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
 import type { Itinerary, Draft, MockCheck } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { itineraryReducer } from './itineraryReducer';
 import type { ItineraryReducerState, ItineraryReducerAction } from './itineraryReducer';
 import { usePreventRemove } from 'expo-router';
@@ -10,6 +11,7 @@ import { SC03_TimelineView } from './SC03_TimelineView';
 import { SC04_DraftEditingView } from './SC04_DraftEditingView';
 import { SC05_ReviewConfirmationView } from './SC05_ReviewConfirmationView';
 import { ActionButton } from '../../components/ui/ActionButton';
+
 export interface ItineraryModuleProps {
   itinerary: Itinerary;
   saving?: boolean;
@@ -20,6 +22,7 @@ export interface ItineraryModuleProps {
   dispatch: (action: ItineraryReducerAction) => void;
   checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck;
 }
+
 export function ItineraryModule({
   onSaveTrip,
   state,
@@ -32,10 +35,13 @@ export function ItineraryModule({
   usePreventRemove(!!state.draft, () => {
     if (stateRef.current.draft) setDiscard(true);
   });
+
+  const type = useComponentTypography();
   const [view, setView] = useState<'SC03' | 'SC04' | 'SC05'>('SC03');
   const [day, setDay] = useState(1);
   const [discard, setDiscard] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const confirmLock = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
   const runCheck = checkDraft ?? validateDraft;
@@ -45,6 +51,15 @@ export function ItineraryModule({
     },
     [],
   );
+
+  // Đồng bộ lại view khi draft đóng hoặc reset từ bên ngoài để tránh màn hình trống
+  useEffect(() => {
+    confirmLock.current = false;
+    if (!state.draft && view !== 'SC03') {
+      setView('SC03');
+      setDiscard(false);
+    }
+  }, [state.draft, state.draft?.revision, view]);
 
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -59,7 +74,8 @@ export function ItineraryModule({
       return false;
     });
     return () => sub.remove();
-  }, [state.draft, view]);
+  }, [state.draft, view, dispatch]);
+
   function review() {
     const draft = state.draft;
     if (!draft) return;
@@ -84,14 +100,42 @@ export function ItineraryModule({
         });
     }, 350);
   }
+
   function confirm() {
-    const next = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+    if (confirmLock.current) return;
+    confirmLock.current = true;
+    // Chỉ dispatch; điều hướng về SC03 dựa trên state.draft thực tế sau khi reducer/provider cập nhật.
     dispatch({ type: 'CONFIRM_BATCH' });
-    if (!next.draft) setView('SC03');
+    queueMicrotask(() => {
+      confirmLock.current = false;
+    });
   }
+
   return (
     <View style={{ flex: 1 }}>
-      {view === 'SC03' ? (
+      {view === 'SC04' && state.draft ? (
+        <SC04_DraftEditingView
+          draft={state.draft}
+          selectedDayIndex={day}
+          onSelectDay={setDay}
+          onUpdateActivity={(dayIndex, activity) =>
+            dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
+          }
+          onNavigateToReview={review}
+          onDiscard={() => setDiscard(true)}
+        />
+      ) : view === 'SC05' && state.draft ? (
+        <SC05_ReviewConfirmationView
+          draft={state.draft}
+          checkResult={state.checkResult}
+          onConfirmBatch={confirm}
+          onReject={() => setDiscard(true)}
+          onBackToEdit={() => {
+            dispatch({ type: 'KEEP_EDITING' });
+            setView('SC04');
+          }}
+        />
+      ) : (
         <SC03_TimelineView
           itinerary={state.currentItinerary}
           saving={saving}
@@ -108,29 +152,8 @@ export function ItineraryModule({
             setView('SC04');
           }}
         />
-      ) : view === 'SC04' && state.draft ? (
-        <SC04_DraftEditingView
-          draft={state.draft}
-          selectedDayIndex={day}
-          onSelectDay={setDay}
-          onUpdateActivity={(dayIndex, activity) =>
-            dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
-          }
-          onNavigateToReview={review}
-          onDiscard={() => setDiscard(true)}
-        />
-      ) : state.draft ? (
-        <SC05_ReviewConfirmationView
-          draft={state.draft}
-          checkResult={state.checkResult}
-          onConfirmBatch={confirm}
-          onReject={() => setDiscard(true)}
-          onBackToEdit={() => {
-            dispatch({ type: 'KEEP_EDITING' });
-            setView('SC04');
-          }}
-        />
-      ) : null}
+      )}
+
       <Modal
         visible={discard && !!state.draft}
         transparent
@@ -139,24 +162,33 @@ export function ItineraryModule({
       >
         <ScrollView
           style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.32)' }}
-          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: t.spacing.lg }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            justifyContent: 'center',
+            padding: t.spacing.screenInset,
+          }}
           keyboardShouldPersistTaps="handled"
         >
           <View
             style={{
-              padding: t.spacing.lg,
+              padding: t.spacing.xl,
               gap: t.spacing.md,
-              backgroundColor: t.color.surface.canvas,
-              borderRadius: t.radius.panel,
+              backgroundColor: t.color.surface.default,
+              borderRadius: t.radius.readingSurface,
+              borderWidth: 1,
+              borderColor: t.color.border.subtle,
+              width: '100%',
+              maxWidth: 440,
+              alignSelf: 'center',
             }}
           >
             <Text
               accessibilityRole="header"
-              style={{ ...t.typography.day, color: t.color.text.primary }}
+              style={{ ...type.section, color: t.color.text.primary }}
             >
               Bỏ các thay đổi?
             </Text>
-            <Text style={{ ...t.typography.body, color: t.color.text.secondary }}>
+            <Text style={{ ...type.body, color: t.color.text.secondary }}>
               Các chỉnh sửa trong bản nháp sẽ bị bỏ. Lịch trình hiện tại vẫn được giữ nguyên.
             </Text>
             <ActionButton

@@ -5,6 +5,8 @@ import {
   ReviewConfirmationActions,
 } from '../../components/ui/ReviewConfirmationPanel';
 import { canConfirmDraft } from './confirmationGate';
+import { getReviewHeaderStatus } from './itineraryViewModel';
+
 export interface SC05ReviewConfirmationViewProps {
   draft: Draft;
   checkResult: MockCheck | null;
@@ -13,24 +15,16 @@ export interface SC05ReviewConfirmationViewProps {
   onBackToEdit: () => void;
   isConfirming?: boolean;
 }
+
 export function SC05_ReviewConfirmationView(props: SC05ReviewConfirmationViewProps) {
   const gate = canConfirmDraft(props.draft, props.checkResult);
-  const checking = props.checkResult?.status === 'checking';
+  const header = getReviewHeaderStatus(props.draft, props.checkResult, gate);
+
   return (
     <PrototypeLayout
       onBack={props.onBackToEdit}
-      title={
-        checking
-          ? 'Đang kiểm tra thay đổi'
-          : gate.canConfirm
-            ? 'Xem lại thay đổi'
-            : 'Chưa thể xác nhận'
-      }
-      subtitle={
-        gate.canConfirm
-          ? `${props.draft.pendingChanges.length} hoạt động được chỉnh sửa · áp dụng cả nhóm`
-          : 'Bản nháp vẫn được giữ nguyên.'
-      }
+      title={header.title}
+      subtitle={header.subtitle}
       actions={<ReviewConfirmationActions {...props} />}
     >
       <ReviewConfirmationPanel {...props} renderActions={false} />
