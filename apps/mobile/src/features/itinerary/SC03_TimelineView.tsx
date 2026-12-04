@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import type { ComponentRef } from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import type { Itinerary } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { DayTabs } from '../../components/ui/DayTabs';
 import { DayHeader, shortDate } from '../../components/ui/DayHeader';
@@ -44,6 +45,7 @@ export function SC03_TimelineView({
   onViewSaved,
   saveFeedback,
 }: SC03TimelineViewProps) {
+  const type = useComponentTypography();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const positions = useRef<Record<number, number>>({});
   const visibleDays = getVisibleTimelineDays(itinerary);
@@ -81,21 +83,21 @@ export function SC03_TimelineView({
       {saveFeedback && (
         <FeedbackBanner severity={saveFeedback.kind} message={saveFeedback.message} />
       )}
-      <Text accessibilityRole="header" style={{ ...t.typography.day, color: t.color.text.primary }}>
+      <Text accessibilityRole="header" style={{ ...type.section, color: t.color.text.primary }}>
         {itinerary.inputSnapshot.region}
       </Text>
-      <Text style={{ ...t.typography.caption, color: t.color.text.secondary }}>
+      <Text style={{ ...type.caption, color: t.color.text.secondary }}>
         Dữ liệu mẫu · Giá và giờ chưa được xác minh
       </Text>
 
       <View
         style={{
-          padding: t.spacing.md,
-          gap: t.spacing.xs,
-          borderRadius: t.radius.card,
+          padding: t.spacing.lg,
+          gap: t.spacing.sm,
+          borderRadius: t.radius.media,
           borderWidth: 1,
           borderColor: t.color.border.subtle,
-          backgroundColor: t.color.surface.subtle,
+          backgroundColor: t.color.surface.default,
         }}
       >
         <View
@@ -106,19 +108,19 @@ export function SC03_TimelineView({
             flexWrap: 'wrap',
           }}
         >
-          <Text style={{ ...t.typography.label, color: t.color.text.secondary }}>
+          <Text style={{ ...type.label, color: t.color.text.secondary }}>
             Ngân sách cả nhóm
           </Text>
-          <Text style={{ ...t.typography.bodyStrong, color: t.color.text.link }}>
+          <Text style={{ ...type.bodyStrong, color: t.color.action.primary }}>
             {budgetDisplay.groupTotalVnd.toLocaleString('vi-VN')} VND
           </Text>
         </View>
         {budgetDisplay.basisNote && (
-          <Text style={{ ...t.typography.caption, color: t.color.text.secondary }}>
+          <Text style={{ ...type.caption, color: t.color.text.secondary }}>
             {budgetDisplay.basisNote}
           </Text>
         )}
-        <Text style={{ ...t.typography.caption, color: t.color.text.secondary }}>
+        <Text style={{ ...type.caption, color: t.color.text.secondary }}>
           {budgetDisplay.coverage}
         </Text>
         {budgetDisplay.totalActivitiesCount > 0 && (
@@ -131,18 +133,31 @@ export function SC03_TimelineView({
               paddingTop: t.spacing.xs,
             }}
           >
-            <Text style={{ ...t.typography.label, color: t.color.text.secondary }}>
+            <Text style={{ ...type.label, color: t.color.text.secondary }}>
               Ước tính hoạt động mẫu
             </Text>
-            <Text style={{ ...t.typography.bodyStrong, color: t.color.text.primary }}>
+            <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>
               {budgetDisplay.sampleKnownTotalVnd.toLocaleString('vi-VN')} VND
             </Text>
           </View>
         )}
         {budgetDisplay.sampleUnknownCount > 0 && (
-          <Text style={{ ...t.typography.caption, color: t.color.feedback.onUnknown }}>
-            Có {budgetDisplay.sampleUnknownCount} hoạt động chưa có giá mẫu (chưa xác minh).
-          </Text>
+          <View
+            style={{
+              marginTop: t.spacing.xs,
+              paddingHorizontal: t.spacing.md,
+              paddingVertical: t.spacing.sm,
+              borderRadius: t.radius.control,
+              borderWidth: 1,
+              borderColor: t.color.feedback.unknown.foreground,
+              borderStyle: 'dashed',
+              backgroundColor: t.color.feedback.unknown.surface,
+            }}
+          >
+            <Text style={{ ...type.caption, color: t.color.feedback.unknown.foreground }}>
+              ? Có {budgetDisplay.sampleUnknownCount} hoạt động chưa có giá mẫu (chưa xác minh).
+            </Text>
+          </View>
         )}
       </View>
 
@@ -168,7 +183,7 @@ export function SC03_TimelineView({
               onLayout={(e) => {
                 positions.current[day.dayIndex] = e.nativeEvent.layout.y;
               }}
-              style={{ gap: t.spacing.md }}
+              style={{ gap: t.spacing.lg }}
             >
               <DayHeader dayIndex={day.dayIndex} date={day.date} />
               {day.activities.length === 0 ? (
@@ -180,7 +195,7 @@ export function SC03_TimelineView({
               ) : (
                 day.activities.map((a) => <TimelineCard key={a.id} activity={a} />)
               )}
-              <Text style={{ ...t.typography.caption, color: t.color.text.secondary }}>
+              <Text style={{ ...type.caption, color: t.color.text.secondary }}>
                 Giá và giờ minh họa, chưa được xác minh thực tế.
               </Text>
             </View>

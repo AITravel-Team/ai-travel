@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
 import type { Itinerary, Draft, MockCheck } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { itineraryReducer } from './itineraryReducer';
 import type { ItineraryReducerState, ItineraryReducerAction } from './itineraryReducer';
 import { usePreventRemove } from 'expo-router';
@@ -35,6 +36,7 @@ export function ItineraryModule({
     if (stateRef.current.draft) setDiscard(true);
   });
 
+  const type = useComponentTypography();
   const [view, setView] = useState<'SC03' | 'SC04' | 'SC05'>('SC03');
   const [day, setDay] = useState(1);
   const [discard, setDiscard] = useState(false);
@@ -159,24 +161,33 @@ export function ItineraryModule({
       >
         <ScrollView
           style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.32)' }}
-          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: t.spacing.lg }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            justifyContent: 'center',
+            padding: t.spacing.screenInset,
+          }}
           keyboardShouldPersistTaps="handled"
         >
           <View
             style={{
-              padding: t.spacing.lg,
+              padding: t.spacing.xl,
               gap: t.spacing.md,
-              backgroundColor: t.color.surface.canvas,
-              borderRadius: t.radius.panel,
+              backgroundColor: t.color.surface.default,
+              borderRadius: t.radius.readingSurface,
+              borderWidth: 1,
+              borderColor: t.color.border.subtle,
+              width: '100%',
+              maxWidth: 440,
+              alignSelf: 'center',
             }}
           >
             <Text
               accessibilityRole="header"
-              style={{ ...t.typography.day, color: t.color.text.primary }}
+              style={{ ...type.section, color: t.color.text.primary }}
             >
               Bỏ các thay đổi?
             </Text>
-            <Text style={{ ...t.typography.body, color: t.color.text.secondary }}>
+            <Text style={{ ...type.body, color: t.color.text.secondary }}>
               Các chỉnh sửa trong bản nháp sẽ bị bỏ. Lịch trình hiện tại vẫn được giữ nguyên.
             </Text>
             <ActionButton

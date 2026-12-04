@@ -1,6 +1,7 @@
 import { View, Text } from 'react-native';
 import type { Activity, Draft } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { DayTabs } from '../../components/ui/DayTabs';
 import { DayHeader } from '../../components/ui/DayHeader';
@@ -26,6 +27,7 @@ export function SC04_DraftEditingView({
   onNavigateToReview,
   onDiscard,
 }: SC04DraftEditingViewProps) {
+  const type = useComponentTypography();
   const visibleDays = draft.proposedDays.slice(0, 3);
   const day = visibleDays.find((d) => d.dayIndex === selectedDayIndex) || visibleDays[0];
   const blankName = visibleDays.some((d) => d.activities.some((a) => !a.name.trim()));
@@ -75,7 +77,17 @@ export function SC04_DraftEditingView({
             day.activities.map((a, i) => {
               const timeValidation = getActivityTimeValidation(a);
               return (
-                <View key={a.id} style={{ gap: t.spacing.md }}>
+                <View
+                  key={a.id}
+                  style={{
+                    padding: t.spacing.lg,
+                    gap: t.spacing.md,
+                    borderRadius: t.radius.media,
+                    borderWidth: 1,
+                    borderColor: t.color.border.subtle,
+                    backgroundColor: t.color.surface.default,
+                  }}
+                >
                   <TextField
                     label={`Tên hoạt động ${i + 1}`}
                     accessibilityLabel={`Tên hoạt động ${i + 1}`}
@@ -83,8 +95,8 @@ export function SC04_DraftEditingView({
                     errorText={!a.name.trim() ? 'Tên hoạt động không được để trống.' : undefined}
                     onChangeText={(name) => onUpdateActivity(day.dayIndex, { ...a, name })}
                   />
-                  <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-                    <View style={{ flex: 1 }}>
+                  <View style={{ flexDirection: 'row', gap: t.spacing.md, flexWrap: 'wrap' }}>
+                    <View style={{ flex: 1, minWidth: 120 }}>
                       <TextField
                         label="Bắt đầu"
                         accessibilityLabel={`Giờ bắt đầu hoạt động ${i + 1}`}
@@ -97,7 +109,7 @@ export function SC04_DraftEditingView({
                         }
                       />
                     </View>
-                    <View style={{ flex: 1 }}>
+                    <View style={{ flex: 1, minWidth: 120 }}>
                       <TextField
                         label="Kết thúc"
                         accessibilityLabel={`Giờ kết thúc hoạt động ${i + 1}`}
@@ -123,7 +135,7 @@ export function SC04_DraftEditingView({
           detail="Vui lòng hủy và mở lại chỉnh sửa từ lịch trình."
         />
       )}
-      <Text style={{ ...t.typography.caption, color: t.color.text.secondary }}>
+      <Text style={{ ...type.caption, color: t.color.text.secondary }}>
         Bạn có thể điều chỉnh tên và thời gian của nhiều hoạt động; địa điểm gốc được giữ nguyên.
       </Text>
     </PrototypeLayout>
