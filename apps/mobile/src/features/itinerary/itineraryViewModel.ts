@@ -3,13 +3,14 @@ import type { ConfirmationGateEvaluation } from './confirmationGate.ts';
 
 const STRICT_HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-export const DEFAULT_BUDGET_COVERAGE_TEXT =
-  'Gồm ăn uống, di chuyển nội vùng, vé tham quan. Không gồm lưu trú, đi/đến khu vực và chi cá nhân.';
+export const UNKNOWN_BUDGET_COVERAGE_TEXT =
+  'Phạm vi ngân sách: chưa xác định (chờ dữ liệu hợp đồng).';
 
 export interface TimelineBudgetDisplay {
   groupTotalVnd: number;
   basis: 'person' | 'group';
   coverage: string;
+  isCoverageKnown: boolean;
   basisNote?: string;
   sampleKnownTotalVnd: number;
   sampleUnknownCount: number;
@@ -61,10 +62,12 @@ export function getTimelineBudgetDisplay(itinerary: Itinerary): TimelineBudgetDi
     }
   }
 
+  const trimmedCoverage = budget.coverage?.trim();
   return {
     groupTotalVnd: budget.groupTotalVnd,
     basis: budget.basis,
-    coverage: budget.coverage?.trim() || DEFAULT_BUDGET_COVERAGE_TEXT,
+    coverage: trimmedCoverage || UNKNOWN_BUDGET_COVERAGE_TEXT,
+    isCoverageKnown: Boolean(trimmedCoverage),
     basisNote:
       budget.basis === 'person'
         ? 'Giá trị/người là xấp xỉ; tổng nhóm được giữ nguyên.'
@@ -81,8 +84,9 @@ export function getTimelineBudgetDisplay(itinerary: Itinerary): TimelineBudgetDi
  * Lưu ý: Đây là kiểm tra hiển thị trực tiếp trên form; validation chính thức vẫn qua validation.ts (M03).
  */
 export function getActivityTimeValidation(activity: Activity): ActivityTimeValidation {
-  const start = activity.start?.trim() || '';
-  const end = activity.end?.trim() || '';
+  // Kiểm tra trực tiếp giá trị gốc (không trim) để đồng nhất với validateDraft() ở tầng Domain.
+  const start = activity.start ?? '';
+  const end = activity.end ?? '';
 
   const startValid = STRICT_HHMM.test(start);
   const endValid = STRICT_HHMM.test(end);

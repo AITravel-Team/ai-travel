@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { canConfirmDraft } from '../confirmationGate.ts';
 import { createInitialState, itineraryReducer } from '../itineraryReducer.ts';
 import {
-  DEFAULT_BUDGET_COVERAGE_TEXT,
+  UNKNOWN_BUDGET_COVERAGE_TEXT,
   getActivityTimeValidation,
   getReviewHeaderStatus,
   getTimelineBudgetDisplay,
@@ -252,16 +252,32 @@ test('W4-07 view-model: getTimelineBudgetDisplay separates input budget, coverag
   const display = getTimelineBudgetDisplay(perPersonTrip);
   assert.equal(display.groupTotalVnd, 2000000);
   assert.equal(display.basis, 'person');
-  assert.equal(display.coverage, DEFAULT_BUDGET_COVERAGE_TEXT);
+  assert.equal(display.isCoverageKnown, false);
+  assert.equal(display.coverage, UNKNOWN_BUDGET_COVERAGE_TEXT);
   assert.ok(display.basisNote?.includes('tổng nhóm được giữ nguyên'));
   // Known-zero (act-1: 0) + paid (act-3: 80000) = 80000; null (act-2) counted separately as unknown
   assert.equal(display.sampleKnownTotalVnd, 80000);
   assert.equal(display.sampleKnownZeroCount, 1);
   assert.equal(display.sampleUnknownCount, 1);
   assert.equal(display.totalActivitiesCount, 3);
+
+  const withContractCoverage = sampleItinerary({
+    inputSnapshot: {
+      budget: {
+        rawAmount: '2000000',
+        basis: 'group',
+        currency: 'VND',
+        groupTotalVnd: 2000000,
+        coverage: 'Theo hợp đồng đã duyệt',
+      },
+    },
+  });
+  const contractDisplay = getTimelineBudgetDisplay(withContractCoverage);
+  assert.equal(contractDisplay.isCoverageKnown, true);
+  assert.equal(contractDisplay.coverage, 'Theo hợp đồng đã duyệt');
 });
 
-test('W4-07 view-model: getActivityTimeValidation detects invalid HH:mm and inverted intervals', () => {
+test('W4-07 view-model: getActivityTimeValidation detects invalid HH:mm, whitespace and inverted intervals', () => {
   const baseAct = sampleItinerary().days[0].activities[0];
 
   assert.deepEqual(getActivityTimeValidation(baseAct), {});
@@ -270,12 +286,64 @@ test('W4-07 view-model: getActivityTimeValidation detects invalid HH:mm and inve
   assert.ok(badStart.startError);
   assert.equal(badStart.endError, undefined);
 
+  // Leading/trailing whitespace must fail UI validation just like Domain validateDraft() (F01)
+  for (const padded of [' 09:00', '09:00 ', ' 09:00 ']) {
+    const startPadded = getActivityTimeValidation({ ...baseAct, start: padded, end: '10:00' });
+    assert.ok(startPadded.startError, `expected startError for "${padded}"`);
+    const endPadded = getActivityTimeValidation({ ...baseAct, start: '09:00', end: padded });
+    assert.ok(endPadded.endError, `expected endError for "${padded}"`);
+
+    const state = itineraryReducer(createInitialState(sampleItinerary()), {
+      type: 'START_EDITING',
+      draftId: `draft-ws-${padded}`,
+    });
+    const editedStart = itineraryReducer(state, {
+      type: 'UPDATE_ACTIVITY',
+      dayIndex: 1,
+      activity: { ...state.draft.proposedDays[0].activities[0], start: padded, end: '10:00' },
+    });
+    assert.equal(validateDraft(editedStart.draft).status, 'conflict');
+
+    const editedEnd = itineraryReducer(state, {
+      type: 'UPDATE_ACTIVITY',
+      dayIndex: 1,
+      activity: { ...state.draft.proposedDays[0].activities[0], start: '09:00', end: padded },
+    });
+    assert.equal(validateDraft(editedEnd.draft).status, 'conflict');
+  }
+
   const inverted = getActivityTimeValidation({ ...baseAct, start: '12:00', end: '10:00' });
   assert.equal(inverted.startError, undefined);
   assert.equal(inverted.endError, 'Giờ kết thúc phải sau giờ bắt đầu.');
 
   const equal = getActivityTimeValidation({ ...baseAct, start: '12:00', end: '12:00' });
   assert.equal(equal.endError, 'Giờ kết thúc phải sau giờ bắt đầu.');
+});
+
+test('W4-07 regression: rejected CONFIRM_BATCH due to stale state keeps draft non-null', () => {
+  let state = itineraryReducer(createInitialState(sampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-stale-confirm',
+  });
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: { ...state.draft.proposedDays[0].activities[0], name: 'Thay đổi 1' },
+  });
+  const staleCheck = validateDraft(state.draft);
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: { ...state.draft.proposedDays[0].activities[0], name: 'Thay đổi 2' },
+  });
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: staleCheck,
+  });
+
+  const rejected = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+  assert.ok(rejected.draft !== null);
+  assert.equal(rejected.lastGateEvaluation?.code, 'BLOCKED_STALE_REVISION');
 });
 
 test('W4-07 view-model: getReviewHeaderStatus avoids technical codes and reflects gate state accurately', () => {

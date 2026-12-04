@@ -20,7 +20,7 @@ export interface ItineraryModuleProps {
   onSaveTrip?: (itinerary: Itinerary) => void;
   state: ItineraryReducerState;
   dispatch: (action: ItineraryReducerAction) => void;
-  checkDraft?: (draft: Draft) => MockCheck;
+  checkDraft?: (draft: Draft, expectedDayCount?: number) => MockCheck;
 }
 
 export function ItineraryModule({
@@ -94,20 +94,24 @@ export function ItineraryModule({
     timer.current = setTimeout(() => {
       const current = stateRef.current.draft;
       if (current?.id === draft.id && current.revision === draft.revision)
-        dispatch({ type: 'SET_CHECK_RESULT', checkResult: checkDraft(draft) });
+        dispatch({
+          type: 'SET_CHECK_RESULT',
+          checkResult: checkDraft(
+            draft,
+            stateRef.current.currentItinerary.inputSnapshot.numberOfDays,
+          ),
+        });
     }, 350);
   }
 
   function confirm() {
     if (confirmLock.current) return;
     confirmLock.current = true;
-    const next = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+    // Chỉ dispatch; điều hướng về SC03 dựa trên state.draft thực tế sau khi reducer/provider cập nhật.
     dispatch({ type: 'CONFIRM_BATCH' });
-    if (!next.draft) {
-      setView('SC03');
-    } else {
+    queueMicrotask(() => {
       confirmLock.current = false;
-    }
+    });
   }
 
   return (

@@ -120,24 +120,35 @@ export function SC03_TimelineView({
             {budgetDisplay.basisNote}
           </Text>
         )}
-        <Text style={{ ...type.caption, color: t.color.text.secondary }}>
+        <Text
+          style={{
+            ...type.caption,
+            color: budgetDisplay.isCoverageKnown
+              ? t.color.text.secondary
+              : t.color.feedback.unknown.foreground,
+          }}
+        >
           {budgetDisplay.coverage}
         </Text>
         {budgetDisplay.totalActivitiesCount > 0 && (
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              gap: t.spacing.sm,
-              flexWrap: 'wrap',
-              paddingTop: t.spacing.xs,
-            }}
-          >
-            <Text style={{ ...type.label, color: t.color.text.secondary }}>
-              Ước tính hoạt động mẫu
-            </Text>
-            <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>
-              {budgetDisplay.sampleKnownTotalVnd.toLocaleString('vi-VN')} VND
+          <View style={{ gap: t.spacing.xs, paddingTop: t.spacing.xs }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                gap: t.spacing.sm,
+                flexWrap: 'wrap',
+              }}
+            >
+              <Text style={{ ...type.label, color: t.color.text.secondary }}>
+                Tổng ước tính mẫu (chưa xác minh)
+              </Text>
+              <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>
+                {budgetDisplay.sampleKnownTotalVnd.toLocaleString('vi-VN')} (mẫu · chưa chốt đơn vị)
+              </Text>
+            </View>
+            <Text style={{ ...type.caption, color: t.color.text.secondary }}>
+              Chỉ là số liệu mẫu tham khảo, không phải tổng chi phí hay sổ chi tiêu thực tế.
             </Text>
           </View>
         )}
