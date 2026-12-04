@@ -216,8 +216,8 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
     const okRes = parseModelOutput(omittedPayload, { tripDays: 1 });
     assert.equal(okRes.kind, 'CANDIDATE');
     if (okRes.kind === 'CANDIDATE') {
-      assert.equal(okRes.candidate.days[0].activities[0].description, undefined);
-      assert.equal(okRes.candidate.days[0].activities[0].reason, undefined);
+      assert.equal(okRes.candidate.days[0]!.activities[0]!.description, undefined);
+      assert.equal(okRes.candidate.days[0]!.activities[0]!.reason, undefined);
     }
 
     for (const badValue of [123, null, {}]) {
@@ -316,10 +316,10 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
     assert.equal(res.kind, 'CANDIDATE');
     if (res.kind === 'CANDIDATE') {
       assert.equal(res.candidate.days.length, 2);
-      assert.equal(res.candidate.days[0][CANDIDATE_DAY_NUMBER_FIELD], 1);
-      assert.equal(res.candidate.days[0].activities[0].poiId, 'poi-dn-01');
-      assert.equal(res.candidate.days[1][CANDIDATE_DAY_NUMBER_FIELD], 2);
-      assert.equal(res.candidate.days[1].activities[0].poiId, 'poi-ha-01');
+      assert.equal(res.candidate.days[0]![CANDIDATE_DAY_NUMBER_FIELD], 1);
+      assert.equal(res.candidate.days[0]!.activities[0]!.poiId, 'poi-dn-01');
+      assert.equal(res.candidate.days[1]![CANDIDATE_DAY_NUMBER_FIELD], 2);
+      assert.equal(res.candidate.days[1]!.activities[0]!.poiId, 'poi-ha-01');
     }
   });
 });
