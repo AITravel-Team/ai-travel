@@ -1,0 +1,166 @@
+(node:17184) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/generation/mockGenerationState.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ models loading, success, error, and unknown as distinct mock states (1.6787ms)
+✔ retry after error retains the submitted input and uses a new request identity (2.4754ms)
+✔ ignores late results from an older request without changing the current attempt (0.5339ms)
+(node:18052) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/trip-input/validateTripInput.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ requires all five fields and does not synthesize optional fields (6.229ms)
+✔ accepts only valid calendar dates not earlier than the destination date (0.6454ms)
+✔ enforces days, traveler, and positive whole-VND bounds without a policy minimum (0.9311ms)
+✔ converts per-person input to the canonical group total and rejects unsafe totals (0.4832ms)
+✔ computes a group total only from validated input values (3.2112ms)
+✔ switches budget basis without recalculating the canonical group total (3.6589ms)
+(node:16408) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/mocks/scenarios.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all five handoff scenarios are deterministic and reference mock POIs for 1–3 days (15.6241ms)
+✔ FX-04 changes multiple activities, detects approved hard overlap and leaves current unchanged (0.5518ms)
+✔ FX-05 saves and reopens a new schema 0.2 record through the shared storage contract (1.5481ms)
+(node:5956) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/mocks/fixtures.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixtures cover 1–3 days, stable POI references and exact budget snapshot (5.4865ms)
+✔ invalid/missing time 25:00 blocks commit (27.2713ms)
+✔ invalid/missing time 09:xx blocks commit (0.615ms)
+✔ invalid/missing time 09:00abc blocks commit (0.3945ms)
+✔ invalid/missing time 9:00 blocks commit (0.4176ms)
+✔ invalid/missing time  blocks commit (0.4223ms)
+✔ invalid/missing time null blocks commit (0.3543ms)
+✔ only editable fields can cross the reducer boundary, no caller alias (0.4488ms)
+✔ overlap blocks; adjacent intervals allowed; stale result cannot apply (0.6478ms)
+✔ end-to-end: edit/check/commit/save/new reader/reopen/update retains one record; new trip adds another (2.7499ms)
+✔ starting editing twice cannot silently discard pending draft (0.7666ms)
+✔ region outside approved scope cannot generate (1.143ms)
+(node:1764) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/mocks/fixtures.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W4-079-L01: new Node process reads exact 0.2 records; update preserves identity and sibling snapshot (699.7664ms)
+ℹ QA_CASE {"caseId":"TC-W4-079-L01","ac":["AC-077","AC-079"],"layer":"Node process + QA file","expected":"Exact 0.2 snapshots after process restart; update same ID, sibling unchanged","actual":{"ids":["process-b","process-a"],"freshReaderPid":14316,"writerPid":14528,"recordsEqual":true,"siblingUnchanged":true},"limits":"Not Android/offline cold-start"}
+✔ TC-W4-081-L01: legacy 0.1 file survives list/get/save rejection across fresh processes byte-for-byte (226.5261ms)
+ℹ QA_CASE {"caseId":"TC-W4-081-L01","ac":["AC-081"],"layer":"Node process + QA file","expected":"list/get/save reject unsupported 0.1; zero writes/removals; original bytes retained","actual":{"runs":[{"pid":17004,"records":null,"writes":0,"removals":0,"errors":[{"operation":"list","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"},{"operation":"get","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"},{"operation":"save","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"}]},{"pid":16568,"records":null,"writes":0,"removals":0,"errors":[{"operation":"list","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"},{"operation":"get","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"},{"operation":"save","rejected":true,"message":"Dữ liệu đã lưu không hỗ trợ tại record 0: schemaVersion=0.1"}]}],"rawBytesPreserved":true},"limits":"Synthetic legacy QA record; not official M02 fixture or native error UI"}
+(node:6536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/mocks/fixtures.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ W4 queued read waits for committed save; a second queued save preserves both record identities [AC-077/079/082 subset] (39.1907ms)
+✔ W4 failed in-flight update preserves old record while the already queued new-trip intent completes [AC-078/082 subset] (1.5737ms)
+✔ W4 conflict status without hard entries and an unsupported runtime status never pass the apply boundary [AC-110 guard subset] (1.0182ms)
+(node:3496) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/trip-input/validateTripInput.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ W4-10 [AC-013..015]: accepts exact destination today boundary, dash/whitespace region normalization, and leap-year calendar rules (3.0815ms)
+✔ W4-10 [E2E-HARNESS / AC-014]: reproduces fixed-date E2E drift on 2026-12-02 and verifies dynamic Asia/Ho_Chi_Minh date helper (31.7672ms)
+✔ W4-10 [AC-019..021]: repeated group/person switches never drift indivisible canonical totals and survive storage 0.2 round-trip (3.2554ms)
+✔ W4-10 [AC-029, AC-031..033]: generation state isolates input snapshot and ignores late error, unknown, or post-terminal responses (2.271ms)
+✔ W4-10 [AC-047, AC-056..073, AC-110]: multi-day atomic batch confirm, hard+soft block precedence, double-confirm guard, and post-discard late check safety (2.7563ms)
+✔ W4-10 [AC-077..079, AC-081..082]: storage read failure recovery and opened-record update retry without duplicating or mutating sibling trips (3.4049ms)
+(node:18028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/mocks/fixtures.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W4-064-L01: late check for discarded draft A cannot apply fresh draft B with the same revision (7.8114ms)
+ℹ QA_CASE {"caseId":"TC-W4-064-L01","ac":["AC-064","AC-073","AC-110"],"layer":"Node mock integration","expected":"Wrong draft identity blocks even when revisions match; current B applies only after its own check","actual":{"oldDraft":"draft-a","newDraft":"draft-b","revision":2,"blockedCode":"BLOCKED_WRONG_DRAFT","currentPreserved":true,"recheckRecovered":true},"limits":"No delivered network response or new acknowledgment contract"}
+✔ TC-W4-077-L01: edit and confirm do not mutate saved bytes before explicit save; update keeps sibling record (2.2579ms)
+ℹ QA_CASE {"caseId":"TC-W4-077-L01","ac":["AC-056","AC-066","AC-077","AC-079"],"layer":"Node mock integration + memory adapter","expected":"Current unchanged until confirm; storage unchanged until manual save; update same ID and preserve sibling","actual":{"writesBefore":2,"writesAfter":3,"ids":["manual-b","manual-a"],"savedBytesPreservedBeforeExplicitSave":true,"siblingUnchanged":true},"limits":"Not native storage, UI intent observation, offline, or lifecycle testing"}
+(node:16560) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/trip-input/validateTripInput.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W4-014-L01: isolates invalid required region while all other fields remain valid (3.4453ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L01","variantId":"TC-W4-014-L01-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"region","input":{"region":"","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["region"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["region"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L01","variantId":"TC-W4-014-L01-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"region","input":{"region":"   ","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["region"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["region"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+✔ TC-W4-014-L02: isolates invalid required startDate while all other fields remain valid (0.3802ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L02","variantId":"TC-W4-014-L02-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"startDate","input":{"region":"Đà Nẵng – Hội An","startDate":"","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["startDate"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["startDate"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L02","variantId":"TC-W4-014-L02-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"startDate","input":{"region":"Đà Nẵng – Hội An","startDate":"   ","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["startDate"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["startDate"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+✔ TC-W4-014-L03: isolates invalid required numberOfDays while all other fields remain valid (0.2921ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L03","variantId":"TC-W4-014-L03-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"numberOfDays","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["numberOfDays"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["numberOfDays"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L03","variantId":"TC-W4-014-L03-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"numberOfDays","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"   ","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["numberOfDays"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["numberOfDays"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+✔ TC-W4-014-L04: isolates invalid required travelerCount while all other fields remain valid (0.3178ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L04","variantId":"TC-W4-014-L04-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"travelerCount","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["travelerCount"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["travelerCount"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L04","variantId":"TC-W4-014-L04-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"travelerCount","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"   ","budgetAmount":"1000000","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["travelerCount"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["travelerCount"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+✔ TC-W4-014-L05: isolates invalid required budgetAmount while all other fields remain valid (1.4284ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L05","variantId":"TC-W4-014-L05-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"budgetAmount","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["budgetAmount"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["budgetAmount"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L05","variantId":"TC-W4-014-L05-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"budgetAmount","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"   ","budgetBasis":"group"},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["budgetAmount"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["budgetAmount"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+✔ TC-W4-014-L06: isolates invalid required budgetBasis while all other fields remain valid (0.3034ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L06","variantId":"TC-W4-014-L06-empty","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"budgetBasis","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":""},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["budgetBasis"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["budgetBasis"],"fieldErrorPresent":true,"errorCode":"required","inputObjectUnchanged":true}}
+ℹ QA_CASE {"caseId":"TC-W4-014-L06","variantId":"TC-W4-014-L06-blank","ac":"AC-014","fr":"FR-005","us":"US-005","layer":"Node input validation only","field":"budgetBasis","input":{"region":"Đà Nẵng – Hội An","startDate":"2026-12-03","numberOfDays":"2","travelerCount":"3","budgetAmount":"1000000","budgetBasis":"   "},"context":{"todayAtDestination":"2026-12-03"},"expected":{"ready":false,"invalidFields":["budgetBasis"],"fieldErrorPresent":true,"inputObjectUnchanged":true},"actual":{"ready":false,"invalidFields":["budgetBasis"],"fieldErrorPresent":true,"errorCode":"invalid-basis","inputObjectUnchanged":true}}
+(node:12808) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/trip-input/validateTripInput.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W4-014-L07: destination midnight changes past-date rejection without mutating form (40.7881ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L07","ac":["AC-014"],"expected":"Accepted on destination today; rejected as past immediately after local midnight","actual":{"before":"2026-12-31","after":"2027-01-01","fieldErrors":{"startDate":"date-in-past"},"inputPreserved":true},"limits":"Deterministic clock context, not device timezone UI"}
+✔ TC-W4-014-L08: destination date is invariant across UTC, Honolulu and Tokyo host TZ contexts (317.1251ms)
+ℹ QA_CASE {"caseId":"TC-W4-014-L08","ac":["AC-014"],"expected":"Destination calendar stays UTC+07 regardless of host TZ","actual":[{"tz":"UTC","dates":["2026-12-31","2027-01-01"]},{"tz":"Pacific/Honolulu","dates":["2026-12-31","2027-01-01"]},{"tz":"Asia/Tokyo","dates":["2026-12-31","2027-01-01"]}],"limits":"QA date helper/clock contexts; no system or emulator timezone changes"}
+(node:18140) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/itinerary/confirmationGate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ConfirmationGate: blocks when draft is null (2.8103ms)
+✔ ConfirmationGate: blocks when draft has no pending changes (1.1882ms)
+✔ ConfirmationGate: blocks when checkResult is null (0.3482ms)
+✔ ConfirmationGate: blocks when checkResult has a different draftId (0.4618ms)
+✔ ConfirmationGate: blocks when checkResult has stale draftRevision (draft was edited) (1.9097ms)
+✔ ConfirmationGate: blocks when checkResult has revision ahead of draft (0.4562ms)
+✔ ConfirmationGate: blocks when check status is notChecked (0.3067ms)
+✔ ConfirmationGate: blocks when check status is checking (0.5099ms)
+✔ ConfirmationGate: blocks when check status is error (0.5017ms)
+✔ ConfirmationGate: blocks when check status is unknown (0.3927ms)
+✔ ConfirmationGate: blocks when hard conflict exists (0.3183ms)
+✔ ConfirmationGate: blocks when hard conflict exists even if status was marked ready (0.1819ms)
+✔ ConfirmationGate: allows confirmation when soft-only conflicts exist and status is ready (0.1825ms)
+✔ ConfirmationGate: allows confirmation when status is ready with zero conflicts (0.1457ms)
+(node:3244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/features/itinerary/itineraryReducer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Reducer: START_EDITING initializes draft with revision 1 and does not change currentItinerary (2.7559ms)
+✔ Reducer: UPDATE_ACTIVITY with actual change increments revision and records pending change (0.4736ms)
+✔ Reducer: UPDATE_ACTIVITY with identical data does NOT increment revision and does not create fake change (0.28ms)
+✔ Reducer: Reverting a modified activity back to original removes it from pendingChanges (0.7462ms)
+✔ Reducer: UPDATE_ACTIVITY invalidates previous checkResult (1.7272ms)
+✔ Reducer: CONFIRM_BATCH is blocked when checkResult is null or stale (1.099ms)
+✔ Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or hard conflict (0.8964ms)
+✔ Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when valid (0.3793ms)
+✔ Reducer: DISCARD_DRAFT clears draft and checkResult without mutating currentItinerary (0.3372ms)
+✔ Reducer: KEEP_EDITING retains draft and pending changes intact (0.3655ms)
+(node:4420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/cd3/ai-travel/apps/mobile/src/services/storage/tripStorageCore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\cd3\ai-travel\apps\mobile\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rejects malformed JSON (2.1097ms)
+▶ rejects invalid records and unsupported schema versions
+  ✔ rejects invalid record schema (1.5258ms)
+  ✔ rejects unsupported schema version (0.3479ms)
+  ✔ rejects numeric schema version (0.2387ms)
+  ✔ rejects missing or invalid save status (0.5777ms)
+✔ rejects invalid records and unsupported schema versions (3.6433ms)
+✔ preserves both records when two saves run concurrently (4.6311ms)
+✔ continues processing queued operations after a write failure (1.0907ms)
+✔ rejects a record without activity name and preserves stored data (0.8104ms)
+✔ rejects legacy schema without deleting or overwriting records (0.5333ms)
+✔ updates activity label without changing POI and retains exact group total (0.7047ms)
+✔ rejects missing, fractional, non-positive or unsafe canonical totals before writing (0.3555ms)
+✔ round-trips a saved trip as schema 0.2 and returns null for unknown id (0.3381ms)
+✔ rejects non-VND currency on save and on read (0.2242ms)
+✔ keeps previously saved data intact when a write fails (0.2878ms)
+✔ adds new ids at the front and replaces an existing id in place (0.4283ms)
+✔ blocks list and save when valid and legacy records are mixed, leaving data untouched (0.3775ms)
+✔ rejects an invalid itinerary without touching existing records (0.2752ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1304.9256

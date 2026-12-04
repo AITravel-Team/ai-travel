@@ -1,0 +1,18 @@
+{
+  "purpose": "M10 isolated Android API 37 QA tooling; not application dependencies",
+  "node": "24.21.0",
+  "npm": "11.19.0",
+  "pnpm": "11.25.0",
+  "appium": "4.0.2",
+  "appium-uiautomator2-driver": "10.4.2",
+  "Appium-Python-Client": "6.7.0",
+  "selenium": "4.54.0",
+  "expoGo": "58.0.5",
+  "applicationExpo": "58.0.26",
+  "androidApi": 37,
+  "serial": "emulator-5554",
+  "avd": "Medium_Phone_API_37.0",
+  "server": "http://127.0.0.1:4723",
+  "metro": "http://127.0.0.1:8081",
+  "resetPolicy": { "noReset": true, "fullReset": false }
+}

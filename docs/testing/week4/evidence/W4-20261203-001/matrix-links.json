@@ -1,0 +1,566 @@
+{
+  "executionId": "W4-20261203-001",
+  "changedAt": "2026-12-02T17:02:16.212Z",
+  "source": "docs/testing/week4/ac-traceability-matrix.md",
+  "headers": 28,
+  "rows": 111,
+  "beforeSha256": "3d8689bdf46dc21f76e5199fe806557811a88c37bb0e5151a8bd468173f09fbf",
+  "afterSha256": "6564763e2d6b5c5ef4a12de95eb5b4c0d5900c0dd739984aaab646ed5b0abb58",
+  "links": [
+    {
+      "ac": "AC-001",
+      "case": "TC-W4-001",
+      "target": "test-cases.md#tc-w4-001"
+    },
+    {
+      "ac": "AC-002",
+      "case": "TC-W4-002",
+      "target": "test-cases.md#tc-w4-002"
+    },
+    {
+      "ac": "AC-003",
+      "case": "TC-W4-003",
+      "target": "test-cases.md#tc-w4-003"
+    },
+    {
+      "ac": "AC-013",
+      "case": "TC-W4-013",
+      "target": "test-cases.md#tc-w4-013"
+    },
+    {
+      "ac": "AC-014",
+      "case": "TC-W4-014",
+      "target": "test-cases.md#tc-w4-014"
+    },
+    {
+      "ac": "AC-015",
+      "case": "TC-W4-015",
+      "target": "test-cases.md#tc-w4-015"
+    },
+    {
+      "ac": "AC-016",
+      "case": "TC-W4-016",
+      "target": "test-cases.md#tc-w4-016"
+    },
+    {
+      "ac": "AC-017",
+      "case": "TC-W4-017",
+      "target": "test-cases.md#tc-w4-017"
+    },
+    {
+      "ac": "AC-018",
+      "case": "TC-W4-018",
+      "target": "test-cases.md#tc-w4-018"
+    },
+    {
+      "ac": "AC-111",
+      "case": "TC-W4-111",
+      "target": "test-cases.md#tc-w4-111"
+    },
+    {
+      "ac": "AC-019",
+      "case": "TC-W4-019",
+      "target": "test-cases.md#tc-w4-019"
+    },
+    {
+      "ac": "AC-020",
+      "case": "TC-W4-020",
+      "target": "test-cases.md#tc-w4-020"
+    },
+    {
+      "ac": "AC-021",
+      "case": "TC-W4-021",
+      "target": "test-cases.md#tc-w4-021"
+    },
+    {
+      "ac": "AC-022",
+      "case": "TC-W4-022",
+      "target": "test-cases.md#tc-w4-022"
+    },
+    {
+      "ac": "AC-023",
+      "case": "TC-W4-023",
+      "target": "test-cases.md#tc-w4-023"
+    },
+    {
+      "ac": "AC-024",
+      "case": "TC-W4-024",
+      "target": "test-cases.md#tc-w4-024"
+    },
+    {
+      "ac": "AC-025",
+      "case": "TC-W4-025",
+      "target": "test-cases.md#tc-w4-025"
+    },
+    {
+      "ac": "AC-026",
+      "case": "TC-W4-026",
+      "target": "test-cases.md#tc-w4-026"
+    },
+    {
+      "ac": "AC-027",
+      "case": "TC-W4-027",
+      "target": "test-cases.md#tc-w4-027"
+    },
+    {
+      "ac": "AC-028",
+      "case": "TC-W4-028",
+      "target": "test-cases.md#tc-w4-028"
+    },
+    {
+      "ac": "AC-029",
+      "case": "TC-W4-029",
+      "target": "test-cases.md#tc-w4-029"
+    },
+    {
+      "ac": "AC-030",
+      "case": "TC-W4-030",
+      "target": "test-cases.md#tc-w4-030"
+    },
+    {
+      "ac": "AC-031",
+      "case": "TC-W4-031",
+      "target": "test-cases.md#tc-w4-031"
+    },
+    {
+      "ac": "AC-032",
+      "case": "TC-W4-032",
+      "target": "test-cases.md#tc-w4-032"
+    },
+    {
+      "ac": "AC-033",
+      "case": "TC-W4-033",
+      "target": "test-cases.md#tc-w4-033"
+    },
+    {
+      "ac": "AC-037",
+      "case": "TC-W4-037",
+      "target": "test-cases.md#tc-w4-037"
+    },
+    {
+      "ac": "AC-038",
+      "case": "TC-W4-038",
+      "target": "test-cases.md#tc-w4-038"
+    },
+    {
+      "ac": "AC-039",
+      "case": "TC-W4-039",
+      "target": "test-cases.md#tc-w4-039"
+    },
+    {
+      "ac": "AC-040",
+      "case": "TC-W4-040",
+      "target": "test-cases.md#tc-w4-040"
+    },
+    {
+      "ac": "AC-041",
+      "case": "TC-W4-041",
+      "target": "test-cases.md#tc-w4-041"
+    },
+    {
+      "ac": "AC-042",
+      "case": "TC-W4-042",
+      "target": "test-cases.md#tc-w4-042"
+    },
+    {
+      "ac": "AC-049",
+      "case": "TC-W4-049",
+      "target": "test-cases.md#tc-w4-049"
+    },
+    {
+      "ac": "AC-050",
+      "case": "TC-W4-050",
+      "target": "test-cases.md#tc-w4-050"
+    },
+    {
+      "ac": "AC-051",
+      "case": "TC-W4-051",
+      "target": "test-cases.md#tc-w4-051"
+    },
+    {
+      "ac": "AC-052",
+      "case": "TC-W4-052",
+      "target": "test-cases.md#tc-w4-052"
+    },
+    {
+      "ac": "AC-053",
+      "case": "TC-W4-053",
+      "target": "test-cases.md#tc-w4-053"
+    },
+    {
+      "ac": "AC-054",
+      "case": "TC-W4-054",
+      "target": "test-cases.md#tc-w4-054"
+    },
+    {
+      "ac": "AC-055",
+      "case": "TC-W4-055",
+      "target": "test-cases.md#tc-w4-055"
+    },
+    {
+      "ac": "AC-077",
+      "case": "TC-W4-077",
+      "target": "test-cases.md#tc-w4-077"
+    },
+    {
+      "ac": "AC-078",
+      "case": "TC-W4-078",
+      "target": "test-cases.md#tc-w4-078"
+    },
+    {
+      "ac": "AC-079",
+      "case": "TC-W4-079",
+      "target": "test-cases.md#tc-w4-079"
+    },
+    {
+      "ac": "AC-080",
+      "case": "TC-W4-080",
+      "target": "test-cases.md#tc-w4-080"
+    },
+    {
+      "ac": "AC-081",
+      "case": "TC-W4-081",
+      "target": "test-cases.md#tc-w4-081"
+    },
+    {
+      "ac": "AC-082",
+      "case": "TC-W4-082",
+      "target": "test-cases.md#tc-w4-082"
+    },
+    {
+      "ac": "AC-083",
+      "case": "TC-W4-083",
+      "target": "test-cases.md#tc-w4-083"
+    },
+    {
+      "ac": "AC-084",
+      "case": "TC-W4-084",
+      "target": "test-cases.md#tc-w4-084"
+    },
+    {
+      "ac": "AC-085",
+      "case": "TC-W4-085",
+      "target": "test-cases.md#tc-w4-085"
+    },
+    {
+      "ac": "AC-086",
+      "case": "TC-W4-086",
+      "target": "test-cases.md#tc-w4-086"
+    },
+    {
+      "ac": "AC-056",
+      "case": "TC-W4-056",
+      "target": "test-cases.md#tc-w4-056"
+    },
+    {
+      "ac": "AC-057",
+      "case": "TC-W4-057",
+      "target": "test-cases.md#tc-w4-057"
+    },
+    {
+      "ac": "AC-058",
+      "case": "TC-W4-058",
+      "target": "test-cases.md#tc-w4-058"
+    },
+    {
+      "ac": "AC-059",
+      "case": "TC-W4-059",
+      "target": "test-cases.md#tc-w4-059"
+    },
+    {
+      "ac": "AC-060",
+      "case": "TC-W4-060",
+      "target": "test-cases.md#tc-w4-060"
+    },
+    {
+      "ac": "AC-061",
+      "case": "TC-W4-061",
+      "target": "test-cases.md#tc-w4-061"
+    },
+    {
+      "ac": "AC-062",
+      "case": "TC-W4-062",
+      "target": "test-cases.md#tc-w4-062"
+    },
+    {
+      "ac": "AC-063",
+      "case": "TC-W4-063",
+      "target": "test-cases.md#tc-w4-063"
+    },
+    {
+      "ac": "AC-064",
+      "case": "TC-W4-064",
+      "target": "test-cases.md#tc-w4-064"
+    },
+    {
+      "ac": "AC-065",
+      "case": "TC-W4-065",
+      "target": "test-cases.md#tc-w4-065"
+    },
+    {
+      "ac": "AC-110",
+      "case": "TC-W4-110",
+      "target": "test-cases.md#tc-w4-110"
+    },
+    {
+      "ac": "AC-066",
+      "case": "TC-W4-066",
+      "target": "test-cases.md#tc-w4-066"
+    },
+    {
+      "ac": "AC-067",
+      "case": "TC-W4-067",
+      "target": "test-cases.md#tc-w4-067"
+    },
+    {
+      "ac": "AC-068",
+      "case": "TC-W4-068",
+      "target": "test-cases.md#tc-w4-068"
+    },
+    {
+      "ac": "AC-069",
+      "case": "TC-W4-069",
+      "target": "test-cases.md#tc-w4-069"
+    },
+    {
+      "ac": "AC-070",
+      "case": "TC-W4-070",
+      "target": "test-cases.md#tc-w4-070"
+    },
+    {
+      "ac": "AC-071",
+      "case": "TC-W4-071",
+      "target": "test-cases.md#tc-w4-071"
+    },
+    {
+      "ac": "AC-072",
+      "case": "TC-W4-072",
+      "target": "test-cases.md#tc-w4-072"
+    },
+    {
+      "ac": "AC-073",
+      "case": "TC-W4-073",
+      "target": "test-cases.md#tc-w4-073"
+    },
+    {
+      "ac": "AC-004",
+      "case": "TC-W4-004",
+      "target": "test-cases.md#tc-w4-004"
+    },
+    {
+      "ac": "AC-005",
+      "case": "TC-W4-005",
+      "target": "test-cases.md#tc-w4-005"
+    },
+    {
+      "ac": "AC-006",
+      "case": "TC-W4-006",
+      "target": "test-cases.md#tc-w4-006"
+    },
+    {
+      "ac": "AC-007",
+      "case": "TC-W4-007",
+      "target": "test-cases.md#tc-w4-007"
+    },
+    {
+      "ac": "AC-008",
+      "case": "TC-W4-008",
+      "target": "test-cases.md#tc-w4-008"
+    },
+    {
+      "ac": "AC-009",
+      "case": "TC-W4-009",
+      "target": "test-cases.md#tc-w4-009"
+    },
+    {
+      "ac": "AC-034",
+      "case": "TC-W4-034",
+      "target": "test-cases.md#tc-w4-034"
+    },
+    {
+      "ac": "AC-035",
+      "case": "TC-W4-035",
+      "target": "test-cases.md#tc-w4-035"
+    },
+    {
+      "ac": "AC-036",
+      "case": "TC-W4-036",
+      "target": "test-cases.md#tc-w4-036"
+    },
+    {
+      "ac": "AC-043",
+      "case": "TC-W4-043",
+      "target": "test-cases.md#tc-w4-043"
+    },
+    {
+      "ac": "AC-044",
+      "case": "TC-W4-044",
+      "target": "test-cases.md#tc-w4-044"
+    },
+    {
+      "ac": "AC-045",
+      "case": "TC-W4-045",
+      "target": "test-cases.md#tc-w4-045"
+    },
+    {
+      "ac": "AC-046",
+      "case": "TC-W4-046",
+      "target": "test-cases.md#tc-w4-046"
+    },
+    {
+      "ac": "AC-047",
+      "case": "TC-W4-047",
+      "target": "test-cases.md#tc-w4-047"
+    },
+    {
+      "ac": "AC-048",
+      "case": "TC-W4-048",
+      "target": "test-cases.md#tc-w4-048"
+    },
+    {
+      "ac": "AC-103",
+      "case": "TC-W4-103",
+      "target": "test-cases.md#tc-w4-103"
+    },
+    {
+      "ac": "AC-104",
+      "case": "TC-W4-104",
+      "target": "test-cases.md#tc-w4-104"
+    },
+    {
+      "ac": "AC-105",
+      "case": "TC-W4-105",
+      "target": "test-cases.md#tc-w4-105"
+    },
+    {
+      "ac": "AC-106",
+      "case": "TC-W4-106",
+      "target": "test-cases.md#tc-w4-106"
+    },
+    {
+      "ac": "AC-107",
+      "case": "TC-W4-107",
+      "target": "test-cases.md#tc-w4-107"
+    },
+    {
+      "ac": "AC-108",
+      "case": "TC-W4-108",
+      "target": "test-cases.md#tc-w4-108"
+    },
+    {
+      "ac": "AC-109",
+      "case": "TC-W4-109",
+      "target": "test-cases.md#tc-w4-109"
+    },
+    {
+      "ac": "AC-010",
+      "case": "TC-W4-010",
+      "target": "test-cases.md#tc-w4-010"
+    },
+    {
+      "ac": "AC-011",
+      "case": "TC-W4-011",
+      "target": "test-cases.md#tc-w4-011"
+    },
+    {
+      "ac": "AC-012",
+      "case": "TC-W4-012",
+      "target": "test-cases.md#tc-w4-012"
+    },
+    {
+      "ac": "AC-074",
+      "case": "TC-W4-074",
+      "target": "test-cases.md#tc-w4-074"
+    },
+    {
+      "ac": "AC-075",
+      "case": "TC-W4-075",
+      "target": "test-cases.md#tc-w4-075"
+    },
+    {
+      "ac": "AC-076",
+      "case": "TC-W4-076",
+      "target": "test-cases.md#tc-w4-076"
+    },
+    {
+      "ac": "AC-087",
+      "case": "TC-W4-087",
+      "target": "test-cases.md#tc-w4-087"
+    },
+    {
+      "ac": "AC-088",
+      "case": "TC-W4-088",
+      "target": "test-cases.md#tc-w4-088"
+    },
+    {
+      "ac": "AC-089",
+      "case": "TC-W4-089",
+      "target": "test-cases.md#tc-w4-089"
+    },
+    {
+      "ac": "AC-090",
+      "case": "TC-W4-090",
+      "target": "test-cases.md#tc-w4-090"
+    },
+    {
+      "ac": "AC-091",
+      "case": "TC-W4-091",
+      "target": "test-cases.md#tc-w4-091"
+    },
+    {
+      "ac": "AC-092",
+      "case": "TC-W4-092",
+      "target": "test-cases.md#tc-w4-092"
+    },
+    {
+      "ac": "AC-093",
+      "case": "TC-W4-093",
+      "target": "test-cases.md#tc-w4-093"
+    },
+    {
+      "ac": "AC-094",
+      "case": "TC-W4-094",
+      "target": "test-cases.md#tc-w4-094"
+    },
+    {
+      "ac": "AC-095",
+      "case": "TC-W4-095",
+      "target": "test-cases.md#tc-w4-095"
+    },
+    {
+      "ac": "AC-096",
+      "case": "TC-W4-096",
+      "target": "test-cases.md#tc-w4-096"
+    },
+    {
+      "ac": "AC-097",
+      "case": "TC-W4-097",
+      "target": "test-cases.md#tc-w4-097"
+    },
+    {
+      "ac": "AC-098",
+      "case": "TC-W4-098",
+      "target": "test-cases.md#tc-w4-098"
+    },
+    {
+      "ac": "AC-099",
+      "case": "TC-W4-099",
+      "target": "test-cases.md#tc-w4-099"
+    },
+    {
+      "ac": "AC-100",
+      "case": "TC-W4-100",
+      "target": "test-cases.md#tc-w4-100"
+    },
+    {
+      "ac": "AC-101",
+      "case": "TC-W4-101",
+      "target": "test-cases.md#tc-w4-101"
+    },
+    {
+      "ac": "AC-102",
+      "case": "TC-W4-102",
+      "target": "test-cases.md#tc-w4-102"
+    }
+  ]
+}

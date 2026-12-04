@@ -1,0 +1,18 @@
+﻿{
+    "startedAt":  "2026-12-03T07:01:17.4429568Z",
+    "finishedAt":  "2026-12-03T07:02:54.7939426Z",
+    "cwd":  "D:\\cd3\\ai-travel",
+    "executable":  "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+    "args":  [
+                 "tests/e2e/android-api37/remaining_suite.py",
+                 "--evidence",
+                 "D:\\cd3\\ai-travel\\docs\\testing\\week4\\evidence\\W4-20261203-005",
+                 "--run-name",
+                 "keyboard-retest-002",
+                 "--case",
+                 "TC-W4-111-A37-01"
+             ],
+    "exitCode":  1,
+    "stdout":  "keyboard-retest-002.stdout.log",
+    "stderr":  "keyboard-retest-002.stderr.log"
+}

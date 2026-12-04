@@ -1,0 +1,504 @@
+{
+  "executionId": "W4-20261202-001",
+  "startedAt": "2026-12-02T16:09:14.542Z",
+  "finishedAt": "2026-12-02T16:09:15.725Z",
+  "context": "Node document/link/evidence consistency and preservation checks; cwd D:\\cd3\\ai-travel",
+  "exitCode": 1,
+  "checksRun": 62,
+  "failed": [
+    {
+      "name": "Local link: evidence/W4-20261202-001/document-validation.json",
+      "result": "FAIL",
+      "details": {
+        "exists": false,
+        "anchor": true
+      }
+    }
+  ],
+  "outputFiles": [
+    "docs/testing/week4/evidence/W4-20261202-001/environment.json",
+    "docs/testing/week4/evidence/W4-20261202-001/node-tests.json",
+    "docs/testing/week4/evidence/W4-20261202-001/preservation-before.json",
+    "docs/testing/week4/evidence/W4-20261202-001/source-review.json",
+    "docs/testing/week4/w4-10-readiness-review-2026-12-02.md"
+  ],
+  "checks": [
+    {
+      "name": "UTF8 and whitespace: docs/testing/week4/evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "bytes": 8309
+      }
+    },
+    {
+      "name": "JSON parse: docs/testing/week4/evidence/W4-20261202-001/environment.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8 and whitespace: docs/testing/week4/evidence/W4-20261202-001/node-tests.json",
+      "result": "PASS",
+      "details": {
+        "bytes": 9898
+      }
+    },
+    {
+      "name": "JSON parse: docs/testing/week4/evidence/W4-20261202-001/node-tests.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8 and whitespace: docs/testing/week4/evidence/W4-20261202-001/preservation-before.json",
+      "result": "PASS",
+      "details": {
+        "bytes": 1759
+      }
+    },
+    {
+      "name": "JSON parse: docs/testing/week4/evidence/W4-20261202-001/preservation-before.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8 and whitespace: docs/testing/week4/evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "bytes": 21831
+      }
+    },
+    {
+      "name": "JSON parse: docs/testing/week4/evidence/W4-20261202-001/source-review.json",
+      "result": "PASS"
+    },
+    {
+      "name": "UTF8 and whitespace: docs/testing/week4/w4-10-readiness-review-2026-12-02.md",
+      "result": "PASS",
+      "details": {
+        "bytes": 18612
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/preservation-before.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/decision-log.md#po-2026-12-02-01",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/requirements-traceability.md",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/decision-log.md#week3-decision-queue",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/node-tests.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/environment.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../../apps/mobile/src/theme/index.ts",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../design/design-system.md#design-system-v30",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../../apps/mobile/package.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../../apps/mobile/tests/storage/tripStorage.test.mjs",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/source-review.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../../apps/mobile/README.md",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-01",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-02",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-05",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-06",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-03",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-technical-dependency-review.md#tr-09",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/decision-log.md#week3-decision-queue",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/task07-design-handoff.md#ds3-closure-qa",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../design/evidence/ds3-2026-12-01/prototype-qa.json",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/prd.md#pending-decisions",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-018",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-022",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-036",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-065",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-083",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-089",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-092",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-100",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../../product/acceptance-criteria.md#ac-109",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: ../w2-10/frontend-v21/README.md#tests",
+      "result": "PASS",
+      "details": {
+        "exists": true,
+        "anchor": true
+      }
+    },
+    {
+      "name": "Local link: evidence/W4-20261202-001/document-validation.json",
+      "result": "FAIL",
+      "details": {
+        "exists": false,
+        "anchor": true
+      }
+    },
+    {
+      "name": "111 unique AC and 9 incomplete",
+      "result": "PASS",
+      "details": {
+        "count": 111,
+        "unique": 111,
+        "incomplete": [
+          "AC-018",
+          "AC-022",
+          "AC-036",
+          "AC-065",
+          "AC-083",
+          "AC-089",
+          "AC-092",
+          "AC-100",
+          "AC-109"
+        ]
+      }
+    },
+    {
+      "name": "Report lists all incomplete IDs",
+      "result": "PASS"
+    },
+    {
+      "name": "Node summary agrees with raw output",
+      "result": "PASS",
+      "details": {
+        "exitCode": 0,
+        "summary": {
+          "tests": 66,
+          "pass": 66,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "name": "Both ADB contexts retained",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing tracked and protected files unchanged",
+      "result": "PASS",
+      "details": {
+        "beforeFileCount": 2057,
+        "afterFileCount": 2057,
+        "beforeFingerprint": "c6b0bae3627790b0527a4a789d1afa3dd87eb0352edb612febe4310971d62349",
+        "afterFingerprint": "c6b0bae3627790b0527a4a789d1afa3dd87eb0352edb612febe4310971d62349",
+        "note": "The supplied W4 issue is verified separately against source-review.json."
+      }
+    },
+    {
+      "name": "Source/issue hashes unchanged",
+      "result": "PASS",
+      "details": {
+        "sourceCount": 23,
+        "issue": "docs/testing/[W4-10 · M10].md"
+      }
+    },
+    {
+      "name": "HEAD and branch unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Index unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing tracked diff unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Only new week4 directory added to status",
+      "result": "PASS",
+      "details": {
+        "additional": [
+          "?? docs/testing/week4/"
+        ]
+      }
+    }
+  ]
+}

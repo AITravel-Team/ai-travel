@@ -1,0 +1,12 @@
+{
+  "executionId": "W4-20261203-001",
+  "command": "adb devices -l",
+  "context": "host/require_escalated",
+  "startedAtUtc": "2026-12-02 17:03:41 UTC",
+  "finishedAtUtc": "2026-12-02 17:03:45 UTC",
+  "chunk_id": "d89e19",
+  "wall_time_seconds": 0.0000133,
+  "exit_code": 0,
+  "original_token_count": 7,
+  "output": "List of devices attached\r\n\r\n"
+}

@@ -1,0 +1,995 @@
+{
+    "generatedAt":  "2026-12-03T10:12:05.0670561+00:00",
+    "mergeBase":  "e627987e8097c11d308a31900056ac43149cc629",
+    "method":  "Whitespace-only normalization for the PR review copy. Raw originals were retained byte-for-byte in the local TEMP backup; see the operator output for its path.",
+    "scope":  "105 allowlisted XML hierarchy captures, two logs, and two Markdown files identified by git diff --cached --check.",
+    "totals":  {
+                   "xmlCrCrLfReplacements":  11111,
+                   "trailingWhitespaceLineFixes":  3,
+                   "extraEofBlankLinesRemoved":  3,
+                   "files":  109
+               },
+    "files":  [
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/current-project-confirmation.xml",
+                      "originalGitBlob":  "ade39c5a1a6ae9ed27f5c26f1833a76731638321",
+                      "originalSha256":  "dcd7512fa17ec782ff9d7d86cfa1ce00a7411ade8eb44eb28150798b13fe7ddb",
+                      "normalizedSha256":  "c19872241915cdfd86d6eb41e2ec9bae6e2d64a5381cf947f7af0f98724ac149",
+                      "transformations":  [
+                                              "Replaced 101 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-003/TC-W4-017-A37-01/after.xml",
+                      "originalGitBlob":  "699bb60696c62a436c0a15da25307f7db5ff758a",
+                      "originalSha256":  "13c5eb4f40fb4d3e2809a947b9f398a0c11108f61d99246650b2d10f08b4bfe4",
+                      "normalizedSha256":  "0c4b50cfc605a0426dc0f8067e7375f6820acfe763cabf32c9eeea52cba2c30f",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-003/TC-W4-017-A37-01/before.xml",
+                      "originalGitBlob":  "daa2df28f5dd7065cc856d661740a4bc836fc85c",
+                      "originalSha256":  "f449e2428289c7b7542f1b10e18343aa1f07db98d70454063df9419ef1fdbbce",
+                      "normalizedSha256":  "2afbf4d5002d4d90b50acd0ff0292e3af68eeba4f5720f991392412adf916b18",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-003/TC-W4-017-A37-02/after.xml",
+                      "originalGitBlob":  "9111735d8d1ca8fa74e64474ed0f63049fd37281",
+                      "originalSha256":  "e601a83828133115f6b14de8bb8b804d265112355cda4cd2be1cdead35fb6595",
+                      "normalizedSha256":  "7f6287dbc772d0f3293fcc3868c290a1253ba0f9f42955375ced23225a683a8b",
+                      "transformations":  [
+                                              "Replaced 89 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-003/TC-W4-017-A37-02/before.xml",
+                      "originalGitBlob":  "699bb60696c62a436c0a15da25307f7db5ff758a",
+                      "originalSha256":  "13c5eb4f40fb4d3e2809a947b9f398a0c11108f61d99246650b2d10f08b4bfe4",
+                      "normalizedSha256":  "0c4b50cfc605a0426dc0f8067e7375f6820acfe763cabf32c9eeea52cba2c30f",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-004/TC-W4-017-A37-02/after.xml",
+                      "originalGitBlob":  "3af11c8858016d2ad26f0685184f63f983780a8e",
+                      "originalSha256":  "3f90d7f732f8c193b96d64e85392e08e2a57117304303db10ce7ebafd924e95d",
+                      "normalizedSha256":  "791c30929dfb5da4db47be7e8799161ff26c329376bfa61826823bcdcae08067",
+                      "transformations":  [
+                                              "Replaced 97 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-004/TC-W4-017-A37-02/before.xml",
+                      "originalGitBlob":  "09a75bb13bd1021fd81f39fb14e1a72c63f00b63",
+                      "originalSha256":  "e40dbbbf367b81180fbd9b8b1cc99ff03993554ee90a91af51e0915bfa3b6d3d",
+                      "normalizedSha256":  "9485ecd76a5a6651e805f53640f4fdfdecbf7010c0e195070386474e22e1ce1b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-005/TC-W4-017-A37-02/after.xml",
+                      "originalGitBlob":  "cff916f8240ec31a63a55051f4f3f6130a0eac31",
+                      "originalSha256":  "df1408be308b8387cdc28f1e508b749e05326109cfd88b356c7d8e3f8eb13d43",
+                      "normalizedSha256":  "f04d340cfe00543ffdea2e222202615f76158d5b14494cf9992317c70076d9e3",
+                      "transformations":  [
+                                              "Replaced 106 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-accessibility-005/TC-W4-017-A37-02/before.xml",
+                      "originalGitBlob":  "e49bf763542bd68a74ab5cb6da001e127e6d7d2c",
+                      "originalSha256":  "6a472bca750a9976c1a98457c024a64f1cad3bc7bfa60401ee079a43a42398f2",
+                      "normalizedSha256":  "a1791b2409e15e41430f1e67d6f9e646a90146ca18f6c628141831bde7a46ddb",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-013-A37-02/after.xml",
+                      "originalGitBlob":  "626c8338f8c6c20217163e6e511c99d65f9ca2fa",
+                      "originalSha256":  "79566d0d77621f30ad8dffb9e9f6c21607d6a643cb891b77bb708ce1de4a482c",
+                      "normalizedSha256":  "60cbb31cae87b17d781a8c295854d9af47e5c0d612024fd5bb44f7bb151afd7c",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-013-A37-02/before.xml",
+                      "originalGitBlob":  "5c7025713690d9386844570c266f8b60c6e1289f",
+                      "originalSha256":  "0ed2c9feb86835ce1376c1efff32aef73bb9f82164b388d0b5fb688fcceb55b0",
+                      "normalizedSha256":  "fda9cf43f18476bc978e79020c80c94f657b5992c0eadbf6fb763aa46bf35f14",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-056-A37-01/after.xml",
+                      "originalGitBlob":  "083b6157dbd00bb0e6d00e569c2e8f0945fc235e",
+                      "originalSha256":  "d0af7e578ccb3cc3e450d4ca39404f78bbf145f1a621bc4777847b8f23d34558",
+                      "normalizedSha256":  "f5a2b1cd67a59f24419088a50b52f9a4c3587f67f62acfd20f6733af4900e68b",
+                      "transformations":  [
+                                              "Replaced 96 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-056-A37-01/before.xml",
+                      "originalGitBlob":  "626c8338f8c6c20217163e6e511c99d65f9ca2fa",
+                      "originalSha256":  "79566d0d77621f30ad8dffb9e9f6c21607d6a643cb891b77bb708ce1de4a482c",
+                      "normalizedSha256":  "60cbb31cae87b17d781a8c295854d9af47e5c0d612024fd5bb44f7bb151afd7c",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-060-A37-01/after.xml",
+                      "originalGitBlob":  "4279a897e44c889cfc762b5cfd6078425459754e",
+                      "originalSha256":  "c0b212cd6e3ea7da9569163593a61d19bf3351812344ed74f70d281bbda307f0",
+                      "normalizedSha256":  "00e766f9303e77c3d8a461de2ab041d75ebb919ab8b56c56d5e2c503ecca699d",
+                      "transformations":  [
+                                              "Replaced 88 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-060-A37-01/before.xml",
+                      "originalGitBlob":  "083b6157dbd00bb0e6d00e569c2e8f0945fc235e",
+                      "originalSha256":  "d0af7e578ccb3cc3e450d4ca39404f78bbf145f1a621bc4777847b8f23d34558",
+                      "normalizedSha256":  "f5a2b1cd67a59f24419088a50b52f9a4c3587f67f62acfd20f6733af4900e68b",
+                      "transformations":  [
+                                              "Replaced 96 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-063-A37-01/after.xml",
+                      "originalGitBlob":  "a0dc794376ff5fba5e078a51cde9ba488fc279fb",
+                      "originalSha256":  "4c0c1d87730766d9cd6c4304034eca6c9446d52e9282c44b552ba417eba9372c",
+                      "normalizedSha256":  "c86acce3f10c2e3a390eb743ed56d2038967c0e1e232e4f2b38e7283dfda5112",
+                      "transformations":  [
+                                              "Replaced 80 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-063-A37-01/before.xml",
+                      "originalGitBlob":  "23a73cfade3c1932e94610bd53929e958c8531cd",
+                      "originalSha256":  "1f14a82b53bd7be63c088e00313d7793b8c5da49bb1f24c8931e4ff5482aabfa",
+                      "normalizedSha256":  "7a46d48969cd3dda60ad10e433fe99f35d8b84d594aa24f174fe4b111b69fed7",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-069-A37-01/after.xml",
+                      "originalGitBlob":  "23a73cfade3c1932e94610bd53929e958c8531cd",
+                      "originalSha256":  "1f14a82b53bd7be63c088e00313d7793b8c5da49bb1f24c8931e4ff5482aabfa",
+                      "normalizedSha256":  "7a46d48969cd3dda60ad10e433fe99f35d8b84d594aa24f174fe4b111b69fed7",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-069-A37-01/before.xml",
+                      "originalGitBlob":  "4279a897e44c889cfc762b5cfd6078425459754e",
+                      "originalSha256":  "c0b212cd6e3ea7da9569163593a61d19bf3351812344ed74f70d281bbda307f0",
+                      "normalizedSha256":  "00e766f9303e77c3d8a461de2ab041d75ebb919ab8b56c56d5e2c503ecca699d",
+                      "transformations":  [
+                                              "Replaced 88 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-071-A37-01/after.xml",
+                      "originalGitBlob":  "23a73cfade3c1932e94610bd53929e958c8531cd",
+                      "originalSha256":  "1f14a82b53bd7be63c088e00313d7793b8c5da49bb1f24c8931e4ff5482aabfa",
+                      "normalizedSha256":  "7a46d48969cd3dda60ad10e433fe99f35d8b84d594aa24f174fe4b111b69fed7",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-071-A37-01/before.xml",
+                      "originalGitBlob":  "5c06f43adc472670256ec37a35a534d936e5b60d",
+                      "originalSha256":  "d35e7419daa83b1ce87f97670f32c177bd63160d270d74de72067ac34d4a60f4",
+                      "normalizedSha256":  "47ac16a891fc42f6028fad576c787765dfbd77e043bdb5420bae3a5e81163b8b",
+                      "transformations":  [
+                                              "Replaced 92 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-072-A37-01/after.xml",
+                      "originalGitBlob":  "5c06f43adc472670256ec37a35a534d936e5b60d",
+                      "originalSha256":  "d35e7419daa83b1ce87f97670f32c177bd63160d270d74de72067ac34d4a60f4",
+                      "normalizedSha256":  "47ac16a891fc42f6028fad576c787765dfbd77e043bdb5420bae3a5e81163b8b",
+                      "transformations":  [
+                                              "Replaced 92 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-072-A37-01/before.xml",
+                      "originalGitBlob":  "a0dc794376ff5fba5e078a51cde9ba488fc279fb",
+                      "originalSha256":  "4c0c1d87730766d9cd6c4304034eca6c9446d52e9282c44b552ba417eba9372c",
+                      "normalizedSha256":  "c86acce3f10c2e3a390eb743ed56d2038967c0e1e232e4f2b38e7283dfda5112",
+                      "transformations":  [
+                                              "Replaced 80 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-077-A37-01/after.xml",
+                      "originalGitBlob":  "65112a79eee2bc3f7f4d80f46210d0ea2b3f4f82",
+                      "originalSha256":  "d93c5cfae81f12c47d96a92a6b24750f0d6f7d85c4a39af7836debb96adc3a71",
+                      "normalizedSha256":  "d3e90c590e387c9a9703dc0a425589da2291ed8218bc121a868fe3fd595feed3",
+                      "transformations":  [
+                                              "Replaced 96 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-077-A37-01/before.xml",
+                      "originalGitBlob":  "23a73cfade3c1932e94610bd53929e958c8531cd",
+                      "originalSha256":  "1f14a82b53bd7be63c088e00313d7793b8c5da49bb1f24c8931e4ff5482aabfa",
+                      "normalizedSha256":  "7a46d48969cd3dda60ad10e433fe99f35d8b84d594aa24f174fe4b111b69fed7",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-077-A37-02/after.xml",
+                      "originalGitBlob":  "b93df4e68cbad344d9f942039818a5548211f293",
+                      "originalSha256":  "e5bbb4ea1d2550d5e55442ff5c68bc6a2121a359085bb5df91b78ede8bfbc0b2",
+                      "normalizedSha256":  "b13b3f245172d87e50ac64b94e2f8d5482ce34c5ba6f453c350f14edf8c04f06",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-077-A37-02/before.xml",
+                      "originalGitBlob":  "d2be76cdb64fd85fd1d781afa0f4d1de0d97ad08",
+                      "originalSha256":  "89b076e81bf473a4c8603b1089d6cf2b5f265c2343ad613fa8ffe7ef74fc34c9",
+                      "normalizedSha256":  "959e23509c4634f9a43c4726aaa5570f0c079401e594b077e96de0812918ddc0",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-079-A37-01/after.xml",
+                      "originalGitBlob":  "d2be76cdb64fd85fd1d781afa0f4d1de0d97ad08",
+                      "originalSha256":  "89b076e81bf473a4c8603b1089d6cf2b5f265c2343ad613fa8ffe7ef74fc34c9",
+                      "normalizedSha256":  "959e23509c4634f9a43c4726aaa5570f0c079401e594b077e96de0812918ddc0",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-flow-001/TC-W4-079-A37-01/before.xml",
+                      "originalGitBlob":  "65112a79eee2bc3f7f4d80f46210d0ea2b3f4f82",
+                      "originalSha256":  "d93c5cfae81f12c47d96a92a6b24750f0d6f7d85c4a39af7836debb96adc3a71",
+                      "normalizedSha256":  "d3e90c590e387c9a9703dc0a425589da2291ed8218bc121a868fe3fd595feed3",
+                      "transformations":  [
+                                              "Replaced 96 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-gate-003/TC-W4-064-A37-01/after.xml",
+                      "originalGitBlob":  "6e32998dc7ba95d1f028de644cc4136d21db1843",
+                      "originalSha256":  "a2798d4ef0812d7484c5b817a564b988ee65f78edd991ad8f282993587bf1472",
+                      "normalizedSha256":  "19a1ec8b0e3061d25ea0f8e2e0b3a2d512ddda860d4132438379212a27971833",
+                      "transformations":  [
+                                              "Replaced 80 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-gate-003/TC-W4-064-A37-01/before.xml",
+                      "originalGitBlob":  "eda4f43f3547ff53e6803779fdb246248f6349cf",
+                      "originalSha256":  "7422d04093414b0e85d3a5759c3f19be47d1153cc227c5d3855539c6bd6a036c",
+                      "normalizedSha256":  "987a2f474812bfa3f5b9c7c673ee00192a5c9d3a400c431787ef9229efe45e7b",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-013-A37-01/after.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-013-A37-01/before.xml",
+                      "originalGitBlob":  "59b770c8b7398cd93ffe2e18e770bae11c991128",
+                      "originalSha256":  "da6cb3c5788ddb868d8802bed6473f6dbb1ac4f73199e4152f702af5072b1648",
+                      "normalizedSha256":  "5808f2990dda3fbcac98404b65b9ea8ff0c6b6d78a4da163c89636c357ab8ed5",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-01/after.xml",
+                      "originalGitBlob":  "59b770c8b7398cd93ffe2e18e770bae11c991128",
+                      "originalSha256":  "da6cb3c5788ddb868d8802bed6473f6dbb1ac4f73199e4152f702af5072b1648",
+                      "normalizedSha256":  "5808f2990dda3fbcac98404b65b9ea8ff0c6b6d78a4da163c89636c357ab8ed5",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-01/before.xml",
+                      "originalGitBlob":  "ee67455fc35d49af25f28a0724a399af13055e4d",
+                      "originalSha256":  "afde162726773b11c7c3d1a02c4c964ab88179ba9e585a43fd2c66e33f129cc4",
+                      "normalizedSha256":  "ae20fc6c84aa4edf7f520fb3a5d5eb2919b43853bee10c0b13d113fa05bda591",
+                      "transformations":  [
+                                              "Replaced 101 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-02/after.xml",
+                      "originalGitBlob":  "554ed5ea649341b0f8f78a3dfd10159099d55aaa",
+                      "originalSha256":  "edfd6e1c1690e045de0eba910f58810b06d28ce922b20f714bc99f48afe6c80d",
+                      "normalizedSha256":  "f3769c26e76723b11d8af2ba82b21021d05187144fc935be2603e8764e1098f9",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-02/before.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-03/after.xml",
+                      "originalGitBlob":  "554ed5ea649341b0f8f78a3dfd10159099d55aaa",
+                      "originalSha256":  "edfd6e1c1690e045de0eba910f58810b06d28ce922b20f714bc99f48afe6c80d",
+                      "normalizedSha256":  "f3769c26e76723b11d8af2ba82b21021d05187144fc935be2603e8764e1098f9",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-03/before.xml",
+                      "originalGitBlob":  "554ed5ea649341b0f8f78a3dfd10159099d55aaa",
+                      "originalSha256":  "edfd6e1c1690e045de0eba910f58810b06d28ce922b20f714bc99f48afe6c80d",
+                      "normalizedSha256":  "f3769c26e76723b11d8af2ba82b21021d05187144fc935be2603e8764e1098f9",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-04/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-04/before.xml",
+                      "originalGitBlob":  "554ed5ea649341b0f8f78a3dfd10159099d55aaa",
+                      "originalSha256":  "edfd6e1c1690e045de0eba910f58810b06d28ce922b20f714bc99f48afe6c80d",
+                      "normalizedSha256":  "f3769c26e76723b11d8af2ba82b21021d05187144fc935be2603e8764e1098f9",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-05/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-05/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-06/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-06/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-07/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-07/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-08/after.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-08/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-09/after.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-014-A37-09/before.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-01/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-01/before.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-02/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-02/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-03/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-03/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-04/after.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-04/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-05/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-05/before.xml",
+                      "originalGitBlob":  "1d1fce565a7d1b0cb0dc7f7fdb7f11f8940dc483",
+                      "originalSha256":  "5bba06a7519c9af9a6e6c2f87bb1d6403cfd3c082b2541d04a648c2f7575984b",
+                      "normalizedSha256":  "d0c149b48d564fc0e96a6c85614783461f4cf53f37a94d68743b9dd207e8df4b",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-06/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-06/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-07/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-07/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-08/after.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-015-A37-08/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-016-A37-01/after.xml",
+                      "originalGitBlob":  "df0257ebe46b470df204f2e7952abaee3a152839",
+                      "originalSha256":  "de9c2bb146c1f117057db8f0b2b694e439f9c20463c5337bd44e8232cbd9330b",
+                      "normalizedSha256":  "f5120805fa627c8ecf9c7e867add8b272678fd8886302fdde1d8e269b3243a9c",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-016-A37-01/before.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-020-A37-01/after.xml",
+                      "originalGitBlob":  "aa455ccbc52957d83d12775838ad48b693ceae5d",
+                      "originalSha256":  "2e4b7987655288fc36e9d92d250ea2b3597f14b272e743795f8bb872cdfb184c",
+                      "normalizedSha256":  "7520fc4e2066de336ef94473857c30ba3a25362f44ced055a2dbd5d55dc663e4",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-020-A37-01/before.xml",
+                      "originalGitBlob":  "21ed48c76f97ddbc97950fea114a906f6d3874df",
+                      "originalSha256":  "3d00be12d555fe060d5046c25aa7477a971a54cffdb216d7ff3af2b8f67ab241",
+                      "normalizedSha256":  "9c6e26084f1c5b6f777b0d44116028da57eb65fe92452f540620805efc555c45",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-021-A37-01/after.xml",
+                      "originalGitBlob":  "0369e0b0c23e139b133e430a48bcc57d84e9f264",
+                      "originalSha256":  "3017fac47bd2bba513b348d62e5e2add221cccdff06a824a942487864db5b558",
+                      "normalizedSha256":  "3da06726239cfce47caeb4c6f9d49c1c429897f8aae09d1001e82dfe71225288",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-input-001/TC-W4-021-A37-01/before.xml",
+                      "originalGitBlob":  "aa455ccbc52957d83d12775838ad48b693ceae5d",
+                      "originalSha256":  "2e4b7987655288fc36e9d92d250ea2b3597f14b272e743795f8bb872cdfb184c",
+                      "normalizedSha256":  "7520fc4e2066de336ef94473857c30ba3a25362f44ced055a2dbd5d55dc663e4",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-031-A37-01/after.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-031-A37-01/before.xml",
+                      "originalGitBlob":  "0e320147c134873e6968c6da8e15f14f502a3c74",
+                      "originalSha256":  "c27a0d0af7a5a89ebb3f3d08a7ff92cdf2d5446969f8c455bba0ddef1a0e238f",
+                      "normalizedSha256":  "dce67f645ab1f686fc9e916f525db37c54c167527cc11a0337afa9c64f6606d2",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-031-A37-02/after.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-031-A37-02/before.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-032-A37-01/after.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-032-A37-01/before.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-033-A37-01/after.xml",
+                      "originalGitBlob":  "542c7a6d90eb9cbc78b9cc4e5443d572da54bbfb",
+                      "originalSha256":  "dd7748f9aa25f83e95fe35db60c6a6b81af379506ed382897f318735ce1aa260",
+                      "normalizedSha256":  "ba987a750c2038c747bc68c3b0377c2a9e383d01fbf373248c9c5fcc09cdcfb3",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-001/TC-W4-033-A37-01/before.xml",
+                      "originalGitBlob":  "910a14ba0c1ebad9ec4fae784ad2f0236a3d1659",
+                      "originalSha256":  "997462b498849d431f8411060a6a8882f2ab5528bd366249ad14a3d7703a39dd",
+                      "normalizedSha256":  "d3dd779be596ef6e7e934899aef20671ea052d2cff6c88185e748a5a63c67899",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-002/TC-W4-031-A37-01/after.xml",
+                      "originalGitBlob":  "2c5d2e53603e9e6aaa1d9e5f44d84af56331185b",
+                      "originalSha256":  "5e4ec3d6d3d2af366cb308c20d994540c48f2fe2b9cdc8cbd8cc8fc384847e9c",
+                      "normalizedSha256":  "810807760ac6dcb9f741164b1cce9f83e3fc2db079b3a609f42e9d098ec14617",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-002/TC-W4-031-A37-01/before.xml",
+                      "originalGitBlob":  "fccbbedc4d4d0f2ab9d7aced5ee757e4c064e1e3",
+                      "originalSha256":  "97f2784de0931978b3666af84a60a6a8b1835f595534d7ebe5708d36a06beeb5",
+                      "normalizedSha256":  "f4b875bc0d225e7051c7c69f77e5f020f1ce849729944735c0533b47725d60ea",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-002/TC-W4-032-A37-01/after.xml",
+                      "originalGitBlob":  "2c5d2e53603e9e6aaa1d9e5f44d84af56331185b",
+                      "originalSha256":  "5e4ec3d6d3d2af366cb308c20d994540c48f2fe2b9cdc8cbd8cc8fc384847e9c",
+                      "normalizedSha256":  "810807760ac6dcb9f741164b1cce9f83e3fc2db079b3a609f42e9d098ec14617",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/native-recovery-002/TC-W4-032-A37-01/before.xml",
+                      "originalGitBlob":  "2c5d2e53603e9e6aaa1d9e5f44d84af56331185b",
+                      "originalSha256":  "5e4ec3d6d3d2af366cb308c20d994540c48f2fe2b9cdc8cbd8cc8fc384847e9c",
+                      "normalizedSha256":  "810807760ac6dcb9f741164b1cce9f83e3fc2db079b3a609f42e9d098ec14617",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-029-A37-01/after.xml",
+                      "originalGitBlob":  "f48d3780ca545437f57465fb96f9bb84e1d22b31",
+                      "originalSha256":  "65342401d64009bd52484041fa2c44da0a1a55540211300e3c6b27b7b55c818e",
+                      "normalizedSha256":  "0aea803bb4502d55f99e8e3f7e736729bab6830072dbac6c819b851b9649976e",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-029-A37-01/before.xml",
+                      "originalGitBlob":  "f48d3780ca545437f57465fb96f9bb84e1d22b31",
+                      "originalSha256":  "65342401d64009bd52484041fa2c44da0a1a55540211300e3c6b27b7b55c818e",
+                      "normalizedSha256":  "0aea803bb4502d55f99e8e3f7e736729bab6830072dbac6c819b851b9649976e",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-033-A37-01/after.xml",
+                      "originalGitBlob":  "f48d3780ca545437f57465fb96f9bb84e1d22b31",
+                      "originalSha256":  "65342401d64009bd52484041fa2c44da0a1a55540211300e3c6b27b7b55c818e",
+                      "normalizedSha256":  "0aea803bb4502d55f99e8e3f7e736729bab6830072dbac6c819b851b9649976e",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-033-A37-01/before.xml",
+                      "originalGitBlob":  "2efd573c040da83fb9b39855c7f10618b462c3d5",
+                      "originalSha256":  "4155ff72bd532ef8a06e68dfb4685956f15e121c2aac95a814efd11692f0b0e7",
+                      "normalizedSha256":  "b2cd395766cf0a2224043061be6e919f37673e16f4777f74b8f6e8d379501c7a",
+                      "transformations":  [
+                                              "Replaced 83 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-072-A37-02/after.xml",
+                      "originalGitBlob":  "f8c665b33ddbc4efe20d1c0192077ae92c7bc440",
+                      "originalSha256":  "76d20bcc79f5de25ecd278692f0e06a5a3943a175f4851fb0450c5d132282b72",
+                      "normalizedSha256":  "be84a58fbf5e8508f2b30e263c2304dcc8c67c016f686880ab5b6e941a454910",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-072-A37-02/before.xml",
+                      "originalGitBlob":  "122a1524a9939f25e0f483e9474258c41fcf04f7",
+                      "originalSha256":  "8932edfa36811f8a8191721a94f6f5ea8ec1a71734224d3ae17cdfeefd002c2c",
+                      "normalizedSha256":  "c711178de4bc793125d008fb5546e3ba2c0ff90523bfcb7c95fcee166ae21c9c",
+                      "transformations":  [
+                                              "Replaced 88 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-084-A37-01/after.xml",
+                      "originalGitBlob":  "da9da9b5e70c38b402ed2034cfc57e101d97d75d",
+                      "originalSha256":  "131f66fdf4e5a81bef0aa318a685de4bdeb66dfdf459ce80c800f720719315c2",
+                      "normalizedSha256":  "0ff2454ccbb73bbf3804f223deb58ae6836fe30a81a2e9683c3d73133f42ea7e",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-084-A37-01/before.xml",
+                      "originalGitBlob":  "4570549a59dc52b2a48c0ff1d7f4e7c8c453f99f",
+                      "originalSha256":  "ddeb5aa7b7f6a4db303edcabdf7c06b02753b4b4dca04e8ad82f5be8b6e9281e",
+                      "normalizedSha256":  "b92e3d2bf4f62c5d3c9fb1e0e0c0f0c8f549fa091e6d2e60f0f9f8d3925e75e4",
+                      "transformations":  [
+                                              "Replaced 92 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-01/after.xml",
+                      "originalGitBlob":  "b71aeb08c30b027f8d705d62f4050dc5f14145c6",
+                      "originalSha256":  "89a3febca78f06af3d0c14c8ee7dc5122639e1bf6b5e0f97ace989fbd104a87b",
+                      "normalizedSha256":  "0079c7b51025b164bdc262377717c75b0a8a2ac1b4a16b4906c1c58d9ba6e4e7",
+                      "transformations":  [
+                                              "Replaced 89 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-01/before.xml",
+                      "originalGitBlob":  "92d47d6d81bbbca2337bbee202c48648d9dddb0c",
+                      "originalSha256":  "6be203e1bf71d41f27a1ef56d0502ef9b37b6aea067bbdbd2467d8ba10bf205b",
+                      "normalizedSha256":  "27264dd909c4b79826f105369209ebc5b2f14644f80a607440796681ffac5f28",
+                      "transformations":  [
+                                              "Replaced 88 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-02/after.xml",
+                      "originalGitBlob":  "122a1524a9939f25e0f483e9474258c41fcf04f7",
+                      "originalSha256":  "8932edfa36811f8a8191721a94f6f5ea8ec1a71734224d3ae17cdfeefd002c2c",
+                      "normalizedSha256":  "c711178de4bc793125d008fb5546e3ba2c0ff90523bfcb7c95fcee166ae21c9c",
+                      "transformations":  [
+                                              "Replaced 88 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-02/before.xml",
+                      "originalGitBlob":  "b71aeb08c30b027f8d705d62f4050dc5f14145c6",
+                      "originalSha256":  "89a3febca78f06af3d0c14c8ee7dc5122639e1bf6b5e0f97ace989fbd104a87b",
+                      "normalizedSha256":  "0079c7b51025b164bdc262377717c75b0a8a2ac1b4a16b4906c1c58d9ba6e4e7",
+                      "transformations":  [
+                                              "Replaced 89 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-03/after.xml",
+                      "originalGitBlob":  "f48d3780ca545437f57465fb96f9bb84e1d22b31",
+                      "originalSha256":  "65342401d64009bd52484041fa2c44da0a1a55540211300e3c6b27b7b55c818e",
+                      "normalizedSha256":  "0aea803bb4502d55f99e8e3f7e736729bab6830072dbac6c819b851b9649976e",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-004/remaining-004/TC-W4-111-A37-03/before.xml",
+                      "originalGitBlob":  "f8c665b33ddbc4efe20d1c0192077ae92c7bc440",
+                      "originalSha256":  "76d20bcc79f5de25ecd278692f0e06a5a3943a175f4851fb0450c5d132282b72",
+                      "normalizedSha256":  "be84a58fbf5e8508f2b30e263c2304dcc8c67c016f686880ab5b6e941a454910",
+                      "transformations":  [
+                                              "Replaced 111 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-001/TC-W4-111-A37-01/after.xml",
+                      "originalGitBlob":  "0acaff38ac6ed2d6dffc2df98f1477f7955ee137",
+                      "originalSha256":  "c094961cc4a34e6e77ea2af658453d1455ac048a7f8b9909f6f20adea8e51f45",
+                      "normalizedSha256":  "303c33e89019b09ceba16e04e9750bff844d035edaab7767ec6f3984c7d13a50",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-001/TC-W4-111-A37-01/before.xml",
+                      "originalGitBlob":  "0de38875439ebe0c4e52f36368a343b966c65ee5",
+                      "originalSha256":  "2902cfe4c41e5f1448f589fbbcc44a342dacb4660142b6d99132b6aba4a7abfc",
+                      "normalizedSha256":  "94f69e4dde0495b90a39eeea1134789726c0e288b8c9d1fcc6571fd3902e7403",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-002/TC-W4-111-A37-01/after.xml",
+                      "originalGitBlob":  "ea814442e7afd060e9dda66f53e5e17c3722419c",
+                      "originalSha256":  "06a285fb54b6bc6f355c968ce395bed0c4b652f0c524203aadb11199b349fb6f",
+                      "normalizedSha256":  "78293bac7ce4508ff0e607a85bd2d3702b468d42648bd1ef7d9ee125a6022a6e",
+                      "transformations":  [
+                                              "Replaced 110 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-002/TC-W4-111-A37-01/before.xml",
+                      "originalGitBlob":  "e959ae5a50e6cc769180f4f3555b8fdb820eca29",
+                      "originalSha256":  "1b642526942a391b0169198093d478c232c20e992fa7116a83e75b58ce4b5e1f",
+                      "normalizedSha256":  "1c312a8639344bc0ae95d31d161eeb7abda123afd4ce24f580307b9fea911fee",
+                      "transformations":  [
+                                              "Replaced 108 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-003/TC-W4-111-A37-01/after.xml",
+                      "originalGitBlob":  "36876d1c8024482c350c8fbf770f944cb3289ca3",
+                      "originalSha256":  "f7df14ee2fcb12f4839b3cc60def850900d8a6441e8e1239ad3cc99a5f675ff4",
+                      "normalizedSha256":  "21c2159f8305578993808ea61bbafbb30ef6bf41d9b95a2a9cc6651972b64373",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-005/keyboard-retest-003/TC-W4-111-A37-01/before.xml",
+                      "originalGitBlob":  "cac955f737ca4b2e0d0b9c159f50c61539603527",
+                      "originalSha256":  "3cab073e747e9e1d72952b79fa8ac9eeadc27ff07b9684951eeb29c5a2c22415",
+                      "normalizedSha256":  "19c44ceb7fa1385f1418c8b14c0f57f6373d2ef752d6699fff9003caa6c76b27",
+                      "transformations":  [
+                                              "Replaced 109 CRCRLF sequences with CRLF; XML text and nodes unchanged."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/appium-doctor.stderr.log",
+                      "originalGitBlob":  "aad4d240a188eb9e2a45e050a5dab29a7befe2c7",
+                      "originalSha256":  "43e95933c96b504bdef59a87565552169426053e71983c947a24ebac56964afe",
+                      "normalizedSha256":  "ec83fbe3c9d23693cfe73144e1d794954a544593285893c0d1fe8947a44469ca",
+                      "transformations":  [
+                                              "Removed trailing horizontal whitespace from 3 line(s)."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/evidence/W4-20261203-002/mobile-uiux-validators.stdout.log",
+                      "originalGitBlob":  "3b74bfc43779dbe4e78a034d5cd4d36e1bba64e3",
+                      "originalSha256":  "25731d1cdd4471a47eb7a7d5cfcfd1347ddc4e8e421ee61c95a6544ae20c7f36",
+                      "normalizedSha256":  "0053c82d73b8f36df3d82432d1d561619ce94aad9f92391a0fc4981b0e2774fe",
+                      "transformations":  [
+                                              "Removed 1 extra blank line(s) at EOF; retained one final line ending."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/test-cases/android-api37-test-cases.md",
+                      "originalGitBlob":  "a223846a9feb825e1f3b9e8fa27158f610ecc42c",
+                      "originalSha256":  "903d765f32e2d37e63bb37537eb5c5bc24d0a63af90902b48533a2ead794ddab",
+                      "normalizedSha256":  "92fdc5c3388994154c497cdc0617b6edc770d4bc06d196bebadb3711cad10f23",
+                      "transformations":  [
+                                              "Removed 1 extra blank line(s) at EOF; retained one final line ending."
+                                          ]
+                  },
+                  {
+                      "path":  "docs/testing/week4/traceability/coverage-report.md",
+                      "originalGitBlob":  "fd334560a66bf9673ff09bad567131c5ac6eb503",
+                      "originalSha256":  "530ee7d954f482d680f1a54fc059ffc567832bfc13f1622b0dc6ff67e9f32a3d",
+                      "normalizedSha256":  "039fac17fdb80c5c31bdd16a65feda6604c728595c2c0a687b2071b91490ac61",
+                      "transformations":  [
+                                              "Removed 1 extra blank line(s) at EOF; retained one final line ending."
+                                          ]
+                  }
+              ]
+}

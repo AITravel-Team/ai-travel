@@ -1,0 +1,100 @@
+{
+  "executionId": "W4-20261202-002",
+  "capturedAt": "2026-12-02T16:28:11.284Z",
+  "timezone": "Asia/Bangkok",
+  "baseline": "e627987e8097c11d308a31900056ac43149cc629",
+  "commands": {
+    "nodeVersion": {
+      "command": "node --version",
+      "cwd": "D:\\cd3\\ai-travel",
+      "startedAt": "2026-12-02T16:28:11.284Z",
+      "finishedAt": "2026-12-02T16:28:11.314Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "stdout": "v24.21.0\r\n",
+      "stderr": ""
+    },
+    "pnpmVersion": {
+      "command": "pnpm --version",
+      "cwd": "D:\\cd3\\ai-travel",
+      "startedAt": "2026-12-02T16:28:11.314Z",
+      "finishedAt": "2026-12-02T16:28:11.315Z",
+      "exitCode": null,
+      "signal": null,
+      "launchError": {
+        "code": "ENOENT",
+        "message": "spawnSync pnpm ENOENT"
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    "pythonVersion": {
+      "command": "C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python312\\\\python.exe --version",
+      "cwd": "D:\\cd3\\ai-travel",
+      "startedAt": "2026-12-02T16:28:11.315Z",
+      "finishedAt": "2026-12-02T16:28:11.339Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "stdout": "Python 3.12.10\r\n",
+      "stderr": ""
+    },
+    "adbDevices": {
+      "command": "C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe devices -l",
+      "cwd": "D:\\cd3\\ai-travel",
+      "startedAt": "2026-12-02T16:28:11.339Z",
+      "finishedAt": "2026-12-02T16:28:11.370Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "stdout": "List of devices attached\r\n\r\n",
+      "stderr": ""
+    },
+    "emulatorListAvds": {
+      "command": "C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\emulator\\\\emulator.exe -list-avds",
+      "cwd": "D:\\cd3\\ai-travel",
+      "startedAt": "2026-12-02T16:28:11.370Z",
+      "finishedAt": "2026-12-02T16:28:11.406Z",
+      "exitCode": 0,
+      "signal": null,
+      "launchError": null,
+      "stdout": "Medium_Phone_API_37.0\r\n",
+      "stderr": ""
+    }
+  },
+  "workspacePaths": [
+    {
+      "path": "node_modules/.bin/tsc.cmd",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules/.bin/tsc.cmd",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules/expo/package.json",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules/react-native/package.json",
+      "exists": false
+    },
+    {
+      "path": "node_modules/playwright/package.json",
+      "exists": false
+    },
+    {
+      "path": "apps/api/package.json",
+      "exists": false
+    },
+    {
+      "path": "tests/e2e",
+      "exists": false
+    }
+  ]
+}

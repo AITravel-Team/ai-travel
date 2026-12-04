@@ -1,0 +1,13 @@
+{
+  "executionId": "W4-20261202-003",
+  "command": "adb devices -l",
+  "cwd": "D:\\cd3\\ai-travel",
+  "context": "host/require_escalated",
+  "startedAtUtc": "2026-12-02 16:51:38 UTC",
+  "finishedAtUtc": "2026-12-02 16:51:41 UTC",
+  "chunk_id": "e98d33",
+  "wall_time_seconds": 0.0000139,
+  "exit_code": 0,
+  "original_token_count": 7,
+  "output": "List of devices attached\r\n\r\n"
+}

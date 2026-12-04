@@ -1,0 +1,41 @@
+{
+  "id": "TC-W4-015-A37-08",
+  "ac": "AC-015",
+  "case": "TC-W4-015",
+  "trace": "[AC-015](../../product/acceptance-criteria.md#ac-015); FR-005 / US-005 / VI-1; Must.",
+  "title": "people boundary 11",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Other inputs valid",
+    "Enter people=11",
+    "Inspect create state",
+    "Restore input"
+  ],
+  "expected": "Create enabled=False; approved range only",
+  "limits": "UI assertions only; not full AC acceptance",
+  "startedAt": "2026-12-03T04:05:38.999325+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "people",
+      "requested": "11",
+      "actualAfterInput": "11"
+    },
+    {
+      "label": "Tạo lịch trình mẫu",
+      "enabled": false,
+      "expected": false
+    },
+    {
+      "field": "people",
+      "requested": "3",
+      "actualAfterInput": "3"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:05:50.316738+00:00"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "TC-W4-111-A37-03",
+  "ac": "AC-111",
+  "case": "TC-W4-111",
+  "trace": "[AC-111](../../../product/acceptance-criteria.md#ac-111); FR-005 / US-005 / VI-1; Must.",
+  "title": "Sample native button and navigation target bounds at font 1.0",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Read actual Android density",
+    "Measure create/budget-basis/five-navigation native bounds"
+  ],
+  "expected": "Eight sampled controls have bounds at least 48dp by 48dp",
+  "limits": "Bounds sample, not proof of every target/hitSlop/spacing; editable text hit area not inferred from parent geometry",
+  "startedAt": "2026-12-03T05:59:03.830644+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "density": "Physical density: 420",
+      "sampledControlBounds": [
+        {
+          "label": "Tạo lịch trình mẫu",
+          "px": {
+            "height": 147,
+            "width": 954,
+            "x": 63,
+            "y": 1946
+          },
+          "dpWidth": 363.42857142857144,
+          "dpHeight": 56.0
+        },
+        {
+          "label": "Ngân sách Cả nhóm",
+          "px": {
+            "height": 153,
+            "width": 459,
+            "x": 63,
+            "y": 1362
+          },
+          "dpWidth": 174.85714285714286,
+          "dpHeight": 58.285714285714285
+        },
+        {
+          "label": "Ngân sách Mỗi người",
+          "px": {
+            "height": 147,
+            "width": 453,
+            "x": 564,
+            "y": 1362
+          },
+          "dpWidth": 172.57142857142858,
+          "dpHeight": 56.0
+        },
+        {
+          "label": "Trang chủ",
+          "px": {
+            "height": 157,
+            "width": 191,
+            "x": 21,
+            "y": 2159
+          },
+          "dpWidth": 72.76190476190476,
+          "dpHeight": 59.80952380952381
+        },
+        {
+          "label": "Khám phá",
+          "px": {
+            "height": 157,
+            "width": 191,
+            "x": 233,
+            "y": 2159
+          },
+          "dpWidth": 72.76190476190476,
+          "dpHeight": 59.80952380952381
+        },
+        {
+          "label": "AI Planner",
+          "px": {
+            "height": 157,
+            "width": 190,
+            "x": 445,
+            "y": 2159
+          },
+          "dpWidth": 72.38095238095238,
+          "dpHeight": 59.80952380952381
+        },
+        {
+          "label": "Chuyến đi",
+          "px": {
+            "height": 157,
+            "width": 191,
+            "x": 656,
+            "y": 2159
+          },
+          "dpWidth": 72.76190476190476,
+          "dpHeight": 59.80952380952381
+        },
+        {
+          "label": "Cá nhân",
+          "px": {
+            "height": 157,
+            "width": 191,
+            "x": 868,
+            "y": 2159
+          },
+          "dpWidth": 72.76190476190476,
+          "dpHeight": 59.80952380952381
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T05:59:22.233377+00:00"
+}

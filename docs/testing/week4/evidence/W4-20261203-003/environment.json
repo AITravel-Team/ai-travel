@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-03T05:01:29.387Z",
+  "node": "v24.21.0",
+  "cwd": "D:\\cd3\\ai-travel",
+  "playwright": [
+    {
+      "base": "package.json",
+      "available": false,
+      "error": "MODULE_NOT_FOUND"
+    },
+    {
+      "base": "apps/mobile/package.json",
+      "available": false,
+      "error": "MODULE_NOT_FOUND"
+    }
+  ],
+  "backendFiles": [
+    "AGENTS.md",
+    "README.md"
+  ],
+  "mobileDeps": true,
+  "nativeTooling": true,
+  "notes": "Read-only module probes; no install, no native or browser launch.",
+  "PLAYWRIGHT_MODULE": "not set",
+  "QA_TRIP_DATE_ISO": "not set"
+}

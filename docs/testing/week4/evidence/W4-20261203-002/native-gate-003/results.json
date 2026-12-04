@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TC-W4-064-A37-01",
+    "ac": "AC-064",
+    "case": "TC-W4-064",
+    "trace": "[AC-064](../../product/acceptance-criteria.md#ac-064); FR-018 / US-015 / VI-2; Must.",
+    "title": "Wrong-revision result cannot enable Confirm",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Generate QA current",
+      "Use existing qaCheck=stale hook",
+      "Rename draft activity",
+      "Check and inspect Confirm"
+    ],
+    "expected": "Wrong-revision check shows blocked state and disabled Confirm",
+    "limits": "Synthetic wrong-revision response; does not establish a real out-of-order network response",
+    "startedAt": "2026-12-03T04:15:18.674296+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên hoạt động 1",
+        "requested": "QA API37 - Wrong revision",
+        "actualAfterInput": "QA API37 - Wrong revision"
+      },
+      {
+        "visibleTextFound": "Chưa thể xác nhận"
+      },
+      {
+        "label": "Xác nhận áp dụng tất cả",
+        "enabled": false,
+        "expected": false
+      },
+      {
+        "fixture": "Existing __DEV__ qaCheck=stale returns draft.revision-1"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:15:26.825286+00:00"
+  }
+]
