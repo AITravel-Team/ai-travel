@@ -333,7 +333,7 @@ test('Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or ha
   });
 
   // Validation phát hiện hard conflict
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   state = itineraryReducer(state, {
     type: 'SET_CHECK_RESULT',
     checkResult: check,
@@ -430,7 +430,7 @@ test('Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when v
   assert.equal(state.draft.pendingChanges.length, 2);
 
   // Chạy validation hợp lệ cho draft revision 3
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(check.status, 'ready');
   assert.equal(check.conflicts.length, 0);
 
