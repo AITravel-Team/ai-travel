@@ -2,13 +2,13 @@
 
 - **Ngày thực hiện:** 2026-12-04
 - **Nhánh kiểm thử:** `test/week4-m08-m09-sandbox` (tích hợp cục bộ `feat/week4-m08-adapter-skeleton` + `origin/feat/week4-m09-nestjs-foundation` + `origin/feat/week4-m03-domain-logic`)
-- **Model sử dụng:** `gemini-3.5-flash-lite` *(cập nhật từ `gemini-2.5-flash` do endpoint Gemini Developer API trả về HTTP 404: model `gemini-2.5-flash` không còn khả dụng cho tài khoản mới và API đề xuất `gemini-3.5-flash-lite`)*
+- **Model sử dụng:** `gemini-3.5-flash-lite` *(theo báo cáo M08, chưa xác minh độc lập; cập nhật từ `gemini-2.5-flash` do endpoint Gemini Developer API trả về HTTP 404: model `gemini-2.5-flash` không còn khả dụng cho tài khoản mới và API đề xuất `gemini-3.5-flash-lite`)*
 - **Lệnh chạy:** `node --env-file=.env ./apps/api/node_modules/tsx/dist/cli.mjs tests/ai-evaluation/run-eval.ts --live`
 - **Manifest:** `tests/ai-evaluation/manifest.json` (`version=0.1`, `cases=12`, `attemptsPerCase=3`)
 
 ---
 
-## 1. Tóm tắt kết quả Live Evaluation (36 lượt gọi Gemini API thật)
+## 1. Tóm tắt kết quả Live Evaluation lịch sử — do M08 báo cáo (36 lượt gọi Gemini API thật)
 
 | Chỉ số | Giá trị đo được |
 | --- | --- |
@@ -63,3 +63,19 @@
   - `corepack pnpm --filter @ai-travel/api test` (`tsx --test "test/**/*.test.ts"`): **PASS 16/16 tests (4/4 suites)** — gồm 3 suites M08 (`gemini.provider.test.ts`, `parse.test.ts`, `prompt.test.ts`) và 1 suite M09 (`app.controller.test.ts`).
   - `corepack pnpm --filter @ai-travel/api build` (`nest build`): **PASS**.
   - `.\apps\api\node_modules\.bin\tsx.cmd tests/ai-evaluation/run-eval.ts --dry-run`: **PASS** (12/12 cases).
+
+
+## Review clarification — 04/12/2026
+
+Giữ nguyên 36 số đo lịch sử phía trên. 33/36 (91,7%) chỉ là parse/schema success (`CANDIDATE + REFUSAL`), không phải AI quality PASS hoặc lịch trình khả thi. EV-02 có một REFUSAL dù kỳ vọng CANDIDATE, vì vậy không được tính là đúng nhánh kỳ vọng. Các số liệu live là báo cáo M08; lần sửa này không chạy AI thật hoặc xác minh lại raw outputs. Chưa có raw response/independent validation đủ để nghiệm thu grounding, ngân sách, giờ mở cửa hoặc travel time.
+
+Manifest là SYNTHETIC_UNVERIFIED: các giờ/địa điểm là fixture kỹ thuật, không có provenance xác minh kèm theo. Không dùng làm dataset vận hành hoặc pilot held-out đã được duyệt. Pilot manifest/expected phải được M08/M10 review và khóa trước evaluation chính thức.
+
+Runner mới mặc định dry-run kể cả khi có key; chỉ --live mới gọi provider. Có thể truyền --output <new-file.json> để lưu kết quả từng attempt (không ghi đè file cũ); chỉ lưu mã lỗi, không lưu key/provider raw error hoặc prompt/output tự do. Parse rate và expected branch match được báo riêng. Independent validation giữ NOT_RUN.
+
+Model hiện có và timeout 15s được giữ như cấu hình sandbox thử nghiệm, không phê duyệt provider/model/quota/timeout policy chính thức. Không tự thay đổi defaults trong lần sửa này. Không đóng Issue #42, QR02/03, 9 AC incomplete hoặc G1–G8.
+
+
+### Verification của bản hỗ trợ sửa (không gọi AI thật)
+
+Snapshot main `7cb36c0`: API 20 tests PASS (15 AI cũ + 4 runner tests + 1 health test), API build/typecheck PASS, mobile typecheck PASS và 149 mobile tests PASS. Dry-run đủ 12 cases đạt, kể cả khi môi trường có key giả. Fetch giả kiểm chứng EV-01 kỳ vọng CANDIDATE nhưng trả REFUSAL: parse success true, expected match false; JSON report chỉ lưu metadata/mã lỗi, không raw output/key. Đây là bằng chứng kỹ thuật runner, không thay live evaluation hoặc nghiệm thu pilot/AI quality.

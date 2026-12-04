@@ -1,0 +1,25 @@
+﻿{
+    "finishedAt":  "2026-12-03T11:27:00.5702414+07:00",
+    "services":  [
+                     {
+                         "service":  "metro",
+                         "pid":  5324,
+                         "identityVerified":  true,
+                         "stopped":  true
+                     },
+                     {
+                         "service":  "appium",
+                         "pid":  7736,
+                         "identityVerified":  true,
+                         "stopped":  true
+                     }
+                 ],
+    "fontScaleRestored":  "1.0",
+    "fontScaleEvidence":  "final-font-scale.stdout.log",
+    "networkSettingChanged":  false,
+    "emulatorLeftRunning":  true,
+    "emulatorReason":  "Kept available for user review; no wipe/uninstall/data reset",
+    "appDataPreserved":  true,
+    "adbReverse":  "tcp:8081 retained for user restart; no device network setting changed",
+    "toolingLocation":  "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37"
+}

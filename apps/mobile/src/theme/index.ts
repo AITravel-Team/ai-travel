@@ -1,63 +1,289 @@
-// Temporary foundation values; not the approved product Design Tokens Contract.
-const primitives = {
-  white: '#FFFFFF',
-  ink: '#17202A',
-  muted: '#414D5C',
-  space4: 16,
-  space6: 24,
+export const primitiveTokens = {
+  color: {
+    navy: '#101C38',
+    cobalt: '#2558EF',
+    cobaltPressed: '#1940B8',
+    lime: '#D6EE7A',
+    canvas: '#F7F9FD',
+    surface: '#FFFFFF',
+    secondaryText: '#5A6477',
+    controlBorder: '#8290AA',
+    subtleBorder: '#CBD2E1',
+    selectedSurface: '#E9EEFF',
+    disabledSurface: '#E2E7F0',
+    disabledText: '#586276',
+    error: '#AD263D',
+    errorSurface: '#FFF0F2',
+    warning: '#805300',
+    warningSurface: '#FFF4D6',
+    success: '#206947',
+    successSurface: '#E9F6EF',
+    info: '#254D86',
+    infoSurface: '#EDF3FC',
+    unknown: '#67458B',
+    unknownSurface: '#F5EFFB',
+  },
+  spacing: {
+    1: 4,
+    2: 8,
+    3: 12,
+    4: 16,
+    6: 24,
+    8: 32,
+    12: 48,
+  },
+  radius: { control: 14, media: 18, readingSurface: 28 },
+  typography: {
+    family: {
+      display: 'Outfit',
+      body: 'Plus Jakarta Sans',
+      fallback: 'system',
+    },
+    weight: { regular: '400', semiBold: '600', bold: '700' },
+    size: {
+      display: { fontSize: 40, lineHeight: 46 },
+      title: { fontSize: 34, lineHeight: 42 },
+      section: { fontSize: 24, lineHeight: 32 },
+      body: { fontSize: 16, lineHeight: 24 },
+      action: { fontSize: 15, lineHeight: 22 },
+      label: { fontSize: 12, lineHeight: 18 },
+      navigation: { fontSize: 11, lineHeight: 16 },
+    },
+  },
+  focus: {
+    button: { gap: 2 },
+    field: { borderWidth: 2 },
+  },
+  controlMinHeight: 48,
+} as const;
+
+// Tên semantic do M04 đề xuất, chờ M05 xác nhận.
+export const semanticTheme = {
+  color: {
+    text: {
+      primary: primitiveTokens.color.navy,
+      secondary: primitiveTokens.color.secondaryText,
+      disabled: primitiveTokens.color.disabledText,
+    },
+    surface: {
+      canvas: primitiveTokens.color.canvas,
+      default: primitiveTokens.color.surface,
+      selected: primitiveTokens.color.selectedSurface,
+      disabled: primitiveTokens.color.disabledSurface,
+    },
+    action: {
+      primary: primitiveTokens.color.cobalt,
+      primaryPressed: primitiveTokens.color.cobaltPressed,
+      accent: primitiveTokens.color.lime,
+      onAccent: primitiveTokens.color.navy,
+      selectedSurface: primitiveTokens.color.selectedSurface,
+      disabledSurface: primitiveTokens.color.disabledSurface,
+    },
+    border: {
+      control: primitiveTokens.color.controlBorder,
+      subtle: primitiveTokens.color.subtleBorder,
+      focus: primitiveTokens.color.cobalt,
+    },
+    feedback: {
+      error: { foreground: primitiveTokens.color.error, surface: primitiveTokens.color.errorSurface },
+      warning: {
+        foreground: primitiveTokens.color.warning,
+        surface: primitiveTokens.color.warningSurface,
+      },
+      success: {
+        foreground: primitiveTokens.color.success,
+        surface: primitiveTokens.color.successSurface,
+      },
+      info: { foreground: primitiveTokens.color.info, surface: primitiveTokens.color.infoSurface },
+      unknown: {
+        foreground: primitiveTokens.color.unknown,
+        surface: primitiveTokens.color.unknownSurface,
+        borderStyle: 'dashed',
+        requiresLabel: true,
+      },
+    },
+  },
+  spacing: {
+    xs: primitiveTokens.spacing[1],
+    sm: primitiveTokens.spacing[2],
+    md: primitiveTokens.spacing[3],
+    lg: primitiveTokens.spacing[4],
+    xl: primitiveTokens.spacing[6],
+    '2xl': primitiveTokens.spacing[8],
+    '3xl': primitiveTokens.spacing[12],
+    screenInset: primitiveTokens.spacing[6],
+  },
+  radius: primitiveTokens.radius,
+  layout: { controlMinHeight: primitiveTokens.controlMinHeight },
+  focus: {
+    button: {
+      ringColor: primitiveTokens.color.navy,
+      gapColor: primitiveTokens.color.surface,
+      gap: primitiveTokens.focus.button.gap,
+    },
+    field: {
+      borderColor: primitiveTokens.color.cobalt,
+      borderWidth: primitiveTokens.focus.field.borderWidth,
+      borderPlacement: 'inside',
+      outerBuffer: true,
+    },
+  },
+  typography: {
+    display: {
+      ...primitiveTokens.typography.size.display,
+      fontFamily: primitiveTokens.typography.family.display,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+    title: {
+      ...primitiveTokens.typography.size.title,
+      fontFamily: primitiveTokens.typography.family.display,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+    section: {
+      ...primitiveTokens.typography.size.section,
+      fontFamily: primitiveTokens.typography.family.display,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+    body: {
+      ...primitiveTokens.typography.size.body,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.regular,
+    },
+    bodyStrong: {
+      ...primitiveTokens.typography.size.body,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+    action: {
+      ...primitiveTokens.typography.size.action,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.bold,
+    },
+    label: {
+      ...primitiveTokens.typography.size.label,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+    caption: {
+      ...primitiveTokens.typography.size.label,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.regular,
+    },
+    navigation: {
+      ...primitiveTokens.typography.size.navigation,
+      fontFamily: primitiveTokens.typography.family.body,
+      fontFamilyFallback: primitiveTokens.typography.family.fallback,
+      fontWeight: primitiveTokens.typography.weight.semiBold,
+    },
+  },
 } as const;
 
 export const foundationTheme = {
   color: {
-    surface: primitives.white,
-    text: primitives.ink,
-    secondaryText: primitives.muted,
+    surface: semanticTheme.color.surface.default,
+    text: semanticTheme.color.text.primary,
+    secondaryText: semanticTheme.color.text.secondary,
   },
-  spacing: { contentGap: primitives.space4, screenInset: primitives.space6 },
-  typography: { title: { fontSize: 28, lineHeight: 36 }, body: { fontSize: 16, lineHeight: 24 } },
+  spacing: {
+    contentGap: semanticTheme.spacing.lg,
+    screenInset: semanticTheme.spacing.screenInset,
+  },
+  typography: {
+    title: {
+      fontSize: semanticTheme.typography.title.fontSize,
+      lineHeight: semanticTheme.typography.title.lineHeight,
+    },
+    body: {
+      fontSize: semanticTheme.typography.body.fontSize,
+      lineHeight: semanticTheme.typography.body.lineHeight,
+    },
+  },
 } as const;
 
-// Official DS v2.1 (PO-2026-11-25-02). System fonts, one light theme.
+// Compatibility export. Field LEGACY giữ giá trị cũ; field derived chờ M05 xác nhận.
 export const theme = {
   color: {
-    surface: { canvas: '#FFFFFF', default: '#FFFFFF', raised: '#FFFFFF', subtle: '#F3FAFB' },
-    text: { primary: '#0B2B36', secondary: '#4A6670', inverse: '#FFFFFF', link: '#086B7C' },
+    surface: {
+      canvas: semanticTheme.color.surface.canvas,
+      default: semanticTheme.color.surface.default,
+      // M04-proposed, derived, chờ M05 xác nhận
+      raised: semanticTheme.color.surface.default,
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
+      subtle: '#F3FAFB',
+    },
+    text: {
+      primary: semanticTheme.color.text.primary,
+      secondary: semanticTheme.color.text.secondary,
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
+      inverse: '#FFFFFF',
+      // M04-proposed, derived, chờ M05 xác nhận
+      link: semanticTheme.color.action.primary,
+    },
     action: {
-      primary: '#086B7C',
-      primaryPressed: '#064E5C',
+      primary: semanticTheme.color.action.primary,
+      primaryPressed: semanticTheme.color.action.primaryPressed,
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
       onPrimary: '#FFFFFF',
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
       secondarySurface: '#F3FAFB',
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
       secondaryPressed: '#CDEDF3',
+      // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
       onSecondary: '#086B7C',
-      disabled: '#DCE7EA',
-      onDisabled: '#435E67',
-      selectedSurface: '#E3F6FA',
-      selectedText: '#0B4F5C',
+      disabled: semanticTheme.color.action.disabledSurface,
+      onDisabled: semanticTheme.color.text.disabled,
+      selectedSurface: semanticTheme.color.action.selectedSurface,
+      // M04-proposed, derived, chờ M05 xác nhận
+      selectedText: semanticTheme.color.text.primary,
     },
-    border: { default: '#0A8CA3', subtle: '#CFE7EB', error: '#B3261E', focus: '#064E5C' },
+    border: {
+      default: semanticTheme.color.border.control,
+      subtle: semanticTheme.color.border.subtle,
+      error: semanticTheme.color.feedback.error.foreground,
+      focus: semanticTheme.color.border.focus,
+    },
     feedback: {
-      error: '#B3261E',
-      onError: '#8C1D18',
-      errorSurface: '#FDECEA',
-      warning: '#714300',
-      onWarning: '#714300',
-      warningSurface: '#FFF4DC',
-      success: '#14532D',
-      onSuccess: '#14532D',
-      successSurface: '#E6F4EA',
-      info: '#0B4F5C',
-      onInfo: '#0B4F5C',
-      infoSurface: '#E3F6FA',
-      unknown: '#334B55',
-      onUnknown: '#334B55',
-      unknownSurface: '#EDF2F4',
+      error: semanticTheme.color.feedback.error.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      onError: semanticTheme.color.feedback.error.foreground,
+      errorSurface: semanticTheme.color.feedback.error.surface,
+      warning: semanticTheme.color.feedback.warning.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      onWarning: semanticTheme.color.feedback.warning.foreground,
+      warningSurface: semanticTheme.color.feedback.warning.surface,
+      success: semanticTheme.color.feedback.success.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      onSuccess: semanticTheme.color.feedback.success.foreground,
+      successSurface: semanticTheme.color.feedback.success.surface,
+      info: semanticTheme.color.feedback.info.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      onInfo: semanticTheme.color.feedback.info.foreground,
+      infoSurface: semanticTheme.color.feedback.info.surface,
+      unknown: semanticTheme.color.feedback.unknown.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      onUnknown: semanticTheme.color.feedback.unknown.foreground,
+      unknownSurface: semanticTheme.color.feedback.unknown.surface,
     },
+    // M04-proposed, derived, chờ M05 xác nhận
     diff: {
-      removed: '#8C1D18',
-      removedSurface: '#FDECEA',
-      added: '#14532D',
-      addedSurface: '#E6F4EA',
+      // M04-proposed, derived, chờ M05 xác nhận
+      removed: semanticTheme.color.feedback.error.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      removedSurface: semanticTheme.color.feedback.error.surface,
+      // M04-proposed, derived, chờ M05 xác nhận
+      added: semanticTheme.color.feedback.success.foreground,
+      // M04-proposed, derived, chờ M05 xác nhận
+      addedSurface: semanticTheme.color.feedback.success.surface,
     },
+    // LEGACY, không thuộc DS3, giữ để DayHeader không vỡ, chờ M05 xác nhận mapping
     decoration: {
       sea: '#22D3EE',
       lantern: '#FFB703',
@@ -65,18 +291,70 @@ export const theme = {
       onLantern: '#7A4300',
     },
   },
-  spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 },
-  radius: { control: 12, card: 16, panel: 20, pill: 999 },
-  layout: { screenInset: 24, contentGap: 16, controlMinTarget: 48, controlMinHeight: 48 },
+  spacing: {
+    xs: semanticTheme.spacing.xs,
+    sm: semanticTheme.spacing.sm,
+    md: semanticTheme.spacing.lg,
+    lg: semanticTheme.spacing.xl,
+    xl: semanticTheme.spacing['2xl'],
+  },
+  radius: {
+    control: primitiveTokens.radius.control,
+    // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
+    card: 16,
+    // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
+    panel: 20,
+    // LEGACY, giá trị cũ, chưa có mapping DS3, chờ M05 xác nhận
+    pill: 999,
+  },
+  layout: {
+    screenInset: semanticTheme.spacing.screenInset,
+    contentGap: semanticTheme.spacing.lg,
+    controlMinTarget: semanticTheme.layout.controlMinHeight,
+    controlMinHeight: semanticTheme.layout.controlMinHeight,
+  },
   typography: {
-    title: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const },
-    day: { fontSize: 22, lineHeight: 28, fontWeight: '700' as const },
-    body: { fontSize: 16, lineHeight: 24, fontWeight: '400' as const },
-    bodyStrong: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
-    label: { fontSize: 14, lineHeight: 20, fontWeight: '500' as const },
-    time: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
-    button: { fontSize: 16, lineHeight: 24, fontWeight: '700' as const },
-    caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' as const },
+    title: {
+      fontSize: semanticTheme.typography.title.fontSize,
+      lineHeight: semanticTheme.typography.title.lineHeight,
+      fontWeight: semanticTheme.typography.title.fontWeight,
+    },
+    day: {
+      fontSize: semanticTheme.typography.section.fontSize,
+      lineHeight: semanticTheme.typography.section.lineHeight,
+      fontWeight: semanticTheme.typography.section.fontWeight,
+    },
+    body: {
+      fontSize: semanticTheme.typography.body.fontSize,
+      lineHeight: semanticTheme.typography.body.lineHeight,
+      fontWeight: semanticTheme.typography.body.fontWeight,
+    },
+    bodyStrong: {
+      fontSize: semanticTheme.typography.bodyStrong.fontSize,
+      lineHeight: semanticTheme.typography.bodyStrong.lineHeight,
+      fontWeight: semanticTheme.typography.bodyStrong.fontWeight,
+    },
+    label: {
+      fontSize: semanticTheme.typography.label.fontSize,
+      lineHeight: semanticTheme.typography.label.lineHeight,
+      fontWeight: semanticTheme.typography.label.fontWeight,
+    },
+    time: {
+      fontSize: semanticTheme.typography.bodyStrong.fontSize,
+      lineHeight: semanticTheme.typography.bodyStrong.lineHeight,
+      fontWeight: semanticTheme.typography.bodyStrong.fontWeight,
+    },
+    button: {
+      fontSize: semanticTheme.typography.action.fontSize,
+      lineHeight: semanticTheme.typography.action.lineHeight,
+      fontWeight: semanticTheme.typography.action.fontWeight,
+    },
+    caption: {
+      fontSize: semanticTheme.typography.caption.fontSize,
+      lineHeight: semanticTheme.typography.caption.lineHeight,
+      fontWeight: semanticTheme.typography.caption.fontWeight,
+    },
   },
 } as const;
+
 export type Theme = typeof theme;

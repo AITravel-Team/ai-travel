@@ -1,0 +1,70 @@
+{
+  "executionId": "W4-20261202-001",
+  "timezone": "Asia/Bangkok",
+  "baseline": "e627987e8097c11d308a31900056ac43149cc629",
+  "outputFormat": "Combined stdout/stderr as returned by exec_command; each command keeps its own result.",
+  "environmentProbe": {
+    "chunk_id": "1bb588",
+    "wall_time_seconds": 0.2323396,
+    "exit_code": 0,
+    "original_token_count": 814,
+    "output": "{\n  \"capturedAt\": \"2026-12-02T16:04:41.875Z\",\n  \"timezone\": \"Asia/Bangkok\",\n  \"node\": \"v24.21.0\",\n  \"platform\": \"win32\",\n  \"commands\": [\n    {\n      \"command\": \"node --version\",\n      \"startedAt\": \"2026-12-02T16:04:41.920Z\",\n      \"finishedAt\": \"2026-12-02T16:04:41.952Z\",\n      \"exitCode\": 0,\n      \"signal\": null,\n      \"stdout\": \"v24.21.0\\r\\n\",\n      \"stderr\": \"\",\n      \"launchError\": null\n    },\n    {\n      \"command\": \"pnpm --version\",\n      \"startedAt\": \"2026-12-02T16:04:41.952Z\",\n      \"finishedAt\": \"2026-12-02T16:04:41.953Z\",\n      \"exitCode\": null,\n      \"signal\": null,\n      \"stdout\": \"\",\n      \"stderr\": \"\",\n      \"launchError\": {\n        \"code\": \"ENOENT\",\n        \"message\": \"spawnSync pnpm ENOENT\"\n      }\n    }\n  ],\n  \"paths\": [\n    {\n      \"path\": \"node_modules/.bin/tsc.cmd\",\n      \"exists\": false\n    },\n    {\n      \"path\": \"apps/mobile/node_modules\",\n      \"exists\": false\n    },\n    {\n      \"path\": \"apps/mobile/node_modules/.bin/tsc.cmd\",\n      \"exists\": false\n    },\n    {\n      \"path\": \"apps/mobile/node_modules/expo/package.json\",\n      \"exists\": false\n    },\n    {\n      \"path\": \"apps/mobile/node_modules/react-native/package.json\",\n      \"exists\": false\n    },\n    {\n      \"path\": \"node_modules/playwright/package.json\",\n      \"exists\": false\n    }\n  ],\n  \"sdkRoots\": [\n    {\n      \"path\": \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Android\\\\Sdk\",\n      \"exists\": true,\n      \"adb\": true,\n      \"emulator\": true\n    }\n  ],\n  \"playwrightModuleConfigured\": false,\n  \"rootNodeModules\": [\n    \".bin\",\n    \".package-lock.json\",\n    \"@turbo\",\n    \"turbo\"\n  ],\n  \"rootManifest\": {\n    \"name\": \"ai-travel\",\n    \"version\": \"0.0.0\",\n    \"private\": true,\n    \"packageManager\": \"pnpm@11.25.0\",\n    \"engines\": {\n      \"node\": \">=24 <25\"\n    },\n    \"scripts\": {\n      \"dev\": \"turbo run dev\",\n      \"build\": \"turbo run build\",\n      \"lint\": \"turbo run lint\",\n      \"typecheck\": \"turbo run typecheck\"\n    },\n    \"devDependencies\": {\n      \"turbo\": \"2.11.11\"\n    }\n  },\n  \"mobileManifest\": {\n    \"name\": \"@ai-travel/mobile\",\n    \"version\": \"0.0.0\",\n    \"private\": true,\n    \"main\": \"expo-router/entry\",\n    \"scripts\": {\n      \"dev\": \"expo start\",\n      \"android\": \"expo start --android\",\n      \"ios\": \"expo start --ios\",\n      \"web\": \"expo start --web\",\n      \"build\": \"expo export --platform all\",\n      \"typecheck\": \"tsc --noEmit\",\n      \"test:storage\": \"node --experimental-strip-types --test tests/storage/*.test.mjs\",\n      \"test:week2\": \"node --experimental-strip-types --test tests/storage/*.test.mjs tests/itinerary/*.test.mjs tests/integration/*.test.mjs src/features/trip-input/__tests__/*.test.mjs src/features/generation/__tests__/*.test.mjs\"\n    },\n    \"dependencies\": {\n      \"@react-native-async-storage/async-storage\": \"2.2.0\",\n      \"expo\": \"58.0.26\",\n      \"expo-constants\": \"~58.0.16\",\n      \"expo-linking\": \"~58.0.17\",\n      \"expo-router\": \"~58.0.32\",\n      \"expo-status-bar\": \"58.0.5\",\n      \"react\": \"19.3.0\",\n      \"react-dom\": \"19.3.0\",\n      \"react-native\": \"0.88.1\",\n      \"react-native-safe-area-context\": \"~5.11.1\",\n      \"react-native-screens\": \"~4.30.1\",\n      \"react-native-web\": \"^0.21.4\"\n    },\n    \"devDependencies\": {\n      \"@types/react\": \"~19.3.0\",\n      \"typescript\": \"~6.0.3\"\n    }\n  }\n}\nMedium_Phone_API_37.0\r\n",
+    "command": "@'\nconst fs=require('node:fs');const cp=require('node:child_process');const path=require('node:path');\nfunction capture(file,args){const start=new Date().toISOString();const r=cp.spawnSync(file,args,{encoding:'utf8',windowsHide:true});return {command:[file,...args].join(' '),startedAt:start,finishedAt:new Date().toISOString(),exitCode:r.status,signal:r.signal,stdout:r.stdout||'',stderr:r.stderr||'',launchError:r.error?{code:r.error.code,message:r.error.message}:null};}\nconst roots=[process.env.ANDROID_HOME,process.env.ANDROID_SDK_ROOT,path.join(process.env.LOCALAPPDATA,'Android','Sdk')].filter(Boolean);const paths=['node_modules/.bin/tsc.cmd','apps/mobile/node_modules','apps/mobile/node_modules/.bin/tsc.cmd','apps/mobile/node_modules/expo/package.json','apps/mobile/node_modules/react-native/package.json','node_modules/playwright/package.json'];\nconst environment={capturedAt:new Date().toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,node:process.version,platform:process.platform,commands:[capture('node',['--version']),capture('pnpm',['--version'])],paths:paths.map(p=>({path:p,exists:fs.existsSync(p)})),sdkRoots:[...new Set(roots)].map(p=>({path:p,exists:fs.existsSync(p),adb:fs.existsSync(path.join(p,'platform-tools','adb.exe')),emulator:fs.existsSync(path.join(p,'emulator','emulator.exe'))})),playwrightModuleConfigured:!!process.env.PLAYWRIGHT_MODULE,rootNodeModules:fs.readdirSync('node_modules'),rootManifest:JSON.parse(fs.readFileSync('package.json','utf8')),mobileManifest:JSON.parse(fs.readFileSync('apps/mobile/package.json','utf8'))};\nconsole.log(JSON.stringify(environment,null,2));\n'@ | node\nemulator -list-avds",
+    "workdir": "D:\\cd3\\ai-travel",
+    "startedAtUtc": "2026-12-02 16:04:41 UTC",
+    "finishedAtUtc": "2026-12-02 16:04:42 UTC",
+    "context": "sandbox/use_default"
+  },
+  "pnpmShell": {
+    "chunk_id": "8a7c6e",
+    "wall_time_seconds": 0.172561,
+    "exit_code": 1,
+    "original_token_count": 103,
+    "output": "pnpm : The term 'pnpm' is not recognized as the name of a cmdlet, function, script file, or operable program. Check \r\nthe spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:2 char:1\r\n+ pnpm --version\r\n+ ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (pnpm:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\n",
+    "command": "pnpm --version",
+    "workdir": "D:\\cd3\\ai-travel",
+    "startedAtUtc": "2026-12-02 16:05:02 UTC",
+    "finishedAtUtc": "2026-12-02 16:05:02 UTC",
+    "context": "sandbox/use_default"
+  },
+  "adbSandbox": {
+    "chunk_id": "01a790",
+    "wall_time_seconds": 0,
+    "exit_code": 1,
+    "original_token_count": 27,
+    "output": "12-02 23:04:41.440  2092 14284 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n",
+    "command": "adb devices -l",
+    "workdir": "D:\\cd3\\ai-travel",
+    "startedAtUtc": "2026-12-02 16:04:41 UTC",
+    "finishedAtUtc": "2026-12-02 16:04:42 UTC",
+    "context": "sandbox/use_default"
+  },
+  "adbHost": {
+    "chunk_id": "93ac82",
+    "wall_time_seconds": 0.0000112,
+    "exit_code": 0,
+    "original_token_count": 7,
+    "output": "List of devices attached\r\n\r\n",
+    "command": "adb devices -l",
+    "workdir": "D:\\cd3\\ai-travel",
+    "startedAtUtc": "2026-12-02 16:04:56 UTC",
+    "finishedAtUtc": "2026-12-02 16:05:02 UTC",
+    "context": "host/require_escalated"
+  },
+  "classification": {
+    "node": "AVAILABLE",
+    "pnpm": "NOT FOUND IN SHELL PATH",
+    "mobileDependencies": "NOT INSTALLED AT INSPECTED WORKSPACE PATHS",
+    "avd": "DEFINED; NOT LAUNCHED BY THIS REVIEW",
+    "adbHost": "COMMAND SUCCEEDED; ZERO ATTACHED DEVICES",
+    "typecheck": "NOT RUN",
+    "export": "NOT RUN",
+    "webE2E": "NOT RUN",
+    "native": "NOT RUN"
+  },
+  "notes": [
+    "Sandbox ADB failure is an environment/tool context finding, not an application defect.",
+    "Host ADB result supersedes the sandbox failure only for device enumeration; it does not verify app runtime.",
+    "The environment probe wrapper exits 0 although its pnpm child launch failed; use pnpmShell.exit_code=1 for the shell check."
+  ]
+}

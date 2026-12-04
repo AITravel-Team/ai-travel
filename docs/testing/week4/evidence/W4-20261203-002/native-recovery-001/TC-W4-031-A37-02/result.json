@@ -1,0 +1,49 @@
+{
+  "id": "TC-W4-031-A37-02",
+  "ac": "AC-031",
+  "case": "TC-W4-031",
+  "trace": "[AC-031](../../product/acceptance-criteria.md#ac-031); FR-008 / US-008 / VI-1; Must.",
+  "title": "Explicit retry of deterministic mock error",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Trigger error",
+    "Choose Retry",
+    "Wait for error result again",
+    "Return to form"
+  ],
+  "expected": "Deterministic error hook can be retried without a false success",
+  "limits": "No network retry count assertion; mock retry remaining error is not a provider recovery failure",
+  "startedAt": "2026-12-03T04:09:47.523277+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "date",
+      "requested": "04/12/2026",
+      "actualAfterInput": "04/12/2026"
+    },
+    {
+      "field": "days",
+      "requested": "2",
+      "actualAfterInput": "2"
+    },
+    {
+      "field": "people",
+      "requested": "3",
+      "actualAfterInput": "3"
+    },
+    {
+      "field": "budget",
+      "requested": "300000",
+      "actualAfterInput": "300000"
+    },
+    {
+      "visibleTextFound": "Chưa thể tạo lịch trình mẫu"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:10:15.472130+00:00"
+}

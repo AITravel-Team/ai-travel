@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-03T05:29:53.340Z",
+  "results": [
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "devices",
+        "-l"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:52.744  6596  1824 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:52.863 17156 16488 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "settings",
+        "get",
+        "secure",
+        "enabled_accessibility_services"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:52.936 15592 18004 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "pm",
+        "list",
+        "packages",
+        "talkback"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:53.013 18024 16968 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "ime",
+        "list",
+        "-s"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:53.083 16604 13928 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "settings",
+        "get",
+        "secure",
+        "default_input_method"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:53.147 16404 17088 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "settings",
+        "get",
+        "secure",
+        "show_ime_with_hard_keyboard"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:53.211 13792 16708 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "settings",
+        "get",
+        "system",
+        "font_scale"
+      ],
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 12:29:53.287 12100   220 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n"
+    }
+  ]
+}

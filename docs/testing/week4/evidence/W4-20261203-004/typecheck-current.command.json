@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-03T06:03:12.743Z",
+  "finishedAt": "2026-12-03T06:03:16.282Z",
+  "cwd": "D:\\cd3\\ai-travel\\apps\\mobile",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "node_modules/typescript/bin/tsc",
+    "--noEmit"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "typecheck-current.stdout.log",
+  "stderr": "typecheck-current.stderr.log"
+}

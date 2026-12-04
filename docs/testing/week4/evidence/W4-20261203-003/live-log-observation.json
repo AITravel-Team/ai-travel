@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-03T04:51:10.429Z",
+  "file": "docs/testing/week4/evidence/W4-20261203-002/emulator.stdout.log",
+  "before": {
+    "bytes": 13678,
+    "sha256": "4961e140b182aa19e883264770cb762913d2448f0d19122351edc3a790c52226"
+  },
+  "currentBytes": 17839,
+  "currentSha256": "74e1a82dccc6bf01e73cf5af5ed5bb5dd3fac0dc090670ea82b6d8260d40ecc4",
+  "prefixSha256": "4961e140b182aa19e883264770cb762913d2448f0d19122351edc3a790c52226",
+  "prefixPreserved": true,
+  "launch": {
+    "startedAt": "2026-12-03T10:53:20.0050340+07:00",
+    "pid": 7644,
+    "executable": "C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe",
+    "arguments": [
+      "-avd",
+      "Medium_Phone_API_37.0",
+      "-no-snapshot-save"
+    ],
+    "wipeData": false
+  },
+  "classification": "Existing emulator PID 7644 continues writing stdout; no audit edit/truncate/restore. Original prefix must be preserved."
+}

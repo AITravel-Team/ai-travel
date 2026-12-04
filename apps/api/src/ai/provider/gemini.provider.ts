@@ -21,6 +21,7 @@ import {
   type AiGenerateRequest,
 } from './adapter';
 
+// Experimental sandbox defaults only; not an approved production provider/model/timeout policy.
 const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_TIMEOUT_MS = 15_000;
 const GEMINI_API_BASE_URL =

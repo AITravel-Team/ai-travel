@@ -2,7 +2,8 @@ import { forwardRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { TextInput, Text, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
+import { useComponentTypography } from './ComponentTypography';
 export interface TextFieldProps extends TextInputProps {
   label: string;
   required?: boolean;
@@ -11,38 +12,43 @@ export interface TextFieldProps extends TextInputProps {
 }
 export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldProps>(
   function TextField({ label, required, errorText, helperText, style, ...props }, ref) {
+    const type = useComponentTypography();
     const [focus, setFocus] = useState(false);
+    const disabled = props.editable === false || props.readOnly === true;
+    const borderWidth = t.focus.field.borderWidth;
+    // Reserve the focused border INSIDE the control, so half-width fields never clip or reflow.
     return (
-      <View style={{ gap: t.spacing.xs, flexShrink: 1 }}>
+      <View style={{ gap: t.spacing.xs, flexShrink: 1, minWidth: 0 }}>
         <View
           style={{
+            position: 'relative',
             borderRadius: t.radius.control,
             borderWidth: 1,
-            borderColor: errorText ? t.color.border.error : t.color.border.default,
-            paddingHorizontal: t.spacing.md,
-            paddingVertical: t.spacing.sm,
+            borderColor: errorText ? t.color.feedback.error.foreground : t.color.border.control,
+            paddingHorizontal: t.spacing.lg,
+            paddingVertical: t.spacing.md,
             gap: t.spacing.xs,
-            minHeight: label ? 66 : t.layout.controlMinHeight,
-            backgroundColor: props.editable === false ? t.color.action.disabled : t.color.surface.canvas,
+            minHeight: t.layout.controlMinHeight,
+            backgroundColor: disabled ? t.color.surface.disabled : t.color.surface.default,
           }}
         >
-          {focus && (
+          {focus && !disabled && (
             <View
               pointerEvents="none"
+              accessible={false}
               style={{
                 position: 'absolute',
-                top: -4,
-                left: -4,
-                right: -4,
-                bottom: -4,
-                borderWidth: 2,
-                borderColor: t.color.border.focus,
-                borderRadius: t.radius.control + 4,
+                inset: -1,
+                borderRadius: t.radius.control,
+                borderWidth,
+                borderColor: errorText
+                  ? t.color.feedback.error.foreground
+                  : t.focus.field.borderColor,
               }}
             />
           )}
           {!!label && (
-            <Text style={{ ...t.typography.label, color: t.color.text.secondary }}>
+            <Text style={{ ...type.label, color: t.color.text.secondary }}>
               {label}
               {required ? ' *' : ''}
             </Text>
@@ -52,9 +58,14 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             ref={ref}
             accessibilityLabel={props.accessibilityLabel || label}
             accessibilityHint={errorText || helperText || props.accessibilityHint}
-            accessibilityState={{ disabled: props.editable === false }}
-            aria-disabled={props.editable === false}
+            accessibilityState={{ ...props.accessibilityState, disabled }}
+            aria-disabled={disabled}
+            aria-invalid={!!errorText}
+            aria-required={required}
             placeholderTextColor={t.color.text.secondary}
+            onChangeText={(value) => {
+              if (!disabled) props.onChangeText?.(value);
+            }}
             onFocus={(e) => {
               setFocus(true);
               props.onFocus?.(e);
@@ -65,21 +76,21 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             }}
             style={[
               {
-                ...t.typography.bodyStrong,
-                color: props.editable === false ? t.color.action.onDisabled : t.color.text.primary,
+                ...type.bodyStrong,
+                color: disabled ? t.color.text.disabled : t.color.text.primary,
                 padding: 0,
-                minHeight: 24,
+                minHeight: t.typography.body.lineHeight,
               },
               style,
             ]}
           />
         </View>
-        {(errorText || helperText) && (
+        {!!(errorText || helperText) && (
           <Text
             accessibilityLiveRegion="polite"
             style={{
-              ...t.typography.label,
-              color: errorText ? t.color.feedback.onError : t.color.text.secondary,
+              ...type.caption,
+              color: errorText ? t.color.feedback.error.foreground : t.color.text.secondary,
             }}
           >
             {errorText ? '! ' : ''}

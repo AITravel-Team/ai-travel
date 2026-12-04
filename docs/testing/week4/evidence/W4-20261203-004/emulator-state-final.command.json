@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-03T06:18:35.724Z",
+  "finishedAt": "2026-12-03T06:18:36.647Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "-c",
+    "import json,subprocess\nadb=r'C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe'\nchecks={\n 'devices':['devices','-l'],\n 'ime':['-s','emulator-5554','shell','settings','get','secure','show_ime_with_hard_keyboard'],\n 'font_scale':['-s','emulator-5554','shell','settings','get','system','font_scale'],\n 'wifi':['-s','emulator-5554','shell','settings','get','global','wifi_on'],\n 'accessibility_services':['-s','emulator-5554','shell','settings','get','secure','enabled_accessibility_services'],\n 'accessibility_enabled':['-s','emulator-5554','shell','settings','get','secure','accessibility_enabled'],\n 'metro_reverse':['-s','emulator-5554','reverse','--list']}\nrows={}\nfor key,args in checks.items():\n p=subprocess.run([adb,*args],capture_output=True,text=True,timeout=15)\n rows[key]={'command':[adb,*args],'exitCode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nprint(json.dumps(rows,ensure_ascii=False,indent=2))"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "emulator-state-final.stdout.log",
+  "stderr": "emulator-state-final.stderr.log"
+}

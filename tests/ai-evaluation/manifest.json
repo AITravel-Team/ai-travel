@@ -280,5 +280,11 @@
         }
       ]
     }
-  ]
+  ],
+  "dataProvenance": {
+    "status": "SYNTHETIC_UNVERIFIED",
+    "usage": "Technical parser/prompt sandbox only; not a verified POI catalog or approved held-out pilot.",
+    "openingHours": "Illustrative fixture values; no verified provenance supplied. Do not use as operational facts.",
+    "pilotManifestApproval": "PENDING M08/M10 review; expected outcomes are fixture expectations, not approved release criteria."
+  }
 }
