@@ -48,6 +48,24 @@ export type TripInputValidationResult =
       contextError?: 'destination-date-unavailable';
     };
 
+export function prepareTripInputForValidation(
+  values: TripInputFormValues,
+  canonicalGroupTotalVnd?: number,
+): TripInputFormValues {
+  if (
+    canonicalGroupTotalVnd === undefined ||
+    (values.budgetBasis !== 'person' && values.budgetBasis !== 'group')
+  ) {
+    return values;
+  }
+
+  return {
+    ...values,
+    budgetAmount: String(canonicalGroupTotalVnd),
+    budgetBasis: 'group',
+  };
+}
+
 export function selectBudgetBasis(
   budget: Pick<MoneyInput, 'basis' | 'groupTotalVnd'>,
   basis: BudgetBasis,
