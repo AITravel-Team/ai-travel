@@ -21,7 +21,7 @@ import {
   type AiGenerateRequest,
 } from './adapter';
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_TIMEOUT_MS = 15_000;
 const GEMINI_API_BASE_URL =
   'https://generativelanguage.googleapis.com/v1beta/models';
