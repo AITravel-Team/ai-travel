@@ -112,3 +112,20 @@ export interface LocalRecord {
   savedAt: string;
   saveStatus: SaveStatus;
 }
+
+/** M03 mapper projection; this is not the M08 adapter response schema. */
+export interface CandidateMappingActivityInput {
+  name: string;
+  poiId: string;
+  start: string | null;
+  end: string | null;
+}
+
+export interface CandidateMappingDayInput {
+  dayNumber: number;
+  activities: CandidateMappingActivityInput[];
+}
+
+export interface CandidateMappingInput {
+  days: CandidateMappingDayInput[];
+}

@@ -66,8 +66,42 @@ test('Reducer: START_EDITING initializes draft with revision 1 and does not chan
   assert.equal(nextState.draft.revision, 1);
   assert.equal(nextState.draft.pendingChanges.length, 0);
   assert.equal(nextState.draft.baseItineraryId, 'itin-dn-001');
+  assert.deepEqual(nextState.draft.proposedDays, nextState.currentItinerary.days);
+  assert.notStrictEqual(nextState.draft.proposedDays, nextState.currentItinerary.days);
   // Current itinerary giữ nguyên
   assert.deepEqual(nextState.currentItinerary, initialItinerary);
+});
+
+test('Reducer: START_EDITING preserves the existing draft and current itinerary', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng đã sửa',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const existingDraft = state.draft;
+  const currentItinerarySnapshot = structuredClone(state.currentItinerary);
+  const restartedState = itineraryReducer(state, {
+    type: 'START_EDITING',
+    draftId: 'draft-test-02',
+  });
+
+  assert.strictEqual(restartedState.draft, existingDraft);
+  assert.equal(restartedState.draft.id, 'draft-test-01');
+  assert.deepEqual(restartedState.currentItinerary, currentItinerarySnapshot);
 });
 
 test('Reducer: UPDATE_ACTIVITY with actual change increments revision and records pending change', () => {
@@ -299,7 +333,7 @@ test('Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or ha
   });
 
   // Validation phát hiện hard conflict
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   state = itineraryReducer(state, {
     type: 'SET_CHECK_RESULT',
     checkResult: check,
@@ -312,6 +346,46 @@ test('Reducer: CONFIRM_BATCH is blocked when checkResult has wrong draftId or ha
   assert.notEqual(blockedState.error, null);
   assert.match(blockedState.error, /hard conflict/);
   assert.equal(blockedState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: CONFIRM_BATCH does not apply a ready check from another draft', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng đã sửa',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const currentBeforeConfirm = state.currentItinerary;
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: {
+      draftId: 'draft-other',
+      draftRevision: state.draft.revision,
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+    },
+  });
+
+  const blockedState = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
+
+  assert.match(blockedState.error, /bản nháp khác/);
+  assert.deepEqual(blockedState.currentItinerary, currentBeforeConfirm);
+  assert.equal(blockedState.draft.id, 'draft-test-01');
 });
 
 test('Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when valid', () => {
@@ -356,7 +430,7 @@ test('Reducer: CONFIRM_BATCH succeeds and applies batch changes in one go when v
   assert.equal(state.draft.pendingChanges.length, 2);
 
   // Chạy validation hợp lệ cho draft revision 3
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(check.status, 'ready');
   assert.equal(check.conflicts.length, 0);
 
@@ -411,6 +485,140 @@ test('Reducer: DISCARD_DRAFT clears draft and checkResult without mutating curre
   assert.equal(discardedState.error, null);
   // Lịch chính thức không hề bị thay đổi
   assert.equal(discardedState.currentItinerary.days[0].activities[0].name, 'Chùa Linh Ứng');
+});
+
+test('Reducer: late check response after discard does not restore the draft or change currentItinerary', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-discarded',
+  });
+  const currentItinerarySnapshot = structuredClone(state.currentItinerary);
+  state = itineraryReducer(state, { type: 'DISCARD_DRAFT' });
+
+  const stateAfterDiscard = state;
+  const afterLateResponse = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: {
+      draftId: 'draft-discarded',
+      draftRevision: 1,
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+    },
+  });
+
+  assert.strictEqual(afterLateResponse, stateAfterDiscard);
+  assert.equal(afterLateResponse.draft, null);
+  assert.equal(afterLateResponse.checkResult, null);
+  assert.deepEqual(afterLateResponse.currentItinerary, currentItinerarySnapshot);
+});
+
+test('Reducer: late response from a discarded draft is stored but blocked for a new draft', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-old',
+  });
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng bản cũ',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+  const oldDraftCheck = {
+    draftId: 'draft-old',
+    draftRevision: 2,
+    status: 'ready',
+    conflicts: [],
+    consequences: ['Kết quả của draft cũ'],
+  };
+  const currentItinerarySnapshot = structuredClone(state.currentItinerary);
+  state = itineraryReducer(state, { type: 'DISCARD_DRAFT' });
+  state = itineraryReducer(state, {
+    type: 'START_EDITING',
+    draftId: 'draft-new',
+  });
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng bản mới',
+      poiId: 'poi-linh-ung',
+      start: '09:30',
+      end: '11:30',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const afterLateResponse = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: oldDraftCheck,
+  });
+
+  assert.equal(afterLateResponse.draft.id, 'draft-new');
+  assert.strictEqual(afterLateResponse.checkResult, oldDraftCheck);
+  assert.equal(afterLateResponse.lastGateEvaluation.code, 'BLOCKED_WRONG_DRAFT');
+  assert.deepEqual(afterLateResponse.currentItinerary, currentItinerarySnapshot);
+});
+
+test('Reducer: SET_CHECK_RESULT currently stores the response received later for the same draft revision', () => {
+  let state = itineraryReducer(createInitialState(createSampleItinerary()), {
+    type: 'START_EDITING',
+    draftId: 'draft-test-01',
+  });
+  state = itineraryReducer(state, {
+    type: 'UPDATE_ACTIVITY',
+    dayIndex: 1,
+    activity: {
+      id: 'act-1',
+      name: 'Chùa Linh Ứng đã sửa',
+      poiId: 'poi-linh-ung',
+      start: '09:00',
+      end: '11:00',
+      duration: 120,
+      travelEstimate: 15,
+      priceEstimate: 0,
+    },
+  });
+
+  const firstCheck = {
+    draftId: 'draft-test-01',
+    draftRevision: 2,
+    status: 'ready',
+    conflicts: [],
+    consequences: ['Kết quả được gửi trước'],
+  };
+  const laterCheck = {
+    ...firstCheck,
+    consequences: ['Kết quả được gửi sau'],
+  };
+
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: firstCheck,
+  });
+  assert.strictEqual(state.checkResult, firstCheck);
+
+  // This records current arrival-order behavior only; it does not define a correlation policy.
+  state = itineraryReducer(state, {
+    type: 'SET_CHECK_RESULT',
+    checkResult: laterCheck,
+  });
+
+  assert.strictEqual(state.checkResult, laterCheck);
+  assert.deepEqual(state.checkResult.consequences, ['Kết quả được gửi sau']);
+  assert.equal(state.draft.id, firstCheck.draftId);
+  assert.equal(state.draft.revision, firstCheck.draftRevision);
 });
 
 test('Reducer: KEEP_EDITING retains draft and pending changes intact', () => {

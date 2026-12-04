@@ -61,3 +61,16 @@ review_status: pending
 | **BLOCKED-DEPENDENCY:** Cancel/Reject discard prompt, Continue giữ draft; current không đổi trước atomic confirm | **Đã xong phần DS3 modal & atomic guard; giữ `BLOCKED` cho initial-proposal ack** | Hộp thoại bỏ nháp tại `ItineraryModule` đã chuyển sang DS3 (`radius.readingSurface`, `surface.default`, `useComponentTypography`); phần luồng cho initial proposal còn chờ contract ack từ M03/M09. |
 | **BLOCKED-INTEGRATION:** Save tại Timeline giao M06/M09; budget/daily/warning theo conditional scope | **Giữ BLOCKED** | Nút Save đã nối prop `onSaveTrip` tại Timeline; luồng Save sau initial-soft ack và daily/warning ledger chờ [W4-06 (#40)](https://github.com/AITravel-Team/ai-travel/issues/40), [W4-09 (#43)](https://github.com/AITravel-Team/ai-travel/issues/43) và quyết định conditional scope từ M01. |
 | **BLOCKED-NATIVE:** Test wrongresult/stale/hard/error/unknown/notchecked/checking, softreview trước confirm; cùng M10 kiểm `DS3-P01` | **Giữ BLOCKED / NOT RUN** | Unit tests cho `wrongresult`/`stale`/`hard`/`error`/`unknown`/`notchecked`/`checking`/`soft-only` đã chạy đạt ở tầng gate/reducer; kiểm thử UI sau contract ack, `tsc`, Web E2E và Native QA / `DS3-P01` chờ tích hợp cùng [W4-10 (#44 - M10)](https://github.com/AITravel-Team/ai-travel/issues/44). |
+
+
+## Integration recheck — 04/12/2026
+
+PO yêu cầu hoàn thiện tương thích sau khi PR #49 được merge. Đã đồng bộ main `54f55bd` vào nhánh PR #48 và xử lý conflict ItineraryModule: giữ DS3, confirmLock và chuyển về SC03 theo draft thực tế; giữ `runCheck` với expectedDayCount bắt buộc của M03.
+
+- Tất cả call validateDraft trong regression M07 nhận expectedDayCount từ currentItinerary.inputSnapshot.numberOfDays, không suy từ số ngày draft.
+- Bổ sung regression: draft thiếu ngày dù phần còn lại hợp lệ vẫn bị hard conflict và không confirm.
+- PASS: mobile tsc --noEmit; 128 tests (110 baseline/domain/shared components + 18 regression M07); diff check.
+- Evidence trên đây thay thế trạng thái typecheck NOT RUN/test counts cũ cho lần kiểm tra tích hợp này. Các kết quả trước đó vẫn là lịch sử theo build tương ứng.
+- NOT RUN: hydrated UI interaction, native iOS/Android, accessibility và DS3-P01. Tests reducer không chứng minh UI race/native PASS.
+- Soft acknowledgment representation, correlation orchestration, dataset/cost ledger/range và Save integration vẫn pending theo contracts; không tự đóng Issue #41 hoặc AC/release gates.
+- M03/M09 cần review lại head sau sửa; không coi các review cũ là xác nhận commit mới.

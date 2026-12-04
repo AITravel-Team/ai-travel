@@ -89,7 +89,7 @@ test('W4-07 regression: START_EDITING preserves existing active draft and checkR
     },
   });
 
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   state = itineraryReducer(state, {
     type: 'SET_CHECK_RESULT',
     checkResult: check,
@@ -119,7 +119,7 @@ for (const badTime of ['9:00', '24:00', '25:00', '09:60', '09:xx', '09:00abc', '
       dayIndex: 1,
       activity: { ...state.draft.proposedDays[0].activities[0], start: badTime },
     });
-    const startCheck = validateDraft(badStartState.draft);
+    const startCheck = validateDraft(badStartState.draft, badStartState.currentItinerary.inputSnapshot.numberOfDays);
     assert.equal(startCheck.status, 'conflict');
     assert.ok(startCheck.conflicts.some((c) => c.code === 'HARD_INVALID_TIME_RANGE' && c.severity === 'hard'));
     assert.equal(canConfirmDraft(badStartState.draft, startCheck).canConfirm, false);
@@ -129,7 +129,7 @@ for (const badTime of ['9:00', '24:00', '25:00', '09:60', '09:xx', '09:00abc', '
       dayIndex: 1,
       activity: { ...state.draft.proposedDays[0].activities[0], end: badTime },
     });
-    const endCheck = validateDraft(badEndState.draft);
+    const endCheck = validateDraft(badEndState.draft, badEndState.currentItinerary.inputSnapshot.numberOfDays);
     assert.equal(endCheck.status, 'conflict');
     assert.ok(endCheck.conflicts.some((c) => c.code === 'HARD_INVALID_TIME_RANGE' && c.severity === 'hard'));
     assert.equal(canConfirmDraft(badEndState.draft, endCheck).canConfirm, false);
@@ -161,7 +161,7 @@ test('W4-07 regression: strict HH:mm accepts 00:00-23:59 boundaries and adjacent
     },
   });
 
-  const check = validateDraft(state.draft);
+  const check = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   assert.equal(check.status, 'ready');
   assert.equal(check.conflicts.length, 0);
   assert.equal(canConfirmDraft(state.draft, check).canConfirm, true);
@@ -208,7 +208,7 @@ test('W4-07 regression: repeated CONFIRM_BATCH does not double-apply changes', (
   });
   state = itineraryReducer(state, {
     type: 'SET_CHECK_RESULT',
-    checkResult: validateDraft(state.draft),
+    checkResult: validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays),
   });
 
   const firstConfirm = itineraryReducer(state, { type: 'CONFIRM_BATCH' });
@@ -302,14 +302,14 @@ test('W4-07 view-model: getActivityTimeValidation detects invalid HH:mm, whitesp
       dayIndex: 1,
       activity: { ...state.draft.proposedDays[0].activities[0], start: padded, end: '10:00' },
     });
-    assert.equal(validateDraft(editedStart.draft).status, 'conflict');
+    assert.equal(validateDraft(editedStart.draft, editedStart.currentItinerary.inputSnapshot.numberOfDays).status, 'conflict');
 
     const editedEnd = itineraryReducer(state, {
       type: 'UPDATE_ACTIVITY',
       dayIndex: 1,
       activity: { ...state.draft.proposedDays[0].activities[0], start: '09:00', end: padded },
     });
-    assert.equal(validateDraft(editedEnd.draft).status, 'conflict');
+    assert.equal(validateDraft(editedEnd.draft, editedEnd.currentItinerary.inputSnapshot.numberOfDays).status, 'conflict');
   }
 
   const inverted = getActivityTimeValidation({ ...baseAct, start: '12:00', end: '10:00' });
@@ -330,7 +330,7 @@ test('W4-07 regression: rejected CONFIRM_BATCH due to stale state keeps draft no
     dayIndex: 1,
     activity: { ...state.draft.proposedDays[0].activities[0], name: 'Thay đổi 1' },
   });
-  const staleCheck = validateDraft(state.draft);
+  const staleCheck = validateDraft(state.draft, state.currentItinerary.inputSnapshot.numberOfDays);
   state = itineraryReducer(state, {
     type: 'UPDATE_ACTIVITY',
     dayIndex: 1,
@@ -379,4 +379,16 @@ test('W4-07 view-model: getReviewHeaderStatus avoids technical codes and reflect
   const softHeader = getReviewHeaderStatus(draft, softCheck, canConfirmDraft(draft, softCheck));
   assert.equal(softHeader.title, 'Xem lại thay đổi');
   assert.ok(softHeader.subtitle.includes('cảnh báo'));
+});
+
+
+test('W4-07 regression: expected day count comes from input, never truncated draft', () => {
+  const state = itineraryReducer(createInitialState(sampleItinerary()), {
+    type: 'START_EDITING', draftId: 'draft-missing-day',
+  });
+  const truncated = { ...state.draft, proposedDays: state.draft.proposedDays.slice(0, 1) };
+  const check = validateDraft(truncated, state.currentItinerary.inputSnapshot.numberOfDays);
+  assert.equal(check.status, 'conflict');
+  assert.ok(check.conflicts.some(c => c.code === 'HARD_MISSING_DAY_INDEX'));
+  assert.equal(canConfirmDraft(truncated, check).canConfirm, false);
 });
