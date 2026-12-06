@@ -1,0 +1,70 @@
+{
+  "id": "TC-W4-032-A37-01",
+  "ac": "AC-032",
+  "case": "TC-W4-032",
+  "trace": "[AC-032](../../product/acceptance-criteria.md#ac-032); FR-008 / US-008 / VI-1; Must.",
+  "title": "Unknown remains distinct and preserves form",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Use qaScenario=unknown",
+    "Snapshot and submit input",
+    "Inspect unknown state and return to form"
+  ],
+  "expected": "Unknown wording, no automatic Timeline, input preserved; no copied error recovery",
+  "limits": "No raw current/storage observer; no conclusion for pending unknown recovery policy",
+  "startedAt": "2026-12-03T04:10:15.473132+00:00",
+  "status": "FAIL",
+  "failureKind": "assertion-mismatch-needs-triage",
+  "error": "Input changed after unknown",
+  "actual": [
+    {
+      "field": "date",
+      "requested": "04/12/2026",
+      "actualAfterInput": "04/12/2026"
+    },
+    {
+      "field": "days",
+      "requested": "2",
+      "actualAfterInput": "2"
+    },
+    {
+      "field": "people",
+      "requested": "3",
+      "actualAfterInput": "3"
+    },
+    {
+      "field": "budget",
+      "requested": "300000",
+      "actualAfterInput": "300000"
+    },
+    {
+      "formSnapshot": {
+        "date": "04/12/2026",
+        "days": "2",
+        "people": "3",
+        "budget": "300000"
+      }
+    },
+    {
+      "visibleTextFound": "Chưa xác định kết quả"
+    },
+    {
+      "timelineActionPresent": false,
+      "errorRetryActionPresent": false
+    },
+    {
+      "formSnapshot": {
+        "date": "04/12/2026",
+        "days": "2",
+        "people": "3",
+        "budget": "300.000 VND"
+      }
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:10:39.302296+00:00"
+}

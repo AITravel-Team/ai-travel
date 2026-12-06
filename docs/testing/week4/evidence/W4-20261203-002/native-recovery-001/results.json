@@ -1,0 +1,236 @@
+[
+  {
+    "id": "TC-W4-031-A37-01",
+    "ac": "AC-031",
+    "case": "TC-W4-031",
+    "trace": "[AC-031](../../product/acceptance-criteria.md#ac-031); FR-008 / US-008 / VI-1; Must.",
+    "title": "Generation error returns to form with same input",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Use existing qaScenario=error hook",
+      "Fill and snapshot inputs",
+      "Generate",
+      "Return to form and compare inputs"
+    ],
+    "expected": "Error shown, all four editable required inputs unchanged after return",
+    "limits": "Mock error UI and input retention only; current snapshot and real provider not instrumented",
+    "startedAt": "2026-12-03T04:09:21.499082+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Input changed after error: {'date': '04/12/2026', 'days': '2', 'people': '3', 'budget': '300000'} -> {'date': '04/12/2026', 'days': '2', 'people': '3', 'budget': '300.000 VND'}",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      },
+      {
+        "formSnapshot": {
+          "date": "04/12/2026",
+          "days": "2",
+          "people": "3",
+          "budget": "300000"
+        }
+      },
+      {
+        "visibleTextFound": "Chưa thể tạo lịch trình mẫu"
+      },
+      {
+        "formSnapshot": {
+          "date": "04/12/2026",
+          "days": "2",
+          "people": "3",
+          "budget": "300.000 VND"
+        }
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:09:47.521770+00:00"
+  },
+  {
+    "id": "TC-W4-031-A37-02",
+    "ac": "AC-031",
+    "case": "TC-W4-031",
+    "trace": "[AC-031](../../product/acceptance-criteria.md#ac-031); FR-008 / US-008 / VI-1; Must.",
+    "title": "Explicit retry of deterministic mock error",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Trigger error",
+      "Choose Retry",
+      "Wait for error result again",
+      "Return to form"
+    ],
+    "expected": "Deterministic error hook can be retried without a false success",
+    "limits": "No network retry count assertion; mock retry remaining error is not a provider recovery failure",
+    "startedAt": "2026-12-03T04:09:47.523277+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      },
+      {
+        "visibleTextFound": "Chưa thể tạo lịch trình mẫu"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:10:15.472130+00:00"
+  },
+  {
+    "id": "TC-W4-032-A37-01",
+    "ac": "AC-032",
+    "case": "TC-W4-032",
+    "trace": "[AC-032](../../product/acceptance-criteria.md#ac-032); FR-008 / US-008 / VI-1; Must.",
+    "title": "Unknown remains distinct and preserves form",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Use qaScenario=unknown",
+      "Snapshot and submit input",
+      "Inspect unknown state and return to form"
+    ],
+    "expected": "Unknown wording, no automatic Timeline, input preserved; no copied error recovery",
+    "limits": "No raw current/storage observer; no conclusion for pending unknown recovery policy",
+    "startedAt": "2026-12-03T04:10:15.473132+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Input changed after unknown",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      },
+      {
+        "formSnapshot": {
+          "date": "04/12/2026",
+          "days": "2",
+          "people": "3",
+          "budget": "300000"
+        }
+      },
+      {
+        "visibleTextFound": "Chưa xác định kết quả"
+      },
+      {
+        "timelineActionPresent": false,
+        "errorRetryActionPresent": false
+      },
+      {
+        "formSnapshot": {
+          "date": "04/12/2026",
+          "days": "2",
+          "people": "3",
+          "budget": "300.000 VND"
+        }
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:10:39.302296+00:00"
+  },
+  {
+    "id": "TC-W4-033-A37-01",
+    "ac": "AC-033",
+    "case": "TC-W4-033",
+    "trace": "[AC-033](../../product/acceptance-criteria.md#ac-033); FR-008 / US-008 / VI-1; Must.",
+    "title": "Cancel mock generation without later UI navigation",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Generate with success hook",
+      "Choose return while loading if observable",
+      "Observe form across timer window"
+    ],
+    "expected": "Form remains visible after cancellation",
+    "limits": "Cancellation variant only; source clears timer, so does not establish a late response was delivered",
+    "startedAt": "2026-12-03T04:10:39.302296+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Loading cancellation window not observed; do not infer PASS",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 149, in run\n    task[\"function\"]()\n  File \"D:\\cd3\\ai-travel\\tests\\e2e\\android-api37\\recovery_suite.py\", line 80, in cancel\nRuntimeError: Loading cancellation window not observed; do not infer PASS\n",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "04/12/2026",
+        "actualAfterInput": "04/12/2026"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "budget",
+        "requested": "300000",
+        "actualAfterInput": "300000"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-03T04:11:03.180078+00:00"
+  }
+]

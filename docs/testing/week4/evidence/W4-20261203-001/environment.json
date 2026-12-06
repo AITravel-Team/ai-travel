@@ -1,0 +1,74 @@
+{
+  "executionId": "W4-20261203-001",
+  "capturedAt": "2026-12-02T17:03:40.684Z",
+  "timezone": "Asia/Bangkok",
+  "commands": {
+    "node": {
+      "command": "node --version",
+      "startedAt": "2026-12-02T17:03:40.684Z",
+      "finishedAt": "2026-12-02T17:03:40.724Z",
+      "context": "sandbox",
+      "exitCode": 0,
+      "stdout": "v24.21.0\r\n",
+      "stderr": "",
+      "launchError": null
+    },
+    "pnpm": {
+      "command": "powershell -NoProfile -Command pnpm --version",
+      "startedAt": "2026-12-02T17:03:40.725Z",
+      "finishedAt": "2026-12-02T17:03:40.947Z",
+      "context": "sandbox",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "pnpm : The term 'pnpm' is not recognized as the name of a cmdlet, function, script file, or operable program. Check \r\nthe spelling of the name, or if a path was included, verify that the path is correct and try again.\r\nAt line:1 char:1\r\n+ pnpm --version\r\n+ ~~~~\r\n    + CategoryInfo          : ObjectNotFound: (pnpm:String) [], CommandNotFoundException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\n",
+      "launchError": null
+    },
+    "adb": {
+      "command": "adb devices -l",
+      "startedAt": "2026-12-02T17:03:40.947Z",
+      "finishedAt": "2026-12-02T17:03:41.068Z",
+      "context": "sandbox",
+      "exitCode": 3221226505,
+      "stdout": "",
+      "stderr": "12-03 00:03:40.975  6436  1640 F adb.exe : adb_utils.cpp:315 Cannot mkdir '\\.android': Permission denied\r\n",
+      "launchError": null
+    },
+    "avds": {
+      "command": "emulator -list-avds",
+      "startedAt": "2026-12-02T17:03:41.068Z",
+      "finishedAt": "2026-12-02T17:03:41.108Z",
+      "context": "sandbox",
+      "exitCode": 0,
+      "stdout": "Medium_Phone_API_37.0\r\n",
+      "stderr": "",
+      "launchError": null
+    }
+  },
+  "paths": [
+    {
+      "path": "apps/mobile/node_modules",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules/.bin/tsc.cmd",
+      "exists": false
+    },
+    {
+      "path": "apps/mobile/node_modules/expo/package.json",
+      "exists": false
+    },
+    {
+      "path": "node_modules/.bin/tsc.cmd",
+      "exists": false
+    },
+    {
+      "path": "node_modules/playwright/package.json",
+      "exists": false
+    },
+    {
+      "path": "apps/api/package.json",
+      "exists": false
+    }
+  ],
+  "limitations": "No install, source-app change, emulator launch, network service or external message. Missing dependencies block runtime; no application FAIL inferred."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "TC-W4-069-A37-01",
+  "ac": "AC-069",
+  "case": "TC-W4-069",
+  "trace": "[AC-069](../../product/acceptance-criteria.md#ac-069); FR-019, FR-020 / US-016 / VI-2; Must.",
+  "title": "Confirm no-soft batch",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Confirm reviewed draft",
+    "Inspect Timeline for both names"
+  ],
+  "expected": "Both changes visible on Timeline; no extra soft acknowledgment required",
+  "limits": "No-soft UI apply; no observer for number of reducer invocations or auto-save writes",
+  "startedAt": "2026-12-03T04:08:26.644567+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "QA API37 - Bien buoi sang"
+    },
+    {
+      "visibleTextFound": "QA API37 - An trua"
+    },
+    {
+      "label": "Lưu lịch trình",
+      "enabled": true,
+      "expected": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:08:28.075526+00:00"
+}

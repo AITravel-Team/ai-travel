@@ -1,0 +1,43 @@
+{
+  "id": "TC-W4-021-A37-01",
+  "ac": "AC-021",
+  "case": "TC-W4-021",
+  "trace": "[AC-021](../../product/acceptance-criteria.md#ac-021); FR-006 / US-006 / VI-1; Must.",
+  "title": "Fractional per-person display preserves total",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Set group 1000000, people 3",
+    "Switch person then group"
+  ],
+  "expected": "Approximate per-person label; group total unchanged 1000000",
+  "limits": "UI assertions only; not full AC acceptance",
+  "startedAt": "2026-12-03T04:05:59.654508+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "budget",
+      "requested": "1000000",
+      "actualAfterInput": "1000000"
+    },
+    {
+      "visibleTextFound": "xấp xỉ"
+    },
+    {
+      "visibleTextFound": "1.000.000"
+    },
+    {
+      "visibleTextFound": "1.000.000"
+    },
+    {
+      "field": "budget",
+      "requested": "300000",
+      "actualAfterInput": "300000"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:06:14.307152+00:00"
+}

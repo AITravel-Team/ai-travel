@@ -1,0 +1,458 @@
+{
+  "executionId": "W4-20261202-001",
+  "startedAt": "2026-12-02T16:06:12.631Z",
+  "finishedAt": "2026-12-02T16:06:12.634Z",
+  "context": "Node read-only source inventory in sandbox; cwd D:/cd3/ai-travel",
+  "head": "e627987e8097c11d308a31900056ac43149cc629",
+  "issueSnapshot": "docs/testing/[W4-10 · M10].md",
+  "ac": {
+    "total": 111,
+    "unique": 111,
+    "incompleteCount": 9,
+    "incomplete": [
+      {
+        "id": "AC-018",
+        "title": "### AC-018 — Biên ngày chưa quyết định",
+        "source": "docs/product/acceptance-criteria.md#ac-018",
+        "trace": "- **Story / FR / BR:** [US-005](user-stories.md#us-005); [FR-005](prd-functional-requirements.md#fr-005); BR-01, BR-02 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05: cần rule/representation ngày và expected nhận/chặn cụ thể trước executable test.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-022",
+        "title": "### AC-022 — Đổi người hoặc biên số lớn chưa chốt",
+        "source": "docs/product/acceptance-criteria.md#ac-022",
+        "trace": "- **Story / FR / BR:** [US-006](user-stories.md#us-006); [FR-006](prd-functional-requirements.md#fr-006); BR-02 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-03/05: behavior khi đổi people và numerical bounds/format còn chờ review, không tự chọn max.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-036",
+        "title": "### AC-036 — Relevance rubric chưa khóa",
+        "source": "docs/product/acceptance-criteria.md#ac-036",
+        "trace": "- **Story / FR / BR:** [US-009](user-stories.md#us-009); [FR-009](prd-functional-requirements.md#fr-009); BR-01, BR-03, BR-04 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-06: rubric và target relevance chưa có baseline; policy grounded/tag đã kiểm ở AC khác, quality verdict còn blocked.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-065",
+        "title": "### AC-065 — Opening boundary chưa chốt",
+        "source": "docs/product/acceptance-criteria.md#ac-065",
+        "trace": "- **Story / FR / BR:** [US-015](user-stories.md#us-015); [FR-018](prd-functional-requirements.md#fr-018), [FR-032](prd-functional-requirements.md#fr-032); BR-03, BR-04, BR-05, BR-07, BR-08 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05: interval/date exceptions/timezone representation và expected cho biên cần review; không tự đặt rule.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-083",
+        "title": "### AC-083 — Mixed-record recovery còn pending",
+        "source": "docs/product/acceptance-criteria.md#ac-083",
+        "trace": "- **Story / FR / BR:** [US-019](user-stories.md#us-019); [FR-024](prd-functional-requirements.md#fr-024); BR-09 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08: mixed-record read/recovery policy/representation và expected toàn danh sách chưa chốt.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-089",
+        "title": "### AC-089 — Title validation còn pending",
+        "source": "docs/product/acceptance-criteria.md#ac-089",
+        "trace": "- **Story / FR / BR:** [US-021](user-stories.md#us-021); [FR-026](prd-functional-requirements.md#fr-026); BR-09 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 title policy/limits/active-record representation cần review trước executable AC.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-092",
+        "title": "### AC-092 — Delete active record chưa quyết định",
+        "source": "docs/product/acceptance-criteria.md#ac-092",
+        "trace": "- **Story / FR / BR:** [US-022](user-stories.md#us-022); [FR-027](prd-functional-requirements.md#fr-027); BR-09 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 delete-current/save-later semantics chưa duyệt; không có expected state cuối để báo pass.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-100",
+        "title": "### AC-100 — Retention evidence còn pending",
+        "source": "docs/product/acceptance-criteria.md#ac-100",
+        "trace": "- **Story / FR / BR:** [US-025](user-stories.md#us-025); [FR-030](prd-functional-requirements.md#fr-030); BR-09, BR-10 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-02: project/provider retention/logging/data-flow review chưa có evidence, không tự đặt thời gian.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      },
+      {
+        "id": "AC-109",
+        "title": "### AC-109 — Biên và taxonomy travel còn pending",
+        "source": "docs/product/acceptance-criteria.md#ac-109",
+        "trace": "- **Story / FR / BR:** [US-028](user-stories.md#us-028); [FR-011](prd-functional-requirements.md#fr-011); BR-01, BR-04, BR-05 ([nguồn](week-03-mvp-scope.md)).",
+        "pending": "- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05 travel data/applicability/buffer-boundary/taxonomy chưa review; giữ safeguard không full claim ở AC khác.; xem [pending register](prd.md#pending-decisions).",
+        "execution": "- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation."
+      }
+    ]
+  },
+  "inventory": [
+    {
+      "path": "apps/api",
+      "exists": true,
+      "entries": [
+        "AGENTS.md",
+        "README.md"
+      ]
+    },
+    {
+      "path": "apps/mobile/tests",
+      "exists": true,
+      "entries": [
+        "e2e",
+        "integration",
+        "itinerary",
+        "storage"
+      ]
+    },
+    {
+      "path": "apps/mobile/node_modules",
+      "exists": false,
+      "entries": []
+    },
+    {
+      "path": "tests/e2e",
+      "exists": false,
+      "entries": []
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "docs/testing/[W4-10 · M10].md",
+      "sha256": "d792e0bbf7d1ff72b381f5201f9ffe7890307f0dc21dac2762d9ad454111fbad"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "76fd9d5480f06b3d452d7d26a753e09136df54798f3e10ce499dca02efa32691"
+    },
+    {
+      "path": "apps/mobile/AGENTS.md",
+      "sha256": "d9a1577533ab65d4e94b4aa4ea0b6645f28f73703d9d082c2456aae76caec503"
+    },
+    {
+      "path": "apps/api/AGENTS.md",
+      "sha256": "89c47d297b3a7e78b8997c2cc8940548a4d73aa4dceb7e4f7a5cb23947b838bc"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ff64f3c0071ab4546852a99c2ff32a5856d8537de31563ebc4f2024e7009ce69"
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "sha256": "9a8e302082a9035b84eff5356b0e2a034e779fab49db747b5d6dcbb8aff55418"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "d9b86668df7f5fe64885e1650167c90702cf7d4a010d0ae6e086f1ce726afa28"
+    },
+    {
+      "path": "docs/product/ai-context.md",
+      "sha256": "082851b22b2312b3d19aea2d25013c8f6be848be2e9eefcfac15343e807a334f"
+    },
+    {
+      "path": "docs/product/decision-log.md",
+      "sha256": "d7021b21e2e41b94b5c1e6da6c5fa86dcb3cd356a7f1b7d1f6191a5851b8918e"
+    },
+    {
+      "path": "docs/product/acceptance-criteria.md",
+      "sha256": "e424e991a270caa62f721891e13af162f986dfcb0baa6be22368e89929cb0882"
+    },
+    {
+      "path": "docs/product/requirements-traceability.md",
+      "sha256": "0a36867548bbef19283f73c26f75498bd53191802b9ee78f8dadd8e38730159a"
+    },
+    {
+      "path": "docs/product/task07-technical-dependency-review.md",
+      "sha256": "4441ad45f4677e608183f4a3ab55ac53bcab49d453a9faabfd535232e373fea7"
+    },
+    {
+      "path": "docs/product/prd.md",
+      "sha256": "57dbf1d71de042d9f8b49d1157817d78dfd92986f68c75b477522d62a0541d47"
+    },
+    {
+      "path": "docs/product/week-03-mvp-scope.md",
+      "sha256": "aea944f01495bb207b42b2ef9d4ddc617e353d107c887a414f9410e7ab115eae"
+    },
+    {
+      "path": "docs/product/task07-design-handoff.md",
+      "sha256": "4ac85da2188923e8f96dc2981a28ad0e914a5e34658716a769e5474a196a66ce"
+    },
+    {
+      "path": "docs/design/design-system.md",
+      "sha256": "c2bfce25d8f0a1a696965ae6f107b6453e123fa6bc94e31653f2031101b86482"
+    },
+    {
+      "path": "docs/design/evidence/ds3-2026-12-01/prototype-qa.json",
+      "sha256": "ad7ccf94b010ca5f9fe1b42140ec8d6fda3c2eec3f69ca218c6e401e427ae990"
+    },
+    {
+      "path": "apps/mobile/src/theme/index.ts",
+      "sha256": "0c05d1f87bdcfa684ec97cfb153e1abf35b670e399b91b809787239bbbc4d6cf"
+    },
+    {
+      "path": "apps/mobile/src/contracts/types.ts",
+      "sha256": "94b5f021bc289a4b88687cdaedcdac74a4d244db63262d3dd034a7f507138c3a"
+    },
+    {
+      "path": "apps/mobile/src/prototype/PrototypeProvider.tsx",
+      "sha256": "1f9b71d58dd2cd55f6648e8a28d77aa585df0de2e2719cc8b706db75b8846d85"
+    },
+    {
+      "path": "apps/mobile/src/services/storage/tripStorage.ts",
+      "sha256": "2234421dba564af1cd790b26d599cfad5cded9cf1c045b3167a708a4e6665f77"
+    },
+    {
+      "path": "apps/mobile/tests/storage/tripStorage.test.mjs",
+      "sha256": "5717dda4bbb47a4abde524c071b2faa5479ecb52b096b6c2ff992061bf2c7b44"
+    },
+    {
+      "path": "docs/testing/w2-10/frontend-v21/README.md",
+      "sha256": "314c2cb7ca9f9d350e284c4c7f042d6fd9fe252f432e1bc6203847be8f3f335b"
+    }
+  ],
+  "excerpts": {
+    "theme": [
+      {
+        "line": 20,
+        "text": "// Official DS v2.1 (PO-2026-11-25-02). System fonts, one light theme."
+      }
+    ],
+    "generation": [
+      {
+        "line": 22,
+        "text": "import { createMockItinerary } from '../mocks/fixtures';"
+      },
+      {
+        "line": 32,
+        "text": "export function destinationToday() {"
+      },
+      {
+        "line": 38,
+        "text": "  }).format(new Date());"
+      },
+      {
+        "line": 61,
+        "text": "  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);"
+      },
+      {
+        "line": 77,
+        "text": "    timer.current = setTimeout(() => {"
+      },
+      {
+        "line": 88,
+        "text": "                createMockItinerary(next.input, `trip-${next.requestId}`),"
+      }
+    ],
+    "storageAdapter": [
+      {
+        "line": 9,
+        "text": "function createMemoryStorage() {"
+      },
+      {
+        "line": 10,
+        "text": "  const values = new Map();"
+      },
+      {
+        "line": 11,
+        "text": "  let failNextWrite = false;"
+      },
+      {
+        "line": 18,
+        "text": "      if (failNextWrite) {"
+      },
+      {
+        "line": 19,
+        "text": "        failNextWrite = false;"
+      },
+      {
+        "line": 30,
+        "text": "    failNextWrite() {"
+      },
+      {
+        "line": 31,
+        "text": "      failNextWrite = true;"
+      },
+      {
+        "line": 61,
+        "text": "test('rejects invalid records and unsupported schema versions', async (t) => {"
+      },
+      {
+        "line": 65,
+        "text": "  await t.test('rejects invalid record schema', async () => {"
+      },
+      {
+        "line": 67,
+        "text": "      schemaVersion: SCHEMA_VERSION,"
+      },
+      {
+        "line": 72,
+        "text": "    await assert.rejects(trips.list(), /record 0.*schema không khớp/);"
+      },
+      {
+        "line": 75,
+        "text": "  await t.test('rejects unsupported schema version', async () => {"
+      },
+      {
+        "line": 77,
+        "text": "      schemaVersion: 'unsupported-version',"
+      },
+      {
+        "line": 82,
+        "text": "    await assert.rejects(trips.list(), /schemaVersion/);"
+      },
+      {
+        "line": 85,
+        "text": "  await t.test('rejects numeric schema version', async () => {"
+      },
+      {
+        "line": 87,
+        "text": "      schemaVersion: 1,"
+      },
+      {
+        "line": 92,
+        "text": "    await assert.rejects(trips.list(), /schemaVersion/);"
+      },
+      {
+        "line": 97,
+        "text": "      schemaVersion: SCHEMA_VERSION,"
+      },
+      {
+        "line": 102,
+        "text": "    await assert.rejects(trips.list(), /schema không khớp/);"
+      },
+      {
+        "line": 105,
+        "text": "    await assert.rejects(trips.list(), /schema không khớp/);"
+      },
+      {
+        "line": 120,
+        "text": "  assert.ok(records.every((record) => record.schemaVersion === SCHEMA_VERSION));"
+      },
+      {
+        "line": 128,
+        "text": "  storage.failNextWrite();"
+      },
+      {
+        "line": 139,
+        "text": "  const raw = JSON.stringify([{ schemaVersion: SCHEMA_VERSION, itinerary: trip,"
+      },
+      {
+        "line": 142,
+        "text": "  await assert.rejects(createTripStorage(storage).list(), /schema không khớp/);"
+      },
+      {
+        "line": 146,
+        "text": "test('rejects legacy schema without deleting or overwriting records', async () => {"
+      },
+      {
+        "line": 148,
+        "text": "  const raw = JSON.stringify([{ schemaVersion: '0.1', itinerary: itinerary('legacy'),"
+      },
+      {
+        "line": 152,
+        "text": "  await assert.rejects(trips.save(itinerary('new')), /schemaVersion/);"
+      },
+      {
+        "line": 179,
+        "text": "    await assert.rejects(trips.save(trip), /schema hiện tại/);"
+      },
+      {
+        "line": 183,
+        "text": "test('round-trips a saved trip as schema 0.2 and returns null for unknown id', async () => {"
+      },
+      {
+        "line": 189,
+        "text": "  assert.equal(saved.schemaVersion, SCHEMA_VERSION);"
+      },
+      {
+        "line": 201,
+        "text": "  await assert.rejects(trips.save(trip), /schema hiện tại/);"
+      },
+      {
+        "line": 204,
+        "text": "  storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ schemaVersion: SCHEMA_VERSION,"
+      },
+      {
+        "line": 206,
+        "text": "  await assert.rejects(trips.list(), /schema không khớp/);"
+      },
+      {
+        "line": 215,
+        "text": "  storage.failNextWrite();"
+      },
+      {
+        "line": 241,
+        "text": "    { schemaVersion: SCHEMA_VERSION, itinerary: itinerary('valid'),"
+      },
+      {
+        "line": 243,
+        "text": "    { schemaVersion: '0.1', itinerary: itinerary('legacy'),"
+      },
+      {
+        "line": 249,
+        "text": "  await assert.rejects(trips.list(), /record 1.*schemaVersion/);"
+      },
+      {
+        "line": 250,
+        "text": "  await assert.rejects(trips.save(itinerary('another')), /schemaVersion/);"
+      },
+      {
+        "line": 262,
+        "text": "  await assert.rejects(trips.save(bad), /schema hiện tại/);"
+      }
+    ],
+    "e2eFixedDates": [
+      {
+        "path": "apps/mobile/tests/e2e/v21.cjs",
+        "matches": [
+          {
+            "line": 21,
+            "text": "    await field('Ngày khởi hành, bắt buộc').fill('28/11/2026');"
+          },
+          {
+            "line": 92,
+            "text": "    await button('Lưu lịch trình').click({ clickCount: 2 }); await button('Mở lịch trình 2026-11-28').waitFor();"
+          },
+          {
+            "line": 100,
+            "text": "    await button('Mở lịch trình 2026-11-28').click();"
+          }
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/e2e/week2.cjs",
+        "matches": [
+          {
+            "line": 10,
+            "text": " async function fill(){if(await button('Khu vực: chưa chọn').count())await button('Khu vực: chưa chọn').click();await textbox('Ngày khởi hành, bắt buộc').fill('28/11/2026');await textbox('Số ngày, bắt buộc').fill('2');await textbox('Số người, bắt buộc').fill('3');await page.getByRole('radio',{name:'Ngân sách Cả nhóm',exact:true}).click();await textbox('Số tiền ngân sách bằng VND, bắt buộc').focus();await textbox('Số tiền ngân sách bằng VND, bắt buộc').fill('1000000')}"
+          },
+          {
+            "line": 16,
+            "text": " await button('Lưu lịch trình').click();await page.getByRole('heading',{name:'Chuyến đi đã lưu',exact:true}).waitFor();await shot('refined-07-saved');let data=await page.evaluate(()=>JSON.parse(localStorage.getItem('@ai_travel_saved_trips')));assert.equal(data.length,1);assert.equal(data[0].itinerary.inputSnapshot.budget.groupTotalVnd,1000000);await button('Mở lịch trình 2026-11-28').click();await button('Lưu lịch trình').click();await button('Mở lịch trình 2026-11-28').waitFor();data=await page.evaluate(()=>JSON.parse(localStorage.getItem('@ai_travel_saved_trips')));assert.equal(data.length,1);await button('Mở lịch trình 2026-11-28').click();results.push('manual save → saved preview → reopen/update preserves one record and exact total');"
+          },
+          {
+            "line": 18,
+            "text": " await button('Xem chuyến đã lưu').click();await button('Mở lịch trình 2026-11-28').waitFor();await context.setOffline(true);await page.getByText('Bạn đang không có mạng',{exact:false}).waitFor();await shot('refined-12-offline');await button('Mở lịch trình 2026-11-28').click();await page.getByText('Đi biển cùng nhóm',{exact:true}).waitFor();await context.setOffline(false);results.push('loaded web app reopens local record with network disabled');"
+          },
+          {
+            "line": 19,
+            "text": " await page.goto(root+'/saved-trips',{waitUntil:'networkidle'});await button('Mở lịch trình 2026-11-28').click();await page.getByText('Đi biển cùng nhóm',{exact:true}).waitFor();results.push('reload/provider restart then reopen persisted data');"
+          }
+        ]
+      },
+      {
+        "path": "apps/mobile/tests/e2e/recovery-and-layout.cjs",
+        "matches": [
+          {
+            "line": 2,
+            "text": "(async()=>{fs.mkdirSync(process.env.EVIDENCE_DIR || 'test-artifacts',{recursive:true});const b=await chromium.launch({channel:'chrome',headless:true});const c=await b.newContext({viewport:{width:320,height:740}});const p=await c.newPage();const errors=[];let unloadPrompt=false;p.on('dialog',async d=>{unloadPrompt=true;await d.dismiss()});p.on('pageerror',e=>errors.push(e.message));await p.goto((process.env.BASE_URL || 'http://localhost:8085'),{waitUntil:'networkidle'});const input={region:'Đà Nẵng – Hội An',startDate:'2026-12-01',numberOfDays:1,travelerCount:2,budget:{rawAmount:'1000000',basis:'group',currency:'VND',groupTotalVnd:1000000}};const record={schemaVersion:'0.2',savedAt:new Date().toISOString(),saveStatus:'saved',itinerary:createMockItinerary(input,'qa-persist')};await p.evaluate(record=>localStorage.setItem('@ai_travel_saved_trips',JSON.stringify([record])),record);const button=n=>p.getByRole('button',{name:n,exact:true});await button('Mở lịch trình đã lưu').click();await button('Mở lịch trình 2026-12-01').click();await p.evaluate(()=>{const save=Storage.prototype.setItem;window.restoreWrites=()=>{Storage.prototype.setItem=save};Storage.prototype.setItem=function(k,v){if(k==='@ai_travel_saved_trips')throw new Error('QA write error');return save.call(this,k,v)}});await button('Lưu lịch trình').click();await p.getByText(/Lưu chưa thành công/).waitFor();assert.equal(await button('Chỉnh sửa lịch trình').count(),1);await p.evaluate(()=>window.restoreWrites());await button('Lưu lịch trình').click();await p.getByText('Đã lưu lịch trình trên thiết bị.').waitFor();"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Read-only source inspection is not runtime verification.",
+    "No full AC-to-test coverage mapping created in this review.",
+    "Local issue is an untracked supplied snapshot; no live GitHub status was queried.",
+    "Current PO ownership supersedes historical proposals only in the topics explicitly updated."
+  ]
+}

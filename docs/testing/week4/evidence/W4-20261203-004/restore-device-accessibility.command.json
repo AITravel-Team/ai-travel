@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-03T06:16:25.993Z",
+  "finishedAt": "2026-12-03T06:16:27.563Z",
+  "cwd": "D:\\cd3\\ai-travel",
+  "executable": "C:\\Users\\Admin\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "-c",
+    "import json,subprocess,time\nadb=r'C:\\Users\\Admin\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe'; base=[adb,'-s','emulator-5554','shell','settings']\ndef run(label,args):\n p=subprocess.run([*base,*args],capture_output=True,text=True,timeout=15)\n return {'label':label,'command':[*base,*args],'exitCode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nrows=[run('before-accessibility-enabled',['get','secure','accessibility_enabled'])]\nrows.append(run('restore-original-accessibility-enabled',['put','secure','accessibility_enabled','1']))\ntime.sleep(1)\nrows.append(run('after-accessibility-enabled',['get','secure','accessibility_enabled']))\nrows.append(run('after-accessibility-services',['get','secure','enabled_accessibility_services']))\nprint(json.dumps(rows,ensure_ascii=False,indent=2))"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "restore-device-accessibility.stdout.log",
+  "stderr": "restore-device-accessibility.stderr.log"
+}

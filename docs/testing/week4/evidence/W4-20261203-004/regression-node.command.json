@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-03T06:03:12.945Z",
+  "finishedAt": "2026-12-03T06:03:14.419Z",
+  "cwd": "D:\\cd3\\ai-travel\\apps\\mobile",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "tests/storage/*.test.mjs",
+    "tests/itinerary/*.test.mjs",
+    "tests/integration/*.test.mjs",
+    "src/features/trip-input/__tests__/*.test.mjs",
+    "src/features/generation/__tests__/*.test.mjs"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "regression-node.stdout.log",
+  "stderr": "regression-node.stderr.log"
+}

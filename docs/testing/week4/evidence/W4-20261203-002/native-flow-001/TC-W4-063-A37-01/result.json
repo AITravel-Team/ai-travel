@@ -1,0 +1,37 @@
+{
+  "id": "TC-W4-063-A37-01",
+  "ac": "AC-063",
+  "case": "TC-W4-063",
+  "trace": "[AC-063](../../product/acceptance-criteria.md#ac-063); FR-018 / US-015 / VI-2; Must.",
+  "title": "Invalid time range blocks native Confirm",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Set first start 12:00 while end remains 10:30",
+    "Check draft"
+  ],
+  "expected": "Hard conflict shown and Confirm disabled",
+  "limits": "UI guard only; not a call to the apply boundary",
+  "startedAt": "2026-12-03T04:08:28.076526+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Giờ bắt đầu hoạt động 1",
+      "requested": "12:00",
+      "actualAfterInput": "12:00"
+    },
+    {
+      "visibleTextFound": "Có xung đột thời gian"
+    },
+    {
+      "label": "Xác nhận áp dụng tất cả",
+      "enabled": false,
+      "expected": false
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-03T04:08:35.673100+00:00"
+}

@@ -1,0 +1,527 @@
+{
+  "executionId": "W4-20261203-001",
+  "layer": "Node input validation only",
+  "source": "apps/mobile/tests/integration/week4RequiredFields.test.mjs",
+  "runner": "node-after.json",
+  "cases": 6,
+  "variantCount": 12,
+  "variants": [
+    {
+      "caseId": "TC-W4-014-L01",
+      "variantId": "TC-W4-014-L01-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "region",
+      "input": {
+        "region": "",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "region"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "region"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L01",
+      "variantId": "TC-W4-014-L01-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "region",
+      "input": {
+        "region": "   ",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "region"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "region"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L02",
+      "variantId": "TC-W4-014-L02-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "startDate",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "startDate"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "startDate"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L02",
+      "variantId": "TC-W4-014-L02-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "startDate",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "   ",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "startDate"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "startDate"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L03",
+      "variantId": "TC-W4-014-L03-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "numberOfDays",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "numberOfDays"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "numberOfDays"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L03",
+      "variantId": "TC-W4-014-L03-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "numberOfDays",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "   ",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "numberOfDays"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "numberOfDays"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L04",
+      "variantId": "TC-W4-014-L04-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "travelerCount",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "travelerCount"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "travelerCount"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L04",
+      "variantId": "TC-W4-014-L04-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "travelerCount",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "   ",
+        "budgetAmount": "1000000",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "travelerCount"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "travelerCount"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L05",
+      "variantId": "TC-W4-014-L05-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "budgetAmount",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "budgetAmount"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "budgetAmount"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L05",
+      "variantId": "TC-W4-014-L05-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "budgetAmount",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "   ",
+        "budgetBasis": "group"
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "budgetAmount"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "budgetAmount"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L06",
+      "variantId": "TC-W4-014-L06-empty",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "budgetBasis",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": ""
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "budgetBasis"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "budgetBasis"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "required",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    },
+    {
+      "caseId": "TC-W4-014-L06",
+      "variantId": "TC-W4-014-L06-blank",
+      "ac": "AC-014",
+      "fr": "FR-005",
+      "us": "US-005",
+      "layer": "Node input validation only",
+      "field": "budgetBasis",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-03",
+        "numberOfDays": "2",
+        "travelerCount": "3",
+        "budgetAmount": "1000000",
+        "budgetBasis": "   "
+      },
+      "context": {
+        "todayAtDestination": "2026-12-03"
+      },
+      "expected": {
+        "ready": false,
+        "invalidFields": [
+          "budgetBasis"
+        ],
+        "fieldErrorPresent": true,
+        "inputObjectUnchanged": true
+      },
+      "actual": {
+        "ready": false,
+        "invalidFields": [
+          "budgetBasis"
+        ],
+        "fieldErrorPresent": true,
+        "errorCode": "invalid-basis",
+        "inputObjectUnchanged": true
+      },
+      "result": "PASS",
+      "appCommit": "e627987e8097c11d308a31900056ac43149cc629",
+      "executionId": "W4-20261203-001",
+      "evidence": "node-after.json",
+      "startedAt": "2026-12-02T17:02:52.279Z",
+      "finishedAt": "2026-12-02T17:02:52.640Z"
+    }
+  ],
+  "acceptanceCaseStatus": "TC-W4-014 full UI case remains NOT RUN; input/network/focus runtime not observed"
+}
