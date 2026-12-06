@@ -53,7 +53,7 @@ Historical Week 2 web evidence is documented in [frontend-v21 QA](../w2-10/front
 
 ## Issue #40 checklist disposition for owner/QA
 
-The recommendations below are for updating the GitHub checklist after reviewing this handoff. The issue itself remains Open/Todo and has not been edited by this task.
+The recommendations below are for updating the GitHub checklist after reviewing this handoff. Issue #40 remains Open / In progress; this report does not modify the checklist.
 
 | Issue item | Recommendation | Reason |
 | --- | --- | --- |
