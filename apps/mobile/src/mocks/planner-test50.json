@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "relation/8552348",
+    "name": "Ngũ Hành Sơn",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0017096,
+      "lng": 108.2596132
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/relation/8552348",
+    "originalTags": {
+      "@id": "relation/8552348",
+      "name": "Ngũ Hành Sơn",
+      "name:en": "Marble Mountains",
+      "name:es": "Montañas de Mármol",
+      "name:ko": "오행산(마블마운틴)",
+      "name:vi": "Ngũ Hành Sơn",
+      "natural": "wood",
+      "tourism": "attraction",
+      "type": "multipolygon",
+      "website": "https://nguhanhson.org",
+      "wikidata": "Q6755207",
+      "wikipedia": "vi:Ngũ Hành Sơn",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "relation/19000664",
+    "name": "Bãi biển Mỹ Khê",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0756098,
+      "lng": 108.2547352
+    },
+    "category": "BEACH",
+    "sourceUrl": "https://www.openstreetmap.org/relation/19000664",
+    "originalTags": {
+      "@id": "relation/19000664",
+      "name": "Bãi biển Mỹ Khê",
+      "name:en": "My Khe Beach",
+      "name:ko": "미케 비치",
+      "name:pt": "Praia My Khe",
+      "name:vi": "Bãi biển Mỹ Khê",
+      "name:zh": "美溪沙滩",
+      "natural": "beach",
+      "surface": "sand",
+      "type": "multipolygon",
+      "wikidata": "Q10796763",
+      "wikipedia": "vi:Bãi biển Mỹ Khê",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/302872188",
+    "name": "Bảo tàng Nghệ thuật Điêu khắc Chăm Đà Nẵng",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0601964,
+      "lng": 108.223168
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/302872188",
+    "originalTags": {
+      "@id": "way/302872188",
+      "addr:street": "Đường Bạch Đằng",
+      "check_date": "2023-01-07",
+      "fee": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "museum": "history",
+      "name": "Bảo tàng Nghệ thuật Điêu khắc Chăm Đà Nẵng",
+      "name:en": "Đà Nẵng Museum of Cham Sculpture",
+      "name:es": "Museo de la Escultura Cham",
+      "name:fr": "Musée de Sculpture Cham",
+      "name:ru": "Музей Чамской скульптуры",
+      "name:vi": "Bảo tàng Nghệ thuật Điêu khắc Chăm Đà Nẵng",
+      "name:zh": "占婆雕刻艺术博物馆",
+      "old_name": "Bảo tàng Henri Parmentier",
+      "operator:type": "government",
+      "payment:cards": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "no",
+      "toilets": "yes",
+      "toilets:wheelchair": "yes",
+      "tourism": "museum",
+      "wheelchair": "yes",
+      "wikidata": "Q6940790",
+      "wikipedia": "vi:Bảo tàng Nghệ thuật điêu khắc Chăm Đà Nẵng",
+      "wikipedia:en": "Museum of Cham Sculpture",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": "yes",
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/683416736",
+    "name": "Cầu Vàng",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9949242,
+      "lng": 107.9962304
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/683416736",
+    "originalTags": {
+      "@id": "way/683416736",
+      "bridge": "yes",
+      "colour": "gold",
+      "highway": "path",
+      "name": "Cầu Vàng",
+      "name:en": "Golden Bridge",
+      "name:ko": "방교",
+      "name:ru": "Золотой мост (тот, что на двух руках)",
+      "surface": "paved",
+      "tourism": "attraction",
+      "wikidata": "Q55954790",
+      "wikipedia": "en:Golden Bridge (Vietnam)",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/1036552571",
+    "name": "Đèo Hải Vân",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.1874495,
+      "lng": 108.1307217
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/1036552571",
+    "originalTags": {
+      "@id": "node/1036552571",
+      "ele": "496",
+      "mountain_pass": "yes",
+      "name": "Đèo Hải Vân",
+      "name:de": "Wolkenpass",
+      "name:en": "Hai Van Pass",
+      "name:fr": "Col des nuages",
+      "name:ko": "하이반 고개",
+      "tourism": "attraction",
+      "wikidata": "Q1477078",
+      "wikipedia": "vi:Đèo Hải Vân",
+      "wikipedia:en": "Hải Vân Pass"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/694831926",
+    "name": "Cầu Rồng",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0611683,
+      "lng": 108.2278981
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/694831926",
+    "originalTags": {
+      "@id": "way/694831926",
+      "bridge:structure": "arch",
+      "description": "Saturday and Sunday, 9pm",
+      "layer": "1",
+      "man_made": "bridge",
+      "name": "Cầu Rồng",
+      "name:en": "Dragon Bridge",
+      "name:id": "Jembatan Naga",
+      "name:it": "Ponte del drago",
+      "name:ko": "드래곤 브릿지",
+      "name:ru": "Мост Дракона",
+      "name:zh": "龙桥",
+      "name:zh-Hans": "龙桥",
+      "name:zh-Hant": "龍橋",
+      "opening_hours": "24/7",
+      "tourism": "attraction",
+      "wikidata": "Q5305270",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/903067718",
+    "name": "2005 Phú Lộc derailment memorial",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.2184776,
+      "lng": 108.0566904
+    },
+    "category": "HERITAGE",
+    "sourceUrl": "https://www.openstreetmap.org/way/903067718",
+    "originalTags": {
+      "@id": "way/903067718",
+      "historic": "memorial",
+      "memorial": "memorial",
+      "name": "2005 Phú Lộc derailment memorial",
+      "wikipedia": "en:2005 Phú Lộc derailment",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11161070775",
+    "name": "Dragon's Head",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0612476,
+      "lng": 108.2296554
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/11161070775",
+    "originalTags": {
+      "@id": "node/11161070775",
+      "name": "Dragon's Head",
+      "tourism": "attraction",
+      "wikipedia": "en:Dragon_Bridge_(Da_Nang)"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/1574932306",
+    "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0712703,
+      "lng": 108.2177449
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/1574932306",
+    "originalTags": {
+      "@id": "way/1574932306",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Hải Châu",
+      "addr:housenumber": "78",
+      "addr:postcode": "550000",
+      "addr:province": "Thành phố Đà Nẵng",
+      "addr:street": "Đường Lê Duẩn",
+      "check_date": "2026-11-03",
+      "elevator": "no",
+      "museum": "art",
+      "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "name:en": "Da Nang Fine Arts Museum",
+      "name:vi": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "opening_hours": "08:00-17:00",
+      "payment:cards": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "no",
+      "tourism": "museum",
+      "website": "https://dnfam.vn/",
+      "wheelchair": "no",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "08:00-17:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/1623183649",
+    "name": "Núi Sơn Trà",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.1195909,
+      "lng": 108.2866498
+    },
+    "category": "NATURE",
+    "sourceUrl": "https://www.openstreetmap.org/node/1623183649",
+    "originalTags": {
+      "@id": "node/1623183649",
+      "ele": "696",
+      "name": "Núi Sơn Trà",
+      "name:en": "Son Tra Mountain",
+      "natural": "peak",
+      "source": "cyclemap",
+      "wikidata": "Q7560606"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/1368599361",
+    "name": "Bảo tàng Đà Nẵng",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0748319,
+      "lng": 108.2239805
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/1368599361",
+    "originalTags": {
+      "@id": "way/1368599361",
+      "addr:housenumber": "42",
+      "addr:street": "Đường Trần Phú",
+      "check_date": "2025-11-09",
+      "landuse": "commercial",
+      "museum_type": "regional",
+      "name": "Bảo tàng Đà Nẵng",
+      "name:en": "Đà Nẵng Museum",
+      "opening_hours": "08:00-17:00",
+      "payment:cards": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "no",
+      "phone": "+84 236 3886 236",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "tourism": "museum",
+      "wheelchair": "limited",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "08:00-17:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/8474743417",
+    "name": "Bảo tàng Phật giáo",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9994308,
+      "lng": 108.2545831
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/node/8474743417",
+    "originalTags": {
+      "@id": "node/8474743417",
+      "addr:postcode": "550000",
+      "addr:street": "Đường Sựvăn Hanh",
+      "name": "Bảo tàng Phật giáo",
+      "opening_hours": "Mo-Su 09:00-17:00",
+      "tourism": "museum"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 09:00-17:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/5273998823",
+    "name": "Cầu Trần Thị Lý",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.050179,
+      "lng": 108.2293814
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/5273998823",
+    "originalTags": {
+      "@id": "node/5273998823",
+      "addr:postcode": "550000",
+      "name": "Cầu Trần Thị Lý",
+      "name:en": "Tran Thi Ly Bridge",
+      "name:vi": "Cầu Trần Thị Lý",
+      "opening_hours": "24/7",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "relation/21792623",
+    "name": "Công viên Đầm Sen",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9996352,
+      "lng": 108.2511528
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/relation/21792623",
+    "originalTags": {
+      "@id": "relation/21792623",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Ngũ Hành Sơn",
+      "addr:postcode": "550000",
+      "addr:province": "Thành Phố Đà Nẵng",
+      "addr:street": "Đường Hòa Quý",
+      "alt_name:en": "Dam Sen Park",
+      "leisure": "park",
+      "name": "Công viên Đầm Sen",
+      "name:en": "Đầm Sen Park",
+      "opening_hours": "24/7",
+      "type": "multipolygon",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/10154412164",
+    "name": "Fantasy Park",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9968339,
+      "lng": 107.9888036
+    },
+    "category": "THEME_PARK",
+    "sourceUrl": "https://www.openstreetmap.org/node/10154412164",
+    "originalTags": {
+      "@id": "node/10154412164",
+      "check_date": "2026-11-01",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Fantasy Park",
+      "opening_hours": "08:30-18:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "tourism": "theme_park"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "08:30-18:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/780440810",
+    "name": "My Khe Beach Park",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0505945,
+      "lng": 108.2489008
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/780440810",
+    "originalTags": {
+      "@id": "way/780440810",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Ngũ Hành Sơn",
+      "addr:housenumber": "53",
+      "addr:postcode": "550000",
+      "addr:province": "Danang",
+      "addr:street": "Đường Võ Nguyên Giáp",
+      "addr:subdistrict": "Bắc Mỹ Phú",
+      "leisure": "park",
+      "name": "My Khe Beach Park",
+      "opening_hours": "24/7",
+      "operator": "Da Nang City",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11934169470",
+    "name": "Queen Cobra",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0432987,
+      "lng": 108.22599
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/11934169470",
+    "originalTags": {
+      "@id": "node/11934169470",
+      "name": "Queen Cobra",
+      "opening_hours": "Mo-Su 18:00-22:00",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 18:00-22:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/780440511",
+    "name": "Son Tra Ocean View Pool & Spa",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0969433,
+      "lng": 108.2463483
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/780440511",
+    "originalTags": {
+      "@id": "way/780440511",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Sơn Trà",
+      "addr:housenumber": "95",
+      "addr:postcode": "550000",
+      "addr:province": "Đà Nẵng",
+      "addr:street": "Ngô Quyền",
+      "addr:subdistrict": "Thọ Quang",
+      "leisure": "park",
+      "name": "Son Tra Ocean View Pool & Spa",
+      "opening_hours": "24/7",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/846695791",
+    "name": "Trung tâm Văn hóa - Thể thao quận Thanh Khê",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0615545,
+      "lng": 108.183214
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/846695791",
+    "originalTags": {
+      "@id": "way/846695791",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Quận Thanh Khê",
+      "addr:postcode": "550000",
+      "addr:street": "Đường Hồ Tương",
+      "addr:subdistrict": "An Khê",
+      "leisure": "park",
+      "name": "Trung tâm Văn hóa - Thể thao quận Thanh Khê",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/12647208262",
+    "name": "Bãi Biển Sơn Trà",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.099021,
+      "lng": 108.2549854
+    },
+    "category": "BEACH",
+    "sourceUrl": "https://www.openstreetmap.org/node/12647208262",
+    "originalTags": {
+      "@id": "node/12647208262",
+      "lifeguard": "yes",
+      "name": "Bãi Biển Sơn Trà",
+      "natural": "beach",
+      "supervised": "yes",
+      "surface": "sand",
+      "website": "https://sontraseahotel.com/"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/13846529850",
+    "name": "Nhà Bia",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9979511,
+      "lng": 107.9857628
+    },
+    "category": "HERITAGE",
+    "sourceUrl": "https://www.openstreetmap.org/node/13846529850",
+    "originalTags": {
+      "@id": "node/13846529850",
+      "amenity": "shrine",
+      "building": "shrine",
+      "historic": "memorial",
+      "memorial": "stele",
+      "name": "Nhà Bia",
+      "name:en": "Stele Hall",
+      "name:ru": "Павильон со стелой",
+      "name:vi": "Nhà Bia",
+      "religion": "folk",
+      "website": "https://sunworld.vn/vi/banahills/check-in/nha-bia",
+      "@relations": [
+        {
+          "role": "pavilion",
+          "rel": 20704135,
+          "reltags": {
+            "alt_name": "Đền Bà Chúa Thượng Ngàn",
+            "alt_name:en": "Holy Mountain Mother Temple",
+            "alt_name:ru": "Храм Горной Владычицы",
+            "alt_name:vi": "Đền Bà Chúa Thượng Ngàn",
+            "amenity": "place_of_worship",
+            "name": "Đền Lĩnh Chúa Linh Từ",
+            "name:en": "Linh Chua Linh Tu Temple",
+            "name:ru": "Храм Линь Чуа Линь Ты",
+            "name:vi": "Đền Lĩnh Chúa Linh Từ",
+            "religion": "vietnamese_folk",
+            "site": "amenity",
+            "type": "site",
+            "website": "https://sunworld.vn/vi/banahills/check-in/den-linh-chua-linh-tu"
+          }
+        }
+      ]
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/1474583779",
+    "name": "Nhà Trưng bày Hoàng Sa",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0934685,
+      "lng": 108.2512057
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/1474583779",
+    "originalTags": {
+      "@id": "way/1474583779",
+      "addr:housenumber": "284",
+      "addr:postcode": "550000",
+      "addr:street": "Đường Hoàng Sa",
+      "building": "yes",
+      "contact:facebook": "sovereigntysealofvn",
+      "name": "Nhà Trưng bày Hoàng Sa",
+      "name:en": "Hoang Sa Exhibition House (The Museum of Paracel Islands)",
+      "name:vi": "Nhà Trưng bày Hoàng Sa",
+      "operator": "Ủy ban nhân dân đặc khu Hoàng Sa",
+      "tourism": "museum",
+      "website": "https://nhatrungbayhoangsa.danang.gov.vn/",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/359114064",
+    "name": "Sun World Bà Nà Hills",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 15.9956307,
+      "lng": 107.9897217
+    },
+    "category": "THEME_PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/359114064",
+    "originalTags": {
+      "@id": "way/359114064",
+      "name": "Sun World Bà Nà Hills",
+      "name:en": "Sun World Bà Nà Hills",
+      "tourism": "theme_park",
+      "website": "https://banahills.sunworld.vn/",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/4807957148",
+    "name": "Trung tâm Giải trí Phức hợp Helio Center",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.0364559,
+      "lng": 108.2246715
+    },
+    "category": "THEME_PARK",
+    "sourceUrl": "https://www.openstreetmap.org/node/4807957148",
+    "originalTags": {
+      "@id": "node/4807957148",
+      "addr:city": "Đà Nẵng",
+      "addr:district": "Hải Châu",
+      "addr:street": "Đường 2 Tháng 9",
+      "addr:subdistrict": "Hòa Cường Bắc",
+      "contact:phone": "+84 236 3630888",
+      "leisure": "amusement_arcade",
+      "name": "Trung tâm Giải trí Phức hợp Helio Center",
+      "tourism": "theme_park",
+      "website": "https://helio.vn/"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11841089975",
+    "name": "5 lakes",
+    "region": "Đà Nẵng",
+    "coordinates": {
+      "lat": 16.1914315,
+      "lng": 107.8553187
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/11841089975",
+    "originalTags": {
+      "@id": "node/11841089975",
+      "name": "5 lakes",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/12344125229",
+    "name": "Di San Vô Giá",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8771754,
+      "lng": 108.3342411
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/node/12344125229",
+    "originalTags": {
+      "@id": "node/12344125229",
+      "addr:city": "Hội An",
+      "addr:housenumber": "26",
+      "addr:street": "Phan Bội Châu",
+      "email": "rehahn.hoian@gmail.com",
+      "fee": "no",
+      "internet_access": "wlan",
+      "museum": "ethnography",
+      "name": "Precious Heritage Art Gallery Museum",
+      "name:en": "Precious Heritage Art Gallery Museum",
+      "name:vi": "Di San Vô Giá",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "operator": "Réhahn",
+      "operator:type": "private",
+      "phone": "05106558382",
+      "tourism": "museum",
+      "website": "https://www.rehahnphotographer.com",
+      "wikidata": "Q30744118",
+      "wikipedia": "en:Precious Heritage Art Gallery Museum"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "fee": "no",
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/2617007574",
+    "name": "Kazimierz Kwiatkowski",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8772786,
+      "lng": 108.3277903
+    },
+    "category": "HERITAGE",
+    "sourceUrl": "https://www.openstreetmap.org/node/2617007574",
+    "originalTags": {
+      "@id": "node/2617007574",
+      "alt_name:pl": "Pomnik Kazimierza Kwiatkowskiego",
+      "historic": "monument",
+      "name": "Kazimierz Kwiatkowski",
+      "name:ko": "카지미에시 크비아트코브스키 기념물",
+      "website": "https://vi.m.wikipedia.org/wiki/Kazimierz_Kwiatkowski",
+      "wikidata": "Q11738068",
+      "wikipedia": "en:Kazimierz Kwiatkowski (architect)"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/39268284",
+    "name": "Chùa Cầu",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8771173,
+      "lng": 108.326023
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/39268284",
+    "originalTags": {
+      "@id": "way/39268284",
+      "alt_name": "Lai Viễn Kiều",
+      "alt_name:zh": "日本廊桥",
+      "bridge": "yes",
+      "covered": "yes",
+      "highway": "footway",
+      "layer": "1",
+      "maxheight:signed": "no",
+      "name": "Chùa Cầu",
+      "name:en": "Japanese Bridge",
+      "name:es": "Puente Japonés",
+      "name:fr": "Pont Japonais",
+      "name:ja": "来遠橋",
+      "name:pl": "Most Japoński",
+      "name:th": "สะพานญี่ปุ่น",
+      "name:vi": "Chùa Cầu",
+      "name:zh": "來遠橋",
+      "name:zh-Hans": "来远桥",
+      "name:zh-Hant": "來遠橋",
+      "surface": "wood",
+      "tourism": "attraction",
+      "vehicle": "no",
+      "wikidata": "Q1091054",
+      "wikipedia": "vi:Chùa Cầu",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/1077108382",
+    "name": "Công viên Hội An",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8802557,
+      "lng": 108.3340518
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/1077108382",
+    "originalTags": {
+      "@id": "way/1077108382",
+      "leisure": "park",
+      "name": "Công viên Hội An",
+      "name:en": "Hoi An Park",
+      "name:vi-Hani": "公園會安",
+      "name:zh-Hant": "會安公園",
+      "wikidata": "Q113003348",
+      "wikipedia": "vi:Công viên Hội An",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/7520818185",
+    "name": "Tháp Bằng An",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8845159,
+      "lng": 108.2326904
+    },
+    "category": "HERITAGE",
+    "sourceUrl": "https://www.openstreetmap.org/node/7520818185",
+    "originalTags": {
+      "@id": "node/7520818185",
+      "historic": "ruins",
+      "historic:civilization": "champa",
+      "name": "Tháp Bằng An",
+      "name:en": "Bang An Tower",
+      "name:ru": "Башня Банган",
+      "name:vi": "Tháp Bằng An",
+      "religion": "hindu",
+      "ruins": "temple",
+      "wikidata": "Q10825831",
+      "wikimedia_commons": "Category:Thap Bang An",
+      "wikipedia": "vi:Tháp Bằng An"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/565592419",
+    "name": "Bảo tàng Hội An",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8803099,
+      "lng": 108.3294674
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/565592419",
+    "originalTags": {
+      "@id": "way/565592419",
+      "access": "permit",
+      "addr:housenumber": "10B",
+      "addr:street": "Trần Hưng Đạo",
+      "air_conditioning": "no",
+      "building": "yes",
+      "building:levels": "3",
+      "check_date": "2025-11-10",
+      "museum": "history",
+      "name": "Bảo tàng Hội An",
+      "name:en": "Hoi An Museum",
+      "opening_hours": "Mo-Su 07:30-11:30,13:30-17:30",
+      "tourism": "museum",
+      "wheelchair": "no",
+      "wikidata": "Q114397271",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 07:30-11:30,13:30-17:30",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/448044645",
+    "name": "Hội quán Triều Châu",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8779064,
+      "lng": 108.3330332
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/448044645",
+    "originalTags": {
+      "@id": "way/448044645",
+      "addr:city": "Hội An",
+      "addr:country": "VN",
+      "addr:housenumber": "157",
+      "addr:street": "Nguyễn Duy Hiệu",
+      "building": "yes",
+      "name": "Hội quán Triều Châu",
+      "name:en": "Trieu Chau (Chaozhou) Assembly Hall",
+      "name:vi-Hani": "會館潮州",
+      "name:zh-Hant": "潮州會館",
+      "tourism": "attraction",
+      "wheelchair": "limited",
+      "wikipedia": "vi:Hội quán Triều Châu (Hội An)",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11896339273",
+    "name": "CSO Gallery",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8855958,
+      "lng": 108.3505685
+    },
+    "category": "GALLERY",
+    "sourceUrl": "https://www.openstreetmap.org/node/11896339273",
+    "originalTags": {
+      "@id": "node/11896339273",
+      "addr:housenumber": "229",
+      "addr:street": "Cua Dai",
+      "name": "CSO Gallery",
+      "opening_hours": "Tu-Su 08:00-17:00",
+      "phone": "0562226688",
+      "tourism": "gallery",
+      "website": "ticket.csogallery@gmail.com"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Tu-Su 08:00-17:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/6099308589",
+    "name": "Chợ Đêm",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8757772,
+      "lng": 108.3259285
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/6099308589",
+    "originalTags": {
+      "@id": "node/6099308589",
+      "addr:city": "Hội An",
+      "addr:street": "Nguyễn Hoàng",
+      "addr:subdistrict": "minh an",
+      "amenity": "marketplace",
+      "name": "Chợ Đêm",
+      "name:en": "Night Market",
+      "name:es": "Mercado Nocturno",
+      "name:fr": "Marché de nuit",
+      "name:ko": "호이안 등불축제(야시장)",
+      "opening_hours": "Mo-Su 18:00-22:00",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 18:00-22:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/35952591",
+    "name": "Chợ vải Hội An",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8770764,
+      "lng": 108.3325201
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/35952591",
+    "originalTags": {
+      "@id": "way/35952591",
+      "amenity": "marketplace",
+      "name": "Chợ vải Hội An",
+      "name:en": "Hoi An Textile Market",
+      "name:ko": "호이안 직물 시장",
+      "opening_hours": "Mo-Su 06:00-19:00",
+      "tourism": "attraction",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 06:00-19:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11425562478",
+    "name": "Crowd watching",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8764862,
+      "lng": 108.3268477
+    },
+    "category": "VIEWPOINT",
+    "sourceUrl": "https://www.openstreetmap.org/node/11425562478",
+    "originalTags": {
+      "@id": "node/11425562478",
+      "description": "Get a cheap 0.9L beer from \"Moon Milk\" and enjoy the crowd view in the evening.",
+      "name": "Crowd watching",
+      "opening_hours": "Mo-Su 19:00-22:00",
+      "tourism": "viewpoint"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 19:00-22:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/7127464285",
+    "name": "Hoi An Museum of Traditional Medicine",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8766492,
+      "lng": 108.3298384
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/node/7127464285",
+    "originalTags": {
+      "@id": "node/7127464285",
+      "check_date": "2025-11-10",
+      "museum": "local",
+      "name": "Hoi An Museum of Traditional Medicine",
+      "opening_hours": "Mo-Su 07:00-11:00",
+      "tourism": "museum"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 07:00-11:00",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/8883385553",
+    "name": "TASY STUDIO",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.9256934,
+      "lng": 108.2939032
+    },
+    "category": "GALLERY",
+    "sourceUrl": "https://www.openstreetmap.org/node/8883385553",
+    "originalTags": {
+      "@id": "node/8883385553",
+      "addr:city": "Điện Bàn",
+      "addr:district": "Điện Dương",
+      "addr:postcode": "51000",
+      "addr:province": "Quảng Nam",
+      "addr:street": "36A",
+      "addr:subdistrict": "Tân Khai",
+      "description": "Phòng Tranh",
+      "name": "TASY STUDIO",
+      "note": "Studio",
+      "opening_hours": "24/7",
+      "operator": "Tasy",
+      "tourism": "gallery"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "24/7",
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/5513474821",
+    "name": "Terracotta Park",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8778967,
+      "lng": 108.3001365
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/node/5513474821",
+    "originalTags": {
+      "@id": "node/5513474821",
+      "charge": "30000 VND",
+      "fee": "yes",
+      "name": "Terracotta Park",
+      "opening_hours": "Mo-Su 08:30-17:30",
+      "tourism": "museum"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": "Mo-Su 08:30-17:30",
+      "fee": "yes",
+      "charge": "30000 VND"
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/13797708575",
+    "name": "Hoi An Basket Boat",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8764766,
+      "lng": 108.3736311
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/13797708575",
+    "originalTags": {
+      "@id": "node/13797708575",
+      "name": "Hoi An Basket Boat",
+      "phone": "+84 986 605 612",
+      "tourism": "attraction",
+      "website": "https://hoianbasketboats.com"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/14078442086",
+    "name": "Hoi An Hideout Fishing Barbecue Tour",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8696196,
+      "lng": 108.3670063
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/14078442086",
+    "originalTags": {
+      "@id": "node/14078442086",
+      "description": "Family-run organizer of fishing and river tours",
+      "name": "Hoi An Hideout Fishing Barbecue Tour",
+      "phone": "+84 77 952 9832",
+      "tourism": "attraction",
+      "website": "https://www.hoianhideoutfishing.com/"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/1462480876",
+    "name": "ATV Quad Bike Hoi An Adventure",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8083687,
+      "lng": 108.1447009
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/way/1462480876",
+    "originalTags": {
+      "@id": "way/1462480876",
+      "area": "yes",
+      "name": "ATV Quad Bike Hoi An Adventure",
+      "operator": "ATV Quad Bike Hoi An Adventure",
+      "tourism": "attraction",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/4524503392",
+    "name": "Ba Le well",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8791827,
+      "lng": 108.3299669
+    },
+    "category": "HERITAGE",
+    "sourceUrl": "https://www.openstreetmap.org/node/4524503392",
+    "originalTags": {
+      "@id": "node/4524503392",
+      "historic": "monument",
+      "name:en": "Ba Le well",
+      "name:fr": "Puit Ba Le"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/279353637",
+    "name": "Bãi Bìm",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.9371753,
+      "lng": 108.5203386
+    },
+    "category": "BEACH",
+    "sourceUrl": "https://www.openstreetmap.org/way/279353637",
+    "originalTags": {
+      "@id": "way/279353637",
+      "name": "Bãi Bìm",
+      "natural": "beach",
+      "surface": "sand",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/565275128",
+    "name": "Bãi Đậu xe",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8759468,
+      "lng": 108.3231071
+    },
+    "category": "PARK",
+    "sourceUrl": "https://www.openstreetmap.org/way/565275128",
+    "originalTags": {
+      "@id": "way/565275128",
+      "leisure": "park",
+      "name": "Bãi Đậu xe",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/584941415",
+    "name": "Bảo tàng Điện Bàn",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8874257,
+      "lng": 108.2551164
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/584941415",
+    "originalTags": {
+      "@id": "way/584941415",
+      "building": "yes",
+      "museum_type": "regional",
+      "name": "Bảo tàng Điện Bàn",
+      "tourism": "museum",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/13293830517",
+    "name": "Bảo Tàng Thó Sản",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8771924,
+      "lng": 108.3297946
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/node/13293830517",
+    "originalTags": {
+      "@id": "node/13293830517",
+      "check_date": "2025-11-10",
+      "museum": "local",
+      "name": "Bảo Tàng Thó Sản",
+      "name:en": "Museum of Local Products",
+      "tourism": "museum"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "way/631074714",
+    "name": "Bảo tàng Văn hóa dân",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.876366,
+      "lng": 108.3299036
+    },
+    "category": "MUSEUM",
+    "sourceUrl": "https://www.openstreetmap.org/way/631074714",
+    "originalTags": {
+      "@id": "way/631074714",
+      "building": "yes",
+      "building:levels": "2",
+      "name": "Bảo tàng Văn hóa dân",
+      "name:de": "Volkskundemuseum",
+      "name:en": "Museum of Folklore",
+      "name:ru": "Музей народной культуры Хойана",
+      "tourism": "museum",
+      "@geometry": "center"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/11374783349",
+    "name": "Basket Boat Station",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8576323,
+      "lng": 108.3511567
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/11374783349",
+    "originalTags": {
+      "@id": "node/11374783349",
+      "amenity": "ferry_terminal",
+      "name": "Basket Boat Station",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  },
+  {
+    "id": "node/5107802323",
+    "name": "Blue House",
+    "region": "Hội An",
+    "coordinates": {
+      "lat": 15.8766958,
+      "lng": 108.3306158
+    },
+    "category": "ATTRACTION",
+    "sourceUrl": "https://www.openstreetmap.org/node/5107802323",
+    "originalTags": {
+      "@id": "node/5107802323",
+      "name:en": "Blue House",
+      "tourism": "attraction"
+    },
+    "testOnly": true,
+    "assumptions": {
+      "openingHours": "08:00-18:00",
+      "activityMinutes": 60,
+      "travelMinutes": 30,
+      "pricePerPersonVnd": 100000
+    },
+    "observed": {
+      "opening_hours": null,
+      "fee": null,
+      "charge": null
+    },
+    "note": "Operational values are synthetic test policy, NOT facts or live opening/price claims. Raw observations preserved separately; not silently normalized."
+  }
+]

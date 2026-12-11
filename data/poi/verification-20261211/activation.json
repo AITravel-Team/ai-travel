@@ -1,0 +1,27 @@
+{
+  "activatedOn": "2026-12-11",
+  "previousCatalogFile": "../../data/poi/releases/catalog150-planner71/release.json",
+  "catalogFile": "../../data/poi/verification-20261211/releases/catalog150-planner71-20261211-v2/release.json",
+  "releaseId": "catalog150-planner71-20261211-v2",
+  "originalReleasePreserved": true,
+  "imageApplicationUseAuthorized": true,
+  "imageLicenseVerified": false,
+  "rightsSource": "User attestation recorded in cover manifest; no separate license document received",
+  "previousPilotAppliesTo": "Old release with 67 eligible; not 36 runs on the new 69-eligible data",
+  "apiRestarted": true,
+  "liveVerification": {
+    "httpChecksPassed": 8,
+    "httpChecksTotal": 8,
+    "liveGeminiRequests": 1,
+    "geminiAttempt": 1,
+    "candidateCount": 69,
+    "contextMode": "full",
+    "inputTokens": 17840,
+    "outputTokens": 284,
+    "providerLatencyMs": 14363,
+    "validation": "soft-warning",
+    "nativeDetailShows": "Free; 08:00-20:00; supplied image and introduction",
+    "savedTripsPreserved": true,
+    "talkBackRestored": true
+  }
+}

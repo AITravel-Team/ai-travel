@@ -1,0 +1,428 @@
+[
+  {
+    "id": "POI-01",
+    "name": "Bà Nà",
+    "region": "Đà Nẵng",
+    "tags": [
+      "vui chơi"
+    ],
+    "source": "https://www.openstreetmap.org/way/359114064",
+    "aliases": []
+  },
+  {
+    "id": "POI-02",
+    "name": "Bãi biển Mỹ Khê",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/relation/19000664",
+    "aliases": [
+      "my-khe"
+    ]
+  },
+  {
+    "id": "POI-03",
+    "name": "Phố cổ Hội An",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.wikidata.org/wiki/Q5965459",
+    "aliases": [
+      "hoi-an"
+    ]
+  },
+  {
+    "id": "POI-13",
+    "name": "Chợ Cồn",
+    "region": "Đà Nẵng",
+    "tags": [
+      "mua sắm"
+    ],
+    "source": "https://www.openstreetmap.org/way/204790989",
+    "aliases": []
+  },
+  {
+    "id": "poi-dn-cau-rong",
+    "name": "Cầu Rồng",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/way/694831926",
+    "aliases": [
+      "cau-rong"
+    ]
+  },
+  {
+    "id": "poi-dn-bao-tang-cham",
+    "name": "Bảo tàng Nghệ thuật Điêu khắc Chăm Đà Nẵng",
+    "region": "Đà Nẵng",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/way/302872188",
+    "aliases": []
+  },
+  {
+    "id": "poi-dn-ngu-hanh-son",
+    "name": "Ngũ Hành Sơn",
+    "region": "Đà Nẵng",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/relation/8552348",
+    "aliases": []
+  },
+  {
+    "id": "poi-dn-chua-linh-ung",
+    "name": "Chùa Linh Ứng",
+    "region": "Đà Nẵng",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/way/486703049",
+    "aliases": []
+  },
+  {
+    "id": "poi-dn-ban-dao-son-tra",
+    "name": "Đỉnh Bàn Cờ",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/node/1538334281",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-204885903",
+    "name": "Chợ Hàn",
+    "region": "Đà Nẵng",
+    "tags": [
+      "mua sắm"
+    ],
+    "source": "https://www.openstreetmap.org/way/204885903",
+    "aliases": []
+  },
+  {
+    "id": "poi-dn-cho-dem-helio",
+    "name": "Chợ đêm Helio",
+    "region": "Đà Nẵng",
+    "tags": [
+      "vui chơi"
+    ],
+    "source": "https://www.openstreetmap.org/node/7301996085",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-149699484",
+    "name": "Công viên Biển Đông",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/way/149699484",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-675604354",
+    "name": "Công Viên APEC",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/way/675604354",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-1574932306",
+    "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+    "region": "Đà Nẵng",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/way/1574932306",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-1368599361",
+    "name": "Bảo tàng Đà Nẵng",
+    "region": "Đà Nẵng",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/way/1368599361",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-1474583779",
+    "name": "Nhà Trưng bày Hoàng Sa",
+    "region": "Đà Nẵng",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/way/1474583779",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-5817580453",
+    "name": "Art in Paradise Da Nang 3D Museum",
+    "region": "Đà Nẵng",
+    "tags": [
+      "vui chơi"
+    ],
+    "source": "https://www.openstreetmap.org/node/5817580453",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-1204900824",
+    "name": "Bãi tắm Non Nước",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/way/1204900824",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-5273998823",
+    "name": "Cầu Trần Thị Lý",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/node/5273998823",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-7276380289",
+    "name": "Cầu Sông Hàn",
+    "region": "Đà Nẵng",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.openstreetmap.org/node/7276380289",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-5116302323",
+    "name": "Mì Quảng Ếch",
+    "region": "Đà Nẵng",
+    "tags": [
+      "ăn uống"
+    ],
+    "source": "https://www.openstreetmap.org/node/5116302323",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-5485483822",
+    "name": "Nhà hàng hải sản Bé Anh",
+    "region": "Đà Nẵng",
+    "tags": [
+      "ăn uống"
+    ],
+    "source": "https://www.openstreetmap.org/node/5485483822",
+    "aliases": []
+  },
+  {
+    "id": "poi-ha-chua-cau",
+    "name": "Chùa Cầu",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/way/39268284",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-320722329",
+    "name": "Hội quán Phúc Kiến",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/way/320722329",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-565300448",
+    "name": "Hội Quán Quảng Triệu",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/way/565300448",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-595299310",
+    "name": "Tan Ky",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/way/595299310",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-4279640089",
+    "name": "Nhà cổ Phùng Hưng",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/node/4279640089",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-2076855866",
+    "name": "Nhà cổ Đức An",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/node/2076855866",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-2076855954",
+    "name": "Nhà cổ Quân Thắng",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/node/2076855954",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-2076856032",
+    "name": "Boa tang gom su mau dich",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/node/2076856032",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-3189923484",
+    "name": "Sa Huynh",
+    "region": "Hội An",
+    "tags": [
+      "lịch sử"
+    ],
+    "source": "https://www.openstreetmap.org/node/3189923484",
+    "aliases": []
+  },
+  {
+    "id": "osm-way-631074714",
+    "name": "Bảo tàng Văn hóa dân",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/way/631074714",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-12344125229",
+    "name": "Di San Vô Giá",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/node/12344125229",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-4171964390",
+    "name": "Thanh Ha Pottery Village",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/node/4171964390",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-10709738006",
+    "name": "Làng mộc Kim Bồng",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/node/10709738006",
+    "aliases": []
+  },
+  {
+    "id": "poi-ha-cho-hoi-an",
+    "name": "Chợ Hội An",
+    "region": "Hội An",
+    "tags": [
+      "mua sắm"
+    ],
+    "source": "https://www.openstreetmap.org/way/35952504",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-6099308589",
+    "name": "Chợ Đêm",
+    "region": "Hội An",
+    "tags": [
+      "mua sắm"
+    ],
+    "source": "https://www.openstreetmap.org/node/6099308589",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-4279536690",
+    "name": "Bánh mì Phượng",
+    "region": "Hội An",
+    "tags": [
+      "ăn uống"
+    ],
+    "source": "https://www.openstreetmap.org/node/4279536690",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-5447215326",
+    "name": "Morning Glory Signature",
+    "region": "Hội An",
+    "tags": [
+      "ăn uống"
+    ],
+    "source": "https://www.openstreetmap.org/node/5447215326",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-6892599587",
+    "name": "Quan Cao Lau Ba Le",
+    "region": "Hội An",
+    "tags": [
+      "ăn uống"
+    ],
+    "source": "https://www.openstreetmap.org/node/6892599587",
+    "aliases": []
+  },
+  {
+    "id": "wd-Q141622910",
+    "name": "Bãi biển An Bàng",
+    "region": "Hội An",
+    "tags": [
+      "tham quan"
+    ],
+    "source": "https://www.wikidata.org/wiki/Q141622910",
+    "aliases": []
+  },
+  {
+    "id": "osm-node-7127464285",
+    "name": "Hoi An Museum of Traditional Medicine",
+    "region": "Hội An",
+    "tags": [
+      "văn hóa"
+    ],
+    "source": "https://www.openstreetmap.org/node/7127464285",
+    "aliases": []
+  }
+]

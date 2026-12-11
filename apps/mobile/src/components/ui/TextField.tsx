@@ -1,6 +1,6 @@
 import { forwardRef, useState } from 'react';
 import type { ComponentRef } from 'react';
-import { TextInput, Text, View } from 'react-native';
+import { TextInput, Text, View, Platform } from 'react-native';
 import type { TextInputProps } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
@@ -56,7 +56,7 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
           <TextInput
             {...props}
             ref={ref}
-            accessibilityLabel={props.accessibilityLabel || label}
+            accessibilityLabel={(props.accessibilityLabel || label) + (errorText ? '. Lỗi: ' + errorText : '')}
             accessibilityHint={errorText || helperText || props.accessibilityHint}
             accessibilityState={{ ...props.accessibilityState, disabled }}
             aria-disabled={disabled}
@@ -79,8 +79,9 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
                 ...type.bodyStrong,
                 color: disabled ? t.color.text.disabled : t.color.text.primary,
                 padding: 0,
-                minHeight: t.typography.body.lineHeight,
+                minHeight: t.layout.controlMinHeight,
               },
+              Platform.OS === 'web' ? { outlineWidth: 0, outlineStyle: 'solid' } : undefined,
               style,
             ]}
           />

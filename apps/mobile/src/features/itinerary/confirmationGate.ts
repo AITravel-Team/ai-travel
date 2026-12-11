@@ -1,4 +1,5 @@
 import type { Conflict, Draft, MockCheck } from '../../contracts/types.ts';
+import { canAccept, canonicalJson } from '@ai-travel/domain';
 
 export type ConfirmationGateCode =
   | 'CONFIRMABLE_READY'
@@ -84,6 +85,31 @@ export function canConfirmDraft(
       blockingConflicts: [],
       softConflicts: [],
     };
+  }
+
+  if (checkResult.serverValidation) {
+    const server = checkResult.serverValidation;
+    if (
+      checkResult.checkedDaysJson !== canonicalJson(draft.proposedDays) ||
+      server.targetKind !== 'draft' ||
+      server.targetId !== draft.id ||
+      server.revision !== draft.revision ||
+      server.baseItineraryId !== draft.baseItineraryId
+    ) {
+      return {
+        canConfirm: false,
+        code: 'BLOCKED_NO_CHECK',
+        reason: 'Cần kết quả kiểm tra hiện hành và xác nhận riêng nếu có cảnh báo.',
+        blockingConflicts: [],
+        softConflicts: [],
+      };
+    }
+    const serverHard=server.conflicts.filter(c=>c.severity==='hard');
+    const serverSoft=server.conflicts.filter(c=>c.severity==='soft');
+    if(server.status==='hard'||serverHard.length)return {canConfirm:false,code:'BLOCKED_HARD_CONFLICT',reason:'Cần sửa xung đột và kiểm tra lại trước khi xác nhận.',blockingConflicts:serverHard,softConflicts:serverSoft};
+    if(server.status==='error'||server.requiredChecks.some(c=>c.status==='error'))return {canConfirm:false,code:'BLOCKED_ERROR',reason:'Một kiểm tra bắt buộc gặp lỗi; bản nháp được giữ lại.',blockingConflicts:[],softConflicts:serverSoft};
+    if(server.status==='unknown'||server.requiredChecks.length)return {canConfirm:false,code:'BLOCKED_UNKNOWN',reason:'Một kiểm tra bắt buộc chưa đủ dữ liệu.',blockingConflicts:[],softConflicts:serverSoft};
+    if(!canAccept(server,server,checkResult.acknowledgment??null))return {canConfirm:false,code:'BLOCKED_NO_CHECK',reason:'Hãy xem lại và xác nhận riêng trước khi áp dụng thay đổi.',blockingConflicts:[],softConflicts:serverSoft};
   }
 
   // Phân loại danh sách xung đột

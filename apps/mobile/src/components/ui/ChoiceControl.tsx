@@ -9,27 +9,43 @@ export function ChoiceControl({
   selectedValue,
   onSelect,
   disabled = false,
+  layout = 'auto',
 }: {
   label: string;
   options: readonly { value: string; label: string }[];
   selectedValue: string;
   onSelect: (v: string) => void;
   disabled?: boolean;
+  layout?: 'auto' | 'row' | 'stack';
 }) {
   const type = useComponentTypography();
   const [focused, setFocused] = useState('');
+  const stack =
+    layout === 'stack' ||
+    (layout === 'auto' && (options.length > 2 || options.some((o) => o.label.length > 16)));
   return (
     <View style={{ gap: t.spacing.sm }}>
       <Text style={{ ...type.label, color: t.color.text.primary }}>{label}</Text>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={label}
-        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.lg }}
+        style={
+          stack
+            ? { gap: t.spacing.sm }
+            : { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.lg }
+        }
       >
         {options.map((o) => {
           const selected = selectedValue === o.value;
           return (
-            <View key={o.value} style={{ flex: 1, minWidth: t.layout.controlMinHeight }}>
+            <View
+              key={o.value}
+              style={
+                stack
+                  ? { width: '100%' }
+                  : { flex: 1, minWidth: t.layout.controlMinHeight }
+              }
+            >
               <FocusRing visible={focused === o.value && !disabled} />
               <Pressable
                 accessibilityRole="radio"
@@ -44,7 +60,8 @@ export function ChoiceControl({
                 }}
                 style={({ pressed }) => ({
                   minHeight: t.layout.controlMinHeight,
-                  padding: t.spacing.md,
+                  paddingHorizontal: t.spacing.lg,
+                  paddingVertical: t.spacing.md,
                   justifyContent: 'center',
                   borderRadius: t.radius.control,
                   borderWidth: 1,
@@ -63,7 +80,7 @@ export function ChoiceControl({
                 <Text
                   style={{
                     ...type.action,
-                    textAlign: 'center',
+                    textAlign: stack ? 'left' : 'center',
                     flexShrink: 1,
                     color: disabled
                       ? t.color.text.disabled

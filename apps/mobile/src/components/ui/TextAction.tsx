@@ -7,10 +7,12 @@ export function TextAction({
   label,
   onPress,
   accessibilityLabel,
+  expanded,
 }: {
   label: string;
   onPress: () => void;
   accessibilityLabel?: string;
+  expanded?: boolean;
 }) {
   const type = useComponentTypography();
   const [focused, setFocused] = useState(false);
@@ -19,6 +21,7 @@ export function TextAction({
       <FocusRing visible={focused} />
       <Pressable
         accessibilityRole="button"
+        accessibilityState={expanded === undefined ? undefined : {expanded}}
         accessibilityLabel={accessibilityLabel || label}
         onPress={onPress}
         onFocus={() => setFocused(true)}

@@ -1,3 +1,4 @@
+import {reviewConflictMessages} from '../../features/itinerary/reviewMessages';
 import { View, Text } from 'react-native';
 import type { Draft, MockCheck } from '../../contracts/types';
 import { canConfirmDraft } from '../../features/itinerary/confirmationGate';
@@ -82,7 +83,9 @@ export function ReviewConfirmationPanel({
           hard
             ? 'Điều chỉnh thời gian và kiểm tra lại. Lịch trình hiện tại chưa thay đổi.'
             : ready
-              ? 'Trong dữ liệu mẫu vừa kiểm tra. Không xác minh tính khả thi ngoài thực tế.'
+              ? checkResult?.serverValidation
+                ? 'Dựa trên phiên bản dữ liệu phát hành. Chưa xác minh đầy đủ thời gian di chuyển thực tế.'
+                : 'Trong dữ liệu mẫu vừa kiểm tra. Không xác minh tính khả thi ngoài thực tế.'
               : gate.reason
         }
       />
@@ -90,7 +93,7 @@ export function ReviewConfirmationPanel({
         ? draft.proposedDays
             .flatMap((d) => d.activities)
             .filter((a) => gate.blockingConflicts.some((c) => c.activityIds.includes(a.id)))
-            .map((a) => <TimelineCard key={a.id} activity={a} />)
+            .map((a) => <TimelineCard key={a.id} activity={a} dataLabel={checkResult?.serverValidation?'Giờ dự kiến · Bản nháp chưa áp dụng':undefined} />)
         : draft.pendingChanges.map((c, index) => {
             const before = c.before as { name: string; start: string | null; end: string | null };
             const after = c.after as typeof before;
@@ -114,7 +117,7 @@ export function ReviewConfirmationPanel({
             );
           })}
 
-      {checkResult?.conflicts.map((c, i) => (
+      {reviewConflictMessages(checkResult).map((c, i) => (
         <Text
           key={`${c.code}-${i}`}
           style={{
@@ -128,7 +131,7 @@ export function ReviewConfirmationPanel({
           {c.message}
         </Text>
       ))}
-      {checkResult?.consequences
+      {[...new Set(checkResult?.consequences??[])]
         .filter((c) => !c.startsWith('Thay đổi:'))
         .map((c, i) => (
           <Text key={i} style={{ ...type.body, color: t.color.text.primary }}>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocalSearchParams } from 'expo-router';
-import { TripInputScreen } from '../features/trip-input/TripInputScreen';
+import { HeritagePlannerScreen as TripInputScreen } from '../features/trip-input/HeritagePlannerScreen';
 import { GenerationScreen } from '../features/generation/GenerationScreen';
 import { usePrototype, destinationToday, requestId } from '../prototype/PrototypeProvider';
 export default function TripInputRoute() {
@@ -13,6 +13,7 @@ export default function TripInputRoute() {
   }, [qaScenario]);
   return p.attempt ? (
     <GenerationScreen
+      isLive={p.isLive}
       attempt={p.attempt}
       createRequestId={requestId}
       onRetry={p.run}
@@ -21,6 +22,7 @@ export default function TripInputRoute() {
     />
   ) : (
     <TripInputScreen
+      isLive={p.isLive}
       values={p.values}
       todayAtDestination={destinationToday()}
       canonicalGroupTotalVnd={p.canonical}

@@ -209,3 +209,32 @@ test('canonical group total cannot make a missing or invalid budget basis valid'
   assert.equal(validResult.ready, true);
   if (validResult.ready) assert.equal(validResult.value.budget.groupTotalVnd, 1_000_000);
 });
+
+
+test('preserves selected transport and preferences in generated input', () => {
+  for (const transport of ['Xe máy', 'Ô tô', 'Đi bộ']) {
+    const result = validateTripInput({ ...validValues, transport: ` ${transport} `, optionalPreferences: ' Biển, Văn hóa, ' }, dateContext);
+    assert.equal(result.ready, true);
+    assert.equal(result.value.transport, transport);
+    assert.deepEqual(result.value.optionalPreferences, ['Biển', 'Văn hóa']);
+  }
+  const blank = validateTripInput({ ...validValues, transport: ' ', optionalPreferences: ' , ' }, dateContext);
+  assert.equal(blank.ready, true);
+  assert.equal('transport' in blank.value, false);
+  assert.equal('optionalPreferences' in blank.value, false);
+});
+
+
+test('AC-018 accepts today/future dates without an arbitrary advance-booking cap and rejects year overflow', () => {
+  const today={todayAtDestination:'2026-12-08'};
+  for(const startDate of ['2026-12-08','2028-02-29','9999-12-29']) assert.equal(validateTripInput({...validValues,startDate,numberOfDays:'3'},today).ready,true);
+  for(const startDate of ['2026-12-07','2027-02-29','0000-01-01','9999-12-31']) assert.equal(validateTripInput({...validValues,startDate,numberOfDays:'3'},today).ready,false);
+});
+
+test('AC-022 group total is positive integer VND up to the safe-integer ceiling, independent of people', () => {
+  for(const travelerCount of ['1','10']) {
+    const result=validateTripInput({...validValues,travelerCount,budgetAmount:'9007199254740991'},dateContext);
+    assert.equal(result.ready,true);assert.equal(result.value.budget.groupTotalVnd,Number.MAX_SAFE_INTEGER);
+  }
+  for(const budgetAmount of ['0','-1','1.5','1e6','9007199254740992']) assert.equal(validateTripInput({...validValues,budgetAmount},dateContext).ready,false);
+});

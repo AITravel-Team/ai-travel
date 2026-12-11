@@ -7,19 +7,22 @@ export function TimelineCard({
   activity,
   onEditRequested,
   changed = false,
+  dataLabel = 'Dữ liệu mẫu · Giờ dự kiến',
 }: {
   activity: Activity;
   onEditRequested?: () => void;
   changed?: boolean;
+  dataLabel?: string;
 }) {
   const type = useComponentTypography();
   return (
     <View
       style={{
-        padding: t.spacing.lg,
+        paddingVertical: t.spacing.sm,
         gap: t.spacing.lg,
-        borderRadius: t.radius.media,
-        borderWidth: 1,
+        minHeight: 80,
+        borderRadius: 0,
+        borderWidth: 0,
         borderColor: onEditRequested ? t.color.border.control : t.color.border.subtle,
         backgroundColor: t.color.surface.canvas,
         flexDirection: 'row',
@@ -37,9 +40,7 @@ export function TimelineCard({
       </View>
       <View style={{ flex: 1, minWidth: 144, gap: t.spacing.sm }}>
         <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>{activity.name}</Text>
-        <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-          Dữ liệu mẫu · Giờ dự kiến
-        </Text>
+        <Text style={{ ...type.caption, color: t.color.text.secondary }}>{dataLabel}</Text>
         {changed && (
           <Text style={{ ...type.label, color: t.color.feedback.success.foreground }}>
             Đã chỉnh sửa · chưa áp dụng

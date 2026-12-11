@@ -1,29 +1,15 @@
 export type EvidenceStatus = 'mock' | 'verified' | 'unknown';
 export type BudgetBasis = 'person' | 'group';
-export type MockCheckStatus = 'notChecked' | 'checking' | 'ready' | 'conflict' | 'error' | 'unknown';
+export type MockCheckStatus =
+  'notChecked' | 'checking' | 'ready' | 'conflict' | 'error' | 'unknown';
 // Generation lifecycle is separate from validation/check lifecycle.
 export type MockGenerationStatus = 'idle' | 'loading' | 'success' | 'error' | 'unknown';
-export type SaveStatus = 'unsaved' | 'saving' | 'saved' | 'read-error' | 'write-error';
+export type SaveStatus = import('@ai-travel/domain').SaveStatus;
 
 // PO-2026-11-21-01, D12: display basis/raw input must not replace the canonical group total.
-export interface MoneyInput {
-  rawAmount: string;
-  basis: BudgetBasis;
-  currency: 'VND';
-  groupTotalVnd: number; // Positive safe integer VND; never recompute from rounded display.
-  coverage?: string;
-}
-
-export interface TripInput {
-  region: string;
-  startDate: string; // ISO date, format/timezone chờ review
-  numberOfDays: 1 | 2 | 3;
-  travelerCount: number;
-  budget: MoneyInput;
-  optionalPreferences?: string[];
-  transport?: string;
-  startAnchor?: string;
-}
+// Canonical live/domain contracts; retain legacy import paths for existing consumers.
+export type MoneyInput = import('@ai-travel/domain').TripInput['budget'];
+export type TripInput = import('@ai-travel/domain').TripInput;
 
 export interface PoiEvidence {
   status: EvidenceStatus;
@@ -33,6 +19,8 @@ export interface PoiEvidence {
 
 // Đơn vị của visitDuration/estimatedPrice chờ M02/M09 chốt
 export interface Poi {
+  /** Versioned API snapshot; legacy numeric estimatedPrice still has no inferred basis. */
+  catalogSnapshot?: import('@ai-travel/domain').CatalogPoi;
   id: string;
   name: string;
   region: string;
@@ -44,54 +32,21 @@ export interface Poi {
   evidence: PoiEvidence;
 }
 
-export interface Activity {
-  id: string;
-  name: string; // Editable activity label; does not rename the referenced POI.
-  poiId: string;
-  start: string | null;
-  end: string | null;
-  duration: number | null;
-  travelEstimate: number | null;
-  priceEstimate: number | null;
-}
+export type Activity = import('@ai-travel/domain').Activity;
+export type Day = import('@ai-travel/domain').Day;
+export type Itinerary = import('@ai-travel/domain').Itinerary;
 
-export interface Day {
-  dayIndex: number;
-  date: string;
-  activities: Activity[];
-}
-
-export interface Itinerary {
-  id: string;
-  inputSnapshot: TripInput;
-  days: Day[];
-}
-
-export interface PendingChange {
-  targetId: string;
-  before: unknown;
-  after: unknown;
-}
-
-export interface Draft {
-  id: string;
-  revision: number; // Increment on every actual edit; previous check results become stale.
-  baseItineraryId: string;
-  pendingChanges: PendingChange[];
-  proposedDays: Day[];
-}
-
-// Taxonomy/code values remain pending; no new soft-conflict rules are introduced here.
-export interface Conflict {
-  code: string;
-  severity: 'hard' | 'soft';
-  message: string;
-  activityIds: string[];
-}
+export type PendingChange = import('@ai-travel/domain').PendingChange;
+export type Draft = import('@ai-travel/domain').Draft;
+export type Conflict = import('@ai-travel/domain').Finding;
 
 // Confirmation also requires a reviewed result for this exact draft ID/revision.
 // notChecked/checking/error/unknown or any hard conflict must block confirmation.
 export interface MockCheck {
+  /** Real API validation is separate from the historical mock-only fields. */
+  serverValidation?: import('@ai-travel/domain').ValidationResult;
+  checkedDaysJson?: string;
+  acknowledgment?: import('@ai-travel/domain').Acknowledgment;
   draftId: string;
   draftRevision: number;
   status: MockCheckStatus;
@@ -106,12 +61,7 @@ export interface MockGeneration {
   error?: string;
 }
 
-export interface LocalRecord {
-  schemaVersion: string;
-  itinerary: Itinerary;
-  savedAt: string;
-  saveStatus: SaveStatus;
-}
+export type LocalRecord = import('@ai-travel/domain').LocalRecord;
 
 /** M03 mapper projection; this is not the M08 adapter response schema. */
 export interface CandidateMappingActivityInput {

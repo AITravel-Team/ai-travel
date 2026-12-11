@@ -1,3 +1,9 @@
+# Runtime visual update — R2, 07/12/2026
+
+Yêu cầu hiện tại dùng Heritage Editorial R2. Xem [handoff](../../../../../../docs/design/heritage-editorial-r2.md). `HeritagePage` dành cho màn editorial, `HeritageLayout` thay shell `PrototypeLayout` cho màn thao tác; semantic API của component giữ tương thích. Feedback inline còn nhãn và severity; DayHeader/DiffRow/TimelineCard dùng cấu trúc mở. Theme runtime và Cormorant Garamond thay màu/font DS3 trong app local, không ghi đè Figma DS chính thức.
+
+Các ghi chú DS3 bên dưới là lịch sử handoff, không phải thông số màu/font hiện hành.
+
 # M05 — Shared components DS3 (local handoff)
 
 Refs Issue #39; DS3 visual source: `docs/design/design-system.md#design-system-v30`.

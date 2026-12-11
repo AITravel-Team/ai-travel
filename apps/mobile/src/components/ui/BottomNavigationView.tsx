@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
 import { FocusRing } from './FocusRing';
@@ -46,6 +46,7 @@ export function BottomNavigationView({
   disabled?: boolean;
 }) {
   const type = useComponentTypography();
+  const largeText = Math.round(useWindowDimensions().fontScale * 100) >= 130;
   const [focus, setFocus] = useState('');
   return (
     <View
@@ -54,14 +55,16 @@ export function BottomNavigationView({
       style={{
         borderTopWidth: 1,
         borderColor: t.color.border.subtle,
-        backgroundColor: t.color.surface.default,
+        backgroundColor: t.color.surface.canvas,
       }}
     >
       <View
         style={{
           flexDirection: 'row',
+          flexWrap: largeText ? 'wrap' : 'nowrap',
           paddingHorizontal: t.spacing.sm,
-          paddingVertical: t.spacing.md,
+          paddingTop: t.spacing.md,
+          paddingBottom: t.spacing.lg,
           gap: t.spacing.xs,
           width: '100%',
           maxWidth: 600,
@@ -71,7 +74,7 @@ export function BottomNavigationView({
         {navigationItems.map((item) => {
           const selected = activeRoute === item.route;
           return (
-            <View key={item.route} style={{ flex: 1, minWidth: 0 }}>
+            <View key={item.route} style={{ flex: 1, minWidth: t.layout.controlMinHeight, ...(largeText ? {flexBasis:'30%'} : {}) }}>
               <FocusRing visible={focus === item.route && !disabled} />
               <Pressable
                 accessibilityRole="tab"
@@ -91,7 +94,7 @@ export function BottomNavigationView({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: t.radius.control,
-                  backgroundColor: pressed ? t.color.surface.selected : t.color.surface.default,
+                  backgroundColor: pressed ? t.color.surface.selected : t.color.surface.canvas,
                 })}
               >
                 <View
