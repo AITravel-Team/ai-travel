@@ -1,17 +1,31 @@
 ---
 artifact: acceptance-criteria
-version: "0.1"
+version: "0.2"
 created: 2026-11-30
 status: conditionally_accepted_business_documentation
 approval: accepted_by_PO_with_pending_dependencies
 acceptance_record: PO-2026-11-30-04
 baseline: PO-2026-11-30-03
 execution_authorized: documentation_only_Task05
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
+
 
 # Task05 — Acceptance Criteria
 
-Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), giữ 9 expected incomplete, mọi test execution **NOT RUN**.
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
+
+Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), baseline lịch sử có9expected incomplete. [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt4Must018/022/065/083; còn5conditional036/089/092/100/109. Execution phải xem báo cáo có ngày, không suy PASS từ tài liệu.
 
 **AC ID** ổn định AC-001 trở đi được cấp theo scenario, không là test result. Một AC có Given/When/Then là observable logical behavior, không tự là API/schema/enum hoặc technical handoff. Mỗi criterion liên kết story/FR/BR; conditional scope kế thừa story, không tự chọn triển khai Could.
 
@@ -25,17 +39,18 @@ Context: [US-001](user-stories.md#us-001); Must; VI-1.
 
 <a id="ac-001"></a>
 
-### AC-001 — Catalog và detail cùng nguồn
+### AC-001 — Catalog và detail đúng ID, trình bày nội dung gọn
 
-**Given** catalog release có POI và manifest nguồn/quyền/version đã review.
+**Given** catalog release và editorial data liên kết bằng ID gốc.
 
-**When** tôi mở catalog rồi chọn một POI.
+**When** tôi mở chi tiết một POI.
 
-**Then** detail hiển thị đúng POI và thông tin nguồn/giới hạn tương ứng, không tự sửa current.
+**Then** tôi thấy đúng POI, giá/giờ, giới thiệu đầy đủ và đề mục động; không có nhãn draft, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Nguồn/địa chỉ/draft vẫn tồn tại trong dữ liệu; không tự sửa current.
 
 - **Story / FR / BR:** [US-001](user-stories.md#us-001); [FR-001](prd-functional-requirements.md#fr-001); BR-03, BR-10 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Happy Path; Scenario nghiệp vụ trong FR.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-01; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-002"></a>
@@ -296,18 +311,17 @@ Context: [US-005](user-stories.md#us-005); Must; VI-1.
 
 <a id="ac-018"></a>
 
-### AC-018 — Biên ngày chưa quyết định
+### AC-018 — Ngày khởi hành và kết thúc
 
-**Given** input chạm một biên ngày chưa có policy/representation chi tiết được review.
+**Given** ngày hiện tại được xác định tại Asia/Ho_Chi_Minh và chuyến dài1–3ngày.
 
-**When** tôi nhập ngày đó và gửi form.
+**When** người dùng gửi ngày lịch YYYY-MM-DD.
 
-**Then** kết quả nhận/chặn cụ thể cho biên này chưa được chốt, nên criterion INCOMPLETE/BLOCKED; không dùng một giới hạn tự đặt làm expected.
+**Then** nhận ngày hôm nay hoặc tương lai, không thêm trần đặt trước theo ngày; năm0001–9999 và ngày cuối chuyến không vượt9999-12-31. Chặn ngày quá khứ, ngày không tồn tại, năm0000; thiếu ngày hiện tại tại điểm đến thì giữ input và cho thử lại. Việc nhận ngày tương lai không miễn kiểm tra hiệu lực giá/giờ.
 
 - **Story / FR / BR:** [US-005](user-stories.md#us-005); [FR-005](prd-functional-requirements.md#fr-005); BR-01, BR-02 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Boundary / Pending; EC-01, EC-09.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05: cần rule/representation ngày và expected nhận/chặn cụ thể trước executable test.; xem [pending register](prd.md#pending-decisions).
-- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01); chỉ chốt nhánh của AC này, không đóng toàn bộ PD/gates.
+- **Verification:** [Báo cáo closure](../testing/week4/must-closure/ac-policy-closure.md); expected được chốt không đồng nghĩa execution/release PASS.
 
 <a id="ac-111"></a>
 
@@ -324,69 +338,72 @@ Context: [US-005](user-stories.md#us-005); Must; VI-1.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-05; xem [pending register](prd.md#pending-decisions).
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
-## US-006 — Đổi cách xem ngân sách mà giữ nguyên tổng nhóm
+## US-006 — Nhập tổng ngân sách cả nhóm
 
 Context: [US-006](user-stories.md#us-006); Must; VI-1.
 
 <a id="ac-019"></a>
 
-### AC-019 — Nhập theo người thành tổng nhóm
+### AC-019 — Nhập tiền luôn là tổng cả nhóm
 
-**Given** số người hợp lệ và tôi nhập một giá trị VND nguyên dương theo người.
+**Given** tôi đã chọn 2 người và nhập 4.000.000 VND.
 
-**When** tôi xác nhận giá trị mới.
+**When** tôi tiếp tục bước lập lịch.
 
-**Then** tổng nhóm bằng giá trị nhập nhân số người, không dùng dự toán chi phí làm input budget.
+**Then** ngân sách nhóm là 4.000.000 VND, không nhân thành 8.000.000; bình quân tham khảo 2.000.000 VND/người.
 
 - **Story / FR / BR:** [US-006](user-stories.md#us-006); [FR-006](prd-functional-requirements.md#fr-006); BR-02 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Happy Path; Scenario nghiệp vụ trong FR.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-05; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-020"></a>
 
-### AC-020 — Switch basis không drift
+### AC-020 — Không có control chuyển cơ sở ngân sách
 
-**Given** đã có tổng nhóm chuẩn.
+**Given** tôi đang ở bước ngân sách.
 
-**When** tôi chuyển per-group/per-person nhiều lần mà không nhập giá trị mới.
+**When** tôi xem và nhập ngân sách.
 
-**Then** tổng nhóm không đổi qua các lần chuyển.
+**Then** chỉ có trường tổng ngân sách chuyến đi; không có lựa chọn Cả nhóm/Mỗi người và không bắt chọn basis để tiếp tục.
 
 - **Story / FR / BR:** [US-006](user-stories.md#us-006); [FR-006](prd-functional-requirements.md#fr-006); BR-02 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Data Consistency; EC-02.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-05; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-021"></a>
 
-### AC-021 — Chia lẻ có nhãn xấp xỉ
+### AC-021 — Bình quân làm tròn không đổi tổng
 
 **Given** tổng nhóm chia số người không hết.
 
-**When** tôi xem theo người rồi quay về nhóm.
+**When** tôi xem bình quân mỗi người.
 
-**Then** tôi thấy giá/người xấp xỉ và tổng nhóm gốc không bị tính ngược từ giá đã làm tròn.
+**Then** bình quân có nhãn xấp xỉ khi làm tròn; tổng nhóm giữ nguyên số tiền đã nhập, không tính ngược từ bình quân.
 
 - **Story / FR / BR:** [US-006](user-stories.md#us-006); [FR-006](prd-functional-requirements.md#fr-006); BR-02 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Boundary; EC-02.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-05; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-022"></a>
 
-### AC-022 — Đổi người hoặc biên số lớn chưa chốt
+### AC-022 — Tổng nhóm và biên số tiền
 
-**Given** tổng nhóm đã có và thao tác chạm nhánh đổi people sau per-person hoặc biên số chưa chốt.
+**Given** ngân sách là tổng nhóm nguyên VND trong khoảng1–9.007.199.254.740.991 (giới hạn biểu diễn chính xác, không phải ngân sách khuyến nghị).
 
-**When** tôi đổi số người hoặc nhập giá trị ở biên representation đó.
+**When** người dùng gửi ngân sách hoặc đổi số người trong1–10.
 
-**Then** không được sinh tổng sai do overflow/làm tròn; kết quả tính lại/nhận/chặn cụ thể còn INCOMPLETE/BLOCKED theo PD-03/05.
+**Then** giữ nguyên tổng khi đổi người, chỉ bình quân tham khảo thay đổi. Giá trị nhập chuẩn là chữ số nguyên thập phân; chặn0, âm, số lẻ, ký hiệu mũ và vượt trần, không cắt/làm tròn để nhận. Overflow tính chi phí giữ unknown và không xác nhận; dấu phân nhóm chỉ dùng hiển thị.
 
 - **Story / FR / BR:** [US-006](user-stories.md#us-006); [FR-006](prd-functional-requirements.md#fr-006); BR-02 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Boundary / Pending; EC-02.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-03/05: behavior khi đổi people và numerical bounds/format còn chờ review, không tự chọn max.; xem [pending register](prd.md#pending-decisions).
-- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01); chỉ chốt nhánh của AC này, không đóng toàn bộ PD/gates.
+- **Verification:** [Báo cáo closure](../testing/week4/must-closure/ac-policy-closure.md); expected được chốt không đồng nghĩa execution/release PASS.
+
 
 ## US-007 — Nhận lịch AI thật đã được kiểm độc lập
 
@@ -631,17 +648,18 @@ Context: [US-010](user-stories.md#us-010); Must; VI-1.
 
 <a id="ac-038"></a>
 
-### AC-038 — Nguồn và input budget tách estimate
+### AC-038 — Nguồn nội bộ và budget tách estimate
 
-**Given** có input budget và ledger có nguồn/range.
+**Given** ledger có source/coverage và input budget độc lập.
 
-**When** tôi xem Timeline/detail.
+**When** tôi xem Proposal/Timeline.
 
-**Then** input budget và chi phí dự toán hiển thị riêng; giá/giờ model tự sinh không được dùng như nguồn xác minh.
+**Then** khoảng chi phí dự kiến không bị thay bằng ngân sách đầu vào; ledger/nguồn vẫn đối soát được ở dữ liệu và kiểm thử, không yêu cầu nút Xem phạm vi và nguồn dự toán hoặc danh sách nguồn trên UI.
 
 - **Story / FR / BR:** [US-010](user-stories.md#us-010); [FR-012](prd-functional-requirements.md#fr-012), [FR-013](prd-functional-requirements.md#fr-013), [FR-014](prd-functional-requirements.md#fr-014); BR-02, BR-03, BR-04, BR-05, BR-06, BR-08 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Data Consistency; Scenario nghiệp vụ trong FR.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-01, PD-03, PD-05; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-039"></a>
@@ -759,47 +777,50 @@ Context: [US-012](user-stories.md#us-012); Should; VI-3.
 
 <a id="ac-046"></a>
 
-### AC-046 — Giải thích chênh lệch budget
+### AC-046 — Không yêu cầu khối cảnh báo ngân sách mở rộng
 
-**Given** Should FEAT-13 được triển khai và required costs đủ.
+**Given** hệ thống đã phân loại budget dựa trên ledger.
 
-**When** tôi xem over/at-risk warning.
+**When** tôi xem proposal hoặc timeline.
 
-**Then** tôi thấy range/chênh lệch và coverage cùng nguồn để review thay vì chỉ một nhãn màu.
+**Then** tôi thấy khoảng chi phí dự kiến gọn; không có các khối cảnh báo giải thích hoặc danh sách nguồn mở rộng đã bỏ.
 
 - **Story / FR / BR:** [US-012](user-stories.md#us-012); [FR-016](prd-functional-requirements.md#fr-016); BR-05, BR-06, BR-08 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Happy Path; EC-10.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-04, PD-09; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-047"></a>
 
-### AC-047 — Warning không override blocker
+### AC-047 — Ẩn cảnh báo không override blocker
 
-**Given** tôi đã đọc budget warning nhưng còn hard/error/unknown required/stale.
+**Given** UI không có các banner cảnh báo nhưng kết quả còn hard/error/unknown required/stale.
 
-**When** tôi muốn tiếp tục.
+**When** tôi muốn nhận/lưu/confirm.
 
-**Then** guard vẫn chặn chấp nhận/lưu/confirm; acknowledgment budget không ghi đè blocker khác.
+**Then** guard vẫn chặn; việc không có banner hoặc đã xác nhận xem lại không ghi đè blocker.
 
 - **Story / FR / BR:** [US-012](user-stories.md#us-012); [FR-016](prd-functional-requirements.md#fr-016); BR-05, BR-06, BR-08 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Error / Unknown; EC-07, EC-08, EC-09, EC-10, EC-12.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-04, PD-09; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 <a id="ac-048"></a>
 
-### AC-048 — Core warning không phụ thuộc enhancement
+### AC-048 — Soft result giữ xác nhận xem lại riêng
 
-**Given** phần trình bày warning mở rộng chưa được chọn trong Should.
+**Given** core có soft result và không còn enhancement cảnh báo mở rộng.
 
-**When** core nhận kết quả budget soft.
+**When** tôi xem lịch và chi phí dự kiến.
 
-**Then** core vẫn nêu warning và yêu cầu ack/guard theo policy, không bỏ safeguard vì FEAT-13 chưa làm.
+**Then** tôi vẫn cần xác nhận xem lại riêng trước nhận/lưu; không bắt đọc khối nguồn hoặc cảnh báo đã bỏ, không tự áp dụng/lưu lịch.
 
 - **Story / FR / BR:** [US-012](user-stories.md#us-012); [FR-016](prd-functional-requirements.md#fr-016); BR-05, BR-06, BR-08 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Alternative; Scenario nghiệp vụ trong FR.
 - **Spec Readiness / Pending:** SPECIFIED_LOGICAL; technical/integration readiness còn PD-03, PD-04, PD-09; xem [pending register](prd.md#pending-decisions).
+- **Điều chỉnh yêu cầu:** [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); chưa có execution PASS chỉ từ đợt sửa tài liệu.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-013 — Chấp nhận hoặc lưu proposal soft sau khi đã đọc
@@ -1056,18 +1077,17 @@ Context: [US-015](user-stories.md#us-015); Must; VI-2.
 
 <a id="ac-065"></a>
 
-### AC-065 — Opening boundary chưa chốt
+### AC-065 — Biên giờ mở cửa và ngoại lệ
 
-**Given** thời gian hoạt động chạm đúng biên cửa sổ/ngoại lệ chưa có contract được review.
+**Given** giờ hoạt động có nguồn, đúng ngày địa phương Asia/Ho_Chi_Minh và còn hiệu lực.
 
-**When** required opening check chạy.
+**When** kiểm tra lượt tham quan có giờ bắt đầu nhỏ hơn giờ kết thúc.
 
-**Then** expected đúng biên inclusive/exclusive/date exceptions chưa xác định, criterion INCOMPLETE/BLOCKED; không tự chọn endpoint để pass.
+**Then** cho bắt đầu đúng giờ mở và kết thúc đúng giờ đóng; cả lượt phải nằm trong cùng một phiên, không ghép qua nghỉ trưa. Ngoại lệ ngày thay lịch tuần; đóng cả ngày chặn cả phần tràn từ phiên hôm trước. Phiên qua đêm cần dữ liệu ghi rõ; phần sau0giờ có thể thuộc phiên hôm trước nhưng không tự tạo hoạt động xuyên ngày. Ngoài phiên là hard; thiếu dữ liệu hoặc hết hiệu lực là unknown, không mặc định24/7 và không xác nhận.
 
 - **Story / FR / BR:** [US-015](user-stories.md#us-015); [FR-018](prd-functional-requirements.md#fr-018), [FR-032](prd-functional-requirements.md#fr-032); BR-03, BR-04, BR-05, BR-07, BR-08 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Boundary / Pending; EC-08, EC-09.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05: interval/date exceptions/timezone representation và expected cho biên cần review; không tự đặt rule.; xem [pending register](prd.md#pending-decisions).
-- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01); chỉ chốt nhánh của AC này, không đóng toàn bộ PD/gates.
+- **Verification:** [Báo cáo closure](../testing/week4/must-closure/ac-policy-closure.md); expected được chốt không đồng nghĩa execution/release PASS.
 
 <a id="ac-110"></a>
 
@@ -1357,18 +1377,18 @@ Context: [US-019](user-stories.md#us-019); Must; VI-1.
 
 <a id="ac-083"></a>
 
-### AC-083 — Mixed-record recovery còn pending
+### AC-083 — Phục hồi đọc danh sách bản lưu hỗn hợp
 
-**Given** storage có cả record hợp lệ và record lỗi.
+**Given** mảng storage có bản schema0.2 hợp lệ và bản lỗi/không hỗ trợ hoặc ID trùng.
 
-**When** tôi mở danh sách chuyến.
+**When** người dùng mở danh sách hoặc thử đọc lại.
 
-**Then** record lỗi không bị tự xóa, còn kết quả danh sách và phục hồi từng phần cụ thể INCOMPLETE/BLOCKED tới PD-08 được review.
+**Then** hiển thị/mở các chuyến hợp lệ có ID duy nhất và thông báo số bản chưa đọc được, cho thử lại; giữ nguyên dữ liệu gốc, không xóa/migrate/chọn tùy tiện ID trùng. Khi còn bản lỗi/ID trùng chặn ghi cập nhật danh sách để không overwrite, giữ lịch hiện tại khi lưu thất bại. Nếu mọi bản đều lỗi vẫn thông báo lỗi, không nói chưa từng lưu. JSON hỏng/không phải mảng/storage lỗi thì read-error toàn danh sách và cho thử lại, không sửa dữ liệu.
 
 - **Story / FR / BR:** [US-019](user-stories.md#us-019); [FR-024](prd-functional-requirements.md#fr-024); BR-09 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Error / Pending; EC-15.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08: mixed-record read/recovery policy/representation và expected toàn danh sách chưa chốt.; xem [pending register](prd.md#pending-decisions).
-- **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01); chỉ chốt nhánh của AC này, không đóng toàn bộ PD/gates.
+- **Verification:** [Báo cáo closure](../testing/week4/must-closure/ac-policy-closure.md); expected được chốt không đồng nghĩa execution/release PASS.
+
 
 ## US-020 — Đọc chuyến đã lưu khi mất mạng
 

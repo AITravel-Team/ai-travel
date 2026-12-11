@@ -688,3 +688,51 @@ Nguồn: yêu cầu PO REVIEW — DS3.0 FINALIZATION & WEEK 3 CLOSURE, 01/12/202
 - Technical representation/contract/schema/provider/policy đang pending không được tự coi approved từ lệnh triển khai. M03/M08/M09 review ownership/interfaces; M01 chốt hành vi mới nếu phát sinh. Thiếu đầu vào chỉ block phần bị ảnh hưởng, tiếp tục phần độc lập.
 - Giữ29Features/32FR/28US/111AC/4VI. Không đóng9AC incomplete018/022/036/065/083/089/092/100/109, QR02/03, G1–G8 hoặc DS3-P01. Không redesign, tự migrate dữ liệu cũ hoặc đổi MVP. Release Readiness: NOT READY; native/realAI evidence không tự PASS.
 - Đợt tổ chức này không triển khai source. Thành viên làm branch/PR riêng, không tự merge. Quyền merge PR34 chỉ là ngoại lệ được nêu rõ trong lệnh PO, không là quyền tự merge mọi PR.
+
+<a id="po-2026-12-04-01"></a>
+## PO-2026-12-04-01 — Phê duyệt phương án kỹ thuật và tiếp tục Week4 local
+
+- status: APPROVED WITH EVIDENCE DEPENDENCIES
+- source: M01 trực tiếp: “tôi phê duyệt phương án này hãy tiếp tục hoàn thiện nội dung tuần week”, 04/12/2026.
+- Duyệt phương án W4-P01–P10/D01–D06 tại M09 Technical Specification: MySQL8/mysql2 snapshot, /v1 contract direction, proposal/ack/domain guards, ledger và VI1→VI2. Cho source implementation local trên nhánh dự phòng hiện có; chưa push/PR/merge.
+- Gemini vẫn phải xác minh account/model/quota/cost trước live activation; không gọi AI/billing hoặc chạy DB migration thật khi chưa môi trường sẵn sàng. PO approval không xác nhận dataset rights/evidence hoặc quality/native PASS.
+- Không thay29Features/32FR/28US/111AC/4VI; giữ9incompleteAC/QR02/03/G1–G8/DS3-P01 và scope conditional. Không tạo dữ liệu VERIFIED giả. Bảo toàn local, không reset/stash.
+
+<a id="po-2026-12-04-02"></a>
+## PO-2026-12-04-02 — Tiếp tục các phase Week4 local với evidence gates
+
+- status: APPROVED WITH DEPENDENCIES
+- source: task “Triển khai hoàn thiện AI Travel Week4 theo phương án kỹ thuật đã phê duyệt”, M01 gửi04/12/2026; PO xác nhận chưa có MySQL8/database riêng hoặc Gemini key và cần hướng dẫn.
+- Cho audit/fetch read-only, source/test/docs đúng owner và phạm vi VI1/VI2; giữ local, không commit/push/PR/merge/Issue closure. Không tự mở rộng file ownership hoặc ghi đè source của thành viên.
+- Conflict severity chỉhard/soft; unknown thuộc required-check result/state. Không đòi proposal/itinerary identity cho nhánh không tạo proposal. Giữ schema storage0.2 và không auto-migrate0.1.
+- Chỉ chạy migration trên database local riêng đã được xác nhận; không destructive migration hoặc thay dịch vụ hệ thống. Chỉ live AI khi account/model/key/quota/free-tier thực sự sẵn sàng và không billing. Không gửi key/password vào chat.
+- Mysql handshake local3306 là9.2.0, chưa phải MySQL8 đã duyệt; Docker engine chưa chạy. Không tự chuyển stack hoặc mutate service này. Data rights/facts/coverage, held-out/expected, native QA và release gates chưa có evidence mới từ approval này.
+
+
+<a id="po-2026-12-07-01"></a>
+## PO-2026-12-07-01 — Đồng bộ yêu cầu theo hướng UI/ngân sách người dùng chọn
+
+- status: USER-DIRECTED SCOPED AMENDMENT; không là nghiệm thu implementation/native/release.
+- Nguồn trực tiếp trong phiên 07/12/2026: “bỏ cái nớ đi mặc định nhập là tổng tiền”; “bỏ các cảnh báo và nguồn tham khảo”; yêu cầu bỏ nhãn draft, khối địa chỉ, mục lục, nguồn cuối bài, nút về đầu và thông tin bổ sung; sau đó “đầu tiên sửa tài liệu lại về cái hướng tôi đi”.
+- Ngân sách chỉ nhập tổng nhóm. Không còn nhập theo người/switch basis; số người không tự nhân lại tổng. Bình quân mỗi người là tham khảo; quantity của từng khoản chi vẫn tuân đơn vị giá, không bị đổi thành giá nhóm.
+- Proposal/Timeline giữ khoảng chi phí dự kiến và nguồn tạo Gemini/thuật toán; bỏ các khối warning/nguồn mở rộng và nút xem phạm vi/nguồn. Giữ ledger/evidence/status nội bộ, blockers và bước xác nhận xem lại riêng khi soft; không tự accept/save/confirm.
+- POI Detail giữ giá, giờ, giới thiệu chia đoạn và câu chuyện đề mục động. Bỏ các phần UI được liệt kê; không xóa địa chỉ/nguồn/draft khỏi JSON và không nâng estimated/draft thành verified. Ẩn nguồn trên Detail không cấp quyền bỏ yêu cầu giấy phép/bản quyền asset; credits chung hiện có vẫn được giữ.
+- Tác động: FR-001/006/012/013/014/016/019; US-001/006/010/012/013/016; AC-001/019–022/038/046–048 cùng các mô tả UI liên quan được đọc theo amendment này. Giữ nguyên IDs và các lifecycle/validation không mâu thuẫn. FEAT-13 phần UI mở rộng cũ không còn là việc thiếu phải tự khôi phục.
+- Các snapshot approval lịch sử không bị viết lại. Không đóng9AC incomplete, PD/gates hoặc gán QA PASS từ việc sửa lời văn; numerical bounds còn pending không được tự chốt. Không đổi API Contract, schema database/storage, code hoặc Figma trong tác vụ tài liệu này.
+
+### Điều chỉnh provider theo yêu cầu PO — 08/12/2026
+
+Yêu cầu trực tiếp trong chat: tài liệu hiện hành chỉ mô tả Gemini → thuật toán dự phòng. Gemini tối đa hai attempts với lỗi có thể phục hồi; fallback vẫn phải qua validation và giữ đúng nhãn nguồn. Điều chỉnh này không thay dữ liệu POI, guard hard/unknown, review/ack hoặc các kết quả kiểm thử đã ghi nhận.
+
+
+<a id="po-2026-12-08-01"></a>
+## PO-2026-12-08-01 — Chốt expected bốn AC Must
+
+- Authority: người dùng trực tiếp giao “vậy hoàn thiện chốt đi”, sau đề xuất cho bốn AC, và “tiếp tục”. Đây là ủy quyền chốt phạm vi, không giả chữ ký reviewer khác.
+- Status: USER-AUTHORIZED SCOPED POLICY FINALIZATION; không là nghiệm thu release.
+- AC-018: ngày hiện tại được xác định tại Asia/Ho_Chi_Minh và chuyến dài1–3ngày; nhận ngày hôm nay hoặc tương lai, không thêm trần đặt trước theo ngày; năm0001–9999 và ngày cuối chuyến không vượt9999-12-31. Chặn ngày quá khứ, ngày không tồn tại, năm0000; thiếu ngày hiện tại tại điểm đến thì giữ input và cho thử lại. Việc nhận ngày tương lai không miễn kiểm tra hiệu lực giá/giờ.
+- AC-022: ngân sách là tổng nhóm nguyên VND trong khoảng1–9.007.199.254.740.991 (giới hạn biểu diễn chính xác, không phải ngân sách khuyến nghị); giữ nguyên tổng khi đổi người, chỉ bình quân tham khảo thay đổi. Giá trị nhập chuẩn là chữ số nguyên thập phân; chặn0, âm, số lẻ, ký hiệu mũ và vượt trần, không cắt/làm tròn để nhận. Overflow tính chi phí giữ unknown và không xác nhận; dấu phân nhóm chỉ dùng hiển thị.
+- AC-065: giờ hoạt động có nguồn, đúng ngày địa phương Asia/Ho_Chi_Minh và còn hiệu lực; cho bắt đầu đúng giờ mở và kết thúc đúng giờ đóng; cả lượt phải nằm trong cùng một phiên, không ghép qua nghỉ trưa. Ngoại lệ ngày thay lịch tuần; đóng cả ngày chặn cả phần tràn từ phiên hôm trước. Phiên qua đêm cần dữ liệu ghi rõ; phần sau0giờ có thể thuộc phiên hôm trước nhưng không tự tạo hoạt động xuyên ngày. Ngoài phiên là hard; thiếu dữ liệu hoặc hết hiệu lực là unknown, không mặc định24/7 và không xác nhận.
+- AC-083: mảng storage có bản schema0.2 hợp lệ và bản lỗi/không hỗ trợ hoặc ID trùng; hiển thị/mở các chuyến hợp lệ có ID duy nhất và thông báo số bản chưa đọc được, cho thử lại; giữ nguyên dữ liệu gốc, không xóa/migrate/chọn tùy tiện ID trùng. Khi còn bản lỗi/ID trùng chặn ghi cập nhật danh sách để không overwrite, giữ lịch hiện tại khi lưu thất bại. Nếu mọi bản đều lỗi vẫn thông báo lỗi, không nói chưa từng lưu. JSON hỏng/không phải mảng/storage lỗi thì read-error toàn danh sách và cho thử lại, không sửa dữ liệu.
+- Giữ29Features/32FR/28US/111AC. Bốn expected chuyển SPECIFIED_LOGICAL; còn5AC conditional036/089/092/100/109. PD03/05/08 chỉ chốt phần tương ứng; không đóng toàn bộ PD, QR, G1–G8, không duyệt dữ liệu giá.
+- Cho sửa code/tests/docs local cần thiết; không commit/push/merge/DB/Figma. Báo cáo: [AC closure](../testing/week4/must-closure/ac-policy-closure.md).

@@ -7,9 +7,28 @@ approval: accepted_by_PO_with_pending_dependencies
 acceptance_record: PO-2026-11-30-04
 baseline: PO-2026-11-30-03
 execution_authorized: documentation_only_Task05
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
 
+
 # Task05 — User Stories
+
+## Expected Must đã chốt — 08/12/2026
+
+[PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
+
+
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
 
 Nguồn: [Task04 business acceptance/Task05 authorization](decision-log.md#po-2026-11-30-03), [PRD v0.2](prd.md), [32 FR](prd-functional-requirements.md), [M03 Feature Map](../design/m03-ux-flow-screen-specification.md#balanced-mvp-proposed), [Scope/BR/VI](week-03-mvp-scope.md). PRD/FR đã được PO nghiệm thu **đặc tả nghiệp vụ**, không là technical contract, implementation hoặc release PASS.
 
@@ -45,6 +64,8 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 <a id="us-001"></a>
 
 ## US-001 — Hiểu địa điểm từ thông tin có nguồn
+
+> Cập nhật hiện hành: [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01). Các bước “đọc cảnh báo/nguồn” cũ được hiểu là xem lại lịch và khoảng chi phí; không yêu cầu khối UI đã bỏ. Provenance/draft và guard vẫn lưu nội bộ.
 
 - **User Story ID:** US-001.
 - **Epic / User Activity / User Task:** EP-01 — Khám phá và tìm hiểu; task: Hiểu địa điểm từ thông tin có nguồn.
@@ -174,27 +195,27 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 
 <a id="us-006"></a>
 
-## US-006 — Đổi cách xem ngân sách mà giữ nguyên tổng nhóm
+## US-006 — Nhập tổng ngân sách cả nhóm
 
 - **User Story ID:** US-006.
-- **Epic / User Activity / User Task:** EP-02 — Khai báo nhu cầu; task: Đổi cách xem ngân sách mà giữ nguyên tổng nhóm.
+- **Epic / User Activity / User Task:** EP-02 — Khai báo nhu cầu; task: Nhập tổng ngân sách cả nhóm.
 - **Value Increment:** VI-1; dùng lại core ở increment khác theo [Value Flow](story-map-and-value-flow.md).
 - **Feature ID:** [FEAT-01](../design/m03-ux-flow-screen-specification.md#feat-01).
 - **Functional Requirement IDs:** [FR-006](prd-functional-requirements.md#fr-006).
 - **Persona:** PER-01, người trẻ 18–25 tự lập chuyến, guest; [persona là mô hình tổng hợp](../research/personas.md), không interview mới.
-- **User Story:** **As a** người dùng PER-01 tự lập chuyến, **I want** nhập theo người hoặc nhóm và đổi cách hiển thị, **So that** tổng ngân sách không đổi chỉ vì thao tác xem.
+- **User Story:** **As a** người dùng PER-01 tự lập chuyến, **I want** nhập một tổng ngân sách cho tất cả người tham gia và xem bình quân, **So that** tôi không phải chọn cơ sở hoặc tính lại số tiền cả nhóm.
 - **Context & User Value:** Diễn đạt ràng buộc chuyến đi chính xác; tổng ngân sách không đổi chỉ vì thao tác xem. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Must; core target còn release gates.
 - **Preconditions:** Có số người và giá trị ngân sách nhập hợp lệ.
 - **Acceptance Criteria references:** [AC-019](acceptance-criteria.md#ac-019), [AC-020](acceptance-criteria.md#ac-020), [AC-021](acceptance-criteria.md#ac-021), [AC-022](acceptance-criteria.md#ac-022). Expected còn thiếu: AC-022.
 - **Business Rules references:** BR-02; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
-- **Alternative Flow:** Đổi số người giữ/nghĩa nhập thế nào nếu trước đó basis per-person còn PD-05; không suy chính sách từ việc switch basis.
+- **Alternative Flow:** Đổi số người giữ nguyên tổng nhóm, chỉ cập nhật bình quân tham khảo; bản nháp cũ theo người được đọc theo tổng tương đương, không ghi đè lịch lưu.
 - **Exception / Edge Cases:** EC-02; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
 - **Dependencies / Technical Notes:** PD-03, PD-05; TE-04. Đây là data/contract/evidence/gate, không task FE/BE/DB độc lập hoàn tất value; [register nguồn](prd.md#pending-decisions). Logical contract không tự là fields/enums/API approved.
 - **Research/Decision references:** PER-01; INS-02/03; D02/D11/D12. [Evidence Register](../research/evidence-register.md); PO-2026-11-30-01/02 và [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03). Không có insight trực tiếp cho một control/technical enabler thì truy từ BR/PO, không bịa survey.
 - **Screen/Flow/Figma / Design Notes:** [input](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1658), [inputPerson](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-1064); [M03 initial flow](../design/m03-ux-flow-screen-specification.md#initial-proposal-timeline-flow); [Task07 impact](story-map-and-value-flow.md#design-impact). DS2.1 giữ nguyên; không sửa Figma ở Task05.
-- **Out of Scope:** Không dùng số đã làm tròn để tính ngược tổng.
-- **Approval Status:** CONDITIONALLY ACCEPTED BUSINESS DOCUMENTATION — PO-2026-11-30-04; không là technical/code/release approval.
+- **Out of Scope:** Không có lựa chọn ngân sách mỗi người hoặc switch basis; không dùng bình quân làm tròn để tính ngược tổng.
+- **Approval Status:** Điều chỉnh đúng phạm vi theo [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); không đổi status nghiệm thu các story khác.
 - **Readiness Status / Open Questions:** BLOCKED_FOR_DEVELOPMENT: PD-03, PD-05; business behavior đã chốt, contract/data/evidence chưa sẵn sàng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
 - **Verification Status:** NOT RUN; AC không có PASS chỉ vì được viết hoặc liên kết.
 
@@ -280,6 +301,8 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 
 ## US-010 — Hiểu dự toán khác ngân sách đầu vào
 
+> Cập nhật hiện hành: [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01). Các bước “đọc cảnh báo/nguồn” cũ được hiểu là xem lại lịch và khoảng chi phí; không yêu cầu khối UI đã bỏ. Provenance/draft và guard vẫn lưu nội bộ.
+
 - **User Story ID:** US-010.
 - **Epic / User Activity / User Task:** EP-04 — Hiểu dự toán và cảnh báo; task: Hiểu dự toán khác ngân sách đầu vào.
 - **Value Increment:** VI-1; dùng lại core ở increment khác theo [Value Flow](story-map-and-value-flow.md).
@@ -330,26 +353,28 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 
 <a id="us-012"></a>
 
-## US-012 — Cân nhắc cảnh báo ngân sách chi tiết
+## US-012 — Hiểu dự toán gọn và giữ điều kiện kiểm tra ngân sách
+
+> Cập nhật hiện hành: [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01). Các bước “đọc cảnh báo/nguồn” cũ được hiểu là xem lại lịch và khoảng chi phí; không yêu cầu khối UI đã bỏ. Provenance/draft và guard vẫn lưu nội bộ.
 
 - **User Story ID:** US-012.
-- **Epic / User Activity / User Task:** EP-04 — Hiểu dự toán và cảnh báo; task: Cân nhắc cảnh báo ngân sách chi tiết.
+- **Epic / User Activity / User Task:** EP-04 — Hiểu dự toán và cảnh báo; task: Hiểu dự toán gọn và giữ điều kiện kiểm tra ngân sách.
 - **Value Increment:** VI-3; dùng lại core ở increment khác theo [Value Flow](story-map-and-value-flow.md).
 - **Feature ID:** [FEAT-13](../design/m03-ux-flow-screen-specification.md#feat-13).
 - **Functional Requirement IDs:** [FR-016](prd-functional-requirements.md#fr-016).
 - **Persona:** PER-01, người trẻ 18–25 tự lập chuyến, guest; [persona là mô hình tổng hợp](../research/personas.md), không interview mới.
-- **User Story:** **As a** người dùng PER-01 tự lập chuyến, **I want** xem mức chênh và nguyên nhân over/at-risk, **So that** tôi quyết định vượt tiền có chủ đích thay vì bỏ qua cảnh báo.
+- **User Story:** **As a** người dùng PER-01, **I want** thấy khoảng chi phí dự kiến gọn và xem lại lịch trước khi nhận, **So that** tôi quyết định mà không phải đọc nhiều khối cảnh báo và nguồn lặp lại.
 - **Context & User Value:** Quyết định dựa trên tiền dự kiến và mức chắc chắn; tôi quyết định vượt tiền có chủ đích thay vì bỏ qua cảnh báo. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Should — ưu tiên cao FEAT-07/13/19 theo PO; conditional theo data/capacity/QA.
 - **Preconditions:** Should ưu tiên FEAT-13 đủ điều kiện; core classification đã chạy.
 - **Acceptance Criteria references:** [AC-046](acceptance-criteria.md#ac-046), [AC-047](acceptance-criteria.md#ac-047), [AC-048](acceptance-criteria.md#ac-048). Expected logical được đặc tả; chưa có execution evidence.
 - **Business Rules references:** BR-05, BR-06, BR-08; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
-- **Alternative Flow:** Nếu chưa triển khai enhancementShould, core FR-014/018/019 vẫn bắt buộc nêu budget soft và acknowledgment; không giảm safety hoặc đổi FEAT-13 thành Must.
+- **Alternative Flow:** Không yêu cầu enhancement cảnh báo/nguồn hiển thị. Core vẫn phân loại ngân sách, lưu ledger và chặn hard/unknown/error/stale; soft vẫn cần xác nhận xem lại riêng.
 - **Exception / Edge Cases:** EC-07, EC-08, EC-09, EC-10, EC-12; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
 - **Dependencies / Technical Notes:** PD-03, PD-04, PD-09; TE-03, TE-04. Đây là data/contract/evidence/gate, không task FE/BE/DB độc lập hoàn tất value; [register nguồn](prd.md#pending-decisions). Logical contract không tự là fields/enums/API approved.
 - **Research/Decision references:** PER-01; INS-03; policy mới. [Evidence Register](../research/evidence-register.md); PO-2026-11-30-01/02 và [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03). Không có insight trực tiếp cho một control/technical enabler thì truy từ BR/PO, không bịa survey.
 - **Screen/Flow/Figma / Design Notes:** [timeline](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1685), [soft](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-1402), [review](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1750); [M03 initial flow](../design/m03-ux-flow-screen-specification.md#initial-proposal-timeline-flow); [Task07 impact](story-map-and-value-flow.md#design-impact). DS2.1 giữ nguyên; không sửa Figma ở Task05.
-- **Out of Scope:** Enhancement Should không làm core warning/ack trở thành optional.
+- **Out of Scope:** Không khôi phục các banner và nút nguồn đã bỏ; không bỏ validator hoặc acknowledgment bằng thay đổi UI.
 - **Approval Status:** CONDITIONALLY ACCEPTED BUSINESS DOCUMENTATION — PO-2026-11-30-04; không là technical/code/release approval.
 - **Readiness Status / Open Questions:** BLOCKED_FOR_DEVELOPMENT: PD-03, PD-04, PD-09; Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
 - **Verification Status:** NOT RUN; AC không có PASS chỉ vì được viết hoặc liên kết.
@@ -358,13 +383,15 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 
 ## US-013 — Chấp nhận hoặc lưu proposal soft sau khi đã đọc
 
+> Cập nhật hiện hành: [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01). Các bước “đọc cảnh báo/nguồn” cũ được hiểu là xem lại lịch và khoảng chi phí; không yêu cầu khối UI đã bỏ. Provenance/draft và guard vẫn lưu nội bộ.
+
 - **User Story ID:** US-013.
 - **Epic / User Activity / User Task:** EP-04 — Hiểu dự toán và cảnh báo; task: Chấp nhận hoặc lưu proposal soft sau khi đã đọc.
 - **Value Increment:** VI-1; dùng lại core ở increment khác theo [Value Flow](story-map-and-value-flow.md).
 - **Feature ID:** [FEAT-06](../design/m03-ux-flow-screen-specification.md#feat-06), [FEAT-09](../design/m03-ux-flow-screen-specification.md#feat-09), [FEAT-17](../design/m03-ux-flow-screen-specification.md#feat-17), [FEAT-21](../design/m03-ux-flow-screen-specification.md#feat-21).
 - **Functional Requirement IDs:** [FR-007](prd-functional-requirements.md#fr-007), [FR-012](prd-functional-requirements.md#fr-012), [FR-019](prd-functional-requirements.md#fr-019), [FR-023](prd-functional-requirements.md#fr-023).
 - **Persona:** PER-01, người trẻ 18–25 tự lập chuyến, guest; [persona là mô hình tổng hợp](../research/personas.md), không interview mới.
-- **User Story:** **As a** người dùng PER-01 tự lập chuyến, **I want** review proposal có cảnh báo trên Timeline và xác nhận đã đọc riêng, **So that** tôi chọn chấp nhận/lưu có chủ đích mà không bị ghi đè lịch cũ.
+- **User Story:** **As a** người dùng PER-01 tự lập chuyến, **I want** xem lại proposal và chi phí dự kiến rồi xác nhận riêng trước nhận/lưu, **So that** tôi quyết định có chủ đích mà không ghi đè lịch cũ.
 - **Context & User Value:** Quyết định dựa trên tiền dự kiến và mức chắc chắn; tôi chọn chấp nhận/lưu có chủ đích mà không bị ghi đè lịch cũ. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Must; core target còn release gates.
 - **Preconditions:** Initial generation chỉ budget soft, đủ required data và không blocker.
@@ -435,6 +462,8 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 <a id="us-016"></a>
 
 ## US-016 — Review và xác nhận toàn bộ nhóm thay đổi
+
+> Cập nhật hiện hành: [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01). Các bước “đọc cảnh báo/nguồn” cũ được hiểu là xem lại lịch và khoảng chi phí; không yêu cầu khối UI đã bỏ. Provenance/draft và guard vẫn lưu nội bộ.
 
 - **User Story ID:** US-016.
 - **Epic / User Activity / User Task:** EP-05 — Điều chỉnh và xác nhận; task: Review và xác nhận toàn bộ nhóm thay đổi.

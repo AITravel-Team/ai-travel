@@ -8,6 +8,9 @@ updated: 2026-12-04
 
 # Issue #37 — Bản nháp Contract v0.3
 
+> Local integration04/12: PO-2026-12-04-01 và M09 specification cho phép triển khai representation ở `packages/domain/src/index.ts`, `wire.ts`, `catalog.ts`, `ai.ts`. Legacy imports được alias/re-export; Conflict chỉhard/soft, requiredChecks mangunknown/error, blocked/refusal không cần proposal identity. Tài liệu v0.3 giữ lịch sử review, không tự đổi thành owner-approved hoặc coi tất cả pending/evidence đã đóng. Xem [M09](../architecture/m09-technical-proposal.md#week4-local-completion-proposal).
+
+
 **Trạng thái: DRAFT — PENDING REVIEW**
 **Phụ trách:** M03
 **Issue:** #37 — W4-03: Domain Logic, Shared Types, State Contracts & Validation
