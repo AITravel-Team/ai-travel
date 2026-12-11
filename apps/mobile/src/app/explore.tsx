@@ -8,6 +8,7 @@ export default function Explore() {
     <ExploreScreen
       state={state}
       onRetry={reload}
+      onOpenMap={() => router.push({pathname:'/map',params:{mode:'places'}})}
       onOpenPlanner={() => router.push('/trip-input')}
       onOpenDestination={(id) => router.push({ pathname: '/destination', params: { id } })}
     />

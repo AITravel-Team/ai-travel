@@ -1815,3 +1815,15 @@ Context: [US-028](user-stories.md#us-028); Should; VI-3.
 - **Loại / Edge Case:** Boundary / Pending; EC-18.
 - **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05 travel data/applicability/buffer-boundary/taxonomy chưa review; giữ safeguard không full claim ở AC khác.; xem [pending register](prd.md#pending-decisions).
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
+
+## AC bổ sung — Embedded Map (11/12/2026)
+
+[AC-MAP-001–011](initiatives/embedded-map/README.md) cho bản nền; [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md) cho nâng cấp1–5 (FR-033/US-029, FR-029/US-024). Tiêu chí mới đã có [evidence local một phần](../testing/week4/map-experience/upgrade-1-5/README.md), chưa nghiệm thu trọn bộ; namespace riêng, không đổi111 AC baseline và không tự nghiệm thu release.
+
+### Map6 — Định vị theo yêu cầu
+
+[AC-MAP-032–041](initiatives/embedded-map/current-location.md) bổ sung cho FR-033.6/US-029; giữ nguyên AC cũ và guard Planner. Evidence local không đồng nghĩa nghiệm thu native release/iOS.
+
+### Tiện ích từ GeoJSON
+
+[AC-MAP-042–047](initiatives/embedded-map/utilities.md) choFR-033.7/US-029; không thay111ACbaseline hoặc tựnghiệmthurelease.

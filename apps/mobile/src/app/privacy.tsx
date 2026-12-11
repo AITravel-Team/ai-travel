@@ -25,6 +25,7 @@ export default function Privacy() {
         title="Giới hạn khi mất mạng"
         subtitle="Bạn có thể đọc chuyến đi đã lưu trên thiết bị; tạo lịch và kiểm tra ràng buộc mới cần kết nối dịch vụ."
       />
+      <SectionHeading title="Khi xem bản đồ và chỉ đường" subtitle="Nền bản đồ tải từ OpenStreetMap; thư viện bản đồ tải từ unpkg. Khi bạn yêu cầu tuyến đường, tọa độ các điểm và phương tiện được gửi tới dịch vụ FOSSGIS, có thể được ghi trong nhật ký của họ. Nút Chỉ đường mở bản đồ ngoài và chia sẻ tọa độ đích. Không gửi ngân sách hoặc bài viết. Nút Vị trí của tôi chỉ xin quyền khi bạn bấm, lấy một lần và giữ tạm trong phiên bản đồ. Không theo dõi nền, lưu vào chuyến hoặc tự gửi tọa độ này đến AI/routing. Khi bản đồ chuyển đến vị trí của bạn, nhà cung cấp nền bản đồ có thể suy ra vùng đang xem từ các ô bản đồ được tải." />
       <FeedbackBanner
         severity="unknown"
         message="Dữ liệu cũ không tương thích"

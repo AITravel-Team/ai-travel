@@ -798,3 +798,15 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Approval Status:** CONDITIONALLY ACCEPTED BUSINESS DOCUMENTATION — PO-2026-11-30-04; không là technical/code/release approval.
 - **Readiness Status / Open Questions:** BLOCKED_FOR_DEVELOPMENT: PD-01, PD-05; Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
 - **Verification Status:** NOT RUN; AC không có PASS chỉ vì được viết hoặc liên kết.
+
+## US-029 — Xem địa điểm và lịch trình trên bản đồ
+
+Là khách du lịch, tôi muốn xem địa điểm/thứ tự theo ngày, thẻ giá/giờ và danh sách kéo đồng bộ, cùng tuyến theo phương tiện, để hiểu hành trình trước khi đi. [Map 1–5](initiatives/embedded-map/upgrade-1-5.md), FR-033.1–.4, [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md). Chỉ đường ngoài liên kết US-024/FR-029; không tạo story trùng. Thời lượng route là ước tính, chưa chọn provider; không thay lịch/validation. Yêu cầu được giao11/12/2026, chưa nghiệm thu nâng cấp, tách baseline28 stories.
+
+### US-029 — Bổ sung mục6
+
+Là khách du lịch, tôi muốn chủ động xem mình đang ở đâu trên Map và có thể từ chối quyền mà vẫn khám phá được. [FR-033.6 / AC-MAP-032–041](initiatives/embedded-map/current-location.md). Không tự định vị, theo dõi nền hoặc lưu tọa độ vào chuyến.
+
+### US-029 — Lớp tiện ích hỗ trợ
+
+Người dùng có thể mở Tiện ích trên Map để tìm cơ sở y tế, công an và nhà thuốc từ GeoJSON được cung cấp, xem thông tin nguồn và mở chỉ đường. [FR-033.7 / AC042–047](initiatives/embedded-map/utilities.md). Không đưa tiện ích vào lịch tham quan hoặc AI Planner, không coi dữ liệu thiếu là mở24/7 hoặc có cấp cứu.

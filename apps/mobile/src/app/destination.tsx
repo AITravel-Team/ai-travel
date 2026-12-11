@@ -3,14 +3,15 @@ import { HeritageDetailScreen as DestinationDetailScreen } from '../features/dis
 import { useDiscoveryCatalog } from '../prototype/useDiscoveryCatalog';
 export default function Destination() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id?: string | string[] }>();
+  const { id, from } = useLocalSearchParams<{ id?: string | string[];from?:string }>();
   const { state, reload } = useDiscoveryCatalog();
   return (
     <DestinationDetailScreen
       state={state}
       destinationId={id}
       onRetry={reload}
-      onBack={() => router.replace('/explore')}
+      onBack={() => from==='map'&&router.canGoBack()?router.back():router.replace('/explore')}
+      onOpenMap={typeof id==='string'?()=>router.push({pathname:'/map',params:{mode:'places',poiId:id}}):undefined}
       onOpenPlanner={() => router.replace('/trip-input')}
     />
   );

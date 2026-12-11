@@ -736,3 +736,31 @@ Yêu cầu trực tiếp trong chat: tài liệu hiện hành chỉ mô tả Gem
 - AC-083: mảng storage có bản schema0.2 hợp lệ và bản lỗi/không hỗ trợ hoặc ID trùng; hiển thị/mở các chuyến hợp lệ có ID duy nhất và thông báo số bản chưa đọc được, cho thử lại; giữ nguyên dữ liệu gốc, không xóa/migrate/chọn tùy tiện ID trùng. Khi còn bản lỗi/ID trùng chặn ghi cập nhật danh sách để không overwrite, giữ lịch hiện tại khi lưu thất bại. Nếu mọi bản đều lỗi vẫn thông báo lỗi, không nói chưa từng lưu. JSON hỏng/không phải mảng/storage lỗi thì read-error toàn danh sách và cho thử lại, không sửa dữ liệu.
 - Giữ29Features/32FR/28US/111AC. Bốn expected chuyển SPECIFIED_LOGICAL; còn5AC conditional036/089/092/100/109. PD03/05/08 chỉ chốt phần tương ứng; không đóng toàn bộ PD, QR, G1–G8, không duyệt dữ liệu giá.
 - Cho sửa code/tests/docs local cần thiết; không commit/push/merge/DB/Figma. Báo cáo: [AC closure](../testing/week4/must-closure/ac-policy-closure.md).
+## USER-2026-12-11-MAP — Cho phép triển khai bản đồ nhúng
+
+Người dùng: “accept vậy cập nhập tài liệu và triển khai chức năng map như ảnh và chức năng xem như ảnh đi”. Cho phép docs và code cho Explore map và xem lịch trình theo ngày như ảnh tham khảo. [Phạm vi/AC](initiatives/embedded-map/README.md). Giữ luồng Planner hiện tại; không trả phí, không routing/ETA giả, không thay dữ liệu POI; không commit/push/merge trong tác vụ này. Quyền triển khai không tương đương release acceptance hoặc chữ ký thành viên khác.
+
+<a id="user-2026-12-11-map-02"></a>
+## USER-2026-12-11-MAP-02 — Hoàn thiện yêu cầu Map 1–5
+
+- Authority: người dùng giao “cập nhập tài liệu hoàn thiện 1-5” sau đề xuất năm mục nâng cấp.
+- Yêu cầu hiện hành: theo ngày/màu; thẻ POI ảnh–giờ–giá–Chi tiết; bảng kéo/nút đồng bộ; tuyến thực tế/khoảng cách/thời lượng từ provider phù hợp phương tiện; mở chỉ đường ngoài app/web. [Đặc tả](initiatives/embedded-map/upgrade-1-5.md), [AC012–031](initiatives/embedded-map/acceptance-criteria.md).
+- Thay giới hạn không có routing ở specification Map nền; bản runtime hiện tại vẫn chỉ minh họa cho đến khi triển khai và kiểm chứng. Mục5 tái sử dụng FR-029/US-024, không nhân đôi scope.
+- Không tự chọn/bật provider trả phí, không giả tuyến/ETA, không sửa POI/Planner validation/draft/confirm/storage; mục6 GPS live và vệ tinh ngoài phạm vi.
+- Trạng thái: USER-AUTHORIZED REQUIREMENTS UPDATE, chưa nghiệm thu implementation/release hoặc xác minh dữ liệu. Tác vụ này chỉ cập nhật tài liệu, không thay source, chạy app, commit/push/merge.
+
+## USER-2026-12-11-MAP-03 — Triển khai Map 1–5
+
+Người dùng giao “accept vậy triển khai đi”. Cho phép code/tests/docs local theo Map1–5. [Kết quả](../testing/week4/map-experience/upgrade-1-5/README.md):277tests/typecheckPASS, web live routing car/foot, Android catalog/POI/chỉ đường và font200%smoke. Adapter FOSSGIS chỉ bật dev opt-in1100ms/request, không bật production/paid khi điều khoản/deployment rate limit chưa đủ. Không sửa dataset/domain/API contracts hoặc Planner lifecycle. Chưa nghiệm thu toàn bộ AC/release, chưa commit/push.
+
+## USER-2026-12-11-MAP-04 — Bổ sung vị trí hiện tại
+
+Người dùng giao “hoàn thiện tiếp phần6 ... Vị trí hiện tại, xin quyền khi người dùng bấm ... cập nhập tài liệu và tiếp tục”. Cho phép docs/code/tests local [FR-033.6](initiatives/embedded-map/current-location.md). Thay giới hạn không định vị ở các spec trước trong phạm vi một fix foreground khi bấm; không mở GPS live/background, tự routing từ vị trí, persist hay gửi fix sang AI. Không commit/push/merge; không tự nghiệm thu release.
+
+## USER-2026-12-11-MAP-05 — Ba kiểm tra ưu tiên
+
+Người dùng yêu cầu sửa từng chặng đi bộ, định vị điện thoại thật và E2EAndroid trước. [Kết quả](../testing/week4/map-experience/final-three-checks/README.md):đã sửa,292tests/typecheckPASS, nativeExpoGoE2E; mục điện thoại thật chưa thực hiện vì người dùng xác nhận chỉ cóiPhone, khôngAndroid. Không suy nghiệmthuGPS vật lý hoặc release; không commit/push.
+
+## USER-MAP-UTILITIES — Tích hợp GeoJSON tiện ích
+
+Người dùng giao nhậpfile `export (1).geojson` vịtrí công an/bệnh viện/hiệu thuốc. [FR-033.7/AC042–047](initiatives/embedded-map/utilities.md):lớp tiện ích riêng trên Map,không đưa vào Planner/catalog du lịch; giữ nguồn/unverified,review3 bản ghi nghi vấn. Không commit/push/DB.

@@ -1,0 +1,500 @@
+{
+  "review": [
+    {
+      "sourceId": "way/565275132",
+      "reason": "NAME_CATEGORY_CONFLICT"
+    },
+    {
+      "sourceId": "node/1433192069",
+      "reason": "OUTSIDE_DANANG_HOIAN_NAMED_LOCATION"
+    },
+    {
+      "sourceId": "node/1433192072",
+      "reason": "OUTSIDE_DANANG_HOIAN_NAMED_LOCATION"
+    }
+  ],
+  "source": {
+    "generator": "overpass-turbo",
+    "timestamp": "2026-12-11T16:34:58Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "inputCount": 189,
+  "physicalReview": [
+    {
+      "a": "way/602613019",
+      "b": "way/757410062",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 774
+    },
+    {
+      "a": "way/602613019",
+      "b": "way/757417502",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 549
+    },
+    {
+      "a": "way/757410062",
+      "b": "way/757417502",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 399
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/11985427544",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 4133
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12070867486",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 26106
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12169835047",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2745
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12406076601",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1553
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12837179238",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 4586
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 4732
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 4732
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 5760
+    },
+    {
+      "a": "way/1208699791",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2929
+    },
+    {
+      "a": "way/1535191813",
+      "b": "way/1535191814",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 637
+    },
+    {
+      "a": "way/1540041054",
+      "b": "way/1551310111",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 860
+    },
+    {
+      "a": "way/1540041054",
+      "b": "way/1551310112",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 970
+    },
+    {
+      "a": "way/1540041054",
+      "b": "way/1551310115",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1892
+    },
+    {
+      "a": "way/1546531844",
+      "b": "way/1551311480",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1746
+    },
+    {
+      "a": "way/1551275388",
+      "b": "way/1551310106",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2150
+    },
+    {
+      "a": "way/1551275388",
+      "b": "way/1551310110",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2912
+    },
+    {
+      "a": "way/1551310106",
+      "b": "way/1551310110",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1519
+    },
+    {
+      "a": "way/1551310111",
+      "b": "way/1551310112",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 112
+    },
+    {
+      "a": "way/1551310111",
+      "b": "way/1551310115",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1993
+    },
+    {
+      "a": "way/1551310112",
+      "b": "way/1551310115",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2010
+    },
+    {
+      "a": "node/5272119722",
+      "b": "node/6257400585",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 30487
+    },
+    {
+      "a": "node/7103226686",
+      "b": "node/7298718532",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2216
+    },
+    {
+      "a": "node/7103226686",
+      "b": "node/12830368143",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2957
+    },
+    {
+      "a": "node/7298718532",
+      "b": "node/12830368143",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 969
+    },
+    {
+      "a": "node/7691751915",
+      "b": "node/7691751916",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 20
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12070867486",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 22037
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12169835047",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1438
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12406076601",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3148
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12837179238",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 461
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 879
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 879
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1810
+    },
+    {
+      "a": "node/11985427544",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2042
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12169835047",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 23474
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12406076601",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 25157
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12837179238",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 21611
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 21375
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 21375
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 20346
+    },
+    {
+      "a": "node/12070867486",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 23820
+    },
+    {
+      "a": "node/12163619218",
+      "b": "node/12167363607",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 527
+    },
+    {
+      "a": "node/12163619218",
+      "b": "node/12169835037",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1488
+    },
+    {
+      "a": "node/12167363607",
+      "b": "node/12169835037",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 965
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/12406076601",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1729
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/12837179238",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1869
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2192
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2192
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3206
+    },
+    {
+      "a": "node/12169835047",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1050
+    },
+    {
+      "a": "node/12169835052",
+      "b": "node/12169835053",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 7
+    },
+    {
+      "a": "node/12174890757",
+      "b": "node/12174890758",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 18
+    },
+    {
+      "a": "node/12406076601",
+      "b": "node/12837179238",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3553
+    },
+    {
+      "a": "node/12406076601",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3920
+    },
+    {
+      "a": "node/12406076601",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3920
+    },
+    {
+      "a": "node/12406076601",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 4934
+    },
+    {
+      "a": "node/12406076601",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1475
+    },
+    {
+      "a": "node/12815918701",
+      "b": "node/12846758601",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 802
+    },
+    {
+      "a": "node/12837179238",
+      "b": "node/12846672301",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 785
+    },
+    {
+      "a": "node/12837179238",
+      "b": "node/12846758501",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 785
+    },
+    {
+      "a": "node/12837179238",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1504
+    },
+    {
+      "a": "node/12837179238",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2349
+    },
+    {
+      "a": "node/12839774219",
+      "b": "node/14255055401",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 278
+    },
+    {
+      "a": "node/12843905561",
+      "b": "node/14255055401",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 30
+    },
+    {
+      "a": "node/12846672301",
+      "b": "node/12846758501",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 0
+    },
+    {
+      "a": "node/12846672301",
+      "b": "node/12850675076",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 18
+    },
+    {
+      "a": "node/12846672301",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1032
+    },
+    {
+      "a": "node/12846672301",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2912
+    },
+    {
+      "a": "node/12846758501",
+      "b": "node/12850675076",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 18
+    },
+    {
+      "a": "node/12846758501",
+      "b": "node/12857894337",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 1032
+    },
+    {
+      "a": "node/12846758501",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2912
+    },
+    {
+      "a": "node/12857894337",
+      "b": "node/13415734802",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 3837
+    },
+    {
+      "a": "node/13075369901",
+      "b": "node/14084534201",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 5902
+    },
+    {
+      "a": "node/13997634401",
+      "b": "node/14055713318",
+      "reason": "SAME_NORMALIZED_NAME",
+      "approxDistanceMeters": 2222
+    },
+    {
+      "a": "node/14305379402",
+      "b": "node/14305795301",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 0
+    },
+    {
+      "a": "node/14385341001",
+      "b": "node/14385586401",
+      "reason": "NEAR_COORDINATES",
+      "approxDistanceMeters": 21
+    }
+  ],
+  "sha256": "f740c064e8ce41791f03a62e286d782f9aac92a87376ed88a8b699ef2c58f48e",
+  "counts": {
+    "hospital": 49,
+    "police": 21,
+    "pharmacy": 116
+  },
+  "unnamed": 56,
+  "centerPoints": 55
+}

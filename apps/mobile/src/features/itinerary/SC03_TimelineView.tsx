@@ -23,6 +23,7 @@ export interface SC03TimelineViewProps {
   selectedDayIndex?: number;
   onSelectDay?: (n: number) => void;
   onStartEditing: () => void;
+  onOpenMap?: () => void;
   onSaveTrip?: () => void;
   saving?: boolean;
   onViewSaved?: () => void;
@@ -47,6 +48,7 @@ export function SC03_TimelineView({
   selectedDayIndex = 1,
   onSelectDay,
   onStartEditing,
+  onOpenMap,
   onSaveTrip,
   saving = false,
   onViewSaved,
@@ -94,6 +96,7 @@ export function SC03_TimelineView({
       </Text>
 
       <Text style={{...type.caption,color:t.color.text.secondary}}>{itineraryOrigin(itinerary.id,Boolean(validation),archivedPresentation?.origin)}</Text>
+      {onOpenMap&&<TextAction label="Xem lịch trình trên bản đồ" onPress={onOpenMap}/>}
       <TripCostSummary itinerary={itinerary} validation={validation} archivedLedger={archivedPresentation?.validation.costLedger}/>
       {archivedPresentation&&!validation&&<Text style={{...type.caption,color:t.color.text.secondary}}>Dự toán tại thời điểm lưu · Chưa kiểm tra lại dữ liệu hiện hành.</Text>}
       {!validation&&budgetDisplay.sampleUnknownCount>0&&<FeedbackBanner severity="unknown" message={`Chưa có giá cho ${budgetDisplay.sampleUnknownCount} hoạt động`}/>}

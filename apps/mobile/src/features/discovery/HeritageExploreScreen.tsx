@@ -11,7 +11,7 @@ import { presentDiscoveryCatalog } from './discoveryPresentation';
 import { filterExplorePlaces, normalizeExploreText, exploreCategory } from './exploreModel';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { HeritageDestinationGrid, HeritageDestinationCard } from './HeritageDestinationCard';
-export function HeritageExploreScreen({state,onRetry,onOpenDestination,navigation,search}:ExploreScreenProps){
+export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap,navigation,search}:ExploreScreenProps){
   const type=useComponentTypography();const [query,setQuery]=useState('');const [region,setRegion]=useState<string|null>(null);const [category,setCategory]=useState<string|null>(null);const [limit,setLimit]=useState(8);
   const places=state.status==='ready'?presentDiscoveryCatalog(state.catalog):[];
   const value=search?.query??query;const filtered=filterExplorePlaces(places,value,region,category);
@@ -19,6 +19,7 @@ export function HeritageExploreScreen({state,onRetry,onOpenDestination,navigatio
   return <HeritagePage navigation={navigation}>
     <Text style={{...type.title,fontSize:18,lineHeight:25,letterSpacing:1.44,color:t.color.text.primary}}>AI TRAVEL</Text>
     <Text accessibilityRole="header" style={{...type.title,color:t.color.text.primary}}>Khám phá</Text>
+    {onOpenMap&&<TextAction label="Xem trên bản đồ" onPress={onOpenMap}/>}
     <HeritageSearchBar value={value} onChange={v=>{setQuery(v);setLimit(8);search?.onQueryChange(v);}}/>
     <View style={{flexDirection:'row',gap:t.spacing.sm}}>{[null,'Đà Nẵng','Hội An'].map(r=><Pressable key={r??'all'} accessibilityRole="button" accessibilityLabel={r??'Tất cả khu vực'} accessibilityState={{selected:region===r}} onPress={()=>{setRegion(r);setLimit(8);}} style={{minHeight:48,flex:1,justifyContent:'center',alignItems:'center',borderBottomWidth:region===r?2:0,borderColor:t.color.action.primary}}><Text style={{...type.body,color:region===r?t.color.action.primary:t.color.text.secondary}}>{r??'Tất cả'}</Text></Pressable>)}</View>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:t.spacing.sm}}>{[...new Set(places.map(exploreCategory))].sort().map(c=><Pressable key={c} accessibilityRole="button" accessibilityLabel={'Danh mục '+c} accessibilityState={{selected:category===c}} onPress={()=>{setCategory(category===c?null:c);setLimit(8);}} style={{minHeight:48,paddingHorizontal:12,justifyContent:'center',borderBottomWidth:category===c?2:0,borderColor:t.color.action.primary}}><Text style={{...type.caption,color:category===c?t.color.action.primary:t.color.text.secondary}}>{c}</Text></Pressable>)}</View>
