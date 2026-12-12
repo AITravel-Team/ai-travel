@@ -89,7 +89,7 @@ export function MapScreen({state,itinerary,initialMode,initialPoiId,draftActive,
  useEffect(()=>{animatedHeight.setValue(sheetHeight);},[sheetHeight,animatedHeight]);
  const drag=useMemo(()=>PanResponder.create({onStartShouldSetPanResponder:()=>!wide&&!listOnly,onMoveShouldSetPanResponder:(_,g)=>!wide&&!listOnly&&Math.abs(g.dy)>8&&Math.abs(g.dy)>Math.abs(g.dx),onPanResponderGrant:()=>{dragStart.current=sheetHeight;},onPanResponderMove:(_,g)=>animatedHeight.setValue(Math.max(detents[0],Math.min(detents[2],dragStart.current-g.dy))),onPanResponderRelease:(_,g)=>{const index=nearestDetent(detents,dragStart.current-g.dy);animatedHeight.setValue(detents[index]!);setDetent(index);},onPanResponderTerminate:()=>animatedHeight.setValue(sheetHeight)}),[sheetHeight,wide,listOnly,bodyHeight,fontScale]);
  const choose=useCallback((key:string)=>{setSelected(key);setDetent(1);setDirectionError(null);},[]);
- useEffect(()=>{if(selected&&!points.some(p=>p.key===selected))setSelected(null);},[points,selected]);
+ useEffect(()=>{if(state.status==='ready'&&selected&&!points.some(p=>p.key===selected))setSelected(null);},[points,selected,state.status]);
  useEffect(()=>{if(selected&&detent>0){const y=positions.current.get(selected);if(y!==undefined)listRef.current?.scrollTo({y,animated:false});}},[selected,detent,points]);
  useEffect(()=>{
   if(!ROUTING_ENABLED||!requestRoutes||!routingMode||!currentRouteKey)return;

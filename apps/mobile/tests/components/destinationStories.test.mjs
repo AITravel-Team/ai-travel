@@ -70,3 +70,16 @@ test('Detail preserves loading, recoverable error and missing-ID states',()=>{
   assert.ok(result.html.includes(expected),expected);
  }
 });
+
+
+test('introduction keeps the summary once and preserves distinct paragraphs and source data',()=>{
+ const summary='Dòng giới thiệu riêng.';
+ const story={...data.pois[0],summary,introduction:'  Dòng   giới thiệu riêng.  \n\nĐoạn bổ sung.\n\nĐoạn bổ sung.\n\nMột đoạn khác.',destinationStory:[]};
+ const before=JSON.stringify(story);
+ assert.deepEqual(introductionParagraphs(story.introduction,summary),['Đoạn bổ sung.','Một đoạn khác.']);
+ const rendered=renderComponent(DestinationArticle,{story}).html;
+ assert.equal(rendered.split(summary).length-1,1);
+ assert.equal(rendered.split('Đoạn bổ sung.').length-1,1);
+ assert.ok(rendered.includes('Một đoạn khác.'));
+ assert.equal(JSON.stringify(story),before);
+});
