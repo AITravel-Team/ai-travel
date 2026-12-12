@@ -11,7 +11,7 @@ export function DestinationArticle({story}:{story?:DestinationStory}){
  return <View style={{gap:t.spacing.xl}}>
   <Text accessibilityRole="header" style={{...type.section,color:t.color.text.primary}}>Giới thiệu</Text>
   <Text style={{...type.bodyStrong,color:t.color.text.primary}}>{story.summary}</Text>
-  {introductionParagraphs(story.introduction).map((paragraph,index)=><Text key={index} style={{...type.body,color:t.color.text.primary}}>{paragraph}</Text>)}
+  {introductionParagraphs(story.introduction,story.summary).map((paragraph,index)=><Text key={index} style={{...type.body,color:t.color.text.primary}}>{paragraph}</Text>)}
   <Text accessibilityRole="header" style={{...type.section,color:t.color.text.primary}}>Câu chuyện điểm đến</Text>
   {sections.length===0&&<Text style={{...type.body,color:t.color.text.secondary}}>Chưa có đề mục cho bài viết này.</Text>}
   {sections.map(section=><View key={section.order} style={{gap:t.spacing.lg,paddingTop:t.spacing.lg,borderTopWidth:1,borderColor:t.color.border.subtle}}>

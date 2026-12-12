@@ -10,4 +10,11 @@ export function selectDestinationStory(records:readonly DestinationStory[],id:st
  const matches=records.filter(p=>p.poiId===id&&p.id===id);
  return matches.length===1?matches[0]:undefined;
 }
-export function introductionParagraphs(value:string):string[]{return value.split(/\r?\n\s*\r?\n/).map(s=>s.trim()).filter(Boolean);}
+/** Keep the lead once without changing the source article or its story sections. */
+export function introductionParagraphs(value:string,summary=''):string[]{
+ const normalize=(text:string)=>text.normalize('NFC').replace(/\s+/g,' ').trim();
+ const seen=new Set([normalize(summary)]);
+ return value.split(/\r?\n\s*\r?\n/).map(s=>s.trim()).filter(paragraph=>{
+  const key=normalize(paragraph);if(!key||seen.has(key))return false;seen.add(key);return true;
+ });
+}
