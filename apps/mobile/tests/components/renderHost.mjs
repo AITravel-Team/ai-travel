@@ -81,6 +81,7 @@ export function loadComponent(relative) {
     if (name === 'expo-router')
       return {
         usePathname: () => navigationEnvironment.path,
+          useLocalSearchParams: () => ({}),
         useRouter: () => ({ replace: (r) => navigationEnvironment.calls.push(r) }),
         router: { replace: (r) => {if(navigationEnvironment.globalRouterUnavailable)throw Error('Imperative router unavailable');navigationEnvironment.calls.push(r);} },
       };

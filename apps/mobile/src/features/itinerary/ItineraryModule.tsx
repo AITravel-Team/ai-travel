@@ -21,6 +21,7 @@ export interface ItineraryModuleProps {
   onViewSaved?: () => void;
   saveFeedback?: { kind: 'success' | 'error'; message: string } | null;
   onSaveTrip?: (itinerary: Itinerary) => void;
+  onOpenMap?: () => void;
   state: ItineraryReducerState;
   dispatch: (action: ItineraryReducerAction) => void;
   checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck | Promise<MockCheck>;
@@ -28,6 +29,7 @@ export interface ItineraryModuleProps {
 
 export function ItineraryModule({
   onSaveTrip,
+  onOpenMap,
   state,
   dispatch,
   saving = false,
@@ -172,6 +174,7 @@ export function ItineraryModule({
         />
       ) : (
         <SC03_TimelineView
+          onOpenMap={onOpenMap}
           archivedPresentation={archivedPresentation}
           validation={validation}
           itinerary={state.currentItinerary}

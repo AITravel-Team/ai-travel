@@ -28,6 +28,8 @@ export function useDiscoveryCatalog({ researchPreview = false }: { researchPrevi
     active.current = controller;
     setState({ status: 'loading' });
     void (async () => {
+      let timedOut=false;
+      const deadline=setTimeout(()=>{timedOut=true;controller.abort();if(active.current===controller)setState({status:'error'});},25000);
       try {
         const catalog = await new TravelApi(url, async () => {
           throw new Error('HASH_NOT_USED_FOR_CATALOG');
@@ -63,13 +65,15 @@ export function useDiscoveryCatalog({ researchPreview = false }: { researchPrevi
             });}),
           });
       } catch {
-        if (!controller.signal.aborted) setState({ status: 'error' });
+        if (active.current===controller&&(!controller.signal.aborted||timedOut)) setState({ status: 'error' });
+      } finally {
+        clearTimeout(deadline);
       }
     })();
   }, [url, localCatalog]);
   useEffect(() => {
     if (url) reload();
-    return () => active.current?.abort();
+    return () => { active.current?.abort(); active.current=null; };
   }, [reload, url]);
   return { state, reload };
 }

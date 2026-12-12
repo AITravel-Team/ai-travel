@@ -412,3 +412,15 @@ Task04 PRD v0.2 và32 FR đã được PO nghiệm thu nghiệp vụ tại PO-20
 | --- | --- | --- | --- |
 |0.1|2026-11-30|Historical draft trước PO-02|PRD draft +32 FR,11 NFR,8 AI requirements,11 DR,21 EC,RTM/VI/designgap/pending và review; không đổi scope nguồn|
 |0.2|2026-11-30|PO-02 finalization; PO-03 accepted business specification|Timeline initial soft proposal/ack,32 FR Description/Outcome riêng, dependency có phân loại, AI-001..AI-008, đồng bộ BR/VI/EC/design/pending; không đổi Feature/FR mapping|
+
+## Phần mở rộng được duyệt 11/12/2026 — FR-033
+
+Bản đồ nhúng Explore/lịch trình: [Map 1–5](initiatives/embedded-map/upgrade-1-5.md) gồm FR-033.1 theo ngày, FR-033.2 thẻ POI, FR-033.3 bảng danh sách, FR-033.4 routing. Mục5 chỉ đường ngoài dùng FR-029/US-024 hiện có. Bổ sung AC-MAP-012–031; routing provider/quota/quyền sử dụng chưa chốt, không gọi trả phí. Đã có [implementation local/evidence](../testing/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance; routing chỉ dev opt-in car/foot, production tắt. Không sửa32 FR baseline hoặc tự nâng ưu tiên Must.
+
+### FR-033.6 — Vị trí hiện tại theo yêu cầu
+
+Theo yêu cầu người dùng11/12/2026, [mục6](initiatives/embedded-map/current-location.md) xin foreground khi bấm, lấy một fix, hiển thị vị trí/sai số và xử lý từ chối/timeout; không theo dõi nền hoặc sửa Planner. AC-MAP-032–041, chưa release acceptance.
+
+### FR-033.7 — Tiện ích hỗ trợ trên Map
+
+[GeoJSON utilities](initiatives/embedded-map/utilities.md):cơ sở y tế,công an,nhà thuốc táchkhỏi catalog du lịch/Planner,filter/search/thẻ/chỉđường,không mặc định24h/cấp cứu hoặc tự verified. AC042–047.

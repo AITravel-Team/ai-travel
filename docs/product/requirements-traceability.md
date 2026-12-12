@@ -181,3 +181,24 @@ Mapping coverage **không** làm9 AC expectedpending thànhcomplete, không đó
 ## 6. Task07 design projection — dẫn chiếu, không RTM thứ hai
 
 [PO-05](decision-log.md#po-2026-11-30-05) nghiệm thu Task06 có điều kiện; [Technical Review](task07-technical-dependency-review.md), [Design Delta](task07-design-delta-plan.md#figma-change-plan) và [Checklist HI-01..11](task07-design-handoff.md#task07-first-pass-handoff) chỉ chiếu requirements hiện có sang proposedscreen/state/node/VI để PO review. Nguồn Feature/FR/US/AC không đổi, 9expected incomplete giữ nguyên. Task07B/C đã cập nhật Figma phần đủ điều kiện theo PO-2026-12-01-01; [handoff hiện hành](task07-design-handoff.md#task07-current-handoff) chiếu node/QA về DH/HI nguồn. Không implementation/native PASS; không đổi mapping hoặc đóng9expected từ visual.
+
+## Extension người dùng duyệt — 11/12/2026
+
+| FR | Story | AC | Implementation | Evidence |
+| --- | --- | --- | --- | --- |
+| FR-033.1–.4 | US-029 | [AC nền001–011](initiatives/embedded-map/README.md), [AC nâng cấp012–031](initiatives/embedded-map/acceptance-criteria.md) | Map1–5 đã có source local; [spec](initiatives/embedded-map/upgrade-1-5.md), kiểm chứng còn giới hạn | [Evidence nâng cấp](../testing/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance |
+| FR-029 | US-024 | AC baseline giữ nguyên; AC-MAP-019/026/027/030 bổ sung luồng từ Map | Mở chỉ đường ngoài app/web, không tạo requirement trùng | Unit/web và Android smoke; [giới hạn](../testing/week4/map-experience/upgrade-1-5/README.md) |
+
+Không thay mapping baseline hoặc tự đóng release gates.
+
+### Bổ sung Map6
+
+| FR | Story | AC | Implementation | Evidence |
+| --- | --- | --- | --- | --- |
+| FR-033.6 | US-029 | [AC-MAP-032–041](initiatives/embedded-map/current-location.md) | MapScreen, location/controller và platform providers; foreground only | [Location QA](../testing/week4/map-experience/current-location/README.md) |
+
+### Map utilities
+
+| FR | Story | AC | Implementation | Evidence |
+| --- | --- | --- | --- | --- |
+| FR-033.7 | US-029 | [AC-MAP-042–047](initiatives/embedded-map/utilities.md) | Map/utilityData, import script; không thuộcPlanner | [Utilities QA](../testing/week4/map-experience/utilities/README.md) |

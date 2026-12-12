@@ -1,3 +1,4 @@
+import {TextAction} from '../../components/ui/TextAction';
 import { Text, View } from 'react-native';
 import type { Itinerary, ValidationResult } from '@ai-travel/domain';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
@@ -15,6 +16,7 @@ export function ProposalReviewScreen({
   onAccept,
   onSave,
   onBack,
+  onOpenMap,
 }: {
   itinerary: Itinerary;
   validation: ValidationResult;
@@ -23,6 +25,7 @@ export function ProposalReviewScreen({
   onAccept: () => void;
   onSave: () => void;
   onBack: () => void;
+  onOpenMap?: () => void;
 }) {
   const type = useComponentTypography(),
     soft = validation.status === 'soft-warning',
@@ -47,6 +50,7 @@ export function ProposalReviewScreen({
       }
     >
       <TripCostSummary itinerary={itinerary} validation={validation}/>
+      {onOpenMap&&<TextAction label="Xem lịch trình trên bản đồ" onPress={onOpenMap}/>}
       {blocked && (
         <FeedbackBanner
           severity="unknown"

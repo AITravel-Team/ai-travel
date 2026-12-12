@@ -13,7 +13,7 @@ import { semanticTheme as t } from '../../theme';
 import { selectDiscoveryPlace } from './discoveryPresentation';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { DestinationCover } from './DestinationCover';
-export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,navigation}:DestinationDetailScreenProps){
+export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,onOpenMap,navigation}:DestinationDetailScreenProps){
   const type=useComponentTypography();
   const place=state.status==='ready'?selectDiscoveryPlace(state.catalog,destinationId):undefined;
   if(!place)return <HeritagePage navigation={navigation}><TextAction label="Quay lại Khám phá" onPress={onBack}/>{state.status==='ready'?<FeedbackBanner severity="unknown" message="Không tìm thấy địa điểm"/>:<DiscoveryCatalogStatus state={state} onRetry={onRetry}/>}</HeritagePage>;
@@ -28,6 +28,7 @@ export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenP
       <Text style={{...type.bodyStrong,color:t.color.text.primary}}>Giờ tham quan</Text>
       <Text style={{...type.body,color:t.color.text.secondary}}>{place.openingHoursText}</Text>
     </View>
+    {onOpenMap&&<TextAction label="Xem vị trí trên bản đồ" onPress={onOpenMap}/>}
     <DestinationArticle key={place.id} story={story}/>
     {!story&&<><Text accessibilityRole="header" style={{...type.section,color:t.color.text.primary}}>Giới thiệu</Text><Text style={{...type.body,color:t.color.text.primary}}>{place.content?.summary||'Chưa có giới thiệu ngắn cho địa điểm này.'}</Text></>}
     {!story&&place.content?.paragraphs.map((paragraph,index)=><Text key={index} style={{...type.body,color:t.color.text.primary}}>{paragraph}</Text>)}

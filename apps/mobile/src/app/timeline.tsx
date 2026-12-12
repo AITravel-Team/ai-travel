@@ -14,6 +14,7 @@ export default function TimelineRoute() {
       <ProposalReviewScreen
         itinerary={p.proposal.itinerary}
         validation={p.proposal.validation}
+        onOpenMap={() => router.push({pathname:'/map',params:{mode:'itinerary',source:'proposal'}})}
         acknowledged={!!p.proposalAck}
         onAcknowledge={p.acknowledgeProposal}
         onAccept={() => {
@@ -40,6 +41,7 @@ export default function TimelineRoute() {
   return (
     <ItineraryModule
       archivedPresentation={p.archivedPresentation}
+      onOpenMap={() => router.push({pathname:'/map',params:{mode:'itinerary',source:'current'}})}
       validation={p.currentValidation}
       key={p.itinerary.id}
       itinerary={p.itinerary}

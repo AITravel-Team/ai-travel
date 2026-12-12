@@ -1,0 +1,13 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "AI Travel dùng vị trí gần đúng khi bạn bấm Vị trí của tôi để hiển thị bạn trên bản đồ.",
+    "NSLocationAlwaysUsageDescription": null,
+    "NSLocationAlwaysAndWhenInUseUsageDescription": null,
+    "UIBackgroundModes": null,
+    "NSLocationDefaultAccuracyReduced": true
+  },
+  "androidLocationPermissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION"
+  ]
+}

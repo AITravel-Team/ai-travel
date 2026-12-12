@@ -1,9 +1,11 @@
+import {useLocalSearchParams} from 'expo-router';
 import { useRouter, usePathname } from 'expo-router';
 import { usePrototype } from '../../prototype/PrototypeProvider';
 import { BottomNavigationView } from './BottomNavigationView';
 
-export function BottomNavigation() {
+export function BottomNavigation({activeRoute}:{activeRoute?:'/explore'|'/trip-input'} = {}) {
   const path = usePathname();
+  const mapParams=useLocalSearchParams<{mode?:string}>();
   const router = useRouter();
   const p = usePrototype();
   const active =
@@ -11,7 +13,7 @@ export function BottomNavigation() {
       ? p.openedFromStorage
         ? '/saved-trips'
         : '/trip-input'
-      : path === '/destination'
+      : path === '/map' ? (mapParams.mode==='itinerary'?'/trip-input':'/explore') : path === '/destination'
         ? '/explore'
         : ['/help', '/privacy', '/credits'].includes(path)
           ? '/personal'
@@ -25,7 +27,7 @@ export function BottomNavigation() {
     return null;
   return (
     <BottomNavigationView
-      activeRoute={active}
+      activeRoute={activeRoute??active}
       onSelect={(route) => {
         if (active !== route) router.replace(route);
       }}

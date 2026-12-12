@@ -17,6 +17,7 @@ export interface DestinationDetailScreenProps {
   onRetry: () => void;
   onBack: () => void;
   onOpenPlanner: () => void;
+  onOpenMap?: () => void;
   navigation?: ReactNode;
 }
 export function DestinationDetailScreen({ state, destinationId, onRetry, onBack, onOpenPlanner, navigation }: DestinationDetailScreenProps) {

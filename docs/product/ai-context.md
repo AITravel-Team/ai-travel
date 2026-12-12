@@ -1,9 +1,34 @@
 ---
 status: draft
-updated: 2026-12-07
+updated: 2026-12-12
 ---
 
 # AI Travel — AI Context
+
+## Map utilities — GeoJSON người dùng
+
+[FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../testing/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.
+
+
+## Map — kiểm tra ba mục11/12/2026
+
+[Evidence](../testing/week4/map-experience/final-three-checks/README.md):lỗi từng chặng có lý do/retry riêng giữ tuyến tốt;292tests/typecheckPASS. Native Expo Go đã tạo đề xuất→Map→ngày 2→Detail/GoogleMaps→trở lại giữ ngày/POI; walking live1,1km/14phút. Người dùng chỉ cóiPhone, không Android thật:GPS vật lý/iPhone chưa kiểm chứng. Không đổi Planner/dataset/release guards.
+
+
+## Map6 — vị trí theo yêu cầu11/12/2026
+
+[FR-033.6 / AC032–041](initiatives/embedded-map/current-location.md) được người dùng giao triển khai. Chỉ xin quyền khi bấm, một fix foreground, vòng sai số, từ chối/Settings/timeout/cancel; không lưu/gửi fix vào Planner. [Evidence](../testing/week4/map-experience/current-location/README.md):288tests/typecheckPASS, web và Android Expo Go với GPS mô phỏng; chưa GPS vật lý/iOS/standalone/fullTalkBack. Mục này bổ sung giới hạn không định vị của spec cũ, không cho background tracking hoặc release acceptance.
+
+
+## Map1–5 — triển khai local11/12/2026
+
+[USER-MAP-03](decision-log.md#user-2026-12-11-map-03--triển-khai-map-15): đã bổ sung ngày/màu, thẻ, bảng kéo, routing car/foot dev opt-in, chỉ đường và deadline catalog. [Evidence/giới hạn](../testing/week4/map-experience/upgrade-1-5/README.md).277tests/typecheckPASS; không đồng nghĩa release/20AC PASS. Public routing production vẫn tắt, không hỗ trợ xe máy; không đổi Planner guards hoặc dữ liệu. Phần “chỉ sửa docs” bên dưới mô tả tác vụ trước.
+
+
+## Yêu cầu Map 1–5 — 11/12/2026
+
+[USER-MAP-02](decision-log.md#user-2026-12-11-map-02) cập nhật [đặc tả1–5](initiatives/embedded-map/upgrade-1-5.md): theo ngày, thẻ POI, danh sách kéo, routing thực tế và mở chỉ đường ngoài. [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md) SPECIFIED/NOT RUN. Runtime map nền vẫn dùng minh họa; chưa chọn provider routing/quota/quyền sử dụng. Lần restart Android còn tải catalog chưa xác minh xong; không suy ổn định từ smoke trước. Không đổi Must baseline hay guard Planner; tác vụ cập nhật này chỉ sửa docs.
+
 
 ## Cập nhật Must — 10/12/2026
 
@@ -71,7 +96,7 @@ Week3 vẫn ACCEPTED WITH CONDITIONS; interaction PARTIAL, DS3-P01 OPEN ở#44;9
 
 ## Final acceptance — PO-2026-12-01-05
 
-Week3 Documentation: **ACCEPTED WITH CONDITIONS**. DS3.0 và Visual Design: **ACCEPTED**; Electric Getaway/43 màn là official. Prototype Interaction QA/Task07C: **PARTIAL**. DS3-P01: **OPEN**, chuyển backlog QA Week4, không chặn nghiệm thu tài liệu theo quyết định PO này. Không tiếp tục sửa prototype nếu không có bằng chứng mới. Week4 Readiness: **CONDITIONAL**; Implementation Authorization: **NOT GRANTED**; Release Readiness: **NOT READY**. Giữ29Features/32FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. [Quyết định](decision-log.md#po-2026-12-01-05).
+Week3 Documentation: **ACCEPTED WITH CONDITIONS**. DS3.0 và Visual Design: **ACCEPTED**; Electric Getaway/43 màn là official. Prototype Interaction QA/Task07C: **PARTIAL**. DS3-P01: **OPEN**, chuyển backlog QA Week4, không chặn nghiệm thu tài liệu theo quyết định PO này. Không tiếp tục sửa prototype nếu không có bằng chứng mới. Week4 Readiness: **CONDITIONAL**; Implementation Authorization: **NOT GRANTED**; Release Readiness: **NOT READY**. Giữ29Features/32 FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. [Quyết định](decision-log.md#po-2026-12-01-05).
 
 
 - Visual hiện hành: [PO-2026-12-01-03](decision-log.md#po-2026-12-01-03) duyệt DS3 Electric Getaway/full43 screens. [DS3](../design/design-system.md#design-system-v30), [official Home](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=306-284), [handoff](task07-design-handoff.md#ds3-current-handoff). DS2.1/prototype cũ là archive; các mô tả DS2.1 bên dưới giữ lịch sử. Present luồng chính đã bấm, không native/persistence/AI PASS; pending requirements/technical giữ nguyên, Week3 đã nghiệm thu có điều kiện, chưa cấp quyền Week4.
