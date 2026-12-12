@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1",
+  "id": "danang-hoian-v1",
+  "reviewNotes": "checkedAt là ngày đối chiếu nội dung bài viết nguồn; validUntil là mốc rà soát định kỳ 30 ngày giống catalog150-planner71, không phải cam kết giữ giá của nhà cung cấp. Mọi đơn giá giữ trạng thái estimated.",
+  "meals": {
+    "basis": "person",
+    "unit": "person-day",
+    "lowVnd": 150000,
+    "highVnd": 350000,
+    "scopeIncluded": [
+      "Ăn uống tự túc cơ bản đến trung bình theo người/ngày (2–3 bữa chính + ăn vặt; Hội An/Đà Nẵng)"
+    ],
+    "scopeExcluded": [
+      "Nhà hàng cao cấp/hải sản lớn (>= 500.000 VND/người/ngày), đồ uống có cồn"
+    ],
+    "evidence": {
+      "status": "estimated",
+      "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-an-uong-hoi-an-2026-an-gi-gia-bao-nhieu-kinh-nghiem-tiet-kiem-tu-a-z",
+      "checkedAt": "2026-12-08T00:00:00Z",
+      "validUntil": "2027-01-07T00:00:00Z"
+    }
+  },
+  "localTransport": null,
+  "localTransportModes": [
+    {
+      "mode": "Xe máy",
+      "basis": "item",
+      "unit": "vehicle-day",
+      "capacityPerUnit": 2,
+      "maxGroupSize": 10,
+      "lowVnd": 150000,
+      "highVnd": 220000,
+      "scopeIncluded": [
+        "Thuê xe máy theo ngày (tối đa 2 khách/xe) kèm ước lượng xăng cơ bản 30.000–50.000 VND/ngày"
+      ],
+      "scopeExcluded": [
+        "Phí gửi xe tại điểm tham quan, giao nhận ngoài khu trung tâm, trả trễ giờ, phụ phí lễ Tết, tiền cọc/hư hỏng"
+      ],
+      "evidence": {
+        "status": "estimated",
+        "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-du-lich-hoi-an-tu-tuc-2026-di-bao-nhieu-tien-la-du",
+        "checkedAt": "2026-12-08T00:00:00Z",
+        "validUntil": "2027-01-07T00:00:00Z"
+      }
+    },
+    {
+      "mode": "Ô tô",
+      "basis": "group",
+      "unit": "group-day",
+      "minGroupSize": 1,
+      "maxGroupSize": 4,
+      "lowVnd": 900000,
+      "highVnd": 1200000,
+      "scopeIncluded": [
+        "Xe 4 chỗ có tài xế, xăng dầu và cầu đường nội thành theo gói 6–12 tiếng (50–100 km)"
+      ],
+      "scopeExcluded": [
+        "Phát sinh vượt giờ/km, phí sân bay/cao tốc ngoài nội thành, VAT, tip, đón đêm và phụ thu lễ Tết"
+      ],
+      "evidence": {
+        "status": "estimated",
+        "source": "https://top-driver.net/dich-vu-thue-xe/cho-thue-xe-4-cho-tai-da-nang/",
+        "checkedAt": "2026-12-08T00:00:00Z",
+        "validUntil": "2027-01-07T00:00:00Z"
+      }
+    },
+    {
+      "mode": "Ô tô",
+      "basis": "group",
+      "unit": "group-day",
+      "minGroupSize": 5,
+      "maxGroupSize": 6,
+      "lowVnd": 1300000,
+      "highVnd": 1300000,
+      "scopeIncluded": [
+        "Xe 7 chỗ có tài xế (tối đa 6 khách, ghế thứ 7 cho tài xế) gói trọn ngày 12 tiếng gồm tài xế, xăng và cầu đường"
+      ],
+      "scopeExcluded": [
+        "Phát sinh 10.000 đ/km hoặc 150.000 đ/giờ, đón tiễn đêm 18h–06h, phí sân bay, cao tốc, VAT, tip và lễ Tết +30–50%"
+      ],
+      "evidence": {
+        "status": "estimated",
+        "source": "https://top-driver.net/thue-xe-hoi-an/thue-xe-7-cho-hoi-an-di-da-nang/",
+        "checkedAt": "2026-12-08T00:00:00Z",
+        "validUntil": "2027-01-07T00:00:00Z"
+      }
+    },
+    {
+      "mode": "Ô tô",
+      "basis": "group",
+      "unit": "group-day",
+      "minGroupSize": 7,
+      "maxGroupSize": 10,
+      "lowVnd": 1000000,
+      "highVnd": 1400000,
+      "scopeIncluded": [
+        "Xe 16 chỗ có tài xế (khoang khách 14 chỗ) phục vụ theo ngày tuyến Đà Nẵng–Hội An (gói dưới 6 tiếng đến trọn ngày)"
+      ],
+      "scopeExcluded": [
+        "Xăng/bến bãi/VAT/phí chờ/phát sinh ngoài lộ trình chưa tách rõ trên bài viết nguồn xe 16 chỗ"
+      ],
+      "evidence": {
+        "status": "estimated",
+        "source": "https://xevipdanang.com/cho-thue-xe/thue-xe-16-cho-tai-da-nang-di-hoi-an.html",
+        "checkedAt": "2026-12-08T00:00:00Z",
+        "validUntil": "2027-01-07T00:00:00Z"
+      }
+    }
+  ]
+}

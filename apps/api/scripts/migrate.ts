@@ -1,0 +1,76 @@
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { databasePool } from '../src/travel/mysql-catalog';
+import type { RowDataPacket } from 'mysql2/promise';
+import { assertLocalDatabase } from '../src/travel/database-readiness';
+
+async function main() {
+  if (!process.argv.includes('--apply'))
+    throw new Error(
+      'Pass --apply only after backup/environment review. MySQL DDL is not transactional.',
+    );
+  const sql = await readFile(resolve(process.cwd(), 'migrations/001_catalog.sql'), 'utf8');
+  const checksum = createHash('sha256').update(sql).digest('hex');
+  const pool = databasePool();
+  try {
+    await assertLocalDatabase(pool);
+  } catch (error) {
+    await pool.end();
+    throw error;
+  }
+  const connection = await pool.getConnection();
+  let locked = false;
+  try {
+    const [lock] = await connection.query<RowDataPacket[]>(
+      "SELECT GET_LOCK('ai_travel_migrations',0) AS acquired",
+    );
+    if (lock[0]?.acquired !== 1) throw new Error('MIGRATION_ALREADY_RUNNING');
+    locked = true;
+    const statements = sql
+      .split(/^-- statement\s*$/m)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    await connection.query(statements[0]!);
+    const [applied] = await connection.execute<RowDataPacket[]>(
+      'SELECT checksum FROM schema_migrations WHERE version=?',
+      ['001_catalog'],
+    );
+    if (applied.length) {
+      if (applied[0]!.checksum !== checksum) throw new Error('MIGRATION_CHECKSUM_MISMATCH');
+      console.log('Migration already applied; checksum matches.');
+      return;
+    }
+    // MySQL DDL auto-commits. Resume only known identical triggers after a partial failure.
+    for (const statement of statements.slice(1)) {
+      const trigger = /^CREATE TRIGGER (\w+) /i.exec(statement);
+      if (trigger) {
+        const [existing] = await connection.execute<RowDataPacket[]>(
+          'SELECT ACTION_STATEMENT FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND TRIGGER_NAME=?',
+          [trigger[1]!],
+        );
+        if (existing.length) {
+          const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
+          const body = statement.slice(statement.indexOf('BEGIN'));
+          if (normalize(existing[0]!.ACTION_STATEMENT) !== normalize(body))
+            throw new Error('PARTIAL_MIGRATION_TRIGGER_MISMATCH');
+          continue;
+        }
+      }
+      await connection.query(statement);
+    }
+    await connection.execute(
+      'INSERT INTO schema_migrations(version,checksum,applied_at) VALUES (?,?,UTC_TIMESTAMP(3))',
+      ['001_catalog', checksum],
+    );
+    console.log('Applied 001_catalog. Published-release guards installed.');
+  } finally {
+    if (locked) await connection.query("SELECT RELEASE_LOCK('ai_travel_migrations')");
+    connection.release();
+    await pool.end();
+  }
+}
+main().catch(() => {
+  console.error('Migration failed; inspect local DB with operator. No credentials logged.');
+  process.exitCode = 1;
+});

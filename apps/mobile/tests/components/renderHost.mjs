@@ -7,9 +7,10 @@ const require = createRequire(path.join(root, 'package.json'));
 const ts = require('typescript');
 export const React = require('react');
 const navigationEnvironment = { path: '/', state: {}, calls: [] };
-export function setNavigationEnvironment(path, state = {}) {
+export function setNavigationEnvironment(path, state = {}, globalRouterUnavailable = false) {
   navigationEnvironment.path = path;
   navigationEnvironment.state = state;
+  navigationEnvironment.globalRouterUnavailable = globalRouterUnavailable;
   navigationEnvironment.calls = [];
   return navigationEnvironment;
 }
@@ -48,6 +49,18 @@ const native = Object.fromEntries(
   ]),
 );
 native.Platform = { OS: 'web' };
+let keyboardEnvironment={visible:false,top:undefined,bounds:{},measured:[]};
+native.Keyboard={isVisible:()=>keyboardEnvironment.visible,metrics:()=>keyboardEnvironment.top===undefined?undefined:{screenY:keyboardEnvironment.top},addListener:()=>({remove(){}})};
+native.TextInput.State={currentlyFocusedInput:()=>null};
+native.UIManager={measureInWindow:(target,callback)=>{keyboardEnvironment.measured.push(target);const b=keyboardEnvironment.bounds[target];if(b)callback(...b);}};
+export function setKeyboardEnvironment(options={}) {
+  const previous=keyboardEnvironment;const previousPlatform=native.Platform.OS;
+  keyboardEnvironment={visible:true,top:500,bounds:{},measured:[],...options};native.Platform.OS='android';
+  return {...keyboardEnvironment,restore(){keyboardEnvironment=previous;native.Platform.OS=previousPlatform;}};
+}
+let fontScale=1;
+export function setFontScale(value) {fontScale=value;}
+native.useWindowDimensions=()=>({width:390,height:844,scale:1,fontScale});
 native.StyleSheet = { create: (x) => x };
 export function loadComponent(relative) {
   const filename = path.resolve(root, relative);
@@ -64,14 +77,17 @@ export function loadComponent(relative) {
   }).outputText;
   function localRequire(name) {
     if (name === 'react-native') return native;
+    if (name === 'react-native-safe-area-context') return { SafeAreaView: native.View };
     if (name === 'expo-router')
       return {
         usePathname: () => navigationEnvironment.path,
-        router: { replace: (r) => navigationEnvironment.calls.push(r) },
+        useRouter: () => ({ replace: (r) => navigationEnvironment.calls.push(r) }),
+        router: { replace: (r) => {if(navigationEnvironment.globalRouterUnavailable)throw Error('Imperative router unavailable');navigationEnvironment.calls.push(r);} },
       };
     if (name.endsWith('/PrototypeProvider'))
       return { usePrototype: () => navigationEnvironment.state };
-    if (name.endsWith('.png')) return path.resolve(path.dirname(filename), name);
+    if (name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(filename),name),'utf8'));
+    if (/\.(png|webp|jpg)$/.test(name)) return path.resolve(path.dirname(filename), name);
     if (!name.startsWith('.')) return require(name);
     const base = path.resolve(path.dirname(filename), name);
     const resolved = [base, `${base}.tsx`, `${base}.ts`, path.join(base, 'index.ts')].find(

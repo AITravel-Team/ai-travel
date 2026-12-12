@@ -32,6 +32,19 @@ function createMemoryStorage() {
     },
   };
 }
+test('save snapshots caller intent before queued reads and external mutation', async () => {
+  const memory = createMemoryStorage(),
+    repo = createTripStorage(memory);
+  const trip = itinerary('immutable-save');
+  const write = repo.save(trip);
+  trip.id = 'mutated-id';
+  trip.days[0].activities[0].name = 'mutated-name';
+  await write;
+  const saved = await repo.get('immutable-save');
+  assert.equal(saved.itinerary.id, 'immutable-save');
+  assert.notEqual(saved.itinerary.days[0].activities[0].name, 'mutated-name');
+  assert.equal(await repo.get('mutated-id'), null);
+});
 
 function itinerary(id) {
   return {
@@ -43,10 +56,24 @@ function itinerary(id) {
       travelerCount: 1,
       budget: { rawAmount: '1000000', basis: 'group', currency: 'VND', groupTotalVnd: 1000000 },
     },
-    days: [{ dayIndex: 1, date: '2026-12-01', activities: [{
-      id: `${id}-activity`, name: 'Hoạt động mẫu', poiId: 'POI-01',
-      start: '08:00', end: '09:00', duration: 60, travelEstimate: null, priceEstimate: null,
-    }] }],
+    days: [
+      {
+        dayIndex: 1,
+        date: '2026-12-01',
+        activities: [
+          {
+            id: `${id}-activity`,
+            name: 'Hoạt động mẫu',
+            poiId: 'POI-01',
+            start: '08:00',
+            end: '09:00',
+            duration: 60,
+            travelEstimate: null,
+            priceEstimate: null,
+          },
+        ],
+      },
+    ],
   };
 }
 
@@ -63,32 +90,47 @@ test('rejects invalid records and unsupported schema versions', async (t) => {
   const trips = createTripStorage(storage);
 
   await t.test('rejects invalid record schema', async () => {
-    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
-      schemaVersion: SCHEMA_VERSION,
-      itinerary: {},
-      savedAt: '2026-11-20T00:00:00.000Z',
-      saveStatus: 'saved',
-    }]));
+    storage.seed(
+      SAVED_TRIPS_KEY,
+      JSON.stringify([
+        {
+          schemaVersion: SCHEMA_VERSION,
+          itinerary: {},
+          savedAt: '2026-11-20T00:00:00.000Z',
+          saveStatus: 'saved',
+        },
+      ]),
+    );
     await assert.rejects(trips.list(), /record 0.*schema không khớp/);
   });
 
   await t.test('rejects unsupported schema version', async () => {
-    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
-      schemaVersion: 'unsupported-version',
-      itinerary: {},
-      savedAt: '2026-11-20T00:00:00.000Z',
-      saveStatus: 'saved',
-    }]));
+    storage.seed(
+      SAVED_TRIPS_KEY,
+      JSON.stringify([
+        {
+          schemaVersion: 'unsupported-version',
+          itinerary: {},
+          savedAt: '2026-11-20T00:00:00.000Z',
+          saveStatus: 'saved',
+        },
+      ]),
+    );
     await assert.rejects(trips.list(), /schemaVersion/);
   });
 
   await t.test('rejects numeric schema version', async () => {
-    storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{
-      schemaVersion: 1,
-      itinerary: {},
-      savedAt: '2026-11-20T00:00:00.000Z',
-      saveStatus: 'saved',
-    }]));
+    storage.seed(
+      SAVED_TRIPS_KEY,
+      JSON.stringify([
+        {
+          schemaVersion: 1,
+          itinerary: {},
+          savedAt: '2026-11-20T00:00:00.000Z',
+          saveStatus: 'saved',
+        },
+      ]),
+    );
     await assert.rejects(trips.list(), /schemaVersion/);
   });
 
@@ -113,10 +155,7 @@ test('preserves both records when two saves run concurrently', async () => {
   await Promise.all([trips.save(itinerary('trip-a')), trips.save(itinerary('trip-b'))]);
 
   const records = await trips.list();
-  assert.deepEqual(
-    records.map((record) => record.itinerary.id).sort(),
-    ['trip-a', 'trip-b'],
-  );
+  assert.deepEqual(records.map((record) => record.itinerary.id).sort(), ['trip-a', 'trip-b']);
   assert.ok(records.every((record) => record.schemaVersion === SCHEMA_VERSION));
   assert.ok(records.every((record) => record.saveStatus === 'saved'));
 });
@@ -129,15 +168,24 @@ test('continues processing queued operations after a write failure', async () =>
   await assert.rejects(trips.save(itinerary('failed-trip')), /simulated write failure/);
   await trips.save(itinerary('next-trip'));
 
-  assert.deepEqual((await trips.list()).map((record) => record.itinerary.id), ['next-trip']);
+  assert.deepEqual(
+    (await trips.list()).map((record) => record.itinerary.id),
+    ['next-trip'],
+  );
 });
 
 test('rejects a record without activity name and preserves stored data', async () => {
   const storage = createMemoryStorage();
   const trip = itinerary('missing-name');
   delete trip.days[0].activities[0].name;
-  const raw = JSON.stringify([{ schemaVersion: SCHEMA_VERSION, itinerary: trip,
-    savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' }]);
+  const raw = JSON.stringify([
+    {
+      schemaVersion: SCHEMA_VERSION,
+      itinerary: trip,
+      savedAt: '2026-11-21T00:00:00.000Z',
+      saveStatus: 'saved',
+    },
+  ]);
   storage.seed(SAVED_TRIPS_KEY, raw);
   await assert.rejects(createTripStorage(storage).list(), /schema không khớp/);
   assert.equal(await storage.getItem(SAVED_TRIPS_KEY), raw);
@@ -145,8 +193,14 @@ test('rejects a record without activity name and preserves stored data', async (
 
 test('rejects legacy schema without deleting or overwriting records', async () => {
   const storage = createMemoryStorage();
-  const raw = JSON.stringify([{ schemaVersion: '0.1', itinerary: itinerary('legacy'),
-    savedAt: '2026-11-20T00:00:00.000Z', saveStatus: 'saved' }]);
+  const raw = JSON.stringify([
+    {
+      schemaVersion: '0.1',
+      itinerary: itinerary('legacy'),
+      savedAt: '2026-11-20T00:00:00.000Z',
+      saveStatus: 'saved',
+    },
+  ]);
   storage.seed(SAVED_TRIPS_KEY, raw);
   const trips = createTripStorage(storage);
   await assert.rejects(trips.save(itinerary('new')), /schemaVersion/);
@@ -201,8 +255,17 @@ test('rejects non-VND currency on save and on read', async () => {
   await assert.rejects(trips.save(trip), /schema hiện tại/);
   assert.equal(await storage.getItem(SAVED_TRIPS_KEY), null);
 
-  storage.seed(SAVED_TRIPS_KEY, JSON.stringify([{ schemaVersion: SCHEMA_VERSION,
-    itinerary: trip, savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' }]));
+  storage.seed(
+    SAVED_TRIPS_KEY,
+    JSON.stringify([
+      {
+        schemaVersion: SCHEMA_VERSION,
+        itinerary: trip,
+        savedAt: '2026-11-21T00:00:00.000Z',
+        saveStatus: 'saved',
+      },
+    ]),
+  );
   await assert.rejects(trips.list(), /schema không khớp/);
 });
 
@@ -216,7 +279,10 @@ test('keeps previously saved data intact when a write fails', async () => {
   await assert.rejects(trips.save(itinerary('new-trip')), /simulated write failure/);
 
   assert.equal(await storage.getItem(SAVED_TRIPS_KEY), before);
-  assert.deepEqual((await trips.list()).map((r) => r.itinerary.id), ['old-trip']);
+  assert.deepEqual(
+    (await trips.list()).map((r) => r.itinerary.id),
+    ['old-trip'],
+  );
 });
 
 test('adds new ids at the front and replaces an existing id in place', async () => {
@@ -224,24 +290,38 @@ test('adds new ids at the front and replaces an existing id in place', async () 
   const trips = createTripStorage(storage);
   await trips.save(itinerary('trip-a'));
   await trips.save(itinerary('trip-b'));
-  assert.deepEqual((await trips.list()).map((r) => r.itinerary.id), ['trip-b', 'trip-a']);
+  assert.deepEqual(
+    (await trips.list()).map((r) => r.itinerary.id),
+    ['trip-b', 'trip-a'],
+  );
 
   const edited = itinerary('trip-a');
   edited.days[0].activities[0].name = 'Đã sửa';
   await trips.save(edited);
 
   const records = await trips.list();
-  assert.deepEqual(records.map((r) => r.itinerary.id), ['trip-b', 'trip-a']);
+  assert.deepEqual(
+    records.map((r) => r.itinerary.id),
+    ['trip-b', 'trip-a'],
+  );
   assert.equal(records[1].itinerary.days[0].activities[0].name, 'Đã sửa');
 });
 
 test('blocks list and save when valid and legacy records are mixed, leaving data untouched', async () => {
   const storage = createMemoryStorage();
   const raw = JSON.stringify([
-    { schemaVersion: SCHEMA_VERSION, itinerary: itinerary('valid'),
-      savedAt: '2026-11-21T00:00:00.000Z', saveStatus: 'saved' },
-    { schemaVersion: '0.1', itinerary: itinerary('legacy'),
-      savedAt: '2026-11-20T00:00:00.000Z', saveStatus: 'saved' },
+    {
+      schemaVersion: SCHEMA_VERSION,
+      itinerary: itinerary('valid'),
+      savedAt: '2026-11-21T00:00:00.000Z',
+      saveStatus: 'saved',
+    },
+    {
+      schemaVersion: '0.1',
+      itinerary: itinerary('legacy'),
+      savedAt: '2026-11-20T00:00:00.000Z',
+      saveStatus: 'saved',
+    },
   ]);
   storage.seed(SAVED_TRIPS_KEY, raw);
   const trips = createTripStorage(storage);
@@ -262,4 +342,40 @@ test('rejects an invalid itinerary without touching existing records', async () 
   await assert.rejects(trips.save(bad), /schema hiện tại/);
 
   assert.equal(await storage.getItem(SAVED_TRIPS_KEY), before);
+});
+
+
+test('AC-083 reads valid records from mixed storage without rewriting invalid entries', async () => {
+  const storage = createMemoryStorage(), repo = createTripStorage(storage);
+  await repo.save(itinerary('good'));
+  const records = JSON.parse(await storage.getItem(SAVED_TRIPS_KEY));
+  records.push({schemaVersion:'0.1',itinerary:itinerary('legacy')}, null);
+  const before = JSON.stringify(records); storage.seed(SAVED_TRIPS_KEY,before);
+  const result = await repo.listRecoverable();
+  assert.deepEqual(result.records.map(r=>r.itinerary.id),['good']);
+  assert.equal(result.unreadableCount,2);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY),before);
+  await assert.rejects(repo.save(itinerary('new')),/schemaVersion/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY),before);
+  const again = await repo.listRecoverable(); assert.deepEqual(again,result);
+});
+
+test('AC-083 duplicate IDs are not selected arbitrarily and writes are blocked', async () => {
+  const storage=createMemoryStorage(), repo=createTripStorage(storage);
+  await repo.save(itinerary('duplicate'));
+  const records=JSON.parse(await storage.getItem(SAVED_TRIPS_KEY));
+  const before=JSON.stringify([...records,...records]);storage.seed(SAVED_TRIPS_KEY,before);
+  assert.deepEqual(await repo.listRecoverable(),{records:[],unreadableCount:2});
+  await assert.rejects(repo.save(itinerary('new')),/ID trùng/);
+  assert.equal(await storage.getItem(SAVED_TRIPS_KEY),before);
+});
+
+
+test('AC-083 an unsupported record sharing an ID also makes that ID ambiguous', async () => {
+ const storage=createMemoryStorage(),repo=createTripStorage(storage);
+ await repo.save(itinerary('same'));
+ const records=JSON.parse(await storage.getItem(SAVED_TRIPS_KEY));
+ records.push({...records[0],schemaVersion:'0.1'});
+ storage.seed(SAVED_TRIPS_KEY,JSON.stringify(records));
+ assert.deepEqual(await repo.listRecoverable(),{records:[],unreadableCount:2});
 });

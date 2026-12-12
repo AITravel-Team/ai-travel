@@ -6,8 +6,10 @@ import {
 } from '../../components/ui/ReviewConfirmationPanel';
 import { canConfirmDraft } from './confirmationGate';
 import { getReviewHeaderStatus } from './itineraryViewModel';
+import { ActionButton } from '../../components/ui/ActionButton';
 
 export interface SC05ReviewConfirmationViewProps {
+  onAcknowledge?: () => void;
   draft: Draft;
   checkResult: MockCheck | null;
   onConfirmBatch: () => void;
@@ -28,6 +30,17 @@ export function SC05_ReviewConfirmationView(props: SC05ReviewConfirmationViewPro
       actions={<ReviewConfirmationActions {...props} />}
     >
       <ReviewConfirmationPanel {...props} renderActions={false} />
+      {props.checkResult?.serverValidation?.status === 'soft-warning' && (
+        <ActionButton
+          label={
+            props.checkResult.acknowledgment
+              ? 'Đã xác nhận đã đọc cảnh báo'
+              : 'Tôi đã đọc và chấp nhận cảnh báo'
+          }
+          variant="secondary"
+          onPress={() => props.onAcknowledge?.()}
+        />
+      )}
     </PrototypeLayout>
   );
 }

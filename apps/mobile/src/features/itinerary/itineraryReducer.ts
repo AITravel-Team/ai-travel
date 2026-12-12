@@ -9,6 +9,11 @@ import type {
 import { canConfirmDraft, type ConfirmationGateEvaluation } from './confirmationGate.ts';
 
 export interface ItineraryReducerState {
+  /** Accepted validation accompanies the same atomic current-itinerary transition. Not persisted in 0.2. */
+  serverReceipt?: {
+    validation: import('@ai-travel/domain').ValidationResult;
+    ack: import('@ai-travel/domain').Acknowledgment | null;
+  };
   currentItinerary: Itinerary;
   draft: Draft | null;
   checkResult: MockCheck | null;
@@ -216,6 +221,14 @@ export function itineraryReducer(
       return {
         ...state,
         currentItinerary: updatedCurrentItinerary,
+        ...(state.checkResult?.serverValidation
+          ? {
+              serverReceipt: {
+                validation: state.checkResult.serverValidation,
+                ack: state.checkResult.acknowledgment ?? null,
+              },
+            }
+          : {}),
         draft: null,
         checkResult: null,
         lastGateEvaluation: null,

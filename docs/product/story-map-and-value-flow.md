@@ -7,9 +7,23 @@ approval: accepted_by_PO_with_pending_dependencies
 acceptance_record: PO-2026-11-30-04
 baseline: PO-2026-11-30-03
 execution_authorized: documentation_only_Task05
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
 
+
 # Task05 — User Story Map & Value Flow
+
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
 
 Nguồn [PO acceptance Task04/Task05](decision-log.md#po-2026-11-30-03), [Approved Scope](week-03-mvp-scope.md), [PRD](prd.md)/[FR](prd-functional-requirements.md). Giữ VI-1..4, không tách UI/API/DB thành giá trị hoàn chỉnh. File này định nghĩa mapping/plan/enablers/design impact; story detail ở [Stories](user-stories.md), Given/When/Then ở [AC](acceptance-criteria.md), trace mở rộng ở [RTM](requirements-traceability.md).
 
@@ -45,13 +59,13 @@ VI-4: conditional quảnlý/hỗtrợ; Could sau core + PO xácnhận, không l�
 | Hiểu lựa chọn địa điểm trước khi lập chuyến / EP-01 Khám phá và tìm hiểu | Hiểu vì sao địa điểm phù hợp sở thích → [US-003](user-stories.md#us-003) | [AC-007](acceptance-criteria.md#ac-007), [AC-008](acceptance-criteria.md#ac-008), [AC-009](acceptance-criteria.md#ac-009) | VI-3 |
 | Hiểu lựa chọn địa điểm trước khi lập chuyến / EP-01 Khám phá và tìm hiểu | Lọc giá địa điểm mà không hiểu sai ngân sách → [US-004](user-stories.md#us-004) | [AC-010](acceptance-criteria.md#ac-010), [AC-011](acceptance-criteria.md#ac-011), [AC-012](acceptance-criteria.md#ac-012) | VI-4 |
 | Diễn đạt ràng buộc chuyến đi chính xác / EP-02 Khai báo nhu cầu | Khai báo chuyến đi hợp lệ → [US-005](user-stories.md#us-005) | [AC-013](acceptance-criteria.md#ac-013), [AC-014](acceptance-criteria.md#ac-014), [AC-015](acceptance-criteria.md#ac-015), [AC-016](acceptance-criteria.md#ac-016), [AC-017](acceptance-criteria.md#ac-017), [AC-018](acceptance-criteria.md#ac-018), [AC-111](acceptance-criteria.md#ac-111) | VI-1 |
-| Diễn đạt ràng buộc chuyến đi chính xác / EP-02 Khai báo nhu cầu | Đổi cách xem ngân sách mà giữ nguyên tổng nhóm → [US-006](user-stories.md#us-006) | [AC-019](acceptance-criteria.md#ac-019), [AC-020](acceptance-criteria.md#ac-020), [AC-021](acceptance-criteria.md#ac-021), [AC-022](acceptance-criteria.md#ac-022) | VI-1 |
+| Diễn đạt ràng buộc chuyến đi chính xác / EP-02 Khai báo nhu cầu | Nhập tổng ngân sách cả nhóm → [US-006](user-stories.md#us-006) | [AC-019](acceptance-criteria.md#ac-019), [AC-020](acceptance-criteria.md#ac-020), [AC-021](acceptance-criteria.md#ac-021), [AC-022](acceptance-criteria.md#ac-022) | VI-1 |
 | Có lịch AI và biết vì sao có thể hoặc chưa thể dùng / EP-03 Nhận lịch có căn cứ | Nhận lịch AI thật đã được kiểm độc lập → [US-007](user-stories.md#us-007) | [AC-023](acceptance-criteria.md#ac-023), [AC-024](acceptance-criteria.md#ac-024), [AC-025](acceptance-criteria.md#ac-025), [AC-026](acceptance-criteria.md#ac-026), [AC-027](acceptance-criteria.md#ac-027), [AC-028](acceptance-criteria.md#ac-028) | VI-1 |
 | Có lịch AI và biết vì sao có thể hoặc chưa thể dùng / EP-03 Nhận lịch có căn cứ | Phục hồi tạo lịch mà không mất nhu cầu → [US-008](user-stories.md#us-008) | [AC-029](acceptance-criteria.md#ac-029), [AC-030](acceptance-criteria.md#ac-030), [AC-031](acceptance-criteria.md#ac-031), [AC-032](acceptance-criteria.md#ac-032), [AC-033](acceptance-criteria.md#ac-033) | VI-1 |
 | Có lịch AI và biết vì sao có thể hoặc chưa thể dùng / EP-03 Nhận lịch có căn cứ | Nhận lịch phản ánh sở thích đã chọn → [US-009](user-stories.md#us-009) | [AC-034](acceptance-criteria.md#ac-034), [AC-035](acceptance-criteria.md#ac-035), [AC-036](acceptance-criteria.md#ac-036) | VI-3 |
 | Quyết định dựa trên tiền dự kiến và mức chắc chắn / EP-04 Hiểu dự toán và cảnh báo | Hiểu dự toán khác ngân sách đầu vào → [US-010](user-stories.md#us-010) | [AC-037](acceptance-criteria.md#ac-037), [AC-038](acceptance-criteria.md#ac-038), [AC-039](acceptance-criteria.md#ac-039), [AC-040](acceptance-criteria.md#ac-040), [AC-041](acceptance-criteria.md#ac-041), [AC-042](acceptance-criteria.md#ac-042) | VI-1 |
 | Quyết định dựa trên tiền dự kiến và mức chắc chắn / EP-04 Hiểu dự toán và cảnh báo | Xem ngày nào dự kiến chi nhiều → [US-011](user-stories.md#us-011) | [AC-043](acceptance-criteria.md#ac-043), [AC-044](acceptance-criteria.md#ac-044), [AC-045](acceptance-criteria.md#ac-045) | VI-3 |
-| Quyết định dựa trên tiền dự kiến và mức chắc chắn / EP-04 Hiểu dự toán và cảnh báo | Cân nhắc cảnh báo ngân sách chi tiết → [US-012](user-stories.md#us-012) | [AC-046](acceptance-criteria.md#ac-046), [AC-047](acceptance-criteria.md#ac-047), [AC-048](acceptance-criteria.md#ac-048) | VI-3 |
+| Quyết định dựa trên tiền dự kiến và mức chắc chắn / EP-04 Hiểu dự toán và cảnh báo | Hiểu dự toán gọn và giữ kiểm tra ngân sách → [US-012](user-stories.md#us-012) | [AC-046](acceptance-criteria.md#ac-046), [AC-047](acceptance-criteria.md#ac-047), [AC-048](acceptance-criteria.md#ac-048) | VI-3 |
 | Quyết định dựa trên tiền dự kiến và mức chắc chắn / EP-04 Hiểu dự toán và cảnh báo | Chấp nhận hoặc lưu proposal soft sau khi đã đọc → [US-013](user-stories.md#us-013) | [AC-049](acceptance-criteria.md#ac-049), [AC-050](acceptance-criteria.md#ac-050), [AC-051](acceptance-criteria.md#ac-051), [AC-052](acceptance-criteria.md#ac-052), [AC-053](acceptance-criteria.md#ac-053), [AC-054](acceptance-criteria.md#ac-054), [AC-055](acceptance-criteria.md#ac-055) | VI-1 |
 | Sửa lịch có kiểm soát, không mất bản hiện hành / EP-05 Điều chỉnh và xác nhận | Sửa nhiều tên và giờ mà giữ lịch hiện hành → [US-014](user-stories.md#us-014) | [AC-056](acceptance-criteria.md#ac-056), [AC-057](acceptance-criteria.md#ac-057), [AC-058](acceptance-criteria.md#ac-058), [AC-059](acceptance-criteria.md#ac-059) | VI-2 |
 | Sửa lịch có kiểm soát, không mất bản hiện hành / EP-05 Điều chỉnh và xác nhận | Biết bản sửa có đủ điều kiện xác nhận hay không → [US-015](user-stories.md#us-015) | [AC-060](acceptance-criteria.md#ac-060), [AC-061](acceptance-criteria.md#ac-061), [AC-062](acceptance-criteria.md#ac-062), [AC-063](acceptance-criteria.md#ac-063), [AC-064](acceptance-criteria.md#ac-064), [AC-065](acceptance-criteria.md#ac-065), [AC-110](acceptance-criteria.md#ac-110) | VI-2 |

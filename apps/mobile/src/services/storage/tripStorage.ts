@@ -9,3 +9,5 @@ export {
 } from './tripStorageCore';
 
 export const tripStorage = createTripStorage(AsyncStorage);
+
+export { createTripPresentationStorage } from './tripPresentationCore';

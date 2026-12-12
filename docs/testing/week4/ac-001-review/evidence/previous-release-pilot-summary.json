@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-12-11T10:20:27.571Z",
+  "planned": 36,
+  "completed": 36,
+  "integrity": {
+    "lockHash": "a1ef38df0f2899bbd0098aa01cf5dbb80f5074c9b0614b33c302643ff4cae4a3",
+    "recordsHashVerified": 36,
+    "sameInputsExpectedHeldOutAndDatasetAsPrior": true,
+    "sameSourcePromptModelAndRuntimeAsPrior": true
+  },
+  "positive": {
+    "completed": 30,
+    "gemini": 30,
+    "validationPassed": 30
+  },
+  "unknown": {
+    "completed": 6,
+    "correctlyBlocked": 6
+  },
+  "gates": {
+    "complete": true,
+    "geminiAtLeast27Of30": true,
+    "validationAtLeast26Of30": true,
+    "unknown6Of6": true,
+    "zeroUnsafeAcceptance": true,
+    "zeroErrors": true
+  },
+  "technicalPilotPass": true,
+  "latencyMs": {
+    "median": 3249,
+    "p95": 8578
+  },
+  "usage": {
+    "successfulResponsesWithUsage": 36,
+    "inputTokens": 676451,
+    "outputTokens": 16230,
+    "note": "Provider-reported generation usage only; failed/countTokens calls may not report usage. Free configuration; not a billing audit."
+  },
+  "recoveries": 8,
+  "http503": 8,
+  "quotaLast": {
+    "dailyRequestsUsed": 44,
+    "dailyRequestLimit": 100,
+    "dailyTokensCharged": 884246,
+    "dailyTokenLimit": 1000000,
+    "reservedTokens": 24913,
+    "chargedTokens": 20995,
+    "usageReconciled": true
+  },
+  "distinctPois": 28,
+  "fullReleaseAccepted": false
+}

@@ -7,9 +7,28 @@ approval: accepted_by_PO_with_pending_dependencies
 acceptance_record: PO-2026-11-30-04
 baseline: PO-2026-11-30-03
 execution_authorized: documentation_only_Task05
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
 
+
 # Task05 — Requirements Traceability Matrix
+
+## Expected Must đã chốt — 08/12/2026
+
+[PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
+
+
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
 
 RTM mở rộng duy nhất cho chuỗi Research/Persona/Pain/Need → Feature/Flow/Figma → FR → US → AC → VI → Value. [PRD§10](prd.md#requirements-traceability) dẫn tới đây, không duy trì bảng RTM cũ và mới như hai bản chính thức. Feature Map ở M03, FR ở phụ lục, story/AC ở file tương ứng; RTM chỉ mapping. Provenance tới FR là baseline được nghiệmthu; US/AC/VI mapping được nghiệm thu tài liệu nghiệp vụ có điều kiện theo [PO-04](decision-log.md#po-2026-11-30-04); không là execution PASS.
 

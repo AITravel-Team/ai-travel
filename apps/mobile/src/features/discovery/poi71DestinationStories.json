@@ -1,0 +1,4440 @@
+{
+  "format": "ai-travel-destination-stories-v1",
+  "sourceReleaseId": "catalog150-planner71-20261207",
+  "editorialStatus": "draft",
+  "notes": "Nội dung biên soạn riêng từng POI, chưa nghiên cứu đầy đủ từng địa điểm. Nguồn định danh không chứng minh mọi nhận định. Địa chỉ ứng viên cần kiểm tra. Không thay đổi dataset Planner.",
+  "pois": [
+    {
+      "poiId": "catalog150-001",
+      "id": "catalog150-001",
+      "name": "Phố cổ Hội An",
+      "summary": "Những dãy nhà mái ngói, hội quán và bến sông Hoài tạo nên diện mạo thương cảng cổ.",
+      "introduction": "Phố cổ Hội An là Di sản Văn hóa Thế giới, mang dấu ấn của một đô thị thương cảng với các nhà cổ, hội quán và công trình tín ngưỡng. Dạo qua từng tuyến phố là cách tiếp cận nhiều lớp văn hóa trong cùng một không gian.\n\nNhững dãy nhà mái ngói, hội quán và bến sông Hoài tạo nên diện mạo thương cảng cổ.\n\nQuan sát cách nhà phố hẹp mặt tiền nhưng kéo dài vào bên trong, nơi việc buôn bán và sinh hoạt gia đình từng cùng tồn tại.",
+      "address": "Các tuyến Trần Phú, Nguyễn Thái Học, Bạch Đằng, khu phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Những dãy nhà mái ngói, hội quán và bến sông Hoài tạo nên diện mạo thương cảng cổ.",
+            "Dạo đường Trần Phú, khám phá nhà cổ và ngắm ánh đèn ven sông."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Các tuyến Trần Phú, Nguyễn Thái Học, Bạch Đằng, khu phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8778328, 108.3288721."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát cách nhà phố hẹp mặt tiền nhưng kéo dài vào bên trong, nơi việc buôn bán và sinh hoạt gia đình từng cùng tồn tại."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo đường Trần Phú, khám phá nhà cổ và ngắm ánh đèn ven sông."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Thông tin về các gói vé và phí tham quan đang được đối chiếu. Không áp dụng một giá chung cho mọi công trình trong phố cổ."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Trung tâm Bảo tồn Di sản Hội An",
+          "url": "https://hoianheritage.danang.gov.vn/index.php/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html"
+        },
+        {
+          "title": "Wikidata · nguồn định danh",
+          "url": "https://www.wikidata.org/wiki/Q5965459"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/relation/7062070"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8778328,108.3288721"
+    },
+    {
+      "poiId": "catalog150-003",
+      "id": "catalog150-003",
+      "name": "Chùa Linh Ứng Sơn Trà",
+      "summary": "Tượng Quan Thế Âm, chính điện và sân chùa hướng biển là những điểm nhấn của Bãi Bụt.",
+      "introduction": "Tượng Quan Thế Âm, chính điện và sân chùa hướng biển là những điểm nhấn của Bãi Bụt.\n\nVị trí trên sườn núi tạo sự chuyển tiếp giữa không gian thờ tự và cảnh quan vịnh Đà Nẵng.",
+      "address": "Bãi Bụt, đường Hoàng Sa, bán đảo Sơn Trà, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Tượng Quan Thế Âm, chính điện và sân chùa hướng biển là những điểm nhấn của Bãi Bụt.",
+            "Quan sát tượng Phật, dạo sân và ngắm biển từ khu vực được phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Bãi Bụt, đường Hoàng Sa, bán đảo Sơn Trà, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1001432, 108.2784434."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vị trí trên sườn núi tạo sự chuyển tiếp giữa không gian thờ tự và cảnh quan vịnh Đà Nẵng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát tượng Phật, dạo sân và ngắm biển từ khu vực được phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/486703049"
+        },
+        {
+          "title": "Cổng du lịch Đà Nẵng – tuyến Sơn Trà",
+          "url": "https://danangfantasticity.com/en/ban-dao-son-tra-goi-y-lich-trinh-tham-quan"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1001432,108.2784434"
+    },
+    {
+      "poiId": "catalog150-004",
+      "id": "catalog150-004",
+      "name": "Ngũ Hành Sơn",
+      "summary": "Thủy Sơn có các hang động, chùa và lối bậc đá dẫn lên những điểm nhìn cao.",
+      "introduction": "Ngũ Hành Sơn là cụm năm ngọn núi ở Đà Nẵng, gắn với những hang động và công trình tín ngưỡng. Cảnh quan thiên nhiên cùng các điểm tham quan tạo nên nhiều cách tiếp cận trong cùng khu vực.\n\nThủy Sơn có các hang động, chùa và lối bậc đá dẫn lên những điểm nhìn cao.\n\nCác lớp đá vôi, ánh sáng tự nhiên trong động và công trình tín ngưỡng tạo nên trải nghiệm kết hợp địa chất với văn hóa.",
+      "address": "81 Huyền Trân Công Chúa, khu Non Nước, Đà Nẵng, Việt Nam",
+      "addressStatus": "source_checked",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Thủy Sơn có các hang động, chùa và lối bậc đá dẫn lên những điểm nhìn cao.",
+            "Khám phá động Huyền Không, chùa Tam Thai và các đài vọng cảnh."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 81 Huyền Trân Công Chúa, khu Non Nước, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0017096, 108.2596132."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Các lớp đá vôi, ánh sáng tự nhiên trong động và công trình tín ngưỡng tạo nên trải nghiệm kết hợp địa chất với văn hóa."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khám phá động Huyền Không, chùa Tam Thai và các đài vọng cảnh."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vé tham quan, động Âm Phủ và thang máy là các sản phẩm khác nhau; không gộp thành một khoảng giá chung."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cổng du lịch Đà Nẵng",
+          "url": "https://danangfantasticity.com/en/heritage-landscape/the-marble-mountains"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/relation/8552348"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/relation/8552348"
+        },
+        {
+          "title": "Cổng du lịch Đà Nẵng – danh thắng",
+          "url": "https://danangfantasticity.com/en/di-tich-dac-biet-vi/danh-thang-ngu-hanh-son"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0017096,108.2596132"
+    },
+    {
+      "poiId": "catalog150-005",
+      "id": "catalog150-005",
+      "name": "Bảo tàng Điêu khắc Chăm",
+      "summary": "Các tác phẩm sa thạch thể hiện thần linh, vũ nữ và hoa văn kiến trúc Chăm.",
+      "introduction": "Bảo tàng Điêu khắc Chăm là không gian tìm hiểu nghệ thuật và di sản văn hóa Chăm tại Đà Nẵng. Những hiện vật trưng bày mở ra một cách khám phá thành phố qua lịch sử và nghệ thuật.\n\nCác tác phẩm sa thạch thể hiện thần linh, vũ nữ và hoa văn kiến trúc Chăm.\n\nNhững tác phẩm vốn gắn với đền tháp giúp người xem hiểu vai trò của điêu khắc trong tín ngưỡng và nghệ thuật Chăm.",
+      "address": "02 đường 2 tháng 9, Đà Nẵng",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các tác phẩm sa thạch thể hiện thần linh, vũ nữ và hoa văn kiến trúc Chăm.",
+            "Đọc chú thích về xuất xứ hiện vật, so sánh hình tượng và kỹ thuật chạm đá."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 02 đường 2 tháng 9, Đà Nẵng. Tọa độ trong danh mục: 16.0601964, 108.223168."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Những tác phẩm vốn gắn với đền tháp giúp người xem hiểu vai trò của điêu khắc trong tín ngưỡng và nghệ thuật Chăm."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đọc chú thích về xuất xứ hiện vật, so sánh hình tượng và kỹ thuật chạm đá."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Các nguồn đang ghi giờ hoạt động khác nhau. Hãy đối chiếu trực tiếp website bảo tàng trước khi đi."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Website bảo tàng",
+          "url": "https://chammuseum.vn/"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/302872188"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/302872188"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0601964,108.223168"
+    },
+    {
+      "poiId": "catalog150-006",
+      "id": "catalog150-006",
+      "name": "Bảo tàng Đà Nẵng",
+      "summary": "Các trưng bày về lịch sử, cư dân và sự phát triển đô thị giúp kết nối nhiều giai đoạn của Đà Nẵng.",
+      "introduction": "Bảo tàng Đà Nẵng là địa điểm tìm hiểu lịch sử và văn hóa trong hành trình khám phá thành phố. Đây là một lựa chọn cho người muốn bổ sung chiều sâu thông tin bên cạnh các điểm ngắm cảnh.\n\nCác trưng bày về lịch sử, cư dân và sự phát triển đô thị giúp kết nối nhiều giai đoạn của Đà Nẵng.\n\nNên đọc hiện vật theo trình tự thời gian để hiểu sự chuyển biến của vùng đất cửa biển.",
+      "address": "31 Trần Phú, khu trung tâm Đà Nẵng (cần đối chiếu cơ sở với tọa độ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các trưng bày về lịch sử, cư dân và sự phát triển đô thị giúp kết nối nhiều giai đoạn của Đà Nẵng.",
+            "Khám phá các chuyên đề lịch sử và đối chiếu hình ảnh thành phố xưa với hiện tại."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 31 Trần Phú, khu trung tâm Đà Nẵng (cần đối chiếu cơ sở với tọa độ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0748319, 108.2239805."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nên đọc hiện vật theo trình tự thời gian để hiểu sự chuyển biến của vùng đất cửa biển."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khám phá các chuyên đề lịch sử và đối chiếu hình ảnh thành phố xưa với hiện tại."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/1368599361"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1368599361"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0748319,108.2239805"
+    },
+    {
+      "poiId": "catalog150-008",
+      "id": "catalog150-008",
+      "name": "Nhà thờ Chính tòa Đà Nẵng",
+      "summary": "Mặt đứng màu hồng, cửa vòm nhọn và tháp chuông tạo nên hình ảnh đặc trưng.",
+      "introduction": "Mặt đứng màu hồng, cửa vòm nhọn và tháp chuông tạo nên hình ảnh đặc trưng.\n\nKiến trúc Gothic thể hiện qua đường nét hướng lên cao và nhịp cửa, khác biệt với các công trình phố thị xung quanh.",
+      "address": "156 Trần Phú, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Mặt đứng màu hồng, cửa vòm nhọn và tháp chuông tạo nên hình ảnh đặc trưng.",
+            "Quan sát mặt ngoài, chi tiết cửa và tháp từ khu vực được phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 156 Trần Phú, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0666828, 108.2230584."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiến trúc Gothic thể hiện qua đường nét hướng lên cao và nhịp cửa, khác biệt với các công trình phố thị xung quanh."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát mặt ngoài, chi tiết cửa và tháp từ khu vực được phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/404714309"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0666828,108.2230584"
+    },
+    {
+      "poiId": "catalog150-009",
+      "id": "catalog150-009",
+      "name": "Thành Điện Hải",
+      "summary": "Tường thành và dấu tích phòng thủ gợi nhắc cuộc chiến năm 1858.",
+      "introduction": "Tường thành và dấu tích phòng thủ gợi nhắc cuộc chiến năm 1858.\n\nDi tích giúp hình dung vị trí chiến lược của cửa biển Đà Nẵng trong lịch sử chống xâm lược.",
+      "address": "24 Trần Phú, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Tường thành và dấu tích phòng thủ gợi nhắc cuộc chiến năm 1858.",
+            "Quan sát dấu tích thành lũy và tìm hiểu bảng thuyết minh tại chỗ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 24 Trần Phú, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0763542, 108.2217691."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Di tích giúp hình dung vị trí chiến lược của cửa biển Đà Nẵng trong lịch sử chống xâm lược."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát dấu tích thành lũy và tìm hiểu bảng thuyết minh tại chỗ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/118609193"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0763542,108.2217691"
+    },
+    {
+      "poiId": "catalog150-016",
+      "id": "catalog150-016",
+      "name": "Chùa Pháp Lâm",
+      "summary": "Chính điện và sân chùa tạo một khoảng lặng giữa tuyến phố Ông Ích Khiêm.",
+      "introduction": "Chính điện và sân chùa tạo một khoảng lặng giữa tuyến phố Ông Ích Khiêm.\n\nKhông gian thờ tự phản ánh vai trò của Phật giáo trong đời sống đô thị, không chỉ trong các danh thắng vùng núi.",
+      "address": "574 Ông Ích Khiêm, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Chính điện và sân chùa tạo một khoảng lặng giữa tuyến phố Ông Ích Khiêm.",
+            "Dạo sân, quan sát kiến trúc và giữ yên lặng khi có nghi lễ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 574 Ông Ích Khiêm, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0622864, 108.2155343."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian thờ tự phản ánh vai trò của Phật giáo trong đời sống đô thị, không chỉ trong các danh thắng vùng núi."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo sân, quan sát kiến trúc và giữ yên lặng khi có nghi lễ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/3763846156"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0622864,108.2155343"
+    },
+    {
+      "poiId": "catalog150-017",
+      "id": "catalog150-017",
+      "name": "Chùa Nam Sơn",
+      "summary": "Hồ nước, cầu nhỏ, sân vườn và mái chùa tạo thành nhiều lớp cảnh quan.",
+      "introduction": "Hồ nước, cầu nhỏ, sân vườn và mái chùa tạo thành nhiều lớp cảnh quan.\n\nBố cục vườn và mặt nước góp phần tạo cảm giác tĩnh tại, khác với nhịp sống bên ngoài.",
+      "address": "Khu Cẩm Nam, Hòa Châu (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Hồ nước, cầu nhỏ, sân vườn và mái chùa tạo thành nhiều lớp cảnh quan.",
+            "Đi bộ qua các lối được mở, quan sát mái và cảnh phản chiếu trên hồ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Cẩm Nam, Hòa Châu (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9987986, 108.2051036."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Bố cục vườn và mặt nước góp phần tạo cảm giác tĩnh tại, khác với nhịp sống bên ngoài."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đi bộ qua các lối được mở, quan sát mái và cảnh phản chiếu trên hồ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/11359603957"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9987986,108.2051036"
+    },
+    {
+      "poiId": "catalog150-019",
+      "id": "catalog150-019",
+      "name": "Chùa Quán Thế Âm",
+      "summary": "Không gian thờ Quan Thế Âm nằm gần núi Kim Sơn.",
+      "introduction": "Không gian thờ Quan Thế Âm nằm gần núi Kim Sơn.\n\nLễ hội Quan Thế Âm là một biểu hiện của sinh hoạt Phật giáo gắn với cộng đồng địa phương.",
+      "address": "48 Sư Vạn Hạnh, khu Non Nước, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian thờ Quan Thế Âm nằm gần núi Kim Sơn.",
+            "Tìm hiểu không gian thờ tự và ý nghĩa biểu tượng Quan Âm."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 48 Sư Vạn Hạnh, khu Non Nước, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9992662, 108.2554077."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Lễ hội Quan Thế Âm là một biểu hiện của sinh hoạt Phật giáo gắn với cộng đồng địa phương."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu không gian thờ tự và ý nghĩa biểu tượng Quan Âm."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/2093848428"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9992662,108.2554077"
+    },
+    {
+      "poiId": "catalog150-021",
+      "id": "catalog150-021",
+      "name": "Hội quán Quảng Đông",
+      "summary": "Trang trí rồng bằng gốm và sân hội quán là những chi tiết đáng quan sát.",
+      "introduction": "Trang trí rồng bằng gốm và sân hội quán là những chi tiết đáng quan sát.\n\nCông trình thể hiện mối liên hệ giữa thương nhân Quảng Đông, tín ngưỡng Quan Công và đời sống phố Hội.",
+      "address": "176 Trần Phú, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "source_checked",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Trang trí rồng bằng gốm và sân hội quán là những chi tiết đáng quan sát.",
+            "Quan sát cổng, sân và các chi tiết trang trí trong khu vực mở cửa."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 176 Trần Phú, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8773646, 108.3265656."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Công trình thể hiện mối liên hệ giữa thương nhân Quảng Đông, tín ngưỡng Quan Công và đời sống phố Hội."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát cổng, sân và các chi tiết trang trí trong khu vực mở cửa."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/565300448"
+        },
+        {
+          "title": "Trung tâm bảo tồn di sản Hội An – hội quán",
+          "url": "https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Hoi-quan/hoi-quan-248.html"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8773646,108.3265656"
+    },
+    {
+      "poiId": "catalog150-022",
+      "id": "catalog150-022",
+      "name": "Hội quán Triều Châu",
+      "summary": "Các mảng chạm gỗ và không gian thờ tự là điểm nhấn của hội quán Triều Châu.",
+      "introduction": "Các mảng chạm gỗ và không gian thờ tự là điểm nhấn của hội quán Triều Châu.\n\nHội quán cho thấy cách cộng đồng đồng hương duy trì liên kết và tín ngưỡng khi sinh sống tại thương cảng.",
+      "address": "362 Nguyễn Duy Hiệu, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "source_checked",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các mảng chạm gỗ và không gian thờ tự là điểm nhấn của hội quán Triều Châu.",
+            "Tìm hiểu các họa tiết chạm khắc và bố cục sân, điện thờ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 362 Nguyễn Duy Hiệu, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8779064, 108.3330332."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Hội quán cho thấy cách cộng đồng đồng hương duy trì liên kết và tín ngưỡng khi sinh sống tại thương cảng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu các họa tiết chạm khắc và bố cục sân, điện thờ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/448044645"
+        },
+        {
+          "title": "Trung tâm bảo tồn di sản Hội An – hội quán",
+          "url": "https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Hoi-quan/hoi-quan-248.html"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8779064,108.3330332"
+    },
+    {
+      "poiId": "catalog150-023",
+      "id": "catalog150-023",
+      "name": "Hội quán Hải Nam",
+      "summary": "Cổng và điện thờ của hội quán lưu giữ dấu ấn cộng đồng Hải Nam.",
+      "introduction": "Cổng và điện thờ của hội quán lưu giữ dấu ấn cộng đồng Hải Nam.\n\nKhông gian tín ngưỡng gợi mở câu chuyện về người đi biển và sự gắn bó giữa những người xa quê.",
+      "address": "10 Trần Phú, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "source_checked",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Cổng và điện thờ của hội quán lưu giữ dấu ấn cộng đồng Hải Nam.",
+            "Quan sát các biển chữ, trang trí và tìm hiểu thuyết minh tại di tích."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 10 Trần Phú, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8778696, 108.3319964."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian tín ngưỡng gợi mở câu chuyện về người đi biển và sự gắn bó giữa những người xa quê."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát các biển chữ, trang trí và tìm hiểu thuyết minh tại di tích."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/2092582385"
+        },
+        {
+          "title": "Trung tâm bảo tồn di sản Hội An – hội quán",
+          "url": "https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Hoi-quan/hoi-quan-248.html"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8778696,108.3319964"
+    },
+    {
+      "poiId": "catalog150-024",
+      "id": "catalog150-024",
+      "name": "Hội quán Ngũ Bang",
+      "summary": "Hội quán Ngũ Bang là không gian chung của các cộng đồng người Hoa.",
+      "introduction": "Hội quán Ngũ Bang là không gian chung của các cộng đồng người Hoa.\n\nKhác với hội quán riêng theo quê quán, công trình gợi nhắc nhu cầu hợp tác và sinh hoạt chung của thương nhân.",
+      "address": "64 Trần Phú, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "source_checked",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Hội quán Ngũ Bang là không gian chung của các cộng đồng người Hoa.",
+            "So sánh bố cục với các hội quán khác trên đường Trần Phú."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 64 Trần Phú, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8777566, 108.3300591."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khác với hội quán riêng theo quê quán, công trình gợi nhắc nhu cầu hợp tác và sinh hoạt chung của thương nhân."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "So sánh bố cục với các hội quán khác trên đường Trần Phú."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/6151138385"
+        },
+        {
+          "title": "Trung tâm bảo tồn di sản Hội An – hội quán",
+          "url": "https://hoianheritage.danang.gov.vn/vi/di-san-van-hoa/Hoi-quan/hoi-quan-248.html"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8777566,108.3300591"
+    },
+    {
+      "poiId": "catalog150-025",
+      "id": "catalog150-025",
+      "name": "Nhà cổ Tấn Ký",
+      "summary": "Khung gỗ, gian tiếp khách và khoảng thông thoáng bên trong là nét đáng chú ý.",
+      "introduction": "Nhà cổ Tấn Ký là một công trình nhà phố ở Hội An, nằm trên tuyến Nguyễn Thái Học. Không gian nhà với các nếp nối tiếp và sân trời giúp người tham quan hình dung cách tổ chức đời sống trong đô thị cổ.\n\nKhung gỗ, gian tiếp khách và khoảng thông thoáng bên trong là nét đáng chú ý.\n\nNhà phố thương mại cho thấy cách tổ chức sinh hoạt, tiếp khách và buôn bán trên một thửa đất dài.",
+      "address": "101 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Khung gỗ, gian tiếp khách và khoảng thông thoáng bên trong là nét đáng chú ý.",
+            "Quan sát các chi tiết chạm gỗ và nghe giới thiệu về nếp sống gia đình."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 101 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8764553, 108.3278311."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nhà phố thương mại cho thấy cách tổ chức sinh hoạt, tiếp khách và buôn bán trên một thửa đất dài."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát các chi tiết chạm gỗ và nghe giới thiệu về nếp sống gia đình."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cục Du lịch Quốc gia Việt Nam",
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/1635"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/595299310"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/595299310"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8764553,108.3278311"
+    },
+    {
+      "poiId": "catalog150-026",
+      "id": "catalog150-026",
+      "name": "Nhà cổ Phùng Hưng",
+      "summary": "Nhà cổ gần Chùa Cầu có kết cấu gỗ và không gian nhiều tầng.",
+      "introduction": "Nhà cổ Phùng Hưng được ghi nhận tại Hội An, trên đường Nguyễn Thị Minh Khai. Đây là một điểm dừng thuộc nhóm lịch sử trong hành trình tìm hiểu không gian nhà cổ của đô thị.\n\nNhà cổ gần Chùa Cầu có kết cấu gỗ và không gian nhiều tầng.\n\nKiểu nhà phố phản ánh nhu cầu sử dụng diện tích hạn chế và thích nghi với điều kiện khí hậu phố Hội.",
+      "address": "4, Nguyễn Thị Minh Khai, Hội An",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Nhà cổ gần Chùa Cầu có kết cấu gỗ và không gian nhiều tầng.",
+            "Quan sát mặt tiền, hệ cột và các gian được phép tham quan."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 4, Nguyễn Thị Minh Khai, Hội An. Tọa độ trong danh mục: 15.8772193, 108.3257902."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểu nhà phố phản ánh nhu cầu sử dụng diện tích hạn chế và thích nghi với điều kiện khí hậu phố Hội."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát mặt tiền, hệ cột và các gian được phép tham quan."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/4279640089"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/4279640089"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8772193,108.3257902"
+    },
+    {
+      "poiId": "catalog150-027",
+      "id": "catalog150-027",
+      "name": "Nhà cổ Đức An",
+      "summary": "Không gian nhà cổ trên đường Trần Phú gắn với lịch sử sinh hoạt và buôn bán.",
+      "introduction": "Nhà cổ Đức An được ghi nhận trên đường Trần Phú, Hội An. Địa điểm nằm trong nhóm nhà cổ để bạn tìm hiểu thêm khi khám phá không gian đô thị lịch sử.\n\nKhông gian nhà cổ trên đường Trần Phú gắn với lịch sử sinh hoạt và buôn bán.\n\nCác dấu tích của đời sống gia đình giúp hiểu di sản như một nơi từng có người ở và làm việc.",
+      "address": "129, Trần Phú, Hội An",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian nhà cổ trên đường Trần Phú gắn với lịch sử sinh hoạt và buôn bán.",
+            "Tìm hiểu câu chuyện chủ nhà qua thuyết minh và quan sát đồ dùng trưng bày."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 129, Trần Phú, Hội An. Tọa độ trong danh mục: 15.8770533, 108.3273582."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Các dấu tích của đời sống gia đình giúp hiểu di sản như một nơi từng có người ở và làm việc."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu câu chuyện chủ nhà qua thuyết minh và quan sát đồ dùng trưng bày."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/2076855866"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/2076855866"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8770533,108.3273582"
+    },
+    {
+      "poiId": "catalog150-028",
+      "id": "catalog150-028",
+      "name": "Nhà cổ Quân Thắng",
+      "summary": "Các chi tiết chạm khắc gỗ là điểm đáng chú ý của nhà cổ Quân Thắng.",
+      "introduction": "Nhà cổ Quân Thắng được ghi nhận tại đường Trần Phú ở Hội An. Bạn có thể cân nhắc địa điểm này khi muốn tìm hiểu thêm những không gian nhà cổ trong cùng khu phố.\n\nCác chi tiết chạm khắc gỗ là điểm đáng chú ý của nhà cổ Quân Thắng.\n\nNghệ thuật trang trí trong nhà phố thể hiện sự giao lưu văn hóa và tay nghề thợ thủ công.",
+      "address": "77, Trần Phú, Hội An",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các chi tiết chạm khắc gỗ là điểm đáng chú ý của nhà cổ Quân Thắng.",
+            "Quan sát hệ khung gỗ, hoa văn và cách ánh sáng đi vào các gian nhà."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 77, Trần Phú, Hội An. Tọa độ trong danh mục: 15.8770968, 108.3292876."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghệ thuật trang trí trong nhà phố thể hiện sự giao lưu văn hóa và tay nghề thợ thủ công."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát hệ khung gỗ, hoa văn và cách ánh sáng đi vào các gian nhà."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/2076855954"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/2076855954"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8770968,108.3292876"
+    },
+    {
+      "poiId": "catalog150-030",
+      "id": "catalog150-030",
+      "name": "Chùa Chúc Thánh",
+      "summary": "Chùa Chúc Thánh gắn với dòng thiền cùng tên tại miền Trung.",
+      "introduction": "Chùa Chúc Thánh gắn với dòng thiền cùng tên tại miền Trung.\n\nKhông gian chùa và tháp mộ gợi mở lịch sử truyền thừa Phật giáo ở Hội An.",
+      "address": "Khu Tân An, Hội An, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Chùa Chúc Thánh gắn với dòng thiền cùng tên tại miền Trung.",
+            "Tìm hiểu sân chùa, kiến trúc và các dấu tích được giới thiệu tại chỗ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Tân An, Hội An, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8889761, 108.3270565."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian chùa và tháp mộ gợi mở lịch sử truyền thừa Phật giáo ở Hội An."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu sân chùa, kiến trúc và các dấu tích được giới thiệu tại chỗ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/relation/2836882"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8889761,108.3270565"
+    },
+    {
+      "poiId": "catalog150-033",
+      "id": "catalog150-033",
+      "name": "Bảo tàng Gốm sứ Mậu dịch",
+      "summary": "Các hiện vật gốm giúp kể chuyện giao thương bằng đường biển.",
+      "introduction": "Bảo tàng Gốm sứ Mậu dịch được ghi nhận trên đường Trần Phú, Hội An. Địa điểm bổ sung chủ đề gốm sứ vào hành trình tìm hiểu các bảo tàng trong phố cổ.\n\nCác hiện vật gốm giúp kể chuyện giao thương bằng đường biển.\n\nSo sánh hình dáng, men và hoa văn để nhận ra sự đa dạng của hàng hóa từng lưu chuyển qua thương cảng.",
+      "address": "80, Trần Phú",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các hiện vật gốm giúp kể chuyện giao thương bằng đường biển.",
+            "Đọc nhãn hiện vật và quan sát cách gốm được phân loại theo nguồn gốc."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 80, Trần Phú. Tọa độ trong danh mục: 15.8772671, 108.329548."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "So sánh hình dáng, men và hoa văn để nhận ra sự đa dạng của hàng hóa từng lưu chuyển qua thương cảng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đọc nhãn hiện vật và quan sát cách gốm được phân loại theo nguồn gốc."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/2076856032"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/2076856032"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8772671,108.329548"
+    },
+    {
+      "poiId": "catalog150-034",
+      "id": "catalog150-034",
+      "name": "Bảo tàng Văn hóa Dân gian",
+      "summary": "Các trưng bày về nghề thủ công và sinh hoạt dân gian đưa đời sống thường nhật vào bảo tàng.",
+      "introduction": "Bảo tàng Văn hóa Dân gian được ghi nhận tại Hội An. Địa điểm mang thêm một hướng tìm hiểu văn hóa cho hành trình khám phá hệ thống bảo tàng của phố cổ.\n\nCác trưng bày về nghề thủ công và sinh hoạt dân gian đưa đời sống thường nhật vào bảo tàng.\n\nDi sản không chỉ là nhà cổ mà còn là kỹ năng, tập quán và công cụ lao động của cư dân.",
+      "address": "33 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các trưng bày về nghề thủ công và sinh hoạt dân gian đưa đời sống thường nhật vào bảo tàng.",
+            "Quan sát dụng cụ, mô hình và các chuyên đề về nghề truyền thống."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 33 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.876366, 108.3299036."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Di sản không chỉ là nhà cổ mà còn là kỹ năng, tập quán và công cụ lao động của cư dân."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát dụng cụ, mô hình và các chuyên đề về nghề truyền thống."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/631074714"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/631074714"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.876366,108.3299036"
+    },
+    {
+      "poiId": "catalog150-035",
+      "id": "catalog150-035",
+      "name": "Bảo tàng Di sản Vô giá",
+      "summary": "Ảnh chân dung và trang phục truyền thống là trọng tâm của dự án Di sản Vô giá.",
+      "introduction": "Bảo tàng Di sản Vô giá tại Hội An trưng bày dự án nhiếp ảnh và sưu tầm văn hóa của Réhahn. Các bức chân dung, trang phục và câu chuyện giới thiệu sự đa dạng của các cộng đồng dân tộc tại Việt Nam.\n\nẢnh chân dung và trang phục truyền thống là trọng tâm của dự án Di sản Vô giá.\n\nCách đặt hình ảnh cạnh hiện vật giúp người xem suy nghĩ về bản sắc và sự đa dạng văn hóa.",
+      "address": "26, Phan Bội Châu, Hội An",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Ảnh chân dung và trang phục truyền thống là trọng tâm của dự án Di sản Vô giá.",
+            "Đọc câu chuyện đi kèm từng bộ ảnh và quan sát chất liệu trang phục."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 26, Phan Bội Châu, Hội An. Tọa độ trong danh mục: 15.8771754, 108.3342411."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Cách đặt hình ảnh cạnh hiện vật giúp người xem suy nghĩ về bản sắc và sự đa dạng văn hóa."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đọc câu chuyện đi kèm từng bộ ảnh và quan sát chất liệu trang phục."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Precious Heritage Museum",
+          "url": "https://www.rehahnphotographer.com/precious-heritage-museum/"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/12344125229"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/12344125229"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8771754,108.3342411"
+    },
+    {
+      "poiId": "catalog150-036",
+      "id": "catalog150-036",
+      "name": "Bãi biển Mỹ Khê",
+      "summary": "Bờ cát dài và đường chân trời rộng tạo nên cảnh quan biển đô thị.",
+      "introduction": "Mỹ Khê là một trong những không gian biển của Đà Nẵng, nơi cảnh quan bờ cát kết nối với đời sống đô thị. Bạn có thể khám phá không gian ven biển hoặc dành một khoảng nghỉ giữa hành trình.\n\nBờ cát dài và đường chân trời rộng tạo nên cảnh quan biển đô thị.\n\nSự gần gũi giữa bãi biển và khu dân cư khiến nơi đây vừa là điểm du lịch vừa là không gian sinh hoạt.",
+      "address": "Dọc đường Võ Nguyên Giáp, khu Mỹ Khê, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bờ cát dài và đường chân trời rộng tạo nên cảnh quan biển đô thị.",
+            "Dạo bờ cát, ngắm bình minh và tắm tại vùng được giám sát khi điều kiện cho phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Dọc đường Võ Nguyên Giáp, khu Mỹ Khê, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0756098, 108.2547352."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Sự gần gũi giữa bãi biển và khu dân cư khiến nơi đây vừa là điểm du lịch vừa là không gian sinh hoạt."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo bờ cát, ngắm bình minh và tắm tại vùng được giám sát khi điều kiện cho phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cổng du lịch Đà Nẵng",
+          "url": "https://danangfantasticity.com/en/bien-my-khe"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/relation/19000664"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/relation/19000664"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0756098,108.2547352"
+    },
+    {
+      "poiId": "catalog150-037",
+      "id": "catalog150-037",
+      "name": "Bán đảo Sơn Trà",
+      "summary": "Rừng trên núi, vịnh biển và các điểm nhìn cao tạo thành cảnh quan đa dạng.",
+      "introduction": "Rừng trên núi, vịnh biển và các điểm nhìn cao tạo thành cảnh quan đa dạng.\n\nBán đảo là môi trường sống của nhiều loài động thực vật, trong đó có voọc chà vá chân nâu.",
+      "address": "Bán đảo Sơn Trà, tuyến Hoàng Sa – Yết Kiêu, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Rừng trên núi, vịnh biển và các điểm nhìn cao tạo thành cảnh quan đa dạng.",
+            "Ngắm cảnh từ tuyến được mở, quan sát thiên nhiên từ xa và không cho thú ăn."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Bán đảo Sơn Trà, tuyến Hoàng Sa – Yết Kiêu, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1195909, 108.2866498."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Bán đảo là môi trường sống của nhiều loài động thực vật, trong đó có voọc chà vá chân nâu."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ngắm cảnh từ tuyến được mở, quan sát thiên nhiên từ xa và không cho thú ăn."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/1623183649"
+        },
+        {
+          "title": "Cổng du lịch Đà Nẵng – tuyến Sơn Trà",
+          "url": "https://danangfantasticity.com/en/ban-dao-son-tra-goi-y-lich-trinh-tham-quan"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1195909,108.2866498"
+    },
+    {
+      "poiId": "catalog150-038",
+      "id": "catalog150-038",
+      "name": "Đỉnh Bàn Cờ",
+      "summary": "Điểm nhìn trên cao và hình tượng bàn cờ tạo dấu ấn riêng.",
+      "introduction": "Đỉnh Bàn Cờ là điểm ngắm cảnh được ghi nhận trong khu vực Sơn Trà. Địa điểm này dành cho người muốn tìm hiểu một góc cảnh quan khác của Đà Nẵng ngoài khu trung tâm.\n\nĐiểm nhìn trên cao và hình tượng bàn cờ tạo dấu ấn riêng.\n\nTừ độ cao của sườn núi, người xem có thể nhận ra tương quan giữa bán đảo, biển và đô thị khi trời quang.",
+      "address": "Đường lên đỉnh Bàn Cờ, bán đảo Sơn Trà, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Điểm nhìn trên cao và hình tượng bàn cờ tạo dấu ấn riêng.",
+            "Ngắm toàn cảnh và chụp ảnh tại vị trí an toàn, kiểm tra hạn chế đường lên."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Đường lên đỉnh Bàn Cờ, bán đảo Sơn Trà, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1189286, 108.2720036."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Từ độ cao của sườn núi, người xem có thể nhận ra tương quan giữa bán đảo, biển và đô thị khi trời quang."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ngắm toàn cảnh và chụp ảnh tại vị trí an toàn, kiểm tra hạn chế đường lên."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/1538334281"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/1538334281"
+        },
+        {
+          "title": "Cổng du lịch Đà Nẵng – tuyến Sơn Trà",
+          "url": "https://danangfantasticity.com/en/ban-dao-son-tra-goi-y-lich-trinh-tham-quan"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1189286,108.2720036"
+    },
+    {
+      "poiId": "catalog150-039",
+      "id": "catalog150-039",
+      "name": "Đèo Hải Vân",
+      "summary": "Các khúc cua trên sườn núi mở ra tầm nhìn xuống vịnh và bờ biển.",
+      "introduction": "Các khúc cua trên sườn núi mở ra tầm nhìn xuống vịnh và bờ biển.\n\nĐèo là nơi địa hình núi gặp biển, đồng thời là hành lang giao thông lịch sử giữa Huế và Đà Nẵng.",
+      "address": "Quốc lộ 1, đoạn đèo giữa Đà Nẵng và Huế, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các khúc cua trên sườn núi mở ra tầm nhìn xuống vịnh và bờ biển.",
+            "Dừng ở điểm đỗ hợp pháp để ngắm cảnh, không đứng giữa lòng đường."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Quốc lộ 1, đoạn đèo giữa Đà Nẵng và Huế, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1874495, 108.1307217."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đèo là nơi địa hình núi gặp biển, đồng thời là hành lang giao thông lịch sử giữa Huế và Đà Nẵng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dừng ở điểm đỗ hợp pháp để ngắm cảnh, không đứng giữa lòng đường."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/1036552571"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1874495,108.1307217"
+    },
+    {
+      "poiId": "catalog150-040",
+      "id": "catalog150-040",
+      "name": "Hải Vân Quan",
+      "summary": "Cửa ải và dấu tích công trình phòng thủ nằm trên đỉnh đèo.",
+      "introduction": "Cửa ải và dấu tích công trình phòng thủ nằm trên đỉnh đèo.\n\nVị trí kiểm soát đường vượt núi cho thấy ý nghĩa quân sự và giao thông của Hải Vân.",
+      "address": "Đỉnh đèo Hải Vân, Quốc lộ 1, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Cửa ải và dấu tích công trình phòng thủ nằm trên đỉnh đèo.",
+            "Quan sát cửa thành, vật liệu xây dựng và cảnh quan hai phía đèo."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Đỉnh đèo Hải Vân, Quốc lộ 1, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1877471, 108.1312899."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vị trí kiểm soát đường vượt núi cho thấy ý nghĩa quân sự và giao thông của Hải Vân."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát cửa thành, vật liệu xây dựng và cảnh quan hai phía đèo."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/466418347"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1877471,108.1312899"
+    },
+    {
+      "poiId": "catalog150-042",
+      "id": "catalog150-042",
+      "name": "Bãi biển Non Nước",
+      "summary": "Bãi cát ven biển phía nam thành phố nằm gần núi đá Non Nước.",
+      "introduction": "Bãi cát ven biển phía nam thành phố nằm gần núi đá Non Nước.\n\nSự kết hợp giữa bờ biển và danh thắng núi tạo điều kiện cho hành trình nghỉ ngơi xen tham quan.",
+      "address": "Dọc đường Trường Sa, khu Non Nước, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bãi cát ven biển phía nam thành phố nằm gần núi đá Non Nước.",
+            "Đi dạo, ngắm biển và chọn khu vực tiếp cận công cộng."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Dọc đường Trường Sa, khu Non Nước, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0054851, 108.2690189."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Sự kết hợp giữa bờ biển và danh thắng núi tạo điều kiện cho hành trình nghỉ ngơi xen tham quan."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đi dạo, ngắm biển và chọn khu vực tiếp cận công cộng."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1204900824"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0054851,108.2690189"
+    },
+    {
+      "poiId": "catalog150-057",
+      "id": "catalog150-057",
+      "name": "Suối Lương",
+      "summary": "Dòng suối và cây xanh tạo cảnh quan dưới chân Hải Vân.",
+      "introduction": "Dòng suối và cây xanh tạo cảnh quan dưới chân Hải Vân.\n\nKhông gian nước ngọt giữa vùng đồi núi mang lại trải nghiệm khác với bãi biển đô thị.",
+      "address": "Khu Suối Lương, Hòa Hiệp Bắc (địa danh cũ), chân đèo Hải Vân, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Dòng suối và cây xanh tạo cảnh quan dưới chân Hải Vân.",
+            "Nghỉ chân, quan sát dòng nước và chỉ xuống nước tại khu vực được phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Suối Lương, Hòa Hiệp Bắc (địa danh cũ), chân đèo Hải Vân, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1559167, 108.1098007."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian nước ngọt giữa vùng đồi núi mang lại trải nghiệm khác với bãi biển đô thị."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghỉ chân, quan sát dòng nước và chỉ xuống nước tại khu vực được phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5383428522"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1559167,108.1098007"
+    },
+    {
+      "poiId": "catalog150-059",
+      "id": "catalog150-059",
+      "name": "Công viên Biển Đông",
+      "summary": "Quảng trường ven biển và không gian đi bộ là điểm nhấn công viên.",
+      "introduction": "Công viên Biển Đông là một công viên được ghi nhận tại Đà Nẵng. Đây là một lựa chọn để tìm hiểu không gian công cộng khi bạn khám phá thành phố.\n\nQuảng trường ven biển và không gian đi bộ là điểm nhấn công viên.\n\nNơi đây kết nối trục đường đô thị với bãi biển, tạo không gian sinh hoạt ngoài trời.",
+      "address": "Giao đường Phạm Văn Đồng và Võ Nguyên Giáp, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Quảng trường ven biển và không gian đi bộ là điểm nhấn công viên.",
+            "Dạo bộ, ngắm biển và quan sát chim từ khoảng cách phù hợp."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Giao đường Phạm Văn Đồng và Võ Nguyên Giáp, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0681469, 108.2459283."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nơi đây kết nối trục đường đô thị với bãi biển, tạo không gian sinh hoạt ngoài trời."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo bộ, ngắm biển và quan sát chim từ khoảng cách phù hợp."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/149699484"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/149699484"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0681469,108.2459283"
+    },
+    {
+      "poiId": "catalog150-060",
+      "id": "catalog150-060",
+      "name": "Công viên APEC",
+      "summary": "Mái vòm tạo hình cánh diều và không gian ven sông là dấu ấn công viên.",
+      "introduction": "Công viên APEC là một không gian công cộng của Đà Nẵng, gắn với các tác phẩm điêu khắc và dấu ấn giao lưu văn hóa APEC. Kiến trúc cùng khuôn viên tạo nên một điểm dừng giữa hành trình khám phá thành phố.\n\nMái vòm tạo hình cánh diều và không gian ven sông là dấu ấn công viên.\n\nCông viên gắn với chủ đề giao lưu quốc tế và cảnh quan đô thị hiện đại.",
+      "address": "Giao đường 2 tháng 9 và Bình Minh 4, ven sông Hàn, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Mái vòm tạo hình cánh diều và không gian ven sông là dấu ấn công viên.",
+            "Quan sát hình khối mái, dạo ven sông và chụp ảnh kiến trúc."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Giao đường 2 tháng 9 và Bình Minh 4, ven sông Hàn, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0585958, 108.2232732."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Công viên gắn với chủ đề giao lưu quốc tế và cảnh quan đô thị hiện đại."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát hình khối mái, dạo ven sông và chụp ảnh kiến trúc."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cổng du lịch Đà Nẵng",
+          "url": "https://visitdanang.travel/vi/cong-vien-apec-da-nang"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/675604354"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/675604354"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0585958,108.2232732"
+    },
+    {
+      "poiId": "catalog150-062",
+      "id": "catalog150-062",
+      "name": "Bãi biển Cửa Đại",
+      "summary": "Bãi biển nằm gần vùng cửa sông Thu Bồn.",
+      "introduction": "Bãi biển nằm gần vùng cửa sông Thu Bồn.\n\nCảnh quan cửa sông và bờ biển chịu tác động của dòng chảy, sóng và biến động bờ cát.",
+      "address": "Cuối đường Cửa Đại, khu Cửa Đại, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bãi biển nằm gần vùng cửa sông Thu Bồn.",
+            "Dạo biển, nghỉ ngơi và tuân thủ cảnh báo sóng, dòng chảy."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Cuối đường Cửa Đại, khu Cửa Đại, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8980583, 108.3662256."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Cảnh quan cửa sông và bờ biển chịu tác động của dòng chảy, sóng và biến động bờ cát."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo biển, nghỉ ngơi và tuân thủ cảnh báo sóng, dòng chảy."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/4171964292"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8980583,108.3662256"
+    },
+    {
+      "poiId": "catalog150-065",
+      "id": "catalog150-065",
+      "name": "Bãi Ông – Cù Lao Chàm",
+      "summary": "Bờ cát và vùng nước ven Hòn Lao tạo không gian nghỉ chân trên đảo.",
+      "introduction": "Bờ cát và vùng nước ven Hòn Lao tạo không gian nghỉ chân trên đảo.\n\nBãi biển là một phần của hệ sinh thái đảo, cần được khám phá theo nguyên tắc hạn chế tác động.",
+      "address": "Bãi Ông, đảo Hòn Lao, Cù Lao Chàm, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bờ cát và vùng nước ven Hòn Lao tạo không gian nghỉ chân trên đảo.",
+            "Ngắm biển, nghỉ trên bờ và tham gia hoạt động nước được cấp phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Bãi Ông, đảo Hòn Lao, Cù Lao Chàm, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9598354, 108.4998797."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Bãi biển là một phần của hệ sinh thái đảo, cần được khám phá theo nguyên tắc hạn chế tác động."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ngắm biển, nghỉ trên bờ và tham gia hoạt động nước được cấp phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/755508145"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9598354,108.4998797"
+    },
+    {
+      "poiId": "catalog150-066",
+      "id": "catalog150-066",
+      "name": "Sun World Bà Nà Hills",
+      "summary": "Cáp treo, Cầu Vàng, Làng Pháp và các phân khu giải trí tạo nên tổ hợp trên núi.",
+      "introduction": "Cáp treo, Cầu Vàng, Làng Pháp và các phân khu giải trí tạo nên tổ hợp trên núi.\n\nSự thay đổi độ cao đem lại cảnh quan và điều kiện thời tiết khác với trung tâm Đà Nẵng.",
+      "address": "Thôn An Sơn, Hòa Ninh (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Cáp treo, Cầu Vàng, Làng Pháp và các phân khu giải trí tạo nên tổ hợp trên núi.",
+            "Chọn các phân khu theo sở thích, dành thời gian di chuyển nội bộ và nghỉ ngơi."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Thôn An Sơn, Hòa Ninh (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9956307, 107.9897217."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Sự thay đổi độ cao đem lại cảnh quan và điều kiện thời tiết khác với trung tâm Đà Nẵng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chọn các phân khu theo sở thích, dành thời gian di chuyển nội bộ và nghỉ ngơi."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/359114064"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9956307,107.9897217"
+    },
+    {
+      "poiId": "catalog150-072",
+      "id": "catalog150-072",
+      "name": "Công viên suối khoáng nóng Núi Thần Tài",
+      "summary": "Các khu tắm khoáng và vui chơi nước nằm giữa cảnh quan núi rừng.",
+      "introduction": "Các khu tắm khoáng và vui chơi nước nằm giữa cảnh quan núi rừng.\n\nTrải nghiệm tại đây xoay quanh nguồn nước khoáng và dịch vụ thư giãn, không chỉ ngắm cảnh.",
+      "address": "Thôn Phú Túc, Hòa Phú (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các khu tắm khoáng và vui chơi nước nằm giữa cảnh quan núi rừng.",
+            "Chọn khu tắm phù hợp, tuân thủ giới hạn sức khỏe và quy định vận hành."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Thôn Phú Túc, Hòa Phú (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9681262, 108.0196301."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Trải nghiệm tại đây xoay quanh nguồn nước khoáng và dịch vụ thư giãn, không chỉ ngắm cảnh."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chọn khu tắm phù hợp, tuân thủ giới hạn sức khỏe và quy định vận hành."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5286977425"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9681262,108.0196301"
+    },
+    {
+      "poiId": "catalog150-075",
+      "id": "catalog150-075",
+      "name": "Công viên nước Mikazuki 365",
+      "summary": "Không gian vui chơi nước kết hợp chủ đề Nhật Bản.",
+      "introduction": "Không gian vui chơi nước kết hợp chủ đề Nhật Bản.\n\nTổ hợp hướng đến hoạt động giải trí gia đình với các khu vực có điều kiện sử dụng khác nhau.",
+      "address": "Khu Xuân Thiều, đường Nguyễn Tất Thành, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian vui chơi nước kết hợp chủ đề Nhật Bản.",
+            "Chọn trò chơi theo chiều cao, độ tuổi và hướng dẫn của nhân viên."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Xuân Thiều, đường Nguyễn Tất Thành, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0926497, 108.1436589."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tổ hợp hướng đến hoạt động giải trí gia đình với các khu vực có điều kiện sử dụng khác nhau."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chọn trò chơi theo chiều cao, độ tuổi và hướng dẫn của nhân viên."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1098017450"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0926497,108.1436589"
+    },
+    {
+      "poiId": "catalog150-076",
+      "id": "catalog150-076",
+      "name": "Bảo tàng tranh 3D Art in Paradise",
+      "summary": "Tranh phối cảnh tạo ảo giác khi người xem đứng đúng vị trí.",
+      "introduction": "Tranh phối cảnh tạo ảo giác khi người xem đứng đúng vị trí.\n\nTác phẩm biến người tham quan thành một phần của bố cục ảnh thay vì chỉ đứng xem tranh.",
+      "address": "10 Trần Nhân Tông, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Tranh phối cảnh tạo ảo giác khi người xem đứng đúng vị trí.",
+            "Thử các góc chụp, phối hợp tạo dáng và quan sát dấu hướng dẫn trên sàn."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 10 Trần Nhân Tông, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0953807, 108.2430769."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tác phẩm biến người tham quan thành một phần của bố cục ảnh thay vì chỉ đứng xem tranh."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Thử các góc chụp, phối hợp tạo dáng và quan sát dấu hướng dẫn trên sàn."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5817580453"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0953807,108.2430769"
+    },
+    {
+      "poiId": "catalog150-077",
+      "id": "catalog150-077",
+      "name": "Cầu Rồng",
+      "summary": "Thân cầu tạo hình rồng chạy dọc trục vượt sông Hàn.",
+      "introduction": "Cầu Rồng bắc qua sông Hàn với hình tượng rồng trong thiết kế. Đây là một điểm nhận diện của cảnh quan đô thị Đà Nẵng, có thể quan sát từ các không gian ven sông.\n\nThân cầu tạo hình rồng chạy dọc trục vượt sông Hàn.\n\nHình tượng rồng kết hợp chức năng giao thông với nhận diện đô thị.",
+      "address": "Sông Hàn, nối đường Nguyễn Văn Linh và Võ Văn Kiệt, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Thân cầu tạo hình rồng chạy dọc trục vượt sông Hàn.",
+            "Ngắm cầu từ bờ sông và kiểm tra lịch trình diễn nếu muốn xem phun lửa, nước."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Sông Hàn, nối đường Nguyễn Văn Linh và Võ Văn Kiệt, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0611683, 108.2278981."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Hình tượng rồng kết hợp chức năng giao thông với nhận diện đô thị."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ngắm cầu từ bờ sông và kiểm tra lịch trình diễn nếu muốn xem phun lửa, nước."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cổng du lịch Đà Nẵng",
+          "url": "https://danangfantasticity.com/en/places-to-visit/dragon-bridge"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/694831926"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/694831926"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0611683,108.2278981"
+    },
+    {
+      "poiId": "catalog150-079",
+      "id": "catalog150-079",
+      "name": "Cầu Sông Hàn",
+      "summary": "Cơ cấu quay là đặc điểm kỹ thuật nổi bật của cầu Sông Hàn.",
+      "introduction": "Cầu Sông Hàn là một địa điểm trong hành trình tìm hiểu các cây cầu tại Đà Nẵng. Bạn có thể quan sát cây cầu như một phần của cảnh quan hai bờ sông.\n\nCơ cấu quay là đặc điểm kỹ thuật nổi bật của cầu Sông Hàn.\n\nCây cầu gợi nhắc quá trình kết nối hai bờ và phát triển đô thị Đà Nẵng.",
+      "address": "Sông Hàn, nối đường Lê Duẩn và Phạm Văn Đồng, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Cơ cấu quay là đặc điểm kỹ thuật nổi bật của cầu Sông Hàn.",
+            "Quan sát cầu từ lối đi ven sông, không dừng xe trên phần đường lưu thông."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Sông Hàn, nối đường Lê Duẩn và Phạm Văn Đồng, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0721398, 108.2268106."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Cây cầu gợi nhắc quá trình kết nối hai bờ và phát triển đô thị Đà Nẵng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát cầu từ lối đi ven sông, không dừng xe trên phần đường lưu thông."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/7276380289"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/7276380289"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0721398,108.2268106"
+    },
+    {
+      "poiId": "catalog150-080",
+      "id": "catalog150-080",
+      "name": "Cầu Trần Thị Lý",
+      "summary": "Trụ nghiêng và hệ dây văng tạo dáng như cánh buồm.",
+      "introduction": "Cầu Trần Thị Lý là địa điểm tham quan được ghi nhận tại Đà Nẵng. Cây cầu bổ sung một góc nhìn về cảnh quan đô thị trong danh sách khám phá thành phố.\n\nTrụ nghiêng và hệ dây văng tạo dáng như cánh buồm.\n\nThiết kế nhấn mạnh đường nét hướng lên cao, tạo hình ảnh khác với các cầu lân cận.",
+      "address": "Sông Hàn, nối đường Duy Tân và Nguyễn Văn Thoại, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Trụ nghiêng và hệ dây văng tạo dáng như cánh buồm.",
+            "Ngắm cấu trúc từ bờ sông và chụp ảnh toàn cảnh."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Sông Hàn, nối đường Duy Tân và Nguyễn Văn Thoại, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.050179, 108.2293814."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Thiết kế nhấn mạnh đường nét hướng lên cao, tạo hình ảnh khác với các cầu lân cận."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ngắm cấu trúc từ bờ sông và chụp ảnh toàn cảnh."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/5273998823"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5273998823"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.050179,108.2293814"
+    },
+    {
+      "poiId": "catalog150-081",
+      "id": "catalog150-081",
+      "name": "Tượng Cá chép hóa rồng",
+      "summary": "Tượng cá chép chuyển hóa thành rồng là điểm nhấn bờ đông sông Hàn.",
+      "introduction": "Tượng cá chép chuyển hóa thành rồng là điểm nhấn bờ đông sông Hàn.\n\nHình tượng gợi câu chuyện vượt khó và vươn lên trong văn hóa dân gian.",
+      "address": "Đường Trần Hưng Đạo, khu bờ đông sông Hàn, cạnh Cầu Tình Yêu, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Tượng cá chép chuyển hóa thành rồng là điểm nhấn bờ đông sông Hàn.",
+            "Chụp ảnh cùng cảnh quan Cầu Rồng và dạo khu vực Cầu Tình Yêu."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Đường Trần Hưng Đạo, khu bờ đông sông Hàn, cạnh Cầu Tình Yêu, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.062925, 108.2298159."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Hình tượng gợi câu chuyện vượt khó và vươn lên trong văn hóa dân gian."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chụp ảnh cùng cảnh quan Cầu Rồng và dạo khu vực Cầu Tình Yêu."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5272119221"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.062925,108.2298159"
+    },
+    {
+      "poiId": "catalog150-083",
+      "id": "catalog150-083",
+      "name": "Đảo Ký Ức Hội An",
+      "summary": "Không gian sân khấu và các công trình tái hiện phố Hội tạo trải nghiệm nghệ thuật.",
+      "introduction": "Không gian sân khấu và các công trình tái hiện phố Hội tạo trải nghiệm nghệ thuật.\n\nBiểu diễn sử dụng hình ảnh, âm nhạc và chuyển động để kể chuyện thương cảng theo cách sân khấu hóa.",
+      "address": "200 Nguyễn Tri Phương, khu Cẩm Nam, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian sân khấu và các công trình tái hiện phố Hội tạo trải nghiệm nghệ thuật.",
+            "Khám phá khu vực mở cửa và chọn suất diễn theo lịch công bố."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 200 Nguyễn Tri Phương, khu Cẩm Nam, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8750613, 108.3398171."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Biểu diễn sử dụng hình ảnh, âm nhạc và chuyển động để kể chuyện thương cảng theo cách sân khấu hóa."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khám phá khu vực mở cửa và chọn suất diễn theo lịch công bố."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/14131302"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8750613,108.3398171"
+    },
+    {
+      "poiId": "catalog150-086",
+      "id": "catalog150-086",
+      "name": "Chợ Hàn",
+      "summary": "Các quầy thực phẩm, đặc sản và hàng tiêu dùng tạo nhịp mua bán trung tâm.",
+      "introduction": "Chợ Hàn là một địa điểm mua sắm được ghi nhận tại Đà Nẵng. Bạn có thể đưa nơi đây vào danh sách khám phá đời sống thương mại và nhịp sinh hoạt của thành phố.\n\nCác quầy thực phẩm, đặc sản và hàng tiêu dùng tạo nhịp mua bán trung tâm.\n\nChợ phản ánh sự giao thoa giữa nhu cầu dân sinh và mua sắm của du khách.",
+      "address": "119, Trần Phú",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các quầy thực phẩm, đặc sản và hàng tiêu dùng tạo nhịp mua bán trung tâm.",
+            "Xem các loại đặc sản, hỏi giá và quy cách đóng gói trước khi mua."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 119, Trần Phú. Tọa độ trong danh mục: 16.0682612, 108.2243886."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chợ phản ánh sự giao thoa giữa nhu cầu dân sinh và mua sắm của du khách."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Xem các loại đặc sản, hỏi giá và quy cách đóng gói trước khi mua."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/204885903"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/204885903"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0682612,108.2243886"
+    },
+    {
+      "poiId": "catalog150-087",
+      "id": "catalog150-087",
+      "name": "Chợ Cồn",
+      "summary": "Các khu hàng ăn và hàng khô là điểm thu hút của chợ Cồn.",
+      "introduction": "Chợ Cồn là khu chợ tại Đà Nẵng có các gian hàng mua sắm và ăn uống. Không gian chợ cho bạn một góc nhìn gần với sinh hoạt thường ngày của thành phố.\n\nCác khu hàng ăn và hàng khô là điểm thu hút của chợ Cồn.\n\nKhông gian ẩm thực bình dân cho thấy cách món ăn địa phương hiện diện trong sinh hoạt hằng ngày.",
+      "address": "290, Đường Hùng Vương",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các khu hàng ăn và hàng khô là điểm thu hút của chợ Cồn.",
+            "Thử món theo khẩu vị, hỏi giá và chọn quầy có điều kiện vệ sinh phù hợp."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 290, Đường Hùng Vương. Tọa độ trong danh mục: 16.0681703, 108.2145338."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian ẩm thực bình dân cho thấy cách món ăn địa phương hiện diện trong sinh hoạt hằng ngày."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Thử món theo khẩu vị, hỏi giá và chọn quầy có điều kiện vệ sinh phù hợp."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Thông tin Chợ Cồn",
+          "url": "https://visitdanang.travel/vi/cho-con-da-nang"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/204790989"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/204790989"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0681703,108.2145338"
+    },
+    {
+      "poiId": "catalog150-088",
+      "id": "catalog150-088",
+      "name": "Chợ đêm Sơn Trà",
+      "summary": "Các gian hàng buổi tối kết hợp đồ ăn và quà lưu niệm.",
+      "introduction": "Các gian hàng buổi tối kết hợp đồ ăn và quà lưu niệm.\n\nChợ đêm tạo thêm hoạt động cho khu vực đầu đông Cầu Rồng sau giờ tham quan ban ngày.",
+      "address": "Khu giao Mai Hắc Đế – Lý Nam Đế, gần đầu đông Cầu Rồng, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các gian hàng buổi tối kết hợp đồ ăn và quà lưu niệm.",
+            "Dạo các dãy hàng, chọn món ăn và kiểm tra tình trạng hoạt động trước khi đến."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu giao Mai Hắc Đế – Lý Nam Đế, gần đầu đông Cầu Rồng, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0606554, 108.2315292."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chợ đêm tạo thêm hoạt động cho khu vực đầu đông Cầu Rồng sau giờ tham quan ban ngày."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo các dãy hàng, chọn món ăn và kiểm tra tình trạng hoạt động trước khi đến."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1556362196"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0606554,108.2315292"
+    },
+    {
+      "poiId": "catalog150-089",
+      "id": "catalog150-089",
+      "name": "Chợ Bắc Mỹ An",
+      "summary": "Các quầy ăn vặt và thực phẩm phục vụ cư dân khu Bắc Mỹ An.",
+      "introduction": "Các quầy ăn vặt và thực phẩm phục vụ cư dân khu Bắc Mỹ An.\n\nKhác với chợ chuyên phục vụ khách du lịch, chợ dân sinh giúp quan sát nhịp mua bán thường nhật.",
+      "address": "25 Nguyễn Bá Lân, khu Bắc Mỹ An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các quầy ăn vặt và thực phẩm phục vụ cư dân khu Bắc Mỹ An.",
+            "Thử món ăn vặt và mua hàng với giá được thống nhất trước."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 25 Nguyễn Bá Lân, khu Bắc Mỹ An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0416775, 108.2424764."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khác với chợ chuyên phục vụ khách du lịch, chợ dân sinh giúp quan sát nhịp mua bán thường nhật."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Thử món ăn vặt và mua hàng với giá được thống nhất trước."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/118614280"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0416775,108.2424764"
+    },
+    {
+      "poiId": "catalog150-090",
+      "id": "catalog150-090",
+      "name": "Làng đá mỹ nghệ Non Nước",
+      "summary": "Tượng đá, đồ trang trí và các xưởng chế tác thể hiện tay nghề địa phương.",
+      "introduction": "Tượng đá, đồ trang trí và các xưởng chế tác thể hiện tay nghề địa phương.\n\nQuá trình tạo hình từ phôi đá đến sản phẩm hoàn thiện đòi hỏi kỹ năng và sự kiên nhẫn.",
+      "address": "Khu Huyền Trân Công Chúa – Trường Sa, Non Nước, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Tượng đá, đồ trang trí và các xưởng chế tác thể hiện tay nghề địa phương.",
+            "Quan sát công đoạn được phép, hỏi nghệ nhân về vật liệu và tránh khu vực máy đang chạy."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Huyền Trân Công Chúa – Trường Sa, Non Nước, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0009523, 108.2666434."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quá trình tạo hình từ phôi đá đến sản phẩm hoàn thiện đòi hỏi kỹ năng và sự kiên nhẫn."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát công đoạn được phép, hỏi nghệ nhân về vật liệu và tránh khu vực máy đang chạy."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/10709724107"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0009523,108.2666434"
+    },
+    {
+      "poiId": "catalog150-091",
+      "id": "catalog150-091",
+      "name": "Làng nước mắm Nam Ô",
+      "summary": "Nước mắm truyền thống gắn với cá và muối cùng quá trình ủ chượp.",
+      "introduction": "Nước mắm truyền thống gắn với cá và muối cùng quá trình ủ chượp.\n\nNghề phản ánh mối liên hệ giữa nguồn lợi biển, kinh nghiệm bảo quản thực phẩm và đời sống làng chài.",
+      "address": "Làng Nam Ô, khu Hòa Hiệp Nam (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Nước mắm truyền thống gắn với cá và muối cùng quá trình ủ chượp.",
+            "Tìm hiểu quy trình tại cơ sở đón khách và hỏi về nguồn gốc sản phẩm."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Làng Nam Ô, khu Hòa Hiệp Nam (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1128315, 108.1300902."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghề phản ánh mối liên hệ giữa nguồn lợi biển, kinh nghiệm bảo quản thực phẩm và đời sống làng chài."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu quy trình tại cơ sở đón khách và hỏi về nguồn gốc sản phẩm."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/10709738105"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1128315,108.1300902"
+    },
+    {
+      "poiId": "catalog150-094",
+      "id": "catalog150-094",
+      "name": "Làng nghề chiếu Cẩm Nê",
+      "summary": "Các sợi nguyên liệu được đan thành mặt chiếu với hoa văn và màu sắc.",
+      "introduction": "Các sợi nguyên liệu được đan thành mặt chiếu với hoa văn và màu sắc.\n\nNghề dệt chiếu thể hiện kỹ năng phối sợi, giữ nhịp dệt và kinh nghiệm làm đồ dùng sinh hoạt.",
+      "address": "Thôn Cẩm Nê, Hòa Tiến (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các sợi nguyên liệu được đan thành mặt chiếu với hoa văn và màu sắc.",
+            "Quan sát khung dệt nếu có hộ đón khách, hỏi về các bước tạo hoa văn."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Thôn Cẩm Nê, Hòa Tiến (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9867322, 108.1772823."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghề dệt chiếu thể hiện kỹ năng phối sợi, giữ nhịp dệt và kinh nghiệm làm đồ dùng sinh hoạt."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát khung dệt nếu có hộ đón khách, hỏi về các bước tạo hoa văn."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/10709738005"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9867322,108.1772823"
+    },
+    {
+      "poiId": "catalog150-095",
+      "id": "catalog150-095",
+      "name": "Chợ Hội An",
+      "summary": "Các quầy rau, thực phẩm và món ăn nằm gần trục phố cổ và bến sông.",
+      "introduction": "Chợ Hội An là địa điểm mua sắm được ghi nhận trong khu vực Hội An. Không gian chợ có thể bổ sung góc nhìn về sinh hoạt thương mại vào hành trình khám phá đô thị.\n\nCác quầy rau, thực phẩm và món ăn nằm gần trục phố cổ và bến sông.\n\nVị trí chợ gợi nhắc vai trò trao đổi hàng hóa của đô thị ven sông.",
+      "address": "Khu Trần Phú – Nguyễn Huệ – Bạch Đằng, phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các quầy rau, thực phẩm và món ăn nằm gần trục phố cổ và bến sông.",
+            "Dạo khu hàng ăn, quan sát sản vật và mua sắm theo nhu cầu."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Trần Phú – Nguyễn Huệ – Bạch Đằng, phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8767993, 108.3313604."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vị trí chợ gợi nhắc vai trò trao đổi hàng hóa của đô thị ven sông."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo khu hàng ăn, quan sát sản vật và mua sắm theo nhu cầu."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/way/35952504"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/35952504"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8767993,108.3313604"
+    },
+    {
+      "poiId": "catalog150-096",
+      "id": "catalog150-096",
+      "name": "Chợ đêm Nguyễn Hoàng",
+      "summary": "Các quầy đèn lồng và hàng lưu niệm tạo không khí buổi tối trên phố Nguyễn Hoàng.",
+      "introduction": "Chợ đêm tại đường Nguyễn Hoàng là một địa điểm trong danh sách khám phá Hội An. Bạn có thể tìm hiểu thêm về không gian mua sắm này khi sắp xếp hành trình phố cổ.\n\nCác quầy đèn lồng và hàng lưu niệm tạo không khí buổi tối trên phố Nguyễn Hoàng.\n\nHoạt động mua bán kết nối với trải nghiệm đi bộ ven sông Hoài.",
+      "address": "Nguyễn Hoàng, Hội An",
+      "addressStatus": "original_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các quầy đèn lồng và hàng lưu niệm tạo không khí buổi tối trên phố Nguyễn Hoàng.",
+            "Dạo phố, xem đồ thủ công và hỏi giá trước khi mua hoặc chụp ảnh dịch vụ."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Nguyễn Hoàng, Hội An. Tọa độ trong danh mục: 15.8757772, 108.3259285."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Hoạt động mua bán kết nối với trải nghiệm đi bộ ven sông Hoài."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo phố, xem đồ thủ công và hỏi giá trước khi mua hoặc chụp ảnh dịch vụ."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/6099308589"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/6099308589"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8757772,108.3259285"
+    },
+    {
+      "poiId": "catalog150-097",
+      "id": "catalog150-097",
+      "name": "Làng gốm Thanh Hà",
+      "summary": "Bàn xoay, đất sét và sản phẩm nung là những dấu ấn của làng gốm.",
+      "introduction": "Làng gốm Thanh Hà được ghi nhận là địa điểm khám phá văn hóa tại Hội An. Bạn có thể tìm hiểu thêm về không gian làng nghề và các hoạt động được tổ chức tại thời điểm ghé thăm.\n\nBàn xoay, đất sét và sản phẩm nung là những dấu ấn của làng gốm.\n\nTừ khối đất đến vật dụng hoàn chỉnh, nghề gốm kết hợp tạo hình, phơi và nung.",
+      "address": "Khu Nam Diêu, Thanh Hà, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bàn xoay, đất sét và sản phẩm nung là những dấu ấn của làng gốm.",
+            "Xem nghệ nhân thao tác và thử tạo hình nếu có dịch vụ phù hợp."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Nam Diêu, Thanh Hà, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8771257, 108.2989875."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Từ khối đất đến vật dụng hoàn chỉnh, nghề gốm kết hợp tạo hình, phơi và nung."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Xem nghệ nhân thao tác và thử tạo hình nếu có dịch vụ phù hợp."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/4171964390"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/4171964390"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8771257,108.2989875"
+    },
+    {
+      "poiId": "catalog150-099",
+      "id": "catalog150-099",
+      "name": "Làng mộc Kim Bồng",
+      "summary": "Các sản phẩm mộc và chi tiết chạm gỗ phản ánh kỹ năng thợ Kim Bồng.",
+      "introduction": "Nghề mộc Kim Bồng gắn với các hoạt động xây dựng nhà gỗ, đồ dùng và phương tiện đường thủy của vùng Hội An. Làng nghề là một hướng khám phá văn hóa thủ công bên cạnh hành trình phố cổ.\n\nCác sản phẩm mộc và chi tiết chạm gỗ phản ánh kỹ năng thợ Kim Bồng.\n\nNghề mộc gắn với nhu cầu xây dựng nhà cửa, đồ dùng và đóng thuyền của vùng sông nước.",
+      "address": "Thôn Trung Hà, Cẩm Kim (địa danh cũ), Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các sản phẩm mộc và chi tiết chạm gỗ phản ánh kỹ năng thợ Kim Bồng.",
+            "Ghé xưởng đón khách, quan sát công cụ và hỏi về quy trình chế tác."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Thôn Trung Hà, Cẩm Kim (địa danh cũ), Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8645169, 108.3253021."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghề mộc gắn với nhu cầu xây dựng nhà cửa, đồ dùng và đóng thuyền của vùng sông nước."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Ghé xưởng đón khách, quan sát công cụ và hỏi về quy trình chế tác."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Cổng du lịch Đà Nẵng",
+          "url": "https://danangfantasticity.com/en/nghe-thu-cong-truyen-thong-da-nang/nghe-moc-kim-bong-hoi-an"
+        },
+        {
+          "title": "OpenStreetMap · nguồn địa điểm",
+          "url": "https://www.openstreetmap.org/node/10709738006"
+        },
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/10709738006"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8645169,108.3253021"
+    },
+    {
+      "poiId": "catalog150-101",
+      "id": "catalog150-101",
+      "name": "Bảo tàng Nghề y truyền thống",
+      "summary": "Dụng cụ bào chế và không gian hiệu thuốc xưa là chủ đề tham quan.",
+      "introduction": "Dụng cụ bào chế và không gian hiệu thuốc xưa là chủ đề tham quan.\n\nNghề y truyền thống được nhìn qua vật dụng và cách tổ chức hoạt động chữa bệnh trong quá khứ.",
+      "address": "46 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Dụng cụ bào chế và không gian hiệu thuốc xưa là chủ đề tham quan.",
+            "Đọc chú thích dụng cụ, tìm hiểu cách bảo quản dược liệu; không coi trưng bày là tư vấn chữa bệnh."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 46 Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8766492, 108.3298384."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghề y truyền thống được nhìn qua vật dụng và cách tổ chức hoạt động chữa bệnh trong quá khứ."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đọc chú thích dụng cụ, tìm hiểu cách bảo quản dược liệu; không coi trưng bày là tư vấn chữa bệnh."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/7127464285"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8766492,108.3298384"
+    },
+    {
+      "poiId": "catalog150-102",
+      "id": "catalog150-102",
+      "name": "Bảo tàng Hội An",
+      "summary": "Các hiện vật và tư liệu lịch sử giúp hình dung những giai đoạn phát triển của Hội An.",
+      "introduction": "Các hiện vật và tư liệu lịch sử giúp hình dung những giai đoạn phát triển của Hội An.\n\nBảo tàng tạo bối cảnh để hiểu các công trình di sản đang gặp trên đường phố.",
+      "address": "10B Trần Hưng Đạo, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các hiện vật và tư liệu lịch sử giúp hình dung những giai đoạn phát triển của Hội An.",
+            "Đọc các chuyên đề theo trình tự và đối chiếu với những di tích đã tham quan."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 10B Trần Hưng Đạo, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8803099, 108.3294674."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Bảo tàng tạo bối cảnh để hiểu các công trình di sản đang gặp trên đường phố."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đọc các chuyên đề theo trình tự và đối chiếu với những di tích đã tham quan."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/565592419"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8803099,108.3294674"
+    },
+    {
+      "poiId": "catalog150-103",
+      "id": "catalog150-103",
+      "name": "Bảo tàng Thổ sản",
+      "summary": "Sản vật địa phương và hàng hóa trao đổi là chủ đề được ghi trong danh mục POI.",
+      "introduction": "Sản vật địa phương và hàng hóa trao đổi là chủ đề được ghi trong danh mục POI.\n\nChủ đề này có thể giúp giải thích vai trò của thương cảng trong mạng lưới lưu thông hàng hóa; danh tính cơ sở cần xác minh.",
+      "address": "Khu phố cổ, gần đường Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Sản vật địa phương và hàng hóa trao đổi là chủ đề được ghi trong danh mục POI.",
+            "Chỉ lên kế hoạch tham quan sau khi xác nhận tên, địa chỉ và nội dung trưng bày thực tế."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu phố cổ, gần đường Nguyễn Thái Học, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8771924, 108.3297946."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chủ đề này có thể giúp giải thích vai trò của thương cảng trong mạng lưới lưu thông hàng hóa; danh tính cơ sở cần xác minh."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Chỉ lên kế hoạch tham quan sau khi xác nhận tên, địa chỉ và nội dung trưng bày thực tế."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/13293830517"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8771924,108.3297946"
+    },
+    {
+      "poiId": "catalog150-104",
+      "id": "catalog150-104",
+      "name": "Nhà thờ tộc Trần",
+      "summary": "Không gian thờ tổ tiên và các gian nhà truyền thống là trọng tâm.",
+      "introduction": "Không gian thờ tổ tiên và các gian nhà truyền thống là trọng tâm.\n\nNhà thờ tộc phản ánh cách một dòng họ gìn giữ ký ức và duy trì quan hệ giữa các thế hệ.",
+      "address": "21 Lê Lợi, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian thờ tổ tiên và các gian nhà truyền thống là trọng tâm.",
+            "Quan sát bố cục, nghe giới thiệu gia phả nếu được phép và giữ thái độ trang nghiêm."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 21 Lê Lợi, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8786801, 108.3287826."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nhà thờ tộc phản ánh cách một dòng họ gìn giữ ký ức và duy trì quan hệ giữa các thế hệ."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát bố cục, nghe giới thiệu gia phả nếu được phép và giữ thái độ trang nghiêm."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/4582592213"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8786801,108.3287826"
+    },
+    {
+      "poiId": "catalog150-105",
+      "id": "catalog150-105",
+      "name": "Nhà thờ tộc Nguyễn Tường",
+      "summary": "Nhà thờ tộc Nguyễn Tường gắn với ký ức dòng họ trong phố cổ.",
+      "introduction": "Nhà thờ tộc Nguyễn Tường gắn với ký ức dòng họ trong phố cổ.\n\nKhông gian thờ tự gia đình giúp hiểu chiều sâu xã hội của di sản bên cạnh kiến trúc thương mại.",
+      "address": "8/2 Nguyễn Thị Minh Khai, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Nhà thờ tộc Nguyễn Tường gắn với ký ức dòng họ trong phố cổ.",
+            "Tìm hiểu các tư liệu được giới thiệu và tôn trọng khu vực riêng tư."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 8/2 Nguyễn Thị Minh Khai, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8775797, 108.3257071."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian thờ tự gia đình giúp hiểu chiều sâu xã hội của di sản bên cạnh kiến trúc thương mại."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tìm hiểu các tư liệu được giới thiệu và tôn trọng khu vực riêng tư."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/210966819"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8775797,108.3257071"
+    },
+    {
+      "poiId": "catalog150-106",
+      "id": "catalog150-106",
+      "name": "Đình Cẩm Phô",
+      "summary": "Sân đình và gian thờ là những thành phần đáng chú ý.",
+      "introduction": "Sân đình và gian thờ là những thành phần đáng chú ý.\n\nĐình là nơi thể hiện mối liên kết của cộng đồng làng, khác với nhà thờ riêng của một dòng họ.",
+      "address": "52 Nguyễn Thị Minh Khai, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Sân đình và gian thờ là những thành phần đáng chú ý.",
+            "Quan sát bố cục đình và tìm hiểu sinh hoạt tín ngưỡng qua bảng giới thiệu."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 52 Nguyễn Thị Minh Khai, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8782936, 108.3241832."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Đình là nơi thể hiện mối liên kết của cộng đồng làng, khác với nhà thờ riêng của một dòng họ."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát bố cục đình và tìm hiểu sinh hoạt tín ngưỡng qua bảng giới thiệu."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/565186618"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8782936,108.3241832"
+    },
+    {
+      "poiId": "catalog150-107",
+      "id": "catalog150-107",
+      "name": "Giếng cổ Bá Lễ",
+      "summary": "Giếng cổ nằm trong mạng lưới ngõ phố Hội An.",
+      "introduction": "Giếng cổ nằm trong mạng lưới ngõ phố Hội An.\n\nNguồn nước sinh hoạt là một phần quan trọng của đời sống đô thị trước khi có hệ thống cấp nước hiện đại.",
+      "address": "Khu kiệt Trần Hưng Đạo, phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Giếng cổ nằm trong mạng lưới ngõ phố Hội An.",
+            "Quan sát kết cấu miệng giếng từ vị trí an toàn, không tự ý lấy nước."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu kiệt Trần Hưng Đạo, phố cổ Hội An, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8791827, 108.3299669."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nguồn nước sinh hoạt là một phần quan trọng của đời sống đô thị trước khi có hệ thống cấp nước hiện đại."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát kết cấu miệng giếng từ vị trí an toàn, không tự ý lấy nước."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/4524503392"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8791827,108.3299669"
+    },
+    {
+      "poiId": "catalog150-108",
+      "id": "catalog150-108",
+      "name": "Chùa Hải Tạng",
+      "summary": "Ngôi chùa nằm trong không gian làng đảo Hòn Lao.",
+      "introduction": "Ngôi chùa nằm trong không gian làng đảo Hòn Lao.\n\nTín ngưỡng Phật giáo tại đảo gắn với đời sống cộng đồng cư dân vùng biển.",
+      "address": "Bãi Làng, đảo Hòn Lao, Cù Lao Chàm, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Ngôi chùa nằm trong không gian làng đảo Hòn Lao.",
+            "Dạo khuôn viên được mở, quan sát kiến trúc và giữ yên lặng."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Bãi Làng, đảo Hòn Lao, Cù Lao Chàm, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9606674, 108.5065176."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tín ngưỡng Phật giáo tại đảo gắn với đời sống cộng đồng cư dân vùng biển."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo khuôn viên được mở, quan sát kiến trúc và giữ yên lặng."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/1819451633"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9606674,108.5065176"
+    },
+    {
+      "poiId": "catalog150-109",
+      "id": "catalog150-109",
+      "name": "Chùa An Long",
+      "summary": "Không gian chùa nằm gần khu vực bảo tàng Chăm và sông Hàn.",
+      "introduction": "Không gian chùa nằm gần khu vực bảo tàng Chăm và sông Hàn.\n\nVị trí giữa đô thị giúp nhìn nhận sự tồn tại của các cơ sở tín ngưỡng trong quá trình phát triển thành phố.",
+      "address": "Khu đường 2 tháng 9, gần Bảo tàng Điêu khắc Chăm, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Không gian chùa nằm gần khu vực bảo tàng Chăm và sông Hàn.",
+            "Quan sát sân và gian thờ được phép tiếp cận."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu đường 2 tháng 9, gần Bảo tàng Điêu khắc Chăm, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.059685, 108.2232808."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vị trí giữa đô thị giúp nhìn nhận sự tồn tại của các cơ sở tín ngưỡng trong quá trình phát triển thành phố."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát sân và gian thờ được phép tiếp cận."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1375028004"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.059685,108.2232808"
+    },
+    {
+      "poiId": "catalog150-111",
+      "id": "catalog150-111",
+      "name": "Chùa Bồ Đề",
+      "summary": "Danh mục ghi nhận một cơ sở Phật giáo mang tên Bồ Đề.",
+      "introduction": "Danh mục ghi nhận một cơ sở Phật giáo mang tên Bồ Đề.\n\nTên chùa có thể trùng với cơ sở khác, vì vậy chưa nên gán niên đại hoặc đặc điểm kiến trúc cụ thể.",
+      "address": "Khu vực phía tây Đà Nẵng, vị trí theo tọa độ POI, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Danh mục ghi nhận một cơ sở Phật giáo mang tên Bồ Đề.",
+            "Xác nhận đúng cơ sở qua tọa độ trước khi tham quan."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu vực phía tây Đà Nẵng, vị trí theo tọa độ POI, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.065433, 108.1726125."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Tên chùa có thể trùng với cơ sở khác, vì vậy chưa nên gán niên đại hoặc đặc điểm kiến trúc cụ thể."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Xác nhận đúng cơ sở qua tọa độ trước khi tham quan."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/372311082"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.065433,108.1726125"
+    },
+    {
+      "poiId": "catalog150-113",
+      "id": "catalog150-113",
+      "name": "Đình làng Bồ Bản",
+      "summary": "Đình làng là không gian tín ngưỡng cộng đồng tại vùng Bồ Bản.",
+      "introduction": "Đình làng là không gian tín ngưỡng cộng đồng tại vùng Bồ Bản.\n\nCông trình gợi mở vai trò của làng trong việc duy trì ký ức, nghi lễ và quan hệ cộng đồng.",
+      "address": "Làng Bồ Bản, Hòa Phong (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Đình làng là không gian tín ngưỡng cộng đồng tại vùng Bồ Bản.",
+            "Quan sát kiến trúc được mở và hỏi người quản lý về lịch sử di tích."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Làng Bồ Bản, Hòa Phong (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.9879117, 108.1518455."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Công trình gợi mở vai trò của làng trong việc duy trì ký ức, nghi lễ và quan hệ cộng đồng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát kiến trúc được mở và hỏi người quản lý về lịch sử di tích."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/597505233"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.9879117,108.1518455"
+    },
+    {
+      "poiId": "catalog150-117",
+      "id": "catalog150-117",
+      "name": "Bãi Bắc",
+      "summary": "Bãi biển ở phía bắc bán đảo Sơn Trà nằm trong cảnh quan núi và biển.",
+      "introduction": "Bãi biển ở phía bắc bán đảo Sơn Trà nằm trong cảnh quan núi và biển.\n\nKhu vực có thể liên quan đến các cơ sở lưu trú hoặc tuyến hạn chế tiếp cận, không mặc định là bãi tắm công cộng.",
+      "address": "Bãi Bắc, bán đảo Sơn Trà, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bãi biển ở phía bắc bán đảo Sơn Trà nằm trong cảnh quan núi và biển.",
+            "Kiểm tra quyền tiếp cận và chỉ ngắm cảnh ở nơi được phép."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Bãi Bắc, bán đảo Sơn Trà, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.123965, 108.3079479."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Khu vực có thể liên quan đến các cơ sở lưu trú hoặc tuyến hạn chế tiếp cận, không mặc định là bãi tắm công cộng."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra quyền tiếp cận và chỉ ngắm cảnh ở nơi được phép."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1330726238"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.123965,108.3079479"
+    },
+    {
+      "poiId": "catalog150-120",
+      "id": "catalog150-120",
+      "name": "Bãi biển Tiên Sa",
+      "summary": "Bờ biển Tiên Sa nằm nép bên địa hình bán đảo.",
+      "introduction": "Bờ biển Tiên Sa nằm nép bên địa hình bán đảo.\n\nCảnh quan vịnh và sườn núi tạo trải nghiệm khác với dải bãi biển mở phía đông thành phố.",
+      "address": "Khu Tiên Sa, cuối tuyến Yết Kiêu, bán đảo Sơn Trà, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Bờ biển Tiên Sa nằm nép bên địa hình bán đảo.",
+            "Nghỉ chân và ngắm biển tại khu vực được mở, kiểm tra điều kiện tắm biển."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Tiên Sa, cuối tuyến Yết Kiêu, bán đảo Sơn Trà, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.1243611, 108.2202733."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Cảnh quan vịnh và sườn núi tạo trải nghiệm khác với dải bãi biển mở phía đông thành phố."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nghỉ chân và ngắm biển tại khu vực được mở, kiểm tra điều kiện tắm biển."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/630377259"
+        },
+        {
+          "title": "Cổng du lịch Đà Nẵng – tuyến Sơn Trà",
+          "url": "https://danangfantasticity.com/en/ban-dao-son-tra-goi-y-lich-trinh-tham-quan"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.1243611,108.2202733"
+    },
+    {
+      "poiId": "catalog150-130",
+      "id": "catalog150-130",
+      "name": "Vườn tượng An Hội",
+      "summary": "Các tác phẩm điêu khắc ngoài trời nằm trong cảnh quan ven sông Hoài.",
+      "introduction": "Các tác phẩm điêu khắc ngoài trời nằm trong cảnh quan ven sông Hoài.\n\nKhông gian nghệ thuật công cộng tạo thêm cách thưởng thức phố Hội ngoài các công trình cổ.",
+      "address": "Khu An Hội, ven sông Hoài, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các tác phẩm điêu khắc ngoài trời nằm trong cảnh quan ven sông Hoài.",
+            "Dạo bộ, quan sát hình khối tác phẩm và chụp ảnh không cản trở lối đi."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu An Hội, ven sông Hoài, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8760998, 108.3256991."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Không gian nghệ thuật công cộng tạo thêm cách thưởng thức phố Hội ngoài các công trình cổ."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo bộ, quan sát hình khối tác phẩm và chụp ảnh không cản trở lối đi."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/relation/3938690"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8760998,108.3256991"
+    },
+    {
+      "poiId": "catalog150-131",
+      "id": "catalog150-131",
+      "name": "Công viên Đất nung Thanh Hà",
+      "summary": "Các mô hình kiến trúc bằng đất nung và không gian trưng bày gốm là điểm nhấn.",
+      "introduction": "Các mô hình kiến trúc bằng đất nung và không gian trưng bày gốm là điểm nhấn.\n\nCông viên mở rộng cách sử dụng đất sét từ đồ dùng truyền thống sang nghệ thuật và mô hình kiến trúc.",
+      "address": "Khu Nam Diêu, Thanh Hà, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các mô hình kiến trúc bằng đất nung và không gian trưng bày gốm là điểm nhấn.",
+            "Quan sát mô hình, chất liệu và kết hợp tìm hiểu nghề gốm Thanh Hà."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu Nam Diêu, Thanh Hà, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8778967, 108.3001365."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Công viên mở rộng cách sử dụng đất sét từ đồ dùng truyền thống sang nghệ thuật và mô hình kiến trúc."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát mô hình, chất liệu và kết hợp tìm hiểu nghề gốm Thanh Hà."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/5513474821"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8778967,108.3001365"
+    },
+    {
+      "poiId": "catalog150-134",
+      "id": "catalog150-134",
+      "name": "Công viên Kỳ quan Thế giới",
+      "summary": "Các mô hình thu nhỏ công trình nổi tiếng tạo thành không gian chụp ảnh.",
+      "introduction": "Các mô hình thu nhỏ công trình nổi tiếng tạo thành không gian chụp ảnh.\n\nViệc đặt nhiều biểu tượng kiến trúc cạnh nhau giúp người xem nhận ra sự khác biệt về hình dáng và phong cách.",
+      "address": "01 Lê Văn Duyệt, khu Nại Hiên Đông (địa danh cũ), Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các mô hình thu nhỏ công trình nổi tiếng tạo thành không gian chụp ảnh.",
+            "Dạo khu vực được mở, quan sát mô hình và kiểm tra quyền tiếp cận."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: 01 Lê Văn Duyệt, khu Nại Hiên Đông (địa danh cũ), Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0988101, 108.2244144."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Việc đặt nhiều biểu tượng kiến trúc cạnh nhau giúp người xem nhận ra sự khác biệt về hình dáng và phong cách."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Dạo khu vực được mở, quan sát mô hình và kiểm tra quyền tiếp cận."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/12815941401"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0988101,108.2244144"
+    },
+    {
+      "poiId": "catalog150-140",
+      "id": "catalog150-140",
+      "name": "CSO Gallery",
+      "summary": "Danh mục ghi nhận một gallery nghệ thuật tại Hội An.",
+      "introduction": "Danh mục ghi nhận một gallery nghệ thuật tại Hội An.\n\nNội dung triển lãm có thể thay đổi; chưa có đủ căn cứ để mô tả bộ sưu tập cố định.",
+      "address": "Khu vực phía đông Hội An, vị trí theo tọa độ POI, Hội An, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Danh mục ghi nhận một gallery nghệ thuật tại Hội An.",
+            "Xác nhận địa chỉ, chủ đề triển lãm và giờ đón khách trước khi đến."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu vực phía đông Hội An, vị trí theo tọa độ POI, Hội An, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 15.8855958, 108.3505685."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Nội dung triển lãm có thể thay đổi; chưa có đủ căn cứ để mô tả bộ sưu tập cố định."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Xác nhận địa chỉ, chủ đề triển lãm và giờ đón khách trước khi đến."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/node/11896339273"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=15.8855958,108.3505685"
+    },
+    {
+      "poiId": "catalog150-144",
+      "id": "catalog150-144",
+      "name": "Chợ Mân Thái",
+      "summary": "Các quầy thực phẩm và hàng dân sinh phản ánh đời sống khu Mân Thái.",
+      "introduction": "Các quầy thực phẩm và hàng dân sinh phản ánh đời sống khu Mân Thái.\n\nVị trí gần vùng cư dân ven biển tạo cơ hội tìm hiểu nhịp mua bán địa phương.",
+      "address": "Khu dân cư Mân Thái, Đà Nẵng, Việt Nam",
+      "addressStatus": "candidate_unverified",
+      "destinationStory": [
+        {
+          "order": 1,
+          "title": "Đừng bỏ lỡ",
+          "type": "bulletList",
+          "items": [
+            "Các quầy thực phẩm và hàng dân sinh phản ánh đời sống khu Mân Thái.",
+            "Quan sát hàng hóa, hỏi giá và chọn thực phẩm phù hợp điều kiện bảo quản."
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Vị trí và tiếp cận",
+          "type": "paragraph",
+          "paragraphs": [
+            "Địa chỉ tham khảo: Khu dân cư Mân Thái, Đà Nẵng, Việt Nam. Tọa độ trong danh mục: 16.0856523, 108.2433677."
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Câu chuyện và giá trị điểm đến",
+          "type": "paragraph",
+          "paragraphs": [
+            "Vị trí gần vùng cư dân ven biển tạo cơ hội tìm hiểu nhịp mua bán địa phương."
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Trải nghiệm tham quan",
+          "type": "paragraph",
+          "paragraphs": [
+            "Quan sát hàng hóa, hỏi giá và chọn thực phẩm phù hợp điều kiện bảo quản."
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Lưu ý trước khi đi",
+          "type": "paragraph",
+          "paragraphs": [
+            "Kiểm tra thông tin đón khách và điều kiện tiếp cận trước khi khởi hành."
+          ]
+        }
+      ],
+      "editorialSources": [
+        {
+          "title": "Nguồn định danh trong dataset gốc (chưa mở lại)",
+          "url": "https://www.openstreetmap.org/way/1076716232"
+        }
+      ],
+      "editorialStatus": "draft",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=16.0856523,108.2433677"
+    }
+  ]
+}

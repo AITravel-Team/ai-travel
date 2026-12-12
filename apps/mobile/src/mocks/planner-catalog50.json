@@ -1,0 +1,1863 @@
+{
+  "catalogVersion": "catalog-50-v1",
+  "mode": "SCENARIO",
+  "requiresAssumptionDisclosure": true,
+  "pois": [
+    {
+      "id": "relation/8552348",
+      "name": "Ngũ Hành Sơn",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.0017096,
+      "longitude": 108.2596132,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "relation/19000664",
+      "name": "Bãi biển Mỹ Khê",
+      "region": "DA_NANG",
+      "category": "BEACH",
+      "latitude": 16.0756098,
+      "longitude": 108.2547352,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/118609193",
+      "name": "Thành Điện Hải",
+      "region": "DA_NANG",
+      "category": "HERITAGE",
+      "latitude": 16.0763542,
+      "longitude": 108.2217691,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/118691767",
+      "name": "Bảo tàng Quân khu 5",
+      "region": "DA_NANG",
+      "category": "MUSEUM",
+      "latitude": 16.0478741,
+      "longitude": 108.2173603,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/149699484",
+      "name": "Công viên Biển Đông",
+      "region": "DA_NANG",
+      "category": "PARK",
+      "latitude": 16.0681469,
+      "longitude": 108.2459283,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/204790989",
+      "name": "Chợ Cồn",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.0681703,
+      "longitude": 108.2145338,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/302872188",
+      "name": "Bảo tàng Nghệ thuật Điêu khắc Chăm Đà Nẵng",
+      "region": "DA_NANG",
+      "category": "MUSEUM",
+      "latitude": 16.0601964,
+      "longitude": 108.223168,
+      "openingHours": {
+        "opens": "07:00",
+        "closes": "17:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "overnight": false,
+        "status": "UNVERIFIED",
+        "quote": "7h00 đến 17h00 ",
+        "sourceUrl": "https://chammuseum.vn/wp-content/uploads/2026/10/125.TB_.BTDKC_.signed.signed.pdf",
+        "effectiveFrom": "2025-07-03"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "UNVERIFIED",
+        "sourceUrl": "https://chammuseum.vn/wp-content/uploads/2026/10/125.TB_.BTDKC_.signed.signed.pdf",
+        "effectiveFrom": "2025-07-03",
+        "conditionText": "Người Việt Nam và người nước ngoài, trừ các đối tượng miễn phí thăm quan quy định tại khoản 1, khoản 3 bảng này.",
+        "exceptions": {
+          "exemptions": "- Công dân Việt Nam là người khuyết tật có giấy xác\nnhận khuyết tật theo quy định.\n- Công dân Việt Nam là người được hưởng chính\nsách ưu đãi hưởng thụ văn hóa quy định.\n- Trẻ em dưới 16 tuổi và học sinh theo quy định của\nLuật Giáo dục năm 2019.\n- Người cao tuổi theo quy định tại Điều 2 Luật Người\ncao tuổi là công dân Việt Nam từ đủ 60 tuổi trở lên.\n- Khách ngoại giao.",
+          "freeDatesText": "(áp dụng cho tất cả các đối tượng)\nMùng 1 Tết Nguyên Đán\nNgày Giải phóng thành phố Đà Nẵng (ngày 29 tháng 3)\n\n\n\nNgày Giỗ Tổ Hùng Vương (mùng 10 tháng 3 âm lịch)\nNgày Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam (ngày 02\ntháng 9)."
+        },
+        "scope": "GENERAL_ELIGIBLE_GROUP_ADMISSION"
+      },
+      "assumptionsUsed": [],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/359114064",
+      "name": "Sun World Bà Nà Hills",
+      "region": "DA_NANG",
+      "category": "THEME_PARK",
+      "latitude": 15.9956307,
+      "longitude": 107.9897217,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 500000,
+        "max": 500000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/404714309",
+      "name": "Nhà thờ Chính tòa Đà Nẵng",
+      "region": "DA_NANG",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 16.0666828,
+      "longitude": 108.2230584,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/466418347",
+      "name": "Hải Vân Quan",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.1877471,
+      "longitude": 108.1312899,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/630377259",
+      "name": "Bãi biển Tiên Sa",
+      "region": "DA_NANG",
+      "category": "BEACH",
+      "latitude": 16.1243611,
+      "longitude": 108.2202733,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/675604354",
+      "name": "Công Viên APEC",
+      "region": "DA_NANG",
+      "category": "PARK",
+      "latitude": 16.0585958,
+      "longitude": 108.2232732,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/683416736",
+      "name": "Cầu Vàng",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 15.9949242,
+      "longitude": 107.9962304,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/694831926",
+      "name": "Cầu Rồng",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.0611683,
+      "longitude": 108.2278981,
+      "openingHours": {
+        "opens": "00:00",
+        "closes": "24:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "UNVERIFIED",
+        "sourceUrl": "https://www.openstreetmap.org/way/694831926",
+        "raw": "24/7"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/1204900824",
+      "name": "Bãi tắm Non Nước",
+      "region": "DA_NANG",
+      "category": "BEACH",
+      "latitude": 16.0054851,
+      "longitude": 108.2690189,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/1368599361",
+      "name": "Bảo tàng Đà Nẵng",
+      "region": "DA_NANG",
+      "category": "MUSEUM",
+      "latitude": 16.0748319,
+      "longitude": 108.2239805,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "17:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "UNVERIFIED",
+        "sourceUrl": "https://www.openstreetmap.org/way/1368599361",
+        "raw": "08:00-17:00"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/1474583779",
+      "name": "Nhà Trưng bày Hoàng Sa",
+      "region": "DA_NANG",
+      "category": "MUSEUM",
+      "latitude": 16.0934685,
+      "longitude": 108.2512057,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/1538334281",
+      "name": "Đỉnh Bàn Cờ",
+      "region": "DA_NANG",
+      "category": "VIEWPOINT",
+      "latitude": 16.1189286,
+      "longitude": 108.2720036,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/1574932306",
+      "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "region": "DA_NANG",
+      "category": "MUSEUM",
+      "latitude": 16.0712703,
+      "longitude": 108.2177449,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "17:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "UNVERIFIED",
+        "sourceUrl": "https://www.openstreetmap.org/way/1574932306",
+        "raw": "08:00-17:00"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/2093848428",
+      "name": "Chùa Quán Thế Âm",
+      "region": "DA_NANG",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.9992662,
+      "longitude": 108.2554077,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/3763846156",
+      "name": "Chùa Pháp Lâm",
+      "region": "DA_NANG",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 16.0622864,
+      "longitude": 108.2155343,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/1623183649",
+      "name": "Núi Sơn Trà",
+      "region": "DA_NANG",
+      "category": "NATURE",
+      "latitude": 16.1195909,
+      "longitude": 108.2866498,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 50000,
+        "max": 50000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/5072875821",
+      "name": "Love Bridge",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.0513135,
+      "longitude": 108.2309046,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/1036552571",
+      "name": "Đèo Hải Vân",
+      "region": "DA_NANG",
+      "category": "ATTRACTION",
+      "latitude": 16.1874495,
+      "longitude": 108.1307217,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/627383451",
+      "name": "Chùa Tam Thai",
+      "region": "DA_NANG",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 16.0038895,
+      "longitude": 108.2627912,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "relation/2836882",
+      "name": "Chùa Chúc Thánh",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.8889761,
+      "longitude": 108.3270565,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/14131302",
+      "name": "Hoi An Memories Land",
+      "region": "HOI_AN",
+      "category": "THEME_PARK",
+      "latitude": 15.8750613,
+      "longitude": 108.3398171,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 500000,
+        "max": 500000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/35952574",
+      "name": "Cầu An Hội",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8764915,
+      "longitude": 108.3264631,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/39268284",
+      "name": "Chùa Cầu",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8771173,
+      "longitude": 108.326023,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/210966819",
+      "name": "Nhà thờ tộc Nguyễn Tường",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.8775797,
+      "longitude": 108.3257071,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/320722329",
+      "name": "Hội quán Phúc Kiến",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.878139,
+      "longitude": 108.3309921,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/448044645",
+      "name": "Hội quán Triều Châu",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8779064,
+      "longitude": 108.3330332,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/474383101",
+      "name": "Chùa Phước Lâm",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.8924646,
+      "longitude": 108.3236643,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/565186618",
+      "name": "Đình Cẩm Phô",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.8782936,
+      "longitude": 108.3241832,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/565300448",
+      "name": "Hội Quán Quảng Triệu",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8773646,
+      "longitude": 108.3265656,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/565592419",
+      "name": "Bảo tàng Hội An",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8803099,
+      "longitude": 108.3294674,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/595299310",
+      "name": "Tan Ky",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8764553,
+      "longitude": 108.3278311,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/631064893",
+      "name": "Quan Công Miếu",
+      "region": "HOI_AN",
+      "category": "RELIGIOUS_SITE",
+      "latitude": 15.8775404,
+      "longitude": 108.3313895,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "way/631074714",
+      "name": "Bảo tàng Văn hóa dân",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.876366,
+      "longitude": 108.3299036,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/2076855866",
+      "name": "Nhà cổ Đức An",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8770533,
+      "longitude": 108.3273582,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/2076855954",
+      "name": "Nhà cổ Quân Thắng",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8770968,
+      "longitude": 108.3292876,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/2076856032",
+      "name": "Boa tang gom su mau dich",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8772671,
+      "longitude": 108.329548,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/2092582385",
+      "name": "Hội quán Hải Nam",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8778696,
+      "longitude": 108.3319964,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/3189923484",
+      "name": "Sa Huynh",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8770347,
+      "longitude": 108.3264247,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/4171964292",
+      "name": "Cua Dai",
+      "region": "HOI_AN",
+      "category": "BEACH",
+      "latitude": 15.8980583,
+      "longitude": 108.3662256,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 30000,
+        "max": 30000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/4171964390",
+      "name": "Thanh Ha Pottery Village",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.8771257,
+      "longitude": 108.2989875,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/4171971289",
+      "name": "Kim Bong Carpentry Village",
+      "region": "HOI_AN",
+      "category": "ATTRACTION",
+      "latitude": 15.865593,
+      "longitude": 108.3256188,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 100000,
+        "max": 100000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/4279640089",
+      "name": "Nhà cổ Phùng Hưng",
+      "region": "HOI_AN",
+      "category": "MUSEUM",
+      "latitude": 15.8772193,
+      "longitude": 108.3257902,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/6593962485",
+      "name": "Phố cổ Hội An",
+      "region": "HOI_AN",
+      "category": "HERITAGE",
+      "latitude": 15.8784139,
+      "longitude": 108.3234141,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    },
+    {
+      "id": "node/4524503392",
+      "name": "Ba Le well",
+      "region": "HOI_AN",
+      "category": "HERITAGE",
+      "latitude": 15.8791827,
+      "longitude": 108.3299669,
+      "openingHours": {
+        "opens": "08:00",
+        "closes": "18:00",
+        "days": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1"
+      },
+      "cost": {
+        "min": 60000,
+        "max": 60000,
+        "currency": "VND",
+        "unit": "PERSON",
+        "status": "ASSUMED",
+        "policyId": "planner-scenario-policy-v1",
+        "scope": "SCENARIO_ACTIVITY_BUDGET"
+      },
+      "assumptionsUsed": [
+        "OPENING_HOURS",
+        "COST"
+      ],
+      "realWorldSchedulingApproved": false
+    }
+  ]
+}

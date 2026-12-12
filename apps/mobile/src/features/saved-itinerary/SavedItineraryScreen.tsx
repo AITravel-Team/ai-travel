@@ -1,9 +1,12 @@
+import {savedSelectionId} from './savedSelection';
+import { itineraryOrigin, type ArchivedOrigin } from '../itinerary/itineraryOrigin';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { useEffect, useState } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 import type { Itinerary, LocalRecord } from '../../contracts/types';
-import { theme as t } from '../../theme';
+import { semanticTheme as t } from '../../theme';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
-import { TravelMedia } from '../../components/ui/TravelMedia';
+import { HeritageMedia } from '../../components/ui/HeritageMedia';
 import { useOfflineStatus } from '../../prototype/useOfflineStatus';
 import { ActionButton } from '../../components/ui/ActionButton';
 import { ChoiceControl } from '../../components/ui/ChoiceControl';
@@ -18,6 +21,8 @@ export interface SavedItineraryScreenProps {
   onNewTrip?: () => void;
   preferredId?: string;
   savedMessage?: string;
+  unreadableCount?: number;
+  originsById?: Record<string, ArchivedOrigin | undefined>;
 }
 export function SavedItineraryScreen({
   status,
@@ -27,17 +32,19 @@ export function SavedItineraryScreen({
   onNewTrip,
   preferredId,
   savedMessage,
+  unreadableCount = 0,
+  originsById,
 }: SavedItineraryScreenProps) {
+  const typography = useComponentTypography();
   const offline = useOfflineStatus();
   const [selectedId, setSelectedId] = useState(preferredId || '');
   useEffect(() => {
-    if (!records.some((r) => r.itinerary.id === selectedId))
-      setSelectedId(records[0]?.itinerary.id || '');
-  }, [records, selectedId]);
+    setSelectedId(current=>savedSelectionId(records.map(record=>record.itinerary.id),current,preferredId));
+  }, [records, preferredId]);
   const current =
     records.find((r) => r.itinerary.id === selectedId)?.itinerary || records[0]?.itinerary;
   const error = status === 'read-error' || status === 'unsupported-version';
-  const empty = status === 'ready' && !current;
+  const empty = status === 'ready' && !current && unreadableCount === 0;
   return (
     <PrototypeLayout
       title={
@@ -47,7 +54,9 @@ export function SavedItineraryScreen({
             ? 'Không đọc được dữ liệu'
             : empty
               ? 'Chuyến đi đầu tiên đang chờ bạn'
-              : offline ? 'Chuyến đi luôn ở trong tầm tay.' : 'Chuyến đi đã lưu'
+              : offline
+                ? 'Chuyến đi luôn ở trong tầm tay.'
+                : 'Chuyến đi của bạn'
       }
       subtitle={
         error
@@ -57,35 +66,7 @@ export function SavedItineraryScreen({
             : 'Lưu trên thiết bị · Mở lại không cần đăng nhập'
       }
       badge="Đà Nẵng – Hội An"
-      actions={
-        error ? (
-          <>
-            <ActionButton label="Thử đọc lại" onPress={onRetryRead} />
-            {onNewTrip && (
-              <ActionButton label="Tạo chuyến đi mới" variant="secondary" onPress={onNewTrip} />
-            )}
-          </>
-        ) : status === 'loading' ? (
-          <ActionButton label="Đang đọc…" busy onPress={() => {}} />
-        ) : (
-          <>
-            {current && (
-              <ActionButton
-                label="Mở lịch trình"
-                accessibilityLabel={`Mở lịch trình ${current.inputSnapshot.startDate}`}
-                onPress={() => onOpen(current)}
-              />
-            )}
-            {onNewTrip && (
-              <ActionButton
-                label="Tạo chuyến đi mới"
-                variant={current ? 'secondary' : 'primary'}
-                onPress={onNewTrip}
-              />
-            )}
-          </>
-        )
-      }
+      actions={error?<><ActionButton label="Thử đọc lại" onPress={onRetryRead}/>{onNewTrip&&<ActionButton label="Tạo chuyến đi mới" variant="secondary" onPress={onNewTrip}/>}</>:status==='loading'?<ActionButton label="Đang đọc…" busy onPress={()=>{}}/>:undefined}
     >
       {status === 'loading' ? (
         <FeedbackBanner severity="info" message="Đang đọc lịch trình đã lưu…" />
@@ -101,9 +82,25 @@ export function SavedItineraryScreen({
         />
       ) : (
         <>
-          {offline && <FeedbackBanner severity="info" message="Bạn đang không có mạng" detail="Đọc lịch đã lưu trên thiết bị. Không bao gồm sinh lịch bằng AI offline." />}
-          {savedMessage && <FeedbackBanner severity="success" message="Đã lưu trên thiết bị" detail="Bạn có thể mở lại lịch trình này khi không có mạng." />}
-          <TravelMedia destination="my-khe" caption="Đà Nẵng · Một hành trình từ biển đến phố cổ" />
+          {offline && (
+            <FeedbackBanner
+              severity="info"
+              message="Bạn đang không có mạng"
+              detail="Đọc lịch đã lưu trên thiết bị. Không bao gồm sinh lịch bằng AI offline."
+            />
+          )}
+          {unreadableCount > 0 && <>
+            <FeedbackBanner severity="warning" message={`${unreadableCount} bản lưu chưa đọc được`} detail="Các chuyến hợp lệ vẫn có thể mở. Dữ liệu lỗi được giữ nguyên; chưa thể ghi cập nhật vào danh sách này." />
+            <ActionButton label="Thử đọc lại các bản lưu" variant="outline" onPress={onRetryRead} />
+          </>}
+          {savedMessage && (
+            <FeedbackBanner
+              severity="success"
+              message="Đã lưu trên thiết bị"
+              detail="Bạn có thể mở lại lịch trình này khi không có mạng."
+            />
+          )}
+
           {empty ? (
             <FeedbackBanner
               severity="info"
@@ -113,31 +110,37 @@ export function SavedItineraryScreen({
           ) : (
             current && (
               <>
+                {current.id.startsWith('fallback-sample-') && (
+                  <FeedbackBanner severity="warning" message="Lịch trình dự phòng từ thuật toán" detail="Không phải kết quả AI. Hãy xác nhận giờ, chi phí và khả năng di chuyển trước khi đi." />
+                )}
                 {records.length > 1 && (
                   <ChoiceControl
                     label="Chọn chuyến đi"
-                    options={records.map((r,index) => ({
+                    layout="stack"
+                    options={records.map((r, index) => ({
                       value: r.itinerary.id,
-                      label: `Chuyến ${index+1} · ${r.itinerary.inputSnapshot.startDate} · ${r.itinerary.inputSnapshot.numberOfDays} ngày`,
+                      label: `Chuyến ${index + 1} · ${r.itinerary.inputSnapshot.startDate} · ${r.itinerary.inputSnapshot.numberOfDays} ngày`,
                     }))}
                     selectedValue={current.id}
                     onSelect={setSelectedId}
                   />
                 )}
-                <Text style={{ ...t.typography.bodyStrong, color: t.color.text.primary }}>
-                  {tripDateRange(current)}/{current.inputSnapshot.startDate.slice(0, 4)} ·{' '}
-                  {current.days.length} ngày · {current.inputSnapshot.travelerCount} người
-                </Text>
-                <Text accessibilityRole="header" style={{ ...t.typography.day, color: t.color.text.primary }}>{current.inputSnapshot.region}</Text>
-                <Text style={{ ...t.typography.bodyStrong, color: t.color.text.link }}>
-                  Ngân sách cả nhóm ·{' '}
-                  {current.inputSnapshot.budget.groupTotalVnd.toLocaleString('vi-VN')} VND
-                </Text>
+                <View style={{flexDirection:'row',gap:16,borderBottomWidth:1,borderColor:t.color.border.subtle,paddingBottom:16}}>
+                  <View style={{width:96}}><HeritageMedia photo="oldTown" height={110}/></View>
+                  <View style={{flex:1,gap:8}}>
+                    <Text accessibilityRole="header" style={{...typography.section,fontSize:24,color:t.color.text.primary}}>{current.inputSnapshot.region}</Text>
+                    <Text style={{...typography.caption,color:t.color.text.secondary}}>{tripDateRange(current)} · {current.days.length} ngày · {current.inputSnapshot.travelerCount} người</Text>
+                    <Text style={{...typography.caption,color:t.color.text.secondary}}>{itineraryOrigin(current.id,false,originsById?.[current.id])}</Text>
+                    <Text style={{...typography.caption,color:t.color.text.secondary}}>Ngân sách cả nhóm · {current.inputSnapshot.budget.groupTotalVnd.toLocaleString('vi-VN')} VND</Text>
+                  </View>
+                </View>
+                <ActionButton label="Mở lịch trình" accessibilityLabel={`Mở lịch trình ${current.inputSnapshot.startDate}`} onPress={()=>onOpen(current)}/>
               </>
             )
           )}
         </>
       )}
+      {!error&&status==='ready'&&onNewTrip&&<ActionButton label="Tạo chuyến đi mới" variant={current?'secondary':'primary'} onPress={onNewTrip}/>}
     </PrototypeLayout>
   );
 }

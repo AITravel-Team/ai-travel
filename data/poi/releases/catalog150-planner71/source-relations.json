@@ -1,0 +1,215 @@
+[
+  {
+    "parent": 66,
+    "child": 67,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "BASE_PACKAGE_REPORTED_CHECK_SELECTED_PRODUCT",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills",
+    "basis": "Operator guide lists Golden Bridge among Ba Na attractions; entitlement depends on actual ticket product.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:067",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "2bddd4474e28c05158ab"
+    ]
+  },
+  {
+    "parent": 66,
+    "child": 68,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "CHECK_SELECTED_PRODUCT",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills",
+    "basis": "French Village is a Ba Na zone. Parent location does not itself establish ticket entitlement.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:068",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "2bddd4474e28c05158ab"
+    ]
+  },
+  {
+    "parent": 66,
+    "child": 69,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "BASE_PACKAGE_REPORTED_EXTRAS_POSSIBLE",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills",
+    "basis": "Operator lists Fantasy Park; some activities are additional paid services.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:069",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "2bddd4474e28c05158ab"
+    ]
+  },
+  {
+    "parent": 66,
+    "child": 70,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "CHECK_SELECTED_PRODUCT",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills",
+    "basis": "Garden is a Ba Na sub-attraction; preserve exact product conditions.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:070",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "2bddd4474e28c05158ab"
+    ]
+  },
+  {
+    "parent": 66,
+    "child": 71,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "SEPARATE_OR_ADDON_PRODUCT",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills",
+    "basis": "Operator explicitly excludes Debay cellar from the basic admission scope. No extra price inferred.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:071",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "2bddd4474e28c05158ab"
+    ]
+  },
+  {
+    "parent": 66,
+    "child": 110,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "admission": "CHECK_SELECTED_PRODUCT",
+    "sourceUrl": "https://sunworld.vn/vi/banahills/check-in/chua-linh-ung",
+    "basis": "Operator identifies Linh Ung pagoda at Ba Na; do not confuse the other two Linh Ung sites.",
+    "parentId": "catalog150:066",
+    "childId": "catalog150:110",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "6d80ab7b703681e296e8"
+    ]
+  },
+  {
+    "parent": 4,
+    "child": 12,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "zone": "THUY_SON",
+    "admission": "CHECK_THUY_SON_PRODUCT",
+    "sourceUrl": "https://nguhanhson.org/",
+    "basis": "Linh Ung Non Nuoc is on Thuy Son, within the Marble Mountains visit.",
+    "parentId": "catalog150:004",
+    "childId": "catalog150:012",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "7bb0f43c43ecaa0378d9"
+    ]
+  },
+  {
+    "parent": 4,
+    "child": 13,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "zone": "THUY_SON",
+    "admission": "CHECK_THUY_SON_PRODUCT",
+    "sourceUrl": "https://nguhanhson.org/",
+    "basis": "Tam Thai is part of the Thuy Son visit; no additional ticket default inferred.",
+    "parentId": "catalog150:004",
+    "childId": "catalog150:013",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "7bb0f43c43ecaa0378d9"
+    ]
+  },
+  {
+    "parent": 4,
+    "child": 14,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "zone": "THUY_SON",
+    "admission": "CHECK_THUY_SON_PRODUCT",
+    "sourceUrl": "https://nguhanhson.org/",
+    "basis": "Huyen Khong cave is within the Thuy Son circuit.",
+    "parentId": "catalog150:004",
+    "childId": "catalog150:014",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "7bb0f43c43ecaa0378d9"
+    ]
+  },
+  {
+    "parent": 4,
+    "child": 15,
+    "kind": "COMPONENT_OF_COMPLEX",
+    "zone": "AM_PHU",
+    "admission": "SEPARATE_ADMISSION_FROM_THUY_SON",
+    "sourceUrl": "https://nguhanhson.org/news/thong-tin-can-biet/gia-ve-tham-quan/",
+    "basis": "Management board lists Am Phu and Thuy Son as distinct admission items. Source tariff page is historical; no current amount imported.",
+    "parentId": "catalog150:004",
+    "childId": "catalog150:015",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "b920eab12ccc730f8e69"
+    ]
+  },
+  {
+    "parent": 73,
+    "child": 74,
+    "kind": "RIDE_OF_PARK",
+    "admission": "CHECK_SELECTED_PRODUCT",
+    "sourceUrl": "https://vov.gov.vn/da-nang-da-nang-downtown-cong-vien-chau-a-dung-hoat-dong-tu-392025-dtnew-1104050",
+    "basis": "Sun Wheel belongs to the former Downtown/Asia Park. Closure reported from2025-09-03; reopening unconfirmed, block automatic scheduling.",
+    "parentId": "catalog150:073",
+    "childId": "catalog150:074",
+    "status": "DOCUMENTED_CATALOG_GROUPING",
+    "parentIsNotDuplicateIdentity": true,
+    "inheritOpeningHours": false,
+    "inheritAdmissionPrice": false,
+    "assumeChildFree": false,
+    "checkedAt": "2026-12-07",
+    "sourceRefs": [
+      "347e630efde0a1cb14f8"
+    ]
+  }
+]

@@ -122,6 +122,8 @@ export function getReviewHeaderStatus(
     };
   }
 
+  if(gate.code==='BLOCKED_NO_CHECK'&&gate.softConflicts.length>0)return {title:'Xem lại thay đổi',subtitle:'Xác nhận đã xem lại trước khi áp dụng cả nhóm thay đổi.'};
+
   if (gate.canConfirm) {
     if (gate.softConflicts.length > 0) {
       return {

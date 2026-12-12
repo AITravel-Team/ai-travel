@@ -1,9 +1,10 @@
-import { router, usePathname } from 'expo-router';
+import { useRouter, usePathname } from 'expo-router';
 import { usePrototype } from '../../prototype/PrototypeProvider';
 import { BottomNavigationView } from './BottomNavigationView';
 
 export function BottomNavigation() {
   const path = usePathname();
+  const router = useRouter();
   const p = usePrototype();
   const active =
     path === '/timeline'

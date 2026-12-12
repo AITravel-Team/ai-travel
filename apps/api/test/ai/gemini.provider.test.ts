@@ -28,6 +28,21 @@ function makeRequest(): AiGenerateRequest {
     ],
   };
 }
+it('redacts provider body and thrown network details from failure result', async () => {
+  const marker = 'SENSITIVE_TEST_MARKER_NOT_A_SECRET';
+  const bodyProvider = new GeminiProvider({
+    apiKey: 'synthetic',
+    fetchFn: async () => new Response(marker, { status: 503 }),
+  });
+  assert.ok(!JSON.stringify(await bodyProvider.generate(makeRequest())).includes(marker));
+  const networkProvider = new GeminiProvider({
+    apiKey: 'synthetic',
+    fetchFn: async () => {
+      throw new Error(marker);
+    },
+  });
+  assert.ok(!JSON.stringify(await networkProvider.generate(makeRequest())).includes(marker));
+});
 
 describe('GeminiProvider (DRAFT — mock fetchFn)', () => {
   it('returns PROVIDER_FAILURE when GEMINI_API_KEY is missing', async () => {
@@ -50,8 +65,7 @@ describe('GeminiProvider (DRAFT — mock fetchFn)', () => {
   it('returns PROVIDER_FAILURE on HTTP error or network timeout', async () => {
     const httpErrorProvider = new GeminiProvider({
       apiKey: 'test-key-not-real',
-      fetchFn: async () =>
-        new Response('Service Unavailable', { status: 503 }),
+      fetchFn: async () => new Response('Service Unavailable', { status: 503 }),
     });
     const res1 = await httpErrorProvider.generate(makeRequest());
     assert.equal(res1.kind, 'ADAPTER_FAILURE');

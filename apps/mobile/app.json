@@ -5,7 +5,8 @@
     "version": "0.0.0",
     "scheme": "ai-travel",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "@react-native-community/datetimepicker"
     ],
     "web": {
       "bundler": "metro"

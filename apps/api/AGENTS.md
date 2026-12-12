@@ -8,3 +8,5 @@ Scope: apps/api. Inherit the root AGENTS.md. Resolve paths in this file relative
 - Keep credentials and database connections server-side. Mobile must use API contracts, not import backend internals.
 - When AI itinerary work is authorized, use verified source data and deterministic checks for money, opening hours and travel constraints; never treat generated prose as verified operational data.
 - Follow the existing approved PO artifacts for product scope. Use relevant existing PM skills for specifications; do not fabricate research or approval.
+
+Current local override: PO-2026-12-04-01 approves mysql2/SQL snapshots and /v1 implementation under the M09 specification. Runtime setup in README.md supersedes historical “backend not initialized” statements. No public API/paid service or fabricated operational dataset; database/provider verification remains separate from code approval.

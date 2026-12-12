@@ -6,6 +6,11 @@ updated: 2026-12-01
 
 # Design documentation
 
+## Triển khai local hiện tại — 07/12/2026
+
+Người dùng chọn [Heritage Editorial Refinement R2](heritage-editorial-r2.md) để cập nhật giao diện ứng dụng. Đây là bản local chờ review; các mốc DS3 bên dưới giữ làm baseline lịch sử, không phải mô tả màu/font runtime mới. PRD/AC và nghiệp vụ không đổi.
+
+
 Snapshot 28/11/2026: main [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) đã có tài liệu [#29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [#30](https://github.com/AITravel-Team/ai-travel/pull/30). [Ma trận/evidence frontend](../testing/w2-10/frontend-v21/README.md) giữ kết quả theo baseline; native chưa nghiệm thu đầy đủ. Đây là snapshot có ngày, không trạng thái GitHub live.
 
 
