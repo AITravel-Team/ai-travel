@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\projects\cd3\ai-travel\tests\e2e\android-api37\flow_suite.py", line 141, in <module>
+    verify_project(driver)
+  File "D:\projects\cd3\ai-travel\tests\e2e\android-api37\inspect_session.py", line 51, in verify_project
+    raise RuntimeError("AI Travel identity guard failed after exposing header")
+RuntimeError: AI Travel identity guard failed after exposing header

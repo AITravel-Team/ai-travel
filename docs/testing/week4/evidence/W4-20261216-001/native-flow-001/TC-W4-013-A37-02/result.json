@@ -1,0 +1,27 @@
+{
+  "id": "TC-W4-013-A37-02",
+  "ac": "AC-013",
+  "case": "TC-W4-013",
+  "trace": "[AC-013](../../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+  "title": "Generate mock and open Timeline",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Submit valid form",
+    "Wait for Timeline",
+    "Read budget and mock disclosure"
+  ],
+  "expected": "Timeline mock opens with group total 900000 VND and mock disclosure",
+  "limits": "No claim of real AI or full feasibility",
+  "startedAt": "2026-12-16T13:55:52.376183+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "Message: \n",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 167, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 15, in success\n    s.form()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 105, in form\n    self.wait_label(\"Bắt đầu lập lịch trình\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 92, in wait_label\n    return WebDriverWait(self.driver, timeout, poll_frequency=.25).until(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 121, in until\n    raise TimeoutException(message, screen, stacktrace)\nselenium.common.exceptions.TimeoutException: Message: \n\n",
+  "actual": [],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T13:56:13.488050+00:00"
+}

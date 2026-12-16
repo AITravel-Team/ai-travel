@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-16T14:25:25.331Z",
+  "finishedAt": "2026-12-16T14:25:34.837Z",
+  "cwd": "D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37",
+  "executable": "C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Scripts\\python.exe",
+  "args": [
+    "remaining_suite.py",
+    "--evidence",
+    "D:/projects/cd3/ai-travel/docs/testing/week4/evidence/W4-20261216-001",
+    "--run-name",
+    "native-offline-001",
+    "--case",
+    "TC-W4-084-A37-01",
+    "--open-label",
+    "Mở lịch trình 2026-12-19"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "native-offline-001.stdout.log",
+  "stderr": "native-offline-001.stderr.log"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "TC-W4-060-A37-01",
+  "ac": "AC-060",
+  "case": "TC-W4-060",
+  "trace": "[AC-060](../../../product/acceptance-criteria.md#ac-060); FR-018 / US-015 / VI-2; Must.",
+  "title": "Review no-soft draft without auto apply",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Check two changes",
+    "Inspect diff and no-conflict state without Confirm"
+  ],
+  "expected": "Review presents both changes; explicit Confirm available",
+  "limits": "UI review only; current identity/revision not exposed",
+  "startedAt": "2026-12-16T14:19:22.907981+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "Không phát hiện xung đột"
+    },
+    {
+      "visibleTextFound": "QA API37 - Bien buoi sang"
+    },
+    {
+      "visibleTextFound": "QA API37 - An trua"
+    },
+    {
+      "label": "Xác nhận áp dụng tất cả",
+      "enabled": true,
+      "expected": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:19:26.838869+00:00"
+}

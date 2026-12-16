@@ -1,0 +1,10 @@
+{"id": "TC-W4-013-A37-02", "status": "FAIL", "error": "Expected text missing from rendered UI: Dữ liệu mẫu"}
+{"id": "TC-W4-056-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-060-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-069-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-063-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-072-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-071-A37-01", "status": "FAIL", "error": "Discarded invalid time still on Timeline"}
+{"id": "TC-W4-077-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-079-A37-01", "status": "PASS", "error": null}
+{"id": "TC-W4-077-A37-02", "status": "PASS", "error": null}

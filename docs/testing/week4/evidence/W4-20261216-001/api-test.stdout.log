@@ -1,0 +1,3051 @@
+../..                                    | [WARN] Unsupported engine: wanted: {"node":">=24 <25"} (current: {"node":"v26.15.0","pnpm":"11.25.0"})
+✔ evaluation defaults to no network with or without an environment key (1.2625ms)
+✔ evaluation live mode requires explicit flag and nonblank key (0.6594ms)
+✔ invalid CLI options fail instead of silently expanding live request count (2.1931ms)
+✔ schema success and expected branch match are separate metrics (0.2123ms)
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 42,
+  usage: null
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 0,
+  usage: null
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 0,
+  usage: null
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 2,
+  usage: null
+}
+✔ redacts provider body and thrown network details from failure result (45.6125ms)
+▶ GeminiProvider (DRAFT — mock fetchFn)
+  ✔ returns PROVIDER_FAILURE when GEMINI_API_KEY is missing (0.7151ms)
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 14,
+  usage: null
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'gemini-3.5-flash-lite',
+  latencyMs: 1,
+  usage: null
+}
+  ✔ returns PROVIDER_FAILURE on HTTP error or network timeout (18.9177ms)
+  ✔ parses valid CANDIDATE and REFUSAL JSON responses through parseCandidateItinerary (6.2168ms)
+✔ GeminiProvider (DRAFT — mock fetchFn) (27.6548ms)
+▶ parseModelOutput (DRAFT — PASS (verified via native test runner))
+  ✔ returns PARSE_ERROR for empty or whitespace-only output (1.524ms)
+  ✔ returns PARSE_ERROR for malformed JSON and does not repair markdown fences (0.5384ms)
+  ✔ returns SCHEMA_MISMATCH when required fields are missing (0.4658ms)
+  ✔ returns SCHEMA_MISMATCH when poiId is empty or whitespace (0.2638ms)
+  ✔ returns SCHEMA_MISMATCH when start or end is not strict HH:mm (0.3182ms)
+  ✔ returns SCHEMA_MISMATCH when dayNumber is 0, negative, float, or exceeds tripDays (0.2643ms)
+  ✔ allows optional candidate description/reason when omitted and rejects non-string types (0.3199ms)
+  ✔ requires REFUSAL reason per contract v0.3 and rejects invalid type or attached candidate (0.2719ms)
+  ✔ returns CANDIDATE branch for valid structured output and preserves poiId (1.7931ms)
+✔ parseModelOutput (DRAFT — PASS (verified via native test runner)) (7.8385ms)
+✔ grounds start date, duration, cost basis and opening exceptions without asking model to emit facts (3.5372ms)
+▶ buildItineraryPrompt (DRAFT — PASS (verified via native test runner))
+  ✔ includes the provided poiWhitelist IDs and names (0.4785ms)
+  ✔ marks POI descriptions as passive data (AC-028) and instructs REFUSAL when insufficient (AC-027) (0.5416ms)
+  ✔ does not contain API keys or secret patterns (2.6817ms)
+✔ buildItineraryPrompt (DRAFT — PASS (verified via native test runner)) (5.7459ms)
+✔ provider schema restricts POI IDs and hour syntax; every object forbids extra fields (3.3479ms)
+✔ declared envelope decodes candidate and refusal; malformed output is not repaired (0.9897ms)
+✔ retry contains controlled corrections rather than reusing an identical prompt (1.5235ms)
+▶ AppController
+  ✔ returns the API health status (2.2527ms)
+✔ AppController (3.5237ms)
+✔ AC-001 v2 keeps original POI identities and changes only the three source-reviewed records (27.6551ms)
+✔ AC-001 source verification stays field-specific in Planner Context (28.7649ms)
+✔ AC-001 published museum closing boundary and corrected night windows are enforced (5.2242ms)
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-model',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 1430,
+  countMethod: 'o200k_base_estimate_20pct_margin',
+  inputBudget: 20000,
+  reservedTokens: 2042
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-model',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 1430,
+  countMethod: 'o200k_base_estimate_20pct_margin',
+  inputBudget: 20000,
+  reservedTokens: 2042
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-model',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 1430,
+  countMethod: 'o200k_base_estimate_20pct_margin',
+  inputBudget: 20000,
+  reservedTokens: 2042
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 2,
+  dailyRequestLimit: 2,
+  dailyTokensCharged: 4084,
+  dailyTokenLimit: 1000000,
+  blocked: 'DAILY_REQUEST_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-model',
+  candidateCount: 0,
+  mode: 'compact',
+  inputTokens: 1438,
+  countMethod: 'o200k_base_estimate_20pct_margin',
+  inputBudget: 1,
+  reservedTokens: 2050
+}
+✔ rate and rolling quota guards block provider calls without auto-retry (43.3312ms)
+✔ unconfirmed free tier, invalid bounds or large prompt never calls provider (6.9336ms)
+✔ mutation guard refuses unconfirmed/remote/general-purpose database before any SQL (2.1209ms)
+✔ mutation guard enforces MySQL8 and exact selected database (0.5394ms)
+✔ dataset packaging canonicalizes order, preserves input and hashes deterministically (5.0641ms)
+✔ dataset packaging cannot promote pending rights, missing fields or duplicate IDs (0.8089ms)
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'test',
+  candidateCount: 67,
+  mode: 'compact',
+  inputTokens: 500,
+  countMethod: 'test',
+  inputBudget: 1000,
+  reservedTokens: 3012
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'test',
+  candidateCount: 67,
+  mode: 'compact',
+  inputTokens: 5000,
+  countMethod: 'test',
+  inputBudget: 1000,
+  reservedTokens: 7512
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'test',
+  inputBudget: 7488,
+  reservedTokens: 5512
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'test',
+  inputBudget: 7488,
+  reservedTokens: 5512
+}
+[PlannerTokens] {
+  provider: 'groq',
+  model: 'test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'test',
+  inputBudget: 50000,
+  reservedTokens: 5512
+}
+[PlannerSelection] {
+  requestId: 'repair',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] { requestId: 'repair', provider: 'gemini', attempt: 1, status: 'hard' }
+[PlannerRepair] {
+  requestId: 'repair',
+  provider: 'gemini',
+  attempt: 1,
+  kind: 'backend-time-repair',
+  accepted: true,
+  before: 'hard',
+  after: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'repair',
+  proposalId: '47f73a6e-2374-47ca-8d7c-380d091bad66',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'test-model',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 1423,
+  countMethod: 'o200k_base_estimate_20pct_margin',
+  inputBudget: 64924,
+  reservedTokens: 2035
+}
+✔ full candidates do not depend on popularity, budget, seed or travel-day top K (20.9551ms)
+✔ DTO uses ID-linked editorial only and never copies overwritten operational values or long stories (44.2206ms)
+✔ budget compaction preserves every candidate and operational fact, with schema/framing included (795.6845ms)
+✔ Gemini native token count includes system content and response schema; bad count fails closed (32.7436ms)
+✔ shared parser rejects an out-of-context ID even if it exists elsewhere in the release (1.2456ms)
+✔ token rate limits reserve output and do not leak from Gemini to Groq (1.3364ms)
+✔ server keeps parent-child admission unknown and rejects duplicate visits; routing estimates never become verified (31.9427ms)
+✔ bounded backend repair only shifts times, revalidates and binds the repaired snapshot hash (1074.2014ms)
+✔ repair cannot bypass unknowns, foreign identities, duplicate POIs or parent admission uncertainty (3.0752ms)
+✔ compact transport reconstructs all operational fields without losing candidate identities (316.265ms)
+✔ legacy character bounds no longer limit a valid token-budgeted provider request (7.0692ms)
+[PlannerSelection] {
+  requestId: 'http-request',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'http-request',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'http-request',
+  proposalId: '21079690-5c58-4804-be6a-c343f195d008',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+✔ HTTP catalog/proposal/check contracts with synthetic adapter, no external network (3584.4892ms)
+✔ presence of key never activates AI without explicit readiness and bounded config (0.3078ms)
+✔ HTTP unexpected failure is redacted and correlated without raw provider/SQL details (12.9122ms)
+✔ dataset publish rolls back on snapshot write failure and releases connection (4.6902ms)
+✔ same release/hash is idempotent; different hash never overwrites published data (1.4603ms)
+✔ repository detects corrupted snapshot before returning catalog (0.8238ms)
+[PlannerSelection] {
+  requestId: 'synthetic-pilot-only',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'synthetic-pilot-only',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'synthetic-pilot-only',
+  proposalId: '288fde42-caac-4072-9112-1e89634a0513',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+✔ pilot schedules exactly three independent runs per reviewed case and preserves held-out/expected (12.8747ms)
+✔ cost policy and runtime context are required for cost-aware locks; mutable caller input cannot alter a lock (3.7731ms)
+✔ pilot scores a real service result and independent check, separates provider from validation and guards unknown (15.6251ms)
+✔ pilot summaries retain failures and incomplete denominator, reject duplicate checkpoints and never infer formal acceptance (0.394ms)
+✔ pilot rejects unsafe case IDs before checkpoint paths are constructed (0.6407ms)
+✔ explicit PO execution authorization preserves pending reviewer identities without bypassing lock integrity (2.1939ms)
+✔ pilot locks immutable expected/held-out/config before attempts; no calls (7.3323ms)
+✔ candidate pools reach beyond the old eight and rotate ties without changing retry identity (81.1775ms)
+✔ preferences outrank seed ties and a tiny budget deprioritizes expensive admission (46.6449ms)
+✔ expired, inaccessible and entirely closed candidates do not enter the model prompt pool (21.5939ms)
+✔ a daytime-only estimate for a night market is not offered as a morning visit (2.753ms)
+✔ compact prompt references preserve every supplied hour and cost-scope value (14.945ms)
+✔ day balance hint detects movable short-day overload but accepts full-day attractions (0.6663ms)
+[PlannerSelection] {
+  requestId: 'schema-feedback',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerRecovery] {
+  requestId: 'schema-feedback',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'schema-feedback',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'schema-feedback',
+  provider: 'gemini',
+  attempt: 2,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'schema-feedback',
+  proposalId: '1ab2159c-0d94-4e78-b6e2-c0d4bf7a7511',
+  provider: 'gemini',
+  attempt: 2,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'window-feedback',
+  catalogCount: 2,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'window-feedback',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'hard'
+}
+[PlannerDiagnostic] {
+  requestId: 'window-feedback',
+  proposalId: '4592f330-8208-41d1-8b01-ccb69c4c15c8',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 2,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'OUTSIDE_OPENING_HOURS', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: []
+}
+[PlannerRecovery] {
+  requestId: 'window-feedback',
+  provider: 'gemini',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'OUTSIDE_OPENING_HOURS: closed-on-trip-date day1 09:00-10:00; closed-on-trip-date 2026-12-10 allowed=[] min=30min',
+    'CANDIDATE_NOT_ELIGIBLE: closed-on-trip-date day1 09:00-10:00; closed-on-trip-date 2026-12-10 allowed=[] min=30min'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'window-feedback',
+  catalogCount: 2,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'window-feedback',
+  provider: 'gemini',
+  attempt: 2,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'window-feedback',
+  proposalId: '9cc67996-abef-4fb5-8fcb-e39edb879742',
+  provider: 'gemini',
+  attempt: 2,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'synthetic',
+  latencyMs: 1,
+  usage: {
+    promptTokenCount: 3000,
+    candidatesTokenCount: 1000,
+    totalTokenCount: 4000
+  }
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 4000,
+  dailyTokenLimit: 11000,
+  reservedTokens: 5500,
+  chargedTokens: 4000,
+  usageReconciled: true
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'synthetic',
+  latencyMs: 1,
+  usage: {
+    promptTokenCount: 3000,
+    candidatesTokenCount: 1000,
+    totalTokenCount: 4000
+  }
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 2,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 8000,
+  dailyTokenLimit: 11000,
+  reservedTokens: 5500,
+  chargedTokens: 4000,
+  usageReconciled: true
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 2,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 8000,
+  dailyTokenLimit: 11000,
+  blocked: 'DAILY_TOKEN_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerUsage] { provider: 'gemini', model: 'synthetic', latencyMs: 1, usage: null }
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  reservedTokens: 5500,
+  chargedTokens: 5500,
+  usageReconciled: false
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  blocked: 'DAILY_TOKEN_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'synthetic',
+  latencyMs: 1,
+  usage: { promptTokenCount: 3000, totalTokenCount: 1 }
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  reservedTokens: 5500,
+  chargedTokens: 5500,
+  usageReconciled: false
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  blocked: 'DAILY_TOKEN_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerUsage] {
+  provider: 'gemini',
+  model: 'synthetic',
+  latencyMs: 1,
+  usage: {
+    promptTokenCount: 3000,
+    candidatesTokenCount: 1000,
+    totalTokenCount: 3500
+  }
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  reservedTokens: 5500,
+  chargedTokens: 5500,
+  usageReconciled: false
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 10,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 10000,
+  blocked: 'DAILY_TOKEN_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+[PlannerQuota] {
+  dailyRequestsUsed: 1,
+  dailyRequestLimit: 1,
+  dailyTokensCharged: 5500,
+  dailyTokenLimit: 11000,
+  blocked: 'DAILY_REQUEST_LIMIT'
+}
+[PlannerTokens] {
+  provider: 'gemini',
+  model: 'synthetic-test',
+  candidateCount: 0,
+  mode: 'full',
+  inputTokens: 3000,
+  countMethod: 'synthetic',
+  inputBudget: 20000,
+  reservedTokens: 5500
+}
+✔ Gemini-only retry receives controlled schema feedback and still has exactly two attempts (5.3594ms)
+✔ Gemini-only validation retry names the closed POI/date/window and can replace that choice safely (2.5035ms)
+✔ earliest-fit second pass repairs a schedule stranded by a late preferred first stop without changing POIs (1.0442ms)
+✔ daily token accounting reconciles trusted usage but preserves minute reservations and request counts (0.8426ms)
+✔ unknown or inconsistent provider usage is never refunded from the daily reservation (0.6821ms)
+✔ exhausted request quota is checked before another countTokens call; rolling expiry preserves normal recovery (0.4779ms)
+[PlannerSelection] {
+  requestId: 'fallback-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-1',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-1',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'fallback-1',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'fallback-1',
+  proposalId: 'fallback-sample-7165c371-2167-4313-8b3c-8d018f1ddcd8',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'fallback-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-2',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-2',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'fallback-2',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'fallback-2',
+  proposalId: 'fallback-sample-3fe0cfd7-1e07-44a3-8503-c6a1149d0668',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 2,
+  activities: 6
+}
+[PlannerSelection] {
+  requestId: 'fallback-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-3',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'fallback-3',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'fallback-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'fallback-3',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'fallback-3',
+  proposalId: 'fallback-sample-82e6e57b-22c6-4340-b9c5-b66aecda736b',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 3,
+  activities: 9
+}
+[PlannerSelection] {
+  requestId: 'recovered-ai',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'recovered-ai',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PARSE_ERROR',
+  detail: 'Invalid JSON',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'recovered-ai',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'recovered-ai',
+  provider: 'groq',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'recovered-ai',
+  proposalId: '7888223e-6350-4e9d-975f-06db24df9a6e',
+  provider: 'groq',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'foreign-recovery',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'foreign-recovery',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'hard'
+}
+[PlannerDiagnostic] {
+  requestId: 'foreign-recovery',
+  proposalId: '2357a3ab-e12e-440b-8198-2ccb57e35506',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'FOREIGN_POI_ID', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: [ { code: 'REQUIRED_COST_UNKNOWN', status: 'unknown' } ]
+}
+[PlannerRecovery] {
+  requestId: 'foreign-recovery',
+  provider: 'gemini',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'FOREIGN_POI_ID: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'CANDIDATE_NOT_ELIGIBLE: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'REQUIRED_COST_UNKNOWN: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'foreign-recovery',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'foreign-recovery',
+  provider: 'groq',
+  attempt: 1,
+  status: 'hard'
+}
+[PlannerDiagnostic] {
+  requestId: 'foreign-recovery',
+  proposalId: '2ac51543-22f7-40be-b71c-0b5f9ba96627',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 1,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'FOREIGN_POI_ID', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: [ { code: 'REQUIRED_COST_UNKNOWN', status: 'unknown' } ]
+}
+[PlannerRecovery] {
+  requestId: 'foreign-recovery',
+  provider: 'groq',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'FOREIGN_POI_ID: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'CANDIDATE_NOT_ELIGIBLE: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'REQUIRED_COST_UNKNOWN: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'foreign-recovery',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'foreign-recovery',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'foreign-recovery',
+  proposalId: 'fallback-sample-9141ec18-d5a0-49f6-a49e-ecb9518c41f9',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'Gemini API returned HTTP 503',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'Gemini API returned HTTP 503',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'Gemini API returned HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'Gemini API returned HTTP 503',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'Gemini API returned HTTP 503',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'Gemini API returned HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'Gemini API returned HTTP 503',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'Gemini API returned HTTP 503',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'Gemini API returned HTTP 503',
+  proposalId: 'fallback-sample-cc74fec7-ae1b-48b4-ac2d-90ec5d89e612',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'RATE_LIMIT',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'RATE_LIMIT',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'RATE_LIMIT',
+  transient: false
+}
+[PlannerSelection] {
+  requestId: 'RATE_LIMIT',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'RATE_LIMIT',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'RATE_LIMIT',
+  proposalId: 'fallback-sample-11d70f68-7d90-4489-91e0-19b1d7fde659',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'refusal',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerDiagnostic] {
+  requestId: 'refusal',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'refusal'
+}
+✔ invalid model JSON retries once, then returns a labelled, checked sample for 1–3 days (101.8228ms)
+✔ valid retry remains AI output, without sample labeling (20.3764ms)
+✔ foreign POI candidate retries then falls back; foreign ID is never retained (24.4009ms)
+✔ 503 is retried once; quota does not trigger repeated AI calls; business refusal is respected (34.2952ms)
+✔ fallback cannot manufacture missing operational data (10.8618ms)
+✔ runtime has two Gemini attempts and ignores historical secondary-provider configuration (1.3677ms)
+[PlannerSelection] {
+  requestId: 'estimated-71',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'estimated-71',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'estimated-71',
+  proposalId: '13053bb0-1cc7-4ca8-95d7-d73512ed1cf9',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-1',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-1',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-1',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'prompt-size-1',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'prompt-size-1',
+  proposalId: 'fallback-sample-a08538e1-e629-4d89-b143-4c3cc9569cc6',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-2',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-2',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-2',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'prompt-size-2',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'prompt-size-2',
+  proposalId: 'fallback-sample-1278496b-76cb-4d9f-b560-54e546ce4970',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 2,
+  activities: 6
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-3',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'prompt-size-3',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'prompt-size-3',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'prompt-size-3',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'prompt-size-3',
+  proposalId: 'fallback-sample-c6681215-3aeb-4c23-93e8-716479034434',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 3,
+  activities: 9
+}
+✔ 71 root POIs load with valid hash, immutable snapshot and no child admissions (20.4171ms)
+✔ estimated proposal requires acknowledgment; unknown, expired, overlap and foreign IDs still block (29.0302ms)
+✔ every eligible candidate reaches the provider without character clipping and remains stable across retries (130.7658ms)
+[PlannerSelection] {
+  requestId: 'primary-ok',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'primary-ok',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'primary-ok',
+  proposalId: '5ebf09d9-6c6a-49a2-a7d9-5387e7d9e0ae',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'groq-ok',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'groq-ok',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'groq-ok',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'groq-ok',
+  provider: 'groq',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'groq-ok',
+  proposalId: 'groq-2feb031e-f1c5-4641-8365-d2fb6a1f3e51',
+  provider: 'groq',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'algorithm',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'algorithm',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'algorithm',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'algorithm',
+  proposalId: 'fallback-sample-443d3a04-004d-477a-919e-eccdaac901ef',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'algorithm',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'algorithm',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 1,
+  category: 'PROVIDER_FAILURE',
+  detail: 'PROVIDER_UNCONFIGURED',
+  transient: false
+}
+[PlannerSelection] {
+  requestId: 'algorithm',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'algorithm',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'algorithm',
+  proposalId: 'fallback-sample-12af3666-5b0d-4d9a-a18b-fa281654526c',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'bad-ids',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'bad-ids',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'hard'
+}
+[PlannerDiagnostic] {
+  requestId: 'bad-ids',
+  proposalId: 'e3d8c2df-7b8e-4995-bd51-611ca0dc0690',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'FOREIGN_POI_ID', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: [ { code: 'REQUIRED_COST_UNKNOWN', status: 'unknown' } ]
+}
+[PlannerRecovery] {
+  requestId: 'bad-ids',
+  provider: 'gemini',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'FOREIGN_POI_ID: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'CANDIDATE_NOT_ELIGIBLE: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'REQUIRED_COST_UNKNOWN: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'bad-ids',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] { requestId: 'bad-ids', provider: 'groq', attempt: 1, status: 'hard' }
+[PlannerDiagnostic] {
+  requestId: 'bad-ids',
+  proposalId: 'groq-128dcdca-52c3-4880-9e8a-aab51c4ff7e7',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 1,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'FOREIGN_POI_ID', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: [ { code: 'REQUIRED_COST_UNKNOWN', status: 'unknown' } ]
+}
+[PlannerRecovery] {
+  requestId: 'bad-ids',
+  provider: 'groq',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'FOREIGN_POI_ID: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'CANDIDATE_NOT_ELIGIBLE: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'REQUIRED_COST_UNKNOWN: foreign day1 09:00-12:00; foreign 2026-12-10 allowed=[] min=unknownmin'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'bad-ids',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'bad-ids',
+  provider: 'algorithm',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'bad-ids',
+  proposalId: 'fallback-sample-c2589348-c530-4a99-9b84-b8516bc4b5a3',
+  provider: 'algorithm',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'four-attempts',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'four-attempts',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'four-attempts',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'four-attempts',
+  provider: 'gemini',
+  attempt: 2,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'four-attempts',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'four-attempts',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'four-attempts',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'four-attempts',
+  provider: 'groq',
+  attempt: 2,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'Invalid day entry at days[0].',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'four-attempts',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'four-attempts',
+  provider: 'algorithm',
+  attempt: 2,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'four-attempts',
+  proposalId: 'fallback-sample-a8d6e007-a470-435a-8770-82035f9778f3',
+  provider: 'algorithm',
+  attempt: 2,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 3
+}
+[PlannerSelection] {
+  requestId: 'second-groq',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'second-groq',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 2,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'second-groq',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'second-groq',
+  provider: 'gemini',
+  attempt: 2,
+  maxAttempts: 2,
+  category: 'PROVIDER_FAILURE',
+  detail: 'HTTP 503',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'second-groq',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerRecovery] {
+  requestId: 'second-groq',
+  provider: 'groq',
+  attempt: 1,
+  maxAttempts: 2,
+  category: 'SCHEMA_MISMATCH',
+  detail: 'invalid start',
+  transient: true
+}
+[PlannerSelection] {
+  requestId: 'second-groq',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'second-groq',
+  provider: 'groq',
+  attempt: 2,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'second-groq',
+  proposalId: 'groq-756bb72a-a333-4aa6-8df4-441fb79f70c2',
+  provider: 'groq',
+  attempt: 2,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+✔ Gemini succeeds: Groq is never called (37.1882ms)
+✔ Gemini fails: exactly one Groq call, valid result is labelled Groq (23.5127ms)
+✔ both AI tiers fail or Groq is unconfigured: algorithm returns a checked, labelled proposal (46.4075ms)
+✔ semantically invalid Gemini switches to Groq; bad Groq switches to algorithm without keeping foreign POIs (20.2608ms)
+✔ two attempts per tier: Gemini 1/2 → Groq 1/2 → algorithm, with correction feedback and idempotency (26.0626ms)
+✔ second Groq attempt may recover without algorithm fallback (30.9927ms)
+[PlannerSelection] {
+  requestId: 'request-1',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'request-1',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'request-1',
+  proposalId: 'f490b0c4-36f3-4c3e-bd80-1890ba89dbf3',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'request-1',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'request-1',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'hard'
+}
+[PlannerDiagnostic] {
+  requestId: 'request-1',
+  proposalId: 'c4f47638-1d3b-4c22-9210-7a4cb660afc2',
+  provider: 'gemini',
+  attempt: 1,
+  maxAttempts: 1,
+  outcome: 'blocked',
+  validationStatus: 'hard',
+  conflictCodes: [ 'FOREIGN_POI_ID', 'CANDIDATE_NOT_ELIGIBLE' ],
+  requiredChecks: [ { code: 'REQUIRED_COST_UNKNOWN', status: 'unknown' } ]
+}
+[PlannerRecovery] {
+  requestId: 'request-1',
+  provider: 'gemini',
+  attempt: 1,
+  category: 'VALIDATION_FAILED',
+  checks: [
+    'FOREIGN_POI_ID: foreign day1 09:00-10:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'CANDIDATE_NOT_ELIGIBLE: foreign day1 09:00-10:00; foreign 2026-12-10 allowed=[] min=unknownmin',
+    'REQUIRED_COST_UNKNOWN: foreign day1 09:00-10:00; foreign 2026-12-10 allowed=[] min=unknownmin'
+  ]
+}
+[PlannerSelection] {
+  requestId: 'request-1',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'request-1',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'request-1',
+  proposalId: 'acf0de3b-f1c7-4cee-a518-5dd242f693dc',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'request-1',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+✔ generated activity identity is grounded in pinned catalog, not model-provided text (9.7481ms)
+✔ backend rejects past generation dates in destination timezone before provider work (1.637ms)
+✔ disabled AI and missing dataset fail closed (0.9857ms)
+✔ blocked unknown has no fake proposal identity and conflicts retain hard/soft only (8.7775ms)
+✔ dataset refuses missing provenance/hash and invalid hours (2.4748ms)
+✔ strict DTO rejects status injection, invalid day indices and malformed activities (0.5938ms)
+✔ independent validation blocks foreign IDs; no silent repair/fallback (3.4076ms)
+✔ same request replays without second provider call; different payload rejects (4.4458ms)
+[PlannerValidation] {
+  requestId: 'request-1',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'ready'
+}
+[PlannerDiagnostic] {
+  requestId: 'request-1',
+  proposalId: '4af60f66-08c7-47b6-9385-b984299919ad',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'ready',
+  days: 1,
+  activities: 1
+}
+✔ concurrent duplicate and excess request do not call provider twice (13.9934ms)
+[PlannerSelection] {
+  requestId: 'full-cost',
+  catalogCount: 1,
+  candidateCount: 1,
+  candidateIds: [ 'synthetic-01' ]
+}
+[PlannerValidation] {
+  requestId: 'full-cost',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'full-cost',
+  proposalId: 'a6f04ef4-0847-4484-bbbc-80f3572a3441',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'e2e-full-trip',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'e2e-full-trip',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'soft-warning'
+}
+[PlannerDiagnostic] {
+  requestId: 'e2e-full-trip',
+  proposalId: 'adde27c6-7c57-42c4-a28a-870ca75df1ae',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'soft-warning',
+  days: 1,
+  activities: 1
+}
+[PlannerSelection] {
+  requestId: 'e2e-missing-transport',
+  catalogCount: 71,
+  candidateCount: 67,
+  candidateIds: [
+    'catalog150-001', 'catalog150-003', 'catalog150-004',
+    'catalog150-005', 'catalog150-006', 'catalog150-008',
+    'catalog150-009', 'catalog150-016', 'catalog150-017',
+    'catalog150-019', 'catalog150-021', 'catalog150-022',
+    'catalog150-023', 'catalog150-024', 'catalog150-025',
+    'catalog150-026', 'catalog150-027', 'catalog150-028',
+    'catalog150-030', 'catalog150-033', 'catalog150-034',
+    'catalog150-035', 'catalog150-036', 'catalog150-037',
+    'catalog150-038', 'catalog150-039', 'catalog150-040',
+    'catalog150-042', 'catalog150-057', 'catalog150-059',
+    'catalog150-060', 'catalog150-062', 'catalog150-066',
+    'catalog150-072', 'catalog150-075', 'catalog150-076',
+    'catalog150-077', 'catalog150-079', 'catalog150-080',
+    'catalog150-081', 'catalog150-083', 'catalog150-086',
+    'catalog150-087', 'catalog150-089', 'catalog150-090',
+    'catalog150-091', 'catalog150-094', 'catalog150-095',
+    'catalog150-097', 'catalog150-099', 'catalog150-101',
+    'catalog150-102', 'catalog150-103', 'catalog150-104',
+    'catalog150-105', 'catalog150-106', 'catalog150-107',
+    'catalog150-109', 'catalog150-111', 'catalog150-113',
+    'catalog150-117', 'catalog150-120', 'catalog150-130',
+    'catalog150-131', 'catalog150-134', 'catalog150-140',
+    'catalog150-144'
+  ]
+}
+[PlannerValidation] {
+  requestId: 'e2e-missing-transport',
+  provider: 'gemini',
+  attempt: 1,
+  status: 'unknown'
+}
+[PlannerDiagnostic] {
+  requestId: 'e2e-missing-transport',
+  proposalId: '99bf787c-1400-4c66-977a-5c22ffa6aa37',
+  provider: 'gemini',
+  attempt: 1,
+  outcome: 'proposal',
+  validationStatus: 'unknown',
+  days: 1,
+  activities: 1
+}
+✔ AC-037: person daily food and group daily transport have different quantities and sum once (9.4306ms)
+✔ AC-042: absent, stale, mode-mismatched or undersized group rates block full totals instead of zero (3.4471ms)
+✔ AC-039/040/041: budget classification is recalculated on all covered costs, not just tickets (0.7098ms)
+✔ a supplementary policy cannot wash away unknown admission costs or become verified (0.9826ms)
+✔ FR-013/014: generation and independent check use the same supplemental policy and snapshot (1239.0101ms)
+✔ daily policy loader rejects dish-like units instead of treating them as per-person daily cost (10.9529ms)
+✔ Gemini input reserves the same daily food/transport range without changing the canonical budget (0.6363ms)
+✔ AC-037/045: a package already including meals cannot be silently charged a second daily food amount (0.596ms)
+✔ AC-037/045: a package already including local transport cannot be silently double-charged (7.8488ms)
+✔ grounded danang-hoian-v1 policy loads and calculates group transport/meals across verified modes without losing ESTIMATED status (9.0638ms)
+✔ AC-016/039/040/041/042: grounded policy classifies within/risk/over, keeps unselected transport proposal viewable and blocks acceptance (42.0017ms)
+ℹ tests 105
+ℹ suites 4
+ℹ pass 105
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8191.8878

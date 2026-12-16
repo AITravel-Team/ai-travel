@@ -1,0 +1,26 @@
+{
+  "id": "TC-W4-069-A37-01",
+  "ac": "AC-069",
+  "case": "TC-W4-069",
+  "trace": "[AC-069](../../../product/acceptance-criteria.md#ac-069); FR-019, FR-020 / US-016 / VI-2; Must.",
+  "title": "Confirm no-soft batch",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Confirm reviewed draft",
+    "Inspect Timeline for both names"
+  ],
+  "expected": "Both changes visible on Timeline; no extra soft acknowledgment required",
+  "limits": "No-soft UI apply; no observer for number of reducer invocations or auto-save writes",
+  "startedAt": "2026-12-16T14:14:00.568973+00:00",
+  "status": "NOT RUN",
+  "failureKind": "automation-or-environment-error",
+  "error": "Visible accessibility label not found: Xác nhận áp dụng tất cả",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 49, in confirm\n    s.tap(\"Xác nhận áp dụng tất cả\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 81, in tap\n    element = self.find(label)\n              ^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 78, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Xác nhận áp dụng tất cả\n",
+  "actual": [],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:14:17.092906+00:00"
+}
