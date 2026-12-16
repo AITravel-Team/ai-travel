@@ -82,7 +82,7 @@ Gate PR #64 theo skill, chi tiết ở [execution W4-20261216-002](../executions
 | AGENTS.md | Validator `mobile-uiux-pro-max` | FAIL 0/100 (heuristic source; 38/39 error ở file theme) |
 | 7 Wrap up | Khôi phục Wi-Fi/reverse/font, hash `expo-env.d.ts`, `git status` | Đạt |
 
-Điều skill thay đổi so với các lượt trước: mỗi claim phải có lệnh chứng minh trước khi báo; sửa harness phải có red-green; finding được phân loại nguyên nhân trước khi gửi owner. Nhờ vậy W4-20261216-001 tách được 3 loại FAIL giả (locator cũ, stale element, assertion quá rộng) khỏi một finding app thật (`QA-W4-OBS-03`).
+Điều skill thay đổi so với các lượt trước: mỗi claim phải có lệnh chứng minh trước khi báo; sửa harness phải có red-green; finding được phân loại nguyên nhân trước khi gửi owner. Nhờ vậy W4-20261216-001 tách được 3 loại FAIL giả (locator cũ, stale element, assertion quá rộng) khỏi một finding app thật (`QA-W4-OBS-04`).
 
 ## 5. Khi nào dùng / không dùng
 
