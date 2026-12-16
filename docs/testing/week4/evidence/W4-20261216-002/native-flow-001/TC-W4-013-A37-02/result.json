@@ -1,0 +1,52 @@
+{
+  "id": "TC-W4-013-A37-02",
+  "ac": "AC-013",
+  "case": "TC-W4-013",
+  "trace": "[AC-013](../../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+  "title": "Generate mock and open Timeline",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Submit valid form",
+    "Wait for Timeline",
+    "Read budget and mock disclosure"
+  ],
+  "expected": "Timeline mock opens with group total 900000 VND and mock disclosure",
+  "limits": "No claim of real AI or full feasibility",
+  "startedAt": "2026-12-16T14:49:50.915106+00:00",
+  "status": "FAIL",
+  "failureKind": "assertion-mismatch-needs-triage",
+  "error": "Expected text missing from rendered UI: Dữ liệu mẫu",
+  "actual": [
+    {
+      "field": "date",
+      "requested": "2026-12-20",
+      "actualAfterInput": "2026-12-20"
+    },
+    {
+      "field": "days",
+      "requested": "2",
+      "actualAfterInput": "2"
+    },
+    {
+      "field": "people",
+      "requested": "3",
+      "actualAfterInput": "3"
+    },
+    {
+      "field": "Tổng ngân sách chuyến đi bằng VND, bắt buộc",
+      "requested": "900000",
+      "actualAfterInput": "900000"
+    },
+    {
+      "label": "Tạo lịch trình",
+      "enabled": true,
+      "expected": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:50:31.553172+00:00"
+}

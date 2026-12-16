@@ -1,0 +1,3 @@
+{"input": "real-after-discard (run 004)", "expectedPass": true, "oldAssertion": false, "newAssertion": true, "activity1Start": "09:15"}
+{"input": "simulated-defect", "expectedPass": false, "oldAssertion": false, "newAssertion": false, "activity1Start": "12:00"}
+{"redGreen": "PASS"}
