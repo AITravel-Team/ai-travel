@@ -98,3 +98,10 @@ Tổng hợp assertion native cuối lượt: 37 PASS, 0 FAIL, 1 NOT RUN trên 3
 | QA-W4-064/077-REGRESSION | VERIFIED tại lớp Node/mock | Hai test mới về stale check sai draft và explicit Save boundary PASS trong full suite 87/87. Không thay API/native storage. [Test source](../../../../apps/mobile/tests/integration/week4RemainingContracts.test.mjs). |
 
 Kết quả native hiện hành: 44 variant groups có latest status **41 PASS, 1 FAIL, 2 NOT RUN**; lịch sử 49 attempts gồm **41 PASS, 3 FAIL, 5 NOT RUN**. Không có app fix/build mới nhận bàn giao; không đề nghị đóng issue. Emulator được kiểm tra/khôi phục; [execution](../executions/W4-20261203-004.md) nêu giới hạn từng case.
+
+## Cập nhật W4-20261216-001/002 — native storage rerun trên main mới
+
+| Finding | Trạng thái hiện hành | Actual / evidence / bước tiếp theo |
+| --- | --- | --- |
+| QA-W4-OBS-04 | OPEN; chưa xác nhận app defect; chờ M06/M07 triage và M01 xác nhận yêu cầu nhãn mock trong luồng DS3 | `TC-W4-013-A37-02` FAIL ở 3 lượt (W4-20261216-001 run 005, W4-20261216-002): chạy mock, Planner DS3 không có nhãn `Dữ liệu mẫu`. `HeritagePlannerScreen.tsx:92` luôn ghi gửi đến dịch vụ AI; Timeline của lịch chưa lưu hiện `Lịch trình đã lưu · Chưa có thông tin nguồn tạo` (`itineraryOrigin.ts:13`). [Execution](../executions/W4-20261216-001.md#finding-mới). Lượt 16/12 ban đầu ghi nhầm ID `QA-W4-OBS-03` (đã dùng cho TalkBack), đã đổi sang `QA-W4-OBS-04`. |
+| QA-W4-NATIVE-STORAGE | PASS giới hạn trên `5e6e141` | `TC-W4-077-A37-01/02`, `TC-W4-079-A37-01` PASS; `TC-W4-084-A37-01` PASS chỉ warm. Lỗi đọc/ghi native, dữ liệu 0.1 NOT RUN; cold-start offline BLOCKED (cần APK). [Execution](../executions/W4-20261216-001.md) |
