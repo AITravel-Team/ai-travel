@@ -2,7 +2,7 @@
 
 Status: READY-PREP
 Owner: M02
-Updated: 2026-12-02
+Updated: 2026-12-16
 
 ## 1. Purpose
 
@@ -12,6 +12,9 @@ status of POI candidates in the Da Nang–Hoi An MVP scope.
 This is an audit register, not an approved database schema or seed file.
 
 ## 2. Research candidates
+
+The four records below remain research samples; they do not enumerate
+the separate 71-record Catalog71 v2 release (Section 12).
 
 | Record ID | Name | Internal source | External source URL | Usage rights | Last checked | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -64,16 +67,23 @@ or a mock fixture.
 
 ## 7. Current assessment
 
-Candidate source pages have been identified and inspected for relevance.
-No field-level verification or usage-rights assessment has been completed.
+Candidate pages for the four research samples were inspected for
+relevance on 2026-12-02. Catalog71 v2 has a separate, limited
+verification snapshot: two fields for one POI are source-verified;
+no whole POI or cost-coverage entry is marked verified. Usage rights
+for source data and images are not fully assessed.
 
 Status: READY-PREP.
-No operational POI dataset readiness is claimed.
+The existence and local use of a catalog release do not establish
+dataset, public-release, or seed readiness.
 
 ## 8. Preliminary source landscape
 
 The following sources are research candidates only.
-No provider has been selected or approved for production use.
+No source has been approved as an authoritative source for all
+production fields. Catalog71 uses OSM references for candidate
+identity/location and records ODbL attribution, but the applicable
+reuse and redistribution obligations still require review.
 
 | Source | Potential use | License / usage consideration | Assessment |
 | --- | --- | --- | --- |
@@ -160,3 +170,50 @@ Inspection scope: Page availability and relevance only.
 - No record is promoted to VERIFIED by this inspection.
 
 Overall status: SOURCE PAGES INSPECTED; FIELD AND RIGHTS REVIEW INCOMPLETE.
+
+## 12. Catalog71 v2 evidence snapshot — 2026-12-11
+
+This section records the repository artifacts as found; it is not a
+team/PO acceptance or a legal opinion.
+
+| Artifact | Recorded state | Limitation |
+| --- | --- | --- |
+| [Release](verification-20261211/releases/catalog150-planner71-20261211-v2/release.json) | 71 unique IDs; 40 Đà Nẵng, 31 Hội An | No approved mapping to the four research IDs or three mock IDs |
+| [Source candidates](verification-20261211/releases/catalog150-planner71-20261211-v2/source-candidates.json) | 71 unique candidate keys; `catalog150:NNN` matches release `catalog150-NNN` by suffix | Candidate metadata is not a provider license record; sourceRefs are absent for duration on 58 records, opening windows on 58, and budget estimates on 60 |
+| [Source relations](verification-20261211/releases/catalog150-planner71-20261211-v2/source-relations.json) | Records component/admission relationships | Explicitly does not inherit hours/prices or assume child attractions are free |
+| [Source evidence](verification-20261211/source-evidence.json) | Two museum fields are source-verified; conflicting market-hour claims remain estimated | Does not verify every field or POI |
+| [Verification report](verification-20261211/verification-report.json) | 71 records/unique IDs; six recorded regression cases pass | 0 whole POIs verified; 0 verified coverage entries |
+| [Activation record](verification-20261211/activation.json) | Local API restart and one live Gemini request are recorded for 69 candidates | Not evidence of MySQL import, production deployment, or complete pilot |
+| [Cover manifest](../../apps/mobile/src/assets/poi-covers/manifest.json) | 71 covers, all `license=UNKNOWN`; `publicReleaseApproved=false` | User authorization to use images in-app is not an independent license |
+
+### Field coverage and price cautions
+
+- All 71 durations are `estimated`. Opening hours are present for all
+  71 records, with seven weekday keys; 70 are `estimated`, one is
+  `verified`, and no date-specific exceptions are recorded. An empty
+  exception map is not proof that no real-world exceptions exist.
+- All 71 cost items use `person` basis. Seventeen candidate budgets
+  use `ASSUMED_FREE_NOT_CONFIRMED` and map exactly to 17 `0–0 VND`
+  `estimated` release items. Only the museum's separate zero-price
+  item is verified by its operator source.
+- All 71 records have `costCoverage.complete=true` and non-empty
+  exclusions. M03 domain emits a soft partial-budget warning for
+  excluded scope; do not describe this as complete trip-cost coverage.
+- `validUntil` is an internal recheck deadline, not a provider
+  guarantee. Estimated values may support planning under the current
+  domain behavior but are not verified facts.
+
+### Rights and review status
+
+The release has `rightsStatus=approved` on all 71 records. Its
+`reviewedBy` text refers to user authorization for initial Planner
+integration; this does not independently establish each provider's
+terms for collection, storage, display, or redistribution. OSM
+attribution is recorded in provenance, but ODbL obligations still
+require review for the intended distribution. Image licenses remain
+unknown for all 71 covers.
+
+The AC-001 checklist remains awaiting team/PO review. Do not promote
+the release, its fields, or its images to fully verified or
+public-release-approved based on activation, regression tests, or
+user authorization alone.
