@@ -764,3 +764,15 @@ Người dùng yêu cầu sửa từng chặng đi bộ, định vị điện th
 ## USER-MAP-UTILITIES — Tích hợp GeoJSON tiện ích
 
 Người dùng giao nhậpfile `export (1).geojson` vịtrí công an/bệnh viện/hiệu thuốc. [FR-033.7/AC042–047](initiatives/embedded-map/utilities.md):lớp tiện ích riêng trên Map,không đưa vào Planner/catalog du lịch; giữ nguồn/unverified,review3 bản ghi nghi vấn. Không commit/push/DB.
+
+## PO-2026-12-13-01 — Quản lý chuyến đi đã lưu
+
+PO xác nhận AC-089 và AC-092 ngày 13/12/2026. Tên chuyến đi bỏ khoảng trắng hai đầu, dài 1–80 ký tự, được phép trùng. Chặn xóa chuyến đang mở. Chuyến khác chỉ được xóa sau khi xác nhận. Quyết định áp dụng cho bản lưu cục bộ, không thay đổi nội dung lịch trình hoặc xác nhận nghiệm thu thiết bị.
+
+## PO-2026-12-13-02 — Độ phù hợp, lưu trữ và chuyển điểm
+
+- AC-036. Mỗi POI tính một lần. Ít nhất 50% điểm khớp một thẻ sở thích, ít nhất 80% lịch Gemini đủ điều kiện đạt. Báo riêng lịch không sở thích và lịch dự phòng.
+- AC-100. Giữ bản lưu trên thiết bị đến khi xóa chuyến hoặc dữ liệu app. Chỉ giữ log kỹ thuật tối thiểu, công bố riêng chính sách bên thứ ba.
+- AC-109. Dự phòng 10 phút mỗi chặng, đủ đúng biên thì đạt, thiếu thì cảnh báo. Thiếu nguồn hoặc sai phương tiện thì chưa xác định. Giữ các chặn an toàn.
+
+Quyết định chốt expected. Kết quả pilot và cấu hình triển khai cần bằng chứng riêng.
