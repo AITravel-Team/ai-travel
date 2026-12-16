@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-04
+updated: 2026-12-16
 task: W4-07
 owner: M07
 review_status: pending
@@ -74,3 +74,26 @@ PO yêu cầu hoàn thiện tương thích sau khi PR #49 được merge. Đã �
 - NOT RUN: hydrated UI interaction, native iOS/Android, accessibility và DS3-P01. Tests reducer không chứng minh UI race/native PASS.
 - Soft acknowledgment representation, correlation orchestration, dataset/cost ledger/range và Save integration vẫn pending theo contracts; không tự đóng Issue #41 hoặc AC/release gates.
 - M03/M09 cần review lại head sau sửa; không coi các review cũ là xác nhận commit mới.
+
+## Cập nhật kiểm thử màn hình & bàn giao Week 4 / chuẩn bị Week 5 — 16/12/2026
+
+Thực hiện trên nhánh `feat/week4-m07-itinerary-tests` (từ `main` `5e6e141`, gồm commit `fd2e015`) để hoàn thiện phần kiểm thử màn hình M07 sau khi `packages/domain`, `apps/api`, `TripCostSummary`, `onAcknowledge` (`soft-warning`) và bản đồ đã lên `main`:
+
+- **Bổ sung test component cho `SC-03 / SC-04 / SC-05`:** [itineraryScreens.test.mjs](../../../apps/mobile/tests/components/itineraryScreens.test.mjs) (`7` test cases dùng `renderHost.mjs`):
+  - `SC03_TimelineView`: giới hạn 1–3 ngày, thông báo `unknown` khi thiếu giá, nút mở bản đồ (`onOpenMap`), trạng thái lịch rỗng khóa Sửa/Lưu, trạng thái `saving` (`ActivityIndicator`/busy) và `saveFeedback` lỗi.
+  - `SC04_DraftEditingView`: báo lỗi inline `HH:mm` trên chuỗi có khoảng trắng (`' 09:00 '`), khóa xem lại khi tên trống, giữ nguyên `poiId` khi sửa, xử lý ngày rỗng.
+  - `SC05_ReviewConfirmationView`: luồng `soft-warning` yêu cầu bấm xác nhận đã đọc (`onAcknowledge`) mới mở khóa `Xác nhận áp dụng tất cả`, và khóa nút xác nhận khi `checking` / `error` / `hard conflict` trong khi vẫn giữ nút quay lại sửa / từ chối.
+- **Kết quả kiểm tra thực tế (chạy lại sau lần cập nhật cuối):**
+  - `itineraryScreens.test.mjs`: **PASS — 7/7 tests** (`0` fail, `0` skip).
+  - Full mobile `test:week4` (`tests/storage/*.test.mjs`, `tests/itinerary/*.test.mjs`, `tests/integration/*.test.mjs`, `tests/components/*.test.mjs`, `src/features/*/__tests__/*.test.mjs`): **PASS — 307/307 tests** (`0` fail, `0` skip).
+  - `corepack pnpm --filter @ai-travel/mobile exec tsc --noEmit`: **PASS** (exit code `0`).
+  - `EXPO_NO_TELEMETRY=1 corepack pnpm --filter @ai-travel/mobile exec expo export --platform web`: **PASS** (1035 modules, 15 web route bundles gồm `timeline`, exit code `0`).
+  - `run_all.py apps/mobile/src/features/itinerary`: **PASS (with polish items)** — Score `33/100` (`0` error, `20` warning, `7` suggestion ở `state_coverage`).
+  - `git diff --check`: **PASS** (chỉ cảnh báo LF/CRLF trên Windows).
+  - **Vẫn `NOT RUN`:** Interactive browser UAT / Native iOS & Android device QA / `DS3-P01` trên bản `main` mới này.
+
+### Hướng dẫn luồng sử dụng & kiểm tra UAT (`SC-03 → SC-04 → SC-05` — đầu vào Week 5)
+
+1. **`SC-03` (Xem lịch trình & ngân sách):** Kiểm tra lịch trình hiển thị tối đa 1–3 ngày, thẻ tổng quan ngân sách (`TripCostSummary`), cảnh báo `unknown` nếu thiếu giá, nút **Xem lịch trình trên bản đồ** (`onOpenMap`), nút **Chỉnh sửa** và **Lưu lịch trình**.
+2. **`SC-04` (Chỉnh sửa bản nháp):** Sửa tên hoặc giờ `Bắt đầu` / `Kết thúc` (định dạng `HH:mm`, không khoảng trắng thừa, giờ kết thúc > giờ bắt đầu) mà không làm đổi lịch trình chính thức hay `poiId` gốc; bấm **Kiểm tra & xem lại** để sang `SC-05` hoặc **Hủy thay đổi** để mở hộp thoại xác nhận bỏ nháp.
+3. **`SC-05` (Xem lại & xác nhận nhóm):** Kiểm tra diff trước/sau, các xung đột/hệ quả; nếu có `soft-warning` từ server thì bấm **Tôi đã đọc và chấp nhận cảnh báo** trước khi bấm **Xác nhận áp dụng tất cả**, hoặc chọn **Sửa tiếp, giữ bản nháp** / **Không áp dụng thay đổi**.
