@@ -280,6 +280,34 @@ function usePrototypeState() {
     setFeedback(null);
     router.replace('/timeline');
   }
+  async function manageSaved(record: LocalRecord, change: Parameters<typeof tripStorage.manage>[1]) {
+    if (saveLock.current) throw new Error('BUSY');
+    saveLock.current = true;
+    try {
+      const next = await tripStorage.manage(record, change, itinerary?.id);
+      setRecords(next);
+      setFeedback(null);
+      if (change.kind === 'delete') {
+        const id = record.itinerary.id;
+        setSavedOrigins(old => {
+          const updated = {...old};
+          delete updated[id];
+          return updated;
+        });
+        try {
+          const prefix = '@ai_travel_trip_presentation_v1/' + encodeURIComponent(id);
+          const keys = (await AsyncStorage.getAllKeys()).filter(k => k === prefix || k.startsWith(prefix + '/'));
+          if (keys.length) await AsyncStorage.multiRemove(keys);
+        } catch {
+          return 'Đã xóa chuyến đi nhưng chưa dọn được dữ liệu dự toán trên thiết bị.';
+        }
+      }
+      return change.kind === 'rename' ? 'Đã đổi tên chuyến đi.' : 'Đã xóa chuyến đi.';
+    } finally {
+      saveLock.current = false;
+    }
+  }
+
   async function loadSaved() {
     setReadStatus('loading');
     try {
@@ -373,6 +401,7 @@ function usePrototypeState() {
     readStatus,
     unreadableSavedCount,
     savedOrigins,
+    manageSaved,
     loadSaved,
     save,
     saving,

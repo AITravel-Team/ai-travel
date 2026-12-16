@@ -3,7 +3,7 @@ import { minutes, statusFor, validateItinerary, type CatalogPoi, type Itinerary,
 import type { PlannerMetadataMap } from './planner-context';
 /** Estimate only; null is unknown, never zero travel by default. */
 export function estimatedTransfer(from: CatalogPoi['coordinates'], to: CatalogPoi['coordinates'], transport?: string): number | null {
-    if (!from || !to)
+    if (!from || !to || !transport || !['Ô tô','Xe máy','Đi bộ'].includes(transport))
         return null;
     const rad = Math.PI / 180, lat = (to.lat - from.lat) * rad, lng = (to.lng - from.lng) * rad;
     const distance = 12742 * Math.asin(Math.min(1, Math.sqrt(Math.sin(lat / 2) ** 2 + Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(lng / 2) ** 2)));
@@ -45,9 +45,13 @@ export function validatePlanner(itinerary: Itinerary, pois: readonly CatalogPoi[
                 summary.requiredChecks.push({ code: 'TRAVEL_COORDINATES_UNKNOWN', status: 'unknown', message: 'Thiếu tọa độ để kiểm tra khoảng di chuyển.', activityIds: [previous.id, next.id] });
                 continue;
             }
-            const estimatedMinutes = estimatedTransfer(from, to, itinerary.inputSnapshot.transport)!;
+            const estimatedMinutes = estimatedTransfer(from, to, itinerary.inputSnapshot.transport);
+            if (estimatedMinutes === null) {
+                summary.conflicts.push({ code:'TRAVEL_MODE_UNKNOWN', severity:'soft', message:'Chưa xác định thời gian chuyển điểm do thiếu phương tiện phù hợp.', activityIds:[previous.id,next.id] });
+                continue;
+            }
             const gap = (minutes(next.start) ?? 0) - (minutes(previous.end) ?? 0);
-            summary.conflicts.push({ code: gap < estimatedMinutes ? 'TRAVEL_GAP_RISK' : 'TRAVEL_ESTIMATED', severity: 'soft', message: gap < estimatedMinutes ? `Khoảng nghỉ ${gap} phút ngắn hơn dự toán di chuyển ${estimatedMinutes} phút; cần xem lại.` : 'Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.', activityIds: [previous.id, next.id] });
+            summary.conflicts.push({ code: gap < estimatedMinutes ? 'TRAVEL_GAP_RISK' : 'TRAVEL_ESTIMATED', severity: 'soft', message: gap < estimatedMinutes ? `Khoảng nghỉ ${gap} phút ngắn hơn dự toán di chuyển ${estimatedMinutes} phút (gồm 10 phút dự phòng); cần xem lại.` : 'Ước tính từ tọa độ gồm 10 phút dự phòng. Chưa xác minh tuyến đường.', activityIds: [previous.id, next.id] });
         }
     }
     summary.status = statusFor(summary.conflicts, summary.requiredChecks);

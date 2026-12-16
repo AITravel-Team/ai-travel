@@ -15,12 +15,14 @@ export default function Privacy() {
       />
       <SectionHeading
         title="Chỉ lưu lịch đã xác nhận"
-        subtitle="Lưu thủ công từ Timeline. Bản nháp chưa được yêu cầu lưu lâu dài."
+        subtitle="Chuyến đi đã lưu được giữ trên thiết bị đến khi bạn xóa chuyến hoặc xóa dữ liệu ứng dụng. Bản nháp chưa xác nhận không được lưu cùng chuyến."
       />
       <SectionHeading
         title="Khi sử dụng dịch vụ tạo lịch"
         subtitle="Trong chế độ kết nối API, nhu cầu chuyến đi, ngân sách và lựa chọn của bạn được gửi tới máy chủ và dịch vụ AI để tạo đề xuất. Không nhập tên, số điện thoại hoặc thông tin nhạy cảm vào sở thích."
       />
+      <SectionHeading title="Bộ nhớ tạm trên máy chủ" subtitle="Máy chủ giữ kết quả tạo lịch trong bộ nhớ tạm 5 phút sau khi xử lý xong để tránh tạo lặp khi gửi lại cùng yêu cầu. Nhật ký Planner chỉ ghi thông số kỹ thuật, không ghi nội dung chuyến đi." />
+      <SectionHeading title="Dữ liệu gửi đến Gemini" subtitle="Google công bố giữ yêu cầu, ngữ cảnh và phản hồi trong 55 ngày cho mục đích giám sát lạm dụng và nghĩa vụ pháp lý. Với dịch vụ miễn phí, nội dung có thể được người đánh giá xem và dùng để cải thiện sản phẩm. Xóa lịch trên máy không xóa dữ liệu Google đã nhận." />
       <SectionHeading
         title="Giới hạn khi mất mạng"
         subtitle="Bạn có thể đọc chuyến đi đã lưu trên thiết bị; tạo lịch và kiểm tra ràng buộc mới cần kết nối dịch vụ."

@@ -379,3 +379,45 @@ test('AC-083 an unsupported record sharing an ID also makes that ID ambiguous', 
  storage.seed(SAVED_TRIPS_KEY,JSON.stringify(records));
  assert.deepEqual(await repo.listRecoverable(),{records:[],unreadableCount:2});
 });
+
+test('rename preserves the snapshot, permits duplicate titles and survives a subsequent save', async () => {
+  const memory = createMemoryStorage();
+  const trips = createTripStorage(memory);
+  await trips.save(itinerary('a'));
+  await trips.save(itinerary('b'));
+  const a = await trips.get('a');
+  const b = await trips.get('b');
+  const rename = title => ({kind:'rename',title});
+  for (const invalid of ['  ', 'x'.repeat(81)])
+    await assert.rejects(trips.manage(a,rename(invalid)), /INVALID_TITLE/);
+  memory.failNextWrite();
+  await assert.rejects(trips.manage(a,rename('A')));
+  assert.deepEqual(await trips.get('a'),a);
+  const title = 'ế'.repeat(80);
+  await trips.manage(a,rename('  '+title+'  '),'a');
+  assert.deepEqual(await trips.get('a'),{...a,title});
+  assert.deepEqual(await trips.get('b'),b);
+  await trips.manage(b,rename(title));
+  await trips.save(a.itinerary);
+  assert.deepEqual((await createTripStorage(memory).list()).map(r=>r.title),[title,title]);
+});
+
+test('delete refuses active, stale and failed writes and touches only the chosen ID', async () => {
+  const memory = createMemoryStorage();
+  const trips = createTripStorage(memory);
+  await trips.save(itinerary('a'));
+  await trips.save(itinerary('b'));
+  const a = await trips.get('a');
+  const b = await trips.get('b');
+  const remove = {kind:'delete'};
+  await assert.rejects(trips.manage(a,remove,'a'),/ACTIVE_TRIP/);
+  memory.failNextWrite();
+  await assert.rejects(trips.manage(a,remove,'b'));
+  assert.deepEqual(await trips.list(),[b,a]);
+  await trips.manage(a,{kind:'rename',title:'A'});
+  await assert.rejects(trips.manage(a,remove,'b'),/STALE_RECORD/);
+  await trips.manage(await trips.get('a'),remove,'b');
+  assert.deepEqual(await createTripStorage(memory).list(),[b]);
+  await trips.manage(b,remove);
+  assert.deepEqual(await trips.list(),[]);
+});

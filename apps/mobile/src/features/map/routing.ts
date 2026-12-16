@@ -64,3 +64,13 @@ export function routeErrorMessage(error?:string){
   default:return 'Chưa kết nối được dịch vụ tuyến đường; kiểm tra mạng rồi thử lại.';
  }
 }
+
+/** Only the route requested for the trip mode and the exact adjacent pair can check a gap. */
+export function scheduledLegSeconds(result:RouteResult|undefined,points:readonly MapPoint[],from:MapPoint,transport?:string){
+ const mode=initialRoutingMode(transport);
+ if(!result || !mode || mode!==result.mode || result.provider!==PROVIDER || result.requestKey!==routeKey(points,mode))return null;
+ const pair=routingPairs(points).find(p=>p.from.key===from.key);
+ if(!pair || !validMapCoordinates(pair.from.coordinates) || !validMapCoordinates(pair.to.coordinates))return null;
+ const leg=result.legs.find(l=>l.dayIndex===from.dayIndex && l.fromKey===from.key && l.toKey===pair.to.key);
+ return leg && !leg.error && leg.durationSeconds!==null && Number.isFinite(leg.durationSeconds) && leg.durationSeconds>=0 ? leg.durationSeconds : null;
+}

@@ -26,3 +26,24 @@ test('HTTP400 routing errors retain provider meaning instead of generic rejectio
 test('single-leg retry preserves good geometry and requests only the failed pair',async()=>{let calls=[];let first=true;const third=point('third',1,{lat:16.08,lng:108.24});const points=[a,b,third];const client=createRoutingClient({intervalMs:0,fetcher:async url=>{calls.push(url);if(first&&url.includes('108.23,16.06;108.24,16.08'))return response({code:'NoRoute'},400);return response(body());}});const before=JSON.stringify(points);const partial=await client.route(points,'foot',controller().signal);assert.equal(partial.complete,false);assert.equal(partial.distanceMeters,null);assert.equal(partial.paths.length,1);const retained=JSON.stringify(partial.paths[0]);calls=[];first=false;const repaired=await client.route(points,'foot',controller().signal,{previous:partial,fromKey:b.key,toKey:third.key});assert.equal(calls.length,1);assert.ok(calls[0].includes('108.23,16.06;108.24,16.08'));assert.equal(repaired.complete,true);assert.equal(repaired.paths.length,2);assert.equal(JSON.stringify(repaired.paths[0]),retained);assert.equal(JSON.stringify(points),before);assert.equal(partial.complete,false);});
 test('retry refuses stale day/profile/order before any external call',async()=>{let calls=0;const client=createRoutingClient({intervalMs:0,fetcher:async()=>{calls++;return response(body())}});const old=await client.route([a,b],'car',controller().signal);calls=0;await assert.rejects(client.route([a,b],'foot',controller().signal,{previous:old,fromKey:a.key,toKey:b.key}),/RETRY_INPUT_CHANGED/);assert.equal(calls,0);});
 test('failure diagnostics distinguish rate limit, timeout, missing road and snapping',()=>{const codes=['RATE_LIMIT','TIMEOUT','NO_ROUTE','NO_SEGMENT','SNAP_TOO_FAR','FERRY_UNSUPPORTED','GPS_MISSING','RESPONSE_INVALID'];assert.equal(new Set(codes.map(routeErrorMessage)).size,codes.length);assert.match(routeErrorMessage('SNAP_TOO_FAR'),/500 m/);assert.match(routeErrorMessage('unknown'),/kết nối/);});
+
+test('route comparison uses only measured legs with usable schedule times',()=>{
+ const {transferNote}=loadComponent('src/features/map/mapPresentation.ts');
+ assert.match(transferNote('09:00','09:20',661),/Thiếu khoảng 2 phút/);
+ assert.match(transferNote('09:00','09:20',600),/Khoảng chuyển điểm 20 phút/);
+ assert.match(transferNote('09:00','09:20',601),/Thiếu khoảng 1 phút/);
+ assert.match(transferNote('09:10','09:00',300),/trùng giờ/);
+ assert.match(transferNote(null,'09:10',120),/Chưa đủ/);
+ assert.match(transferNote('09:00','09:10',null),/Chưa đủ/);
+});
+
+test('AC-109 rejects mismatched source, day, pair, stale route or mode',()=>{
+ const {scheduledLegSeconds}=loadComponent('src/features/map/routing.ts');
+ const leg={dayIndex:a.dayIndex,fromKey:a.key,toKey:b.key,durationSeconds:300};
+ const result={requestKey:routeKey([a,b],'foot'),mode:'foot',provider:'FOSSGIS / OSRM',legs:[leg]};
+ const check=(r,transport)=>scheduledLegSeconds(r,[a,b],a,transport);
+ assert.equal(check(result,'Đi bộ'),300);
+ for(const mode of ['Ô tô','Xe máy',undefined])assert.equal(check(result,mode),null);
+ for(const change of [{provider:''},{requestKey:'stale'},{legs:[{...leg,dayIndex:2}]},{legs:[{...leg,toKey:'wrong'}]},{legs:[{...leg,error:'timeout'}]}])
+   assert.equal(check({...result,...change},'Đi bộ'),null);
+});

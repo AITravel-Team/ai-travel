@@ -1,3 +1,4 @@
+import {transferNote} from './mapPresentation';
 import {utilityIconSources} from './utilityIcons';
 import utilityData from './utilityData.json';
 import {utilityLabels,type UtilityKind,type UtilityPoint} from './utilityImport';
@@ -23,7 +24,7 @@ import {DestinationCover} from '../discovery/DestinationCover';
 import {poiCoverSource} from '../discovery/poiCoverImages';
 import {mapDayColor,mapPoiDetails,nearestDetent,routeLegLabel,sheetDetents,stopTime} from './mapPresentation';
 import {directionUrls,openDirections} from './directions';
-import {createRoutingClient,routeErrorMessage,initialRoutingMode,routeKey,routingPairs,type RouteResult,type RoutingMode} from './routing';
+import {scheduledLegSeconds,createRoutingClient,routeErrorMessage,initialRoutingMode,routeKey,routingPairs,type RouteResult,type RoutingMode} from './routing';
 const EMPTY:never[]=[];
 const COLORS=[t.color.action.primary,primitiveTokens.color.warning,primitiveTokens.color.info];
 const routingClient=createRoutingClient({headers:Platform.OS==='web'?undefined:{'User-Agent':'AITravel/0.1 (+https://github.com/AITravel-Team/ai-travel)'}});
@@ -138,7 +139,7 @@ export function MapScreen({state,itinerary,initialMode,initialPoiId,draftActive,
    </View>
    {isSelected&&(point.utilityKind?utilityCard:selectedCard)}
    {isSelected&&directionError&&<Text accessibilityLiveRegion="polite" style={[type.body,s.sub]}>{directionError}</Text>}
-   {leg&&<Text style={[type.caption,s.leg,{borderColor:dayColor(point.dayIndex)}]}>{leg.distanceMeters!==null&&leg.durationSeconds!==null?'↓ '+routeLegLabel(leg.distanceMeters,leg.durationSeconds):'↓ '+routeErrorMessage(leg.error)}</Text>}
+   {leg&&<Text style={[type.caption,s.leg,{borderColor:dayColor(point.dayIndex)}]}>{leg.distanceMeters!==null&&leg.durationSeconds!==null?'↓ '+routeLegLabel(leg.distanceMeters,leg.durationSeconds):'↓ '+routeErrorMessage(leg.error)}{'\n'}{transferNote(point.end,points.find(p=>p.key===leg.toKey)?.start,scheduledLegSeconds(result,points,point,itinerary?.inputSnapshot.transport))}</Text>}
   </View>;
  };
  const selectMode=(m:'places'|'itinerary'|'utilities')=>{setMode(m);setSelected(null);setDetent(1);setDirectionError(null);};

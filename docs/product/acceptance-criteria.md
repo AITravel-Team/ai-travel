@@ -25,7 +25,7 @@ amendment_record: PO-2026-12-07-01
 
 
 
-Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), baseline lịch sử có9expected incomplete. [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt4Must018/022/065/083; còn5conditional036/089/092/100/109. Execution phải xem báo cáo có ngày, không suy PASS từ tài liệu.
+Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), baseline lịch sử có9expected incomplete. [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt4Must018/022/065/083; PO chốt AC-089 và AC-092 ngày 13/12/2026, đồng thời chốt quy tắc AC-036, AC-100 và AC-109. Execution phải xem báo cáo có ngày, không suy PASS từ tài liệu.
 
 **AC ID** ổn định AC-001 trở đi được cấp theo scenario, không là test result. Một AC có Given/When/Then là observable logical behavior, không tự là API/schema/enum hoặc technical handoff. Mỗi criterion liên kết story/FR/BR; conditional scope kế thừa story, không tự chọn triển khai Could.
 
@@ -614,17 +614,19 @@ Context: [US-009](user-stories.md#us-009); Should; VI-3.
 
 <a id="ac-036"></a>
 
-### AC-036 — Relevance rubric chưa khóa
+### AC-036 — Độ phù hợp theo sở thích
 
 **Given** AI trả lịch theo preference và cần đánh giá mức phù hợp.
 
-**When** output được đánh giá với persona/tag constraints.
+**When** pilot đối chiếu sở thích với thẻ danh mục của từng POI duy nhất sau khi kiểm tra độc lập và đủ điều kiện nhận lịch.
 
-**Then** kết quả fit theo rubric/target chưa được xác định nên criterion này INCOMPLETE/BLOCKED, không có PASS relevance hoặc ngưỡng tự đặt.
+**Bằng chứng kỹ thuật** — Báo cáo riêng Gemini, thuật toán dự phòng, không có sở thích và sở thích chưa ánh xạ. Tỷ lệ khớp của từng lịch là số POI khớp ít nhất một thẻ chia cho số POI duy nhất. Đây là độ khớp danh mục, không chứng minh mức hài lòng.
+
+**Then** lịch Gemini đạt nếu ít nhất 50% POI khớp. Tối thiểu 80% lịch đủ điều kiện phải đạt. Sở thích không ánh xạ được tính không khớp và báo riêng. Loại lịch không có sở thích và lịch dự phòng. Không chốt kết quả khi mẫu chưa đủ, có lỗi hoặc không có lịch đánh giá được.
 
 - **Story / FR / BR:** [US-009](user-stories.md#us-009); [FR-009](prd-functional-requirements.md#fr-009); BR-01, BR-03, BR-04 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Non-functional / Pending; Scenario nghiệp vụ trong FR.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-06: rubric và target relevance chưa có baseline; policy grounded/tag đã kiểm ở AC khác, quality verdict còn blocked.; xem [pending register](prd.md#pending-decisions).
+- **Spec Readiness / Pending:** SPECIFIED_LOGICAL — PO-2026-12-13-02. Nghiệm thu vận hành riêng.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-010 — Hiểu dự toán khác ngân sách đầu vào
@@ -1475,17 +1477,17 @@ Context: [US-021](user-stories.md#us-021); Should; VI-4.
 
 <a id="ac-089"></a>
 
-### AC-089 — Title validation còn pending
+### AC-089 — Quy tắc tên chuyến đi
 
-**Given** title nhập rỗng/dài/chạm biên chưa có policy được duyệt.
+**Given** tôi nhập tên chuyến đi.
 
 **When** tôi lưu tên mới.
 
-**Then** expected nhận/chặn/format cho biên đó chưa xác định, criterion INCOMPLETE/BLOCKED; không tự truncate hoặc đặt độ dài tối đa.
+**Then** bỏ khoảng trắng hai đầu, nhận 1–80 ký tự, cho phép trùng tên. Báo lỗi và giữ tên cũ nếu ngoài giới hạn. PO xác nhận 13/12/2026.
 
 - **Story / FR / BR:** [US-021](user-stories.md#us-021); [FR-026](prd-functional-requirements.md#fr-026); BR-09 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Input Validation / Pending; EC-20.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 title policy/limits/active-record representation cần review trước executable AC.; xem [pending register](prd.md#pending-decisions).
+- **Spec Readiness / Pending:** SPECIFIED_LOGICAL — PO xác nhận ngày 13/12/2026. Kiểm thử thiết bị riêng.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-022 — Xóa một chuyến có chủ đích
@@ -1524,17 +1526,17 @@ Context: [US-022](user-stories.md#us-022); Should; VI-4.
 
 <a id="ac-092"></a>
 
-### AC-092 — Delete active record chưa quyết định
+### AC-092 — Bảo vệ chuyến đang mở
 
 **Given** record được chọn xóa đang là current được mở.
 
-**When** tôi xác nhận xóa record đó.
+**When** tôi muốn xóa record đó.
 
-**Then** expected current/save-later cuối cùng còn INCOMPLETE/BLOCKED theo PD-08; không tự chọn reset/giữ current hoặc tự khôi phục record để báo pass.
+**Then** chặn xóa chuyến đang mở. Chuyến khác chỉ được xóa sau xác nhận. PO xác nhận 13/12/2026.
 
 - **Story / FR / BR:** [US-022](user-stories.md#us-022); [FR-027](prd-functional-requirements.md#fr-027); BR-09 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Alternative / Pending; EC-20.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 delete-current/save-later semantics chưa duyệt; không có expected state cuối để báo pass.; xem [pending register](prd.md#pending-decisions).
+- **Spec Readiness / Pending:** SPECIFIED_LOGICAL — PO xác nhận ngày 13/12/2026. Kiểm thử thiết bị riêng.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-023 — Tìm điểm bắt đầu từ Trang chủ
@@ -1656,17 +1658,21 @@ Context: [US-025](user-stories.md#us-025); Could; VI-4.
 
 <a id="ac-100"></a>
 
-### AC-100 — Retention evidence còn pending
+### AC-100 — Lưu trữ và công bố dữ liệu
 
-**Given** release dùng provider nhưng retention/logging thực chưa được review.
+**Given** bản chạy sử dụng Gemini và lưu chuyến trên thiết bị.
+
+**Bằng chứng kỹ thuật** — Cache chống tạo lặp của API hết hạn sau 5 phút kể từ khi yêu cầu kết thúc. Kiểm tra khi máy chủ nhàn rỗi và log không chứa ID yêu cầu, danh sách POI, sở thích hay nội dung phản hồi. Bản ghi đánh giá pilot có dữ liệu đầu vào và kết quả riêng, không áp dụng thời hạn cache cho tệp đánh giá. Kiểm tra cấu hình lưu log của môi trường triển khai độc lập.
+
+Google mô tả thời gian giữ 55 ngày cho mục đích [giám sát lạm dụng](https://ai.google.dev/gemini-api/docs/usage-policies). [Điều khoản Gemini](https://ai.google.dev/gemini-api/terms) quy định riêng việc dùng dữ liệu của dịch vụ miễn phí. Không suy ra mọi bản sao bị xóa sau 55 ngày.
 
 **When** tôi xem disclosure và dữ liệu được xử lý theo release data flow.
 
-**Then** expected retention/disclosure cụ thể còn INCOMPLETE/BLOCKED theo PD-02; không có PASS privacy-retention bằng giả định.
+**Then** giữ chuyến đã lưu cục bộ cho đến khi người dùng xóa chuyến hoặc xóa dữ liệu ứng dụng. Log Planner chỉ có thông tin kỹ thuật tối thiểu, không ghi nội dung lịch. Công bố riêng xử lý của bên thứ ba.
 
 - **Story / FR / BR:** [US-025](user-stories.md#us-025); [FR-030](prd-functional-requirements.md#fr-030); BR-09, BR-10 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Non-functional / Pending; Scenario nghiệp vụ trong FR.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-02: project/provider retention/logging/data-flow review chưa có evidence, không tự đặt thời gian.; xem [pending register](prd.md#pending-decisions).
+- **Spec Readiness / Pending:** SPECIFIED_LOGICAL — PO-2026-12-13-02. Nghiệm thu vận hành riêng.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-026 — Tìm hướng dẫn và giới hạn khi cần
@@ -1803,17 +1809,19 @@ Context: [US-028](user-stories.md#us-028); Should; VI-3.
 
 <a id="ac-109"></a>
 
-### AC-109 — Biên và taxonomy travel còn pending
+### AC-109 — Thời gian dự phòng theo chặng
 
-**Given** case chạm biên khoảng chuyển hoặc mode/source mismatch chưa có contract.
+**Given** hai hoạt động liên tiếp trong cùng ngày và kết quả tuyến ước tính.
+
+**Bằng chứng kỹ thuật** — Chỉ đối chiếu khi nguồn FOSSGIS/OSRM, khóa tuyến, ngày, thứ tự cặp điểm và phương tiện đều khớp. Thiếu bằng chứng thì không kết luận đủ thời gian. Không áp dụng tuyến ô tô cho xe máy. Đối chiếu bản đồ không thay cho kiểm tra server hoặc thay đổi lịch đã lưu.
 
 **When** travel check được chạy cho case đó.
 
-**Then** expected buffer/biên/severity cụ thể INCOMPLETE/BLOCKED theo PD-05; không tự chọn ETA, buffer hoặc taxonomy.
+**Then** cộng 10 phút vào mỗi chặng. Vừa đủ thì đạt về thời gian theo ước tính. Thiếu dù chỉ một giây thì cảnh báo, làm tròn số phút thiếu lên. Thiếu nguồn hoặc sai phương tiện thì chưa xác định. Không bỏ qua xung đột hoặc chặn an toàn hiện có.
 
 - **Story / FR / BR:** [US-028](user-stories.md#us-028); [FR-011](prd-functional-requirements.md#fr-011); BR-01, BR-04, BR-05 ([nguồn](week-03-mvp-scope.md)).
 - **Loại / Edge Case:** Boundary / Pending; EC-18.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05 travel data/applicability/buffer-boundary/taxonomy chưa review; giữ safeguard không full claim ở AC khác.; xem [pending register](prd.md#pending-decisions).
+- **Spec Readiness / Pending:** SPECIFIED_LOGICAL — PO-2026-12-13-02. Nghiệm thu vận hành riêng.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## AC bổ sung — Embedded Map (11/12/2026)

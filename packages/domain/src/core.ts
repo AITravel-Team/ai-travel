@@ -72,6 +72,7 @@ export interface Draft {
 export type SaveStatus = 'unsaved' | 'saving' | 'saved' | 'read-error' | 'write-error';
 /** Wire/storage schema stays 0.2. Unknown stored versions are rejected by repository, not migrated. */
 export interface LocalRecord {
+  title?: string;
   schemaVersion: string;
   itinerary: Itinerary;
   savedAt: string;

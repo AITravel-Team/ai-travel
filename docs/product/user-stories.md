@@ -285,7 +285,7 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Context & User Value:** Có lịch AI và biết vì sao có thể hoặc chưa thể dùng; tôi nhận được lịch phù hợp hơn nhưng vẫn giữ ràng buộc an toàn. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Should — ưu tiên cao FEAT-07/13/19 theo PO; conditional theo data/capacity/QA.
 - **Preconditions:** Should ưu tiên FEAT-07 đủ dữ liệu/tag/QA.
-- **Acceptance Criteria references:** [AC-034](acceptance-criteria.md#ac-034), [AC-035](acceptance-criteria.md#ac-035), [AC-036](acceptance-criteria.md#ac-036). Expected còn thiếu: AC-036.
+- **Acceptance Criteria references:** [AC-034](acceptance-criteria.md#ac-034), [AC-035](acceptance-criteria.md#ac-035), [AC-036](acceptance-criteria.md#ac-036). Quy tắc đã chốt theo PO-2026-12-13-02.
 - **Business Rules references:** BR-01, BR-03, BR-04; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
 - **Alternative Flow:** Optional rỗng không suy sở thích; thiếu POI phù hợp: nêu giới hạn, không gán thích ngầm hoặc bịa POI.
 - **Exception / Edge Cases:** EC-03, EC-05; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
@@ -605,7 +605,7 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Context & User Value:** Lưu, tìm lại và đọc chuyến khi đang đi; tôi tìm đúng chuyến dễ hơn mà không đổi hoạt động. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Should; conditional theo data/capacity/QA.
 - **Preconditions:** Should đủ điều kiện; title/schema/backcompat đã review.
-- **Acceptance Criteria references:** [AC-087](acceptance-criteria.md#ac-087), [AC-088](acceptance-criteria.md#ac-088), [AC-089](acceptance-criteria.md#ac-089). Expected còn thiếu: AC-089.
+- **Acceptance Criteria references:** [AC-087](acceptance-criteria.md#ac-087), [AC-088](acceptance-criteria.md#ac-088), [AC-089](acceptance-criteria.md#ac-089). PO chốt AC-089 ngày 13/12/2026.
 - **Business Rules references:** BR-09; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
 - **Alternative Flow:** Hủy giữ tên cũ; textinvalid báo chữ và cho sửa, giới hạn tên chưa được tự đặt.
 - **Exception / Edge Cases:** EC-20; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
@@ -614,7 +614,7 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Screen/Flow/Figma / Design Notes:** [trips](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-846); [M03 initial flow](../design/m03-ux-flow-screen-specification.md#initial-proposal-timeline-flow); [Task07 impact](story-map-and-value-flow.md#design-impact). DS2.1 giữ nguyên; không sửa Figma ở Task05.
 - **Out of Scope:** Không đổi Activity.name hoặc record ID.
 - **Approval Status:** CONDITIONALLY ACCEPTED BUSINESS DOCUMENTATION — PO-2026-11-30-04; không là technical/code/release approval.
-- **Readiness Status / Open Questions:** BLOCKED_FOR_DEVELOPMENT: PD-08; Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
+- **Readiness Status / Open Questions:** PO đã chốt quy tắc tên và xóa chuyến ngày 13/12/2026. Cần kiểm chứng trên thiết bị. Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
 - **Verification Status:** NOT RUN; AC không có PASS chỉ vì được viết hoặc liên kết.
 
 <a id="us-022"></a>
@@ -631,16 +631,16 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Context & User Value:** Lưu, tìm lại và đọc chuyến khi đang đi; tôi kiểm soát danh sách mà không mất chuyến khác. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Should; conditional theo data/capacity/QA.
 - **Preconditions:** Should đủ điều kiện; active-record/delete policy đã review.
-- **Acceptance Criteria references:** [AC-090](acceptance-criteria.md#ac-090), [AC-091](acceptance-criteria.md#ac-091), [AC-092](acceptance-criteria.md#ac-092). Expected còn thiếu: AC-092.
+- **Acceptance Criteria references:** [AC-090](acceptance-criteria.md#ac-090), [AC-091](acceptance-criteria.md#ac-091), [AC-092](acceptance-criteria.md#ac-092). PO chốt AC-092 ngày 13/12/2026.
 - **Business Rules references:** BR-09; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
-- **Alternative Flow:** Hủy không xóa; chuyến đang mở/current/save-later cần theo PD-08 đã quyết định, không tự chọn behavior.
+- **Alternative Flow:** Hủy không xóa; chặn xóa chuyến đang mở và giữ nguyên dữ liệu.
 - **Exception / Edge Cases:** EC-20; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
 - **Dependencies / Technical Notes:** PD-08; TE-04, TE-05. Đây là data/contract/evidence/gate, không task FE/BE/DB độc lập hoàn tất value; [register nguồn](prd.md#pending-decisions). Logical contract không tự là fields/enums/API approved.
 - **Research/Decision references:** PER-01; INS-07; giả thuyết quản lý dữ liệu. [Evidence Register](../research/evidence-register.md); PO-2026-11-30-01/02 và [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03). Không có insight trực tiếp cho một control/technical enabler thì truy từ BR/PO, không bịa survey.
 - **Screen/Flow/Figma / Design Notes:** [trips](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-846); [M03 initial flow](../design/m03-ux-flow-screen-specification.md#initial-proposal-timeline-flow); [Task07 impact](story-map-and-value-flow.md#design-impact). DS2.1 giữ nguyên; không sửa Figma ở Task05.
 - **Out of Scope:** Không clear-all hoặc tự xóa dữ liệu không tương thích.
 - **Approval Status:** CONDITIONALLY ACCEPTED BUSINESS DOCUMENTATION — PO-2026-11-30-04; không là technical/code/release approval.
-- **Readiness Status / Open Questions:** BLOCKED_FOR_DEVELOPMENT: PD-08; Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
+- **Readiness Status / Open Questions:** PO đã chốt quy tắc tên và xóa chuyến ngày 13/12/2026. Cần kiểm chứng trên thiết bị. Conditional scope còn điều kiện riêng; estimate và sprint size PENDING. Không yêu cầu PO chốt lại policy đã approved.
 - **Verification Status:** NOT RUN; AC không có PASS chỉ vì được viết hoặc liên kết.
 
 <a id="us-023"></a>
@@ -709,7 +709,7 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Context & User Value:** Tìm đúng chức năng và hiểu giới hạn dữ liệu; tôi biết dữ liệu đi đâu mà không cần đăng nhập. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Could; conditional theo data/capacity/QA; Could còn PO xác nhận sau core.
 - **Preconditions:** Giữ Personal hiện có; nâng cấp Could cần PO xác nhận.
-- **Acceptance Criteria references:** [AC-098](acceptance-criteria.md#ac-098), [AC-099](acceptance-criteria.md#ac-099), [AC-100](acceptance-criteria.md#ac-100). Expected còn thiếu: AC-100.
+- **Acceptance Criteria references:** [AC-098](acceptance-criteria.md#ac-098), [AC-099](acceptance-criteria.md#ac-099), [AC-100](acceptance-criteria.md#ac-100). Quy tắc đã chốt theo PO-2026-12-13-02.
 - **Business Rules references:** BR-09, BR-10; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
 - **Alternative Flow:** Không tài khoản/cloud không hiện nhưđã có; metadata/privacy thay theo release policy sau review.
 - **Exception / Edge Cases:** Giới hạn dữ liệu/nhánh thay thế ở AC; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).
@@ -787,7 +787,7 @@ Chi tiết review từng story tại [INVEST matrix](task05-quality-review.md#in
 - **Context & User Value:** Có lịch AI và biết vì sao có thể hoặc chưa thể dùng; tôi không tưởng lịch đã đủ tính khả thi khi chưa có ETA căn cứ. Đây là giá trị nhắm tới, chưa là kết quả usability/AI/native đã đo.
 - **Priority:** Should — ưu tiên cao FEAT-07/13/19 theo PO; conditional theo data/capacity/QA.
 - **Preconditions:** Should ưu tiên FEAT-19; mode do người dùng chọn nếu có.
-- **Acceptance Criteria references:** [AC-106](acceptance-criteria.md#ac-106), [AC-107](acceptance-criteria.md#ac-107), [AC-108](acceptance-criteria.md#ac-108), [AC-109](acceptance-criteria.md#ac-109). Expected còn thiếu: AC-109.
+- **Acceptance Criteria references:** [AC-106](acceptance-criteria.md#ac-106), [AC-107](acceptance-criteria.md#ac-107), [AC-108](acceptance-criteria.md#ac-108), [AC-109](acceptance-criteria.md#ac-109). Quy tắc đã chốt theo PO-2026-12-13-02.
 - **Business Rules references:** BR-01, BR-04, BR-05; [nguồn BR-01..10](week-03-mvp-scope.md), không tạo BR mới.
 - **Alternative Flow:** Thiếu mode/chặng: nêu chưa kiểm, không ETA mặc định. Applicability/representation kết quả và taxonomy lỗi chặng PD-05; không tự gán severity mới.
 - **Exception / Edge Cases:** EC-18; các error/recovery/guard được đặc tả tại AC liên kết và [EC nguồn](prd.md#edge-case-analysis).

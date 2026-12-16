@@ -81,6 +81,13 @@ test('SavedItineraryScreen shows Gemini origin from archived presentation metada
   inputSnapshot:{region:'Đà Nẵng – Hội An',startDate:'2026-12-16',numberOfDays:2,travelerCount:2,budget:{rawAmount:'3000000',basis:'group',currency:'VND',groupTotalVnd:3000000}},
   days:[{dayIndex:1,date:'2026-12-16',activities:[]},{dayIndex:2,date:'2026-12-17',activities:[]}],
  };
+ const management={status:'ready',records:[{title:'Kỳ nghỉ',itinerary:geminiTrip}],onManage(){},onRetryRead(){},onOpen(){}};
+ const active=renderComponent(SavedItineraryScreen,{...management,preferredId:geminiTrip.id});
+ assert.match(active.html,/Kỳ nghỉ/);
+ assert.match(active.html,/Đổi tên/);
+ assert.doesNotMatch(active.html,/Xóa chuyến đi/);
+ assert.match(renderComponent(SavedItineraryScreen,management).html,/Xóa chuyến đi/);
+ assert.doesNotMatch(renderComponent(SavedItineraryScreen,{...management,unreadableCount:1}).html,/Đổi tên|Xóa chuyến đi/);
  const withOrigin=renderComponent(SavedItineraryScreen,{status:'ready',records:[{schemaVersion:'0.2',itinerary:geminiTrip,savedAt:'2026-12-08T10:00:00Z',saveStatus:'saved'}],originsById:{[geminiTrip.id]:'gemini'},onRetryRead(){},onOpen(){}});
  assert.match(withOrigin.html,/Đề xuất bởi Gemini/);
  assert.doesNotMatch(withOrigin.html,/Chưa có thông tin nguồn tạo/);

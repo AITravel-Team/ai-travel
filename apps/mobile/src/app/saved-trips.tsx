@@ -13,6 +13,7 @@ export default function SavedTripsRoute() {
       status={p.readStatus}
       unreadableCount={p.unreadableSavedCount}
       records={p.records}
+      onManage={p.manageSaved}
       originsById={p.savedOrigins}
       preferredId={p.itinerary?.id}
       savedMessage={p.feedback?.kind === 'success' ? p.feedback.message : undefined}

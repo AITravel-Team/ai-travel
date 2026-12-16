@@ -148,6 +148,7 @@ export function isLocalRecord(value: unknown): value is LocalRecord {
     isString(value.schemaVersion) &&
     value.schemaVersion === SCHEMA_VERSION &&
     isItinerary(value.itinerary) &&
+    (value.title === undefined || isString(value.title)) &&
     isString(value.savedAt) &&
     isSaveStatus(value.saveStatus)
   );
@@ -248,11 +249,29 @@ export function createTripStorage(storage: AsyncKeyValueStorage) {
           saveStatus: 'saved',
         };
         const existingIndex = records.findIndex((item) => item.itinerary.id === snapshot.id);
-        if (existingIndex >= 0) records[existingIndex] = record;
+        if (existingIndex >= 0) records[existingIndex] = { ...records[existingIndex], ...record };
         else records.unshift(record);
         await writeAll(records);
       });
     },
+
+    manage: (expected: LocalRecord, change: {kind:'rename'; title:string} | {kind:'delete'}, activeId?: string) =>
+      enqueue(async () => {
+        const records = await readAll();
+        const index = records.findIndex(r => r.itinerary.id === expected.itinerary.id);
+        if (index < 0 || JSON.stringify(records[index]) !== JSON.stringify(expected))
+          throw new Error('STALE_RECORD');
+        if (change.kind === 'delete') {
+          if (expected.itinerary.id === activeId) throw new Error('ACTIVE_TRIP');
+          records.splice(index, 1);
+        } else {
+          const title = change.title.trim().normalize('NFC');
+          if (!title || Array.from(title).length > 80) throw new Error('INVALID_TITLE');
+          records[index] = {...expected, title};
+        }
+        await writeAll(records);
+        return records;
+      }),
 
     clear: (): Promise<void> =>
       enqueue(async () => {
