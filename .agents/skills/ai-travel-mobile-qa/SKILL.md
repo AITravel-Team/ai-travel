@@ -109,6 +109,7 @@ Khi gặp sai khác, dừng và ghi đủ trước khi đi tiếp:
 - Khôi phục: Wi-Fi, adb reverse, font scale, `git checkout -- apps/mobile/expo-env.d.ts` và đối chiếu hash.
 - `ast.parse`/`git diff --check` cho file harness đã sửa; `git status` xác nhận không chạm source app.
 - **Gate cuối:** đọc lại danh sách claim ở bước 0, mỗi claim có lệnh + output + trạng thái. Claim thiếu bằng chứng → hạ xuống NOT RUN.
+- Bắt buộc có `evidence/<ID>/README.md` (index evidence, trỏ về execution) và `execution_id: <ID>` trong execution doc; `tests/e2e/week4-audit/audit.mjs` kiểm tra cả hai cho mọi thư mục evidence.
 - PR: evidence chọn lọc (JSON kết quả, ảnh của case, log lệnh; log `*.log` cần `git add -f` như các lượt trước). Không đưa log Appium server, ảnh hàng loạt của lượt lỗi thời, `__pycache__`, `.env`.
 
 ## Tham chiếu
