@@ -20,7 +20,7 @@ Product approval, implementation status and verification remain separate. The la
 
 ## Completed or progressed
 
-- PR #57 merged reviewed catalog/planner integration, including catalog and itinerary API endpoints, independent validation and live planning flow. The release evidence labels only specific fields/records as verified; this does not establish all catalog data as verified or close AC-001.
+- PR #57 merged catalog/planner changes and requested AC-001 review, including catalog and itinerary API endpoints, independent validation and live planning flow. The release evidence labels only specific fields/records as verified; this does not establish all catalog data as verified or close AC-001.
 - PRs #58 and #59 merged map/utility flows and a follow-up map-selection fix. These latest-main changes supersede overlapping screen edits from this branch; after sync, the only unique branch diff against `origin/main` is this status report.
 - M04 theme (#52), M05 shared components (#54), M03 domain helpers (#49), M08 adapter/evaluation (#50), and M09 NestJS foundation (#56) are merged. M07 itinerary UI (#48) and M10 QA package (#51) are also merged; merged code/evidence does not itself mean full Issue acceptance.
 - The current mobile flow uses `TravelApi.propose` when the API URL is configured; otherwise it runs the explicit mock flow. This is implementation evidence from source, not a live-device end-to-end test. Current branch does not add a new API contract or change server/schema/policy.
