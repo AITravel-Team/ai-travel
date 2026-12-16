@@ -22,7 +22,7 @@ Mobile provider/state/routes/storage đã có source trong `apps/mobile`; store 
 
 BA/Developer/QA dùng cùng [Knowledge Base index](../design/README.md#knowledge-base-week3). Requirements chính thức và phạm vi MVP cuối sẽ được review ở các task Week 3 sau; code prototype không tự tạo requirements approved.
 
-[Báo cáo frontend/evidence](../testing/w2-10/frontend-v21/README.md) ghi typecheck/tests/web E2E/export theo baseline xuất bản, cùng FAIL/NOT RUN/BLOCKED. Không suy native runtime, accessibility hoặc offline cold-start PASS từ các kết quả đó. Task đồng bộ tài liệu 28/11 không chạy tests app hoặc kết nối MySQL.
+[Báo cáo frontend/evidence](../../tests/qa/w2-10/frontend-v21/README.md) ghi typecheck/tests/web E2E/export theo baseline xuất bản, cùng FAIL/NOT RUN/BLOCKED. Không suy native runtime, accessibility hoặc offline cold-start PASS từ các kết quả đó. Task đồng bộ tài liệu 28/11 không chạy tests app hoặc kết nối MySQL.
 
 ## Các lựa chọn còn pending
 

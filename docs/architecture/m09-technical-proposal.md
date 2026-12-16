@@ -347,7 +347,7 @@ Nguồn đã đối chiếu: AGENTS root/mobile/API; manifests; mobile types/can
 - Discovery đọc API snapshot có field evidence/price basis; legacy numeric price không được suy thành VND. API failure không fallback fixture.
 - AI retry hiện0 (không vượt max1); chưa có reliable transient classification nên không tự retry live request. Quota/idempotency chỉ process-local; chưa có billing guarantee.
 - P01 source đã có, MySQL migration/trigger NOT RUN (Docker daemon chưa chạy). P02 validator/publisher có, operational release BLOCKED M02 evidence. P03/06/07 source+local tests có, owner/native integration còn chờ. P04/05 source gated, live account/data readiness BLOCKED. P08 rules+synthetic tests có, operational cost/hours evidence BLOCKED. P09 existing storage giữ0.2, web reopen có thể test, native cold-start NOT RUN. P10 live pilot/quality metrics NOT RUN.
-- Kết quả test cập nhật ở docs/testing/week4/README.md. Không thay requirements, không đóng AC/gates, không push.
+- Kết quả test cập nhật ở tests/qa/week4/README.md. Không thay requirements, không đóng AC/gates, không push.
 
 ### N. Local phase implementation — task tiếp theo ngày04/12/2026
 
@@ -355,4 +355,4 @@ Nguồn [PO-2026-12-04-02](../product/decision-log.md#po-2026-12-04-02). Shared 
 
 DB migration/publish có guard dedicatedlocal/mysql8; server9.2.0 hiện có không được dùng để mutation. AI activation thêm free-tier confirmation, RPM/rolling quota/prompt-size guard, noauto-retry; prompt nhận date/duration/cost basis/exception facts, independent validation vẫn là authority. Provider errors redacted. Receipt/current transition atomic trong reducer; save chụp snapshot trước queue/hash await.
 
-Dataset readiness inventory4candidates/3fixtures có audit hash,0reviewReady. Không tạo operational seed từ fixture; facts/rights/coverage còn BLOCKED. Pilot lock tool yêu cầu reviewed12×3/held-out/config/dataset/source hashes, chỉ LOCKED_NOT_EXECUTED, không thay live runner/evaluation acceptance. Owner technical review,9incompleteAC/QR02/03/G1–G8/DS3-P01 không tự đóng. Chi tiết evidence và hướng dẫn PO tại apps/api/README.md và docs/testing/week4/README.md.
+Dataset readiness inventory4candidates/3fixtures có audit hash,0reviewReady. Không tạo operational seed từ fixture; facts/rights/coverage còn BLOCKED. Pilot lock tool yêu cầu reviewed12×3/held-out/config/dataset/source hashes, chỉ LOCKED_NOT_EXECUTED, không thay live runner/evaluation acceptance. Owner technical review,9incompleteAC/QR02/03/G1–G8/DS3-P01 không tự đóng. Chi tiết evidence và hướng dẫn PO tại apps/api/README.md và tests/qa/week4/README.md.

@@ -36,4 +36,4 @@ Ngoài Đà Nẵng–Hội An vẫn hiển thị đúng vị trí trả về, kh
 
 Nguồn kỹ thuật: [Expo Location SDK58](https://docs.expo.dev/versions/latest/sdk/location/). Cấu hình plugin cần native build mới để áp dụng vào APK/iOS; Expo Go dùng quyền/container của Expo Go. Không tự coi Expo Go PASS là standalone/iOS PASS.
 
-[Kết quả triển khai](../../../testing/week4/map-experience/current-location/README.md); không tự nghiệm thu release hoặc nâng dữ liệu estimated thành verified.
+[Kết quả triển khai](../../../../tests/qa/week4/map-experience/current-location/README.md); không tự nghiệm thu release hoặc nâng dữ liệu estimated thành verified.

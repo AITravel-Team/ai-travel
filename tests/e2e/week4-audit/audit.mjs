@@ -5,7 +5,10 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const qa = 'docs/testing/week4';
+const qa = 'tests/qa/week4';
+// QA records moved from docs/testing (16/12/2026). Historical manifests keep old paths; map them, never rewrite evidence.
+const movedFiles = { 'docs/testing/issue10': 'tests/qa/w2-10/issue-22/assignment-2026-11-21.md' };
+const current = (p) => movedFiles[p] ?? p.replace(/^docs\/testing\//, 'tests/qa/');
 const startedAt = new Date().toISOString();
 const output = process.argv[2];
 if (!output) throw new Error('Usage: node tests/e2e/week4-audit/audit.mjs <new-output.json>');
@@ -127,7 +130,7 @@ for (const doc of docs) {
 }
 check('active Markdown file/anchor links', brokenLinks.length === 0, {localLinks, brokenLinks});
 const historicLinkFindings=[];let historicLinks=0;
-const historicDocs=walk('docs/testing/w2-10').filter(f=>f.endsWith('.md'))
+const historicDocs=walk('tests/qa/w2-10').filter(f=>f.endsWith('.md'))
   .concat(walk(`${qa}/evidence`).filter(f=>f.endsWith('.md')&&f.includes('/harness-source-')));
 for(const doc of historicDocs){
   for(const m of read(doc).matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)){
@@ -146,15 +149,16 @@ for(const dir of fs.readdirSync(path.join(root,qa,'evidence'),{withFileTypes:tru
   check(`${dir.name}: execution record and index exist`,fs.existsSync(path.join(root,record))&&read(record).includes(`execution_id: ${dir.name}`)&&fs.existsSync(path.join(root,qa,'evidence',dir.name,'README.md')));
 }
 const before = json(`${qa}/evidence/W4-20261203-003/manifest-before.json`);
-const protectedFiles = Object.entries(before.files).filter(([f]) => f.startsWith('docs/testing/w2-10/')
+const beforeByCurrent = new Map(Object.entries(before.files).map(([f,h]) => [current(f),h]));
+const protectedFiles = [...beforeByCurrent].filter(([f]) => f.startsWith('tests/qa/w2-10/')
   || (f.startsWith(`${qa}/evidence/`) && !f.endsWith('/README.md'))
   || f.startsWith('apps/mobile/src/') || f.startsWith('apps/mobile/app/') || f.startsWith('apps/api/')
-  || ['apps/mobile/expo-env.d.ts','apps/mobile/package.json','package.json','pnpm-lock.yaml','package-lock.json','AGENTS.md','docs/testing/issue10'].includes(f));
+  || ['apps/mobile/expo-env.d.ts','apps/mobile/package.json','package.json','pnpm-lock.yaml','package-lock.json','AGENTS.md',current('docs/testing/issue10')].includes(f));
 const changes = protectedFiles.filter(([f,h]) => !fs.existsSync(path.join(root,f)) || hash(f) !== h.sha256).map(([f]) => f);
 const live = json(`${qa}/evidence/W4-20261203-003/live-log-observation.json`);
 const appended = changes.filter((f) => {
-  if (f !== live.file || !fs.existsSync(path.join(root, f))) return false;
-  const bytes = fs.readFileSync(path.join(root, f)); const old = before.files[f];
+  if (f !== current(live.file) || !fs.existsSync(path.join(root, f))) return false;
+  const bytes = fs.readFileSync(path.join(root, f)); const old = beforeByCurrent.get(f);
   return bytes.length >= old.bytes && crypto.createHash('sha256').update(bytes.subarray(0,old.bytes)).digest('hex') === old.sha256;
 });
 check('protected originals retained; only documented live emulator append permitted', changes.every((f) => appended.includes(f)),

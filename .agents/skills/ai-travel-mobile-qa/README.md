@@ -38,6 +38,6 @@ Claude Code không tự nạp skill trong `.agents/skills/`. Khi giao việc, y�
 
 ## Giới hạn
 
-- Đưa vào repo qua PR #64; chờ M01 đồng ý vì Issue #44 không cho cài thêm skill. Hướng dẫn đầy đủ và ví dụ áp dụng: [docs/testing/week4/qa-skill](../../../docs/testing/week4/qa-skill/README.md).
+- Đưa vào repo qua PR #64; chờ M01 đồng ý vì Issue #44 không cho cài thêm skill. Hướng dẫn đầy đủ và ví dụ áp dụng: [tests/qa/week4/qa-skill](../../../tests/qa/week4/qa-skill/README.md).
 - Mới hỗ trợ Android emulator với Expo Go; cold-start offline cần APK; iOS chưa có môi trường.
 - Cây accessibility và ảnh không chứng minh TalkBack, contrast hay vùng chạm thật.

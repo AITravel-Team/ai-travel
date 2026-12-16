@@ -1045,7 +1045,7 @@ Các câu hỏi mở dưới đây được cập nhật trạng thái chính x�
 | **M07 (Part B)** | Screen Map (SC-03, SC-04, SC-05 trên `/timeline`), Navigation Flow (ASCII), States Matrix. Quy tắc Stale Check & revision, phạm vi sửa `name`/`time` (D-OQ-08), điều kiện `canConfirm` (chặn hard/error/unknown, mở ready/soft-only), Dialog xác nhận bỏ draft, và R3-05 Navigation Guard. | Nguồn Screen Contracts tại [design-system.md#screens](design-system.md#screens). Tuân thủ D09/D13 (Batch Confirmation), PO-2026-11-21-01. |
 | **M08** | Vị trí và tông nhãn mock AI (SC-02), copy hộp thoại xác nhận bỏ draft (SC-04/SC-05), copy cảnh báo xung đột (SC-05). | Chờ M08 review copy theo tiêu chuẩn minh bạch AI. |
 | **M09** | Navigation Flow 3 route Expo (ASCII), State Lifecycle ($I_C, I_D$, revision increment, Stale check), R2-02 (Unknown handling), R3-05 (Navigation Guard interceptor), AsyncStorage schema "0.2" integration. | Đối chiếu kỹ thuật với `docs/architecture/m09-technical-proposal.md` và `apps/mobile/src/contracts/types.ts`. M09 review kỹ thuật không thay thế quyết định phê duyệt sản phẩm của PO. |
-| **M10** | States Matrix (7 trạng thái), Acceptance Criteria từ [design-system.md#screens](design-system.md#screens), User Flow 10 bước chi tiết (ASCII) để xây dựng test suites. | Đối chiếu với bộ test kế hoạch kiểm thử tại `docs/testing/w2-10/`. |
+| **M10** | States Matrix (7 trạng thái), Acceptance Criteria từ [design-system.md#screens](design-system.md#screens), User Flow 10 bước chi tiết (ASCII) để xây dựng test suites. | Đối chiếu với bộ test kế hoạch kiểm thử tại `tests/qa/w2-10/`. |
 
 ---
 

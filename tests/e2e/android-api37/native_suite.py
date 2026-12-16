@@ -184,7 +184,7 @@ class Suite:
         raise AssertionError(f"Expected text missing from rendered UI: {text}")
 
     def add(self, ac, suffix, title, steps, expected, function, limits="UI assertions only; not full AC acceptance"):
-        source = (ROOT / "docs/testing/week4/test-cases/test-cases.md").read_text(encoding="utf-8")
+        source = (ROOT / "tests/qa/week4/test-cases/test-cases.md").read_text(encoding="utf-8")
         section = source.split(f"### TC-W4-{ac:03d} —", 1)[1].split("\n### TC-W4-", 1)[0]
         trace = re.search(r"\*\*Truy vết:\*\* (.+)", section).group(1)
         self.tasks.append({"id": f"TC-W4-{ac:03d}-A37-{suffix:02d}", "ac": f"AC-{ac:03d}",

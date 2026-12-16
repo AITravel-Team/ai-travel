@@ -299,7 +299,7 @@ OQ-01–04 chỉ được trả lời từng phần như trên, không đóng to
 
 ### Bàn giao và điều kiện triển khai
 
-Nguồn tham chiếu: [Kế hoạch Tuần 2](../planning/week-02-plan.md#m01-handoff), [Design System](../design/design-system.md), [báo cáo M04](../planning/M04_Week2_Design_System_Report.md), [bốn SPEC của M10](../testing/w2-10/w2-10-review-2026-11-20.md#issues).
+Nguồn tham chiếu: [Kế hoạch Tuần 2](../planning/week-02-plan.md#m01-handoff), [Design System](../design/design-system.md), [báo cáo M04](../planning/M04_Week2_Design_System_Report.md), [bốn SPEC của M10](../../tests/qa/w2-10/w2-10-review-2026-11-20.md#issues).
 
 M03 đồng bộ flow/state trong phạm vi được duyệt; M04/M05 đồng bộ visual/consumers; M02/M09 schema; M06/M07 đề xuất task nhỏ với D nguồn, files, dependencies, AC và tests. M10 cập nhật expected dựa trên nguồn PO và fix thực tế, không tự đóng SPEC bằng việc có văn bản này. Chưa có source mới hoặc kết quả test mới.
 
@@ -751,7 +751,7 @@ Người dùng: “accept vậy cập nhập tài liệu và triển khai chức
 
 ## USER-2026-12-11-MAP-03 — Triển khai Map 1–5
 
-Người dùng giao “accept vậy triển khai đi”. Cho phép code/tests/docs local theo Map1–5. [Kết quả](../testing/week4/map-experience/upgrade-1-5/README.md):277tests/typecheckPASS, web live routing car/foot, Android catalog/POI/chỉ đường và font200%smoke. Adapter FOSSGIS chỉ bật dev opt-in1100ms/request, không bật production/paid khi điều khoản/deployment rate limit chưa đủ. Không sửa dataset/domain/API contracts hoặc Planner lifecycle. Chưa nghiệm thu toàn bộ AC/release, chưa commit/push.
+Người dùng giao “accept vậy triển khai đi”. Cho phép code/tests/docs local theo Map1–5. [Kết quả](../../tests/qa/week4/map-experience/upgrade-1-5/README.md):277tests/typecheckPASS, web live routing car/foot, Android catalog/POI/chỉ đường và font200%smoke. Adapter FOSSGIS chỉ bật dev opt-in1100ms/request, không bật production/paid khi điều khoản/deployment rate limit chưa đủ. Không sửa dataset/domain/API contracts hoặc Planner lifecycle. Chưa nghiệm thu toàn bộ AC/release, chưa commit/push.
 
 ## USER-2026-12-11-MAP-04 — Bổ sung vị trí hiện tại
 
@@ -759,7 +759,7 @@ Người dùng giao “hoàn thiện tiếp phần6 ... Vị trí hiện tại, 
 
 ## USER-2026-12-11-MAP-05 — Ba kiểm tra ưu tiên
 
-Người dùng yêu cầu sửa từng chặng đi bộ, định vị điện thoại thật và E2EAndroid trước. [Kết quả](../testing/week4/map-experience/final-three-checks/README.md):đã sửa,292tests/typecheckPASS, nativeExpoGoE2E; mục điện thoại thật chưa thực hiện vì người dùng xác nhận chỉ cóiPhone, khôngAndroid. Không suy nghiệmthuGPS vật lý hoặc release; không commit/push.
+Người dùng yêu cầu sửa từng chặng đi bộ, định vị điện thoại thật và E2EAndroid trước. [Kết quả](../../tests/qa/week4/map-experience/final-three-checks/README.md):đã sửa,292tests/typecheckPASS, nativeExpoGoE2E; mục điện thoại thật chưa thực hiện vì người dùng xác nhận chỉ cóiPhone, khôngAndroid. Không suy nghiệmthuGPS vật lý hoặc release; không commit/push.
 
 ## USER-MAP-UTILITIES — Tích hợp GeoJSON tiện ích
 

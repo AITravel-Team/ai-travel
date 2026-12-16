@@ -1,6 +1,6 @@
 # Android API 37 — M10 native QA
 
-Phạm vi và expected: [kế hoạch đã được người dùng cho thực hiện](../../../docs/testing/week4/planning/android-api37-test-plan.md), [case gốc](../../../docs/testing/week4/test-cases/test-cases.md). Đây là automation cho frontend mock, không thay QA API/AI, DS3 hoặc nghiệm thu 111 AC.
+Phạm vi và expected: [kế hoạch đã được người dùng cho thực hiện](../../qa/week4/planning/android-api37-test-plan.md), [case gốc](../../qa/week4/test-cases/test-cases.md). Đây là automation cho frontend mock, không thay QA API/AI, DS3 hoặc nghiệm thu 111 AC.
 
 ## Công cụ và dữ liệu
 
@@ -41,7 +41,7 @@ $qaPython = Join-Path $env:TEMP 'ai-travel-qa-api37/python/Scripts/python.exe'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 # Thay bằng thư mục execution MỚI, không dùng lại evidence cũ.
-$qaEvidence = 'D:/cd3/ai-travel/docs/testing/week4/evidence/<new-execution-id>'
+$qaEvidence = 'D:/cd3/ai-travel/tests/qa/week4/evidence/<new-execution-id>'
 & $qaPython tests/e2e/android-api37/inspect_session.py --evidence $qaEvidence --name identity-check
 & $qaPython tests/e2e/android-api37/native_suite.py --evidence $qaEvidence --run-name native-input-001
 ```

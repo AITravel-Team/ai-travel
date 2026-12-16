@@ -14,7 +14,7 @@
 | Upstream | Bản AI Travel | Lý do |
 | --- | --- | --- |
 | CLI `agent-device` (`allowed-tools`) | Appium 4.0.2/UiAutomator2 + adb + harness `tests/e2e/android-api37` | Issue #44 không cho cài thêm tool; harness đã được duyệt cho M10 |
-| Output `./dogfood-output/` | `docs/testing/week4/evidence/<Execution ID>/` + execution doc | Cấu trúc evidence hiện có của dự án |
+| Output `./dogfood-output/` | `tests/qa/week4/evidence/<Execution ID>/` + execution doc | Cấu trúc evidence hiện có của dự án |
 | Khám phá toàn app, mục tiêu 5–10 issue | Bắt đầu từ danh sách claim/case của Issue; khám phá có mục tiêu | Expected phải truy vết AC/D/PO |
 | Severity + category | Giữ nguyên; thêm trục nguyên nhân (app/harness/environment/dependency/dây chuyền) và PASS/FAIL/BLOCKED/NOT RUN | Quy tắc bốn trục và trạng thái của dự án |
 | "Never read source code" | Quan sát runtime trước; đọc source chỉ để triage, ghi là giả thuyết | QA M10 cần chỉ owner đúng chỗ, vẫn không suy defect từ code |
@@ -25,4 +25,4 @@
 
 ## Trạng thái
 
-Đưa vào repo qua PR #64 theo yêu cầu của M10 ngày 16/12/2026; **chờ M01 đồng ý** vì Issue #44 mục 10 ghi "không… cài thêm skill". Skill không có hook, không tự chạy. Hướng dẫn và ví dụ áp dụng: [docs/testing/week4/qa-skill](../../../docs/testing/week4/qa-skill/README.md).
+Đưa vào repo qua PR #64 theo yêu cầu của M10 ngày 16/12/2026; **chờ M01 đồng ý** vì Issue #44 mục 10 ghi "không… cài thêm skill". Skill không có hook, không tự chạy. Hướng dẫn và ví dụ áp dụng: [tests/qa/week4/qa-skill](../../../tests/qa/week4/qa-skill/README.md).

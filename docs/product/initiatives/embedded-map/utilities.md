@@ -36,4 +36,4 @@ Không có OSMID trùng. Có78cặp ứng viên rà soát theo tên chuẩn hóa
 | AC-MAP-046 | Cùngsource | Chạyimport lần nữa | ID và output ổn định;không duplicate,không mutatefile gốc. |
 | AC-MAP-047 | CatalogAPI lỗi | MởTiện ích | Datasetlocal vẫn lọc/chọn được; không biến thànhmocktourism hay sửa lịch. |
 
-[Evidence](../../../testing/week4/map-experience/utilities/README.md). Không tự nghiệm thu GPSvật lý/native/TalkBack/release từ unit/webPASS.
+[Evidence](../../../../tests/qa/week4/map-experience/utilities/README.md). Không tự nghiệm thu GPSvật lý/native/TalkBack/release từ unit/webPASS.

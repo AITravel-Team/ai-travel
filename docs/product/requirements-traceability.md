@@ -186,8 +186,8 @@ Mapping coverage **không** làm9 AC expectedpending thànhcomplete, không đó
 
 | FR | Story | AC | Implementation | Evidence |
 | --- | --- | --- | --- | --- |
-| FR-033.1–.4 | US-029 | [AC nền001–011](initiatives/embedded-map/README.md), [AC nâng cấp012–031](initiatives/embedded-map/acceptance-criteria.md) | Map1–5 đã có source local; [spec](initiatives/embedded-map/upgrade-1-5.md), kiểm chứng còn giới hạn | [Evidence nâng cấp](../testing/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance |
-| FR-029 | US-024 | AC baseline giữ nguyên; AC-MAP-019/026/027/030 bổ sung luồng từ Map | Mở chỉ đường ngoài app/web, không tạo requirement trùng | Unit/web và Android smoke; [giới hạn](../testing/week4/map-experience/upgrade-1-5/README.md) |
+| FR-033.1–.4 | US-029 | [AC nền001–011](initiatives/embedded-map/README.md), [AC nâng cấp012–031](initiatives/embedded-map/acceptance-criteria.md) | Map1–5 đã có source local; [spec](initiatives/embedded-map/upgrade-1-5.md), kiểm chứng còn giới hạn | [Evidence nâng cấp](../../tests/qa/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance |
+| FR-029 | US-024 | AC baseline giữ nguyên; AC-MAP-019/026/027/030 bổ sung luồng từ Map | Mở chỉ đường ngoài app/web, không tạo requirement trùng | Unit/web và Android smoke; [giới hạn](../../tests/qa/week4/map-experience/upgrade-1-5/README.md) |
 
 Không thay mapping baseline hoặc tự đóng release gates.
 
@@ -195,10 +195,10 @@ Không thay mapping baseline hoặc tự đóng release gates.
 
 | FR | Story | AC | Implementation | Evidence |
 | --- | --- | --- | --- | --- |
-| FR-033.6 | US-029 | [AC-MAP-032–041](initiatives/embedded-map/current-location.md) | MapScreen, location/controller và platform providers; foreground only | [Location QA](../testing/week4/map-experience/current-location/README.md) |
+| FR-033.6 | US-029 | [AC-MAP-032–041](initiatives/embedded-map/current-location.md) | MapScreen, location/controller và platform providers; foreground only | [Location QA](../../tests/qa/week4/map-experience/current-location/README.md) |
 
 ### Map utilities
 
 | FR | Story | AC | Implementation | Evidence |
 | --- | --- | --- | --- | --- |
-| FR-033.7 | US-029 | [AC-MAP-042–047](initiatives/embedded-map/utilities.md) | Map/utilityData, import script; không thuộcPlanner | [Utilities QA](../testing/week4/map-experience/utilities/README.md) |
+| FR-033.7 | US-029 | [AC-MAP-042–047](initiatives/embedded-map/utilities.md) | Map/utilityData, import script; không thuộcPlanner | [Utilities QA](../../tests/qa/week4/map-experience/utilities/README.md) |

@@ -104,7 +104,7 @@ một số `controlMinTarget` để kiểm tra vùng chạm. Bảng contrast ở
 bản tính trước bằng công thức WCAG; M10 vẫn cần đo lại trên build thật.
 
 **Đã đối chiếu tài liệu M10** (commit `81babc0`:
-`docs/testing/w2-10/w2-10-qa-readiness-review.md` và
+`tests/qa/w2-10/w2-10-qa-readiness-review.md` và
 `w2-10-qa-usability.md`, status draft v0.1, 16 case / 30 biến thể, tất cả
 NOT RUN):
 
