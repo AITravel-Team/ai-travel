@@ -14,7 +14,7 @@ Nguồn requirements: [RTM](../../../../docs/product/requirements-traceability.m
 
 | Trục | Latest result | Giới hạn |
 | --- | --- | --- |
-| Full AC acceptance | 0 PASS, 0 FAIL, 111 NOT RUN; 9 expected còn incomplete | Subtest không đóng parent AC. |
+| Full AC acceptance | 0 PASS, 0 FAIL, 111 NOT RUN; 9 AC từng incomplete nay có expected theo PO (cập nhật 16/12) | Subtest không đóng parent AC. |
 | Android native mock | 44 variant groups: 41 PASS, 1 FAIL ở assertion keyboard harness, 2 NOT RUN | 49 attempts lịch sử: 41 PASS, 3 FAIL, 5 NOT RUN; gồm retest busy/cancel và TalkBack không tính thành PASS. |
 | Node regression | 87 PASS, 0 FAIL, 0 skipped | Hai case mới TC-W4-064-L01/077-L01 là cross-module mock; không quy đổi thành AC PASS. |
 | Typecheck | PASS, exit 0 | Xem command ở execution 004. |
@@ -25,13 +25,13 @@ Nguồn requirements: [RTM](../../../../docs/product/requirements-traceability.m
 | --- | --- | --- |
 | Feature inventory | 29 feature trong RTM; 27 có FR/US/AC; FEAT-15/20 DEFERRED | Không mở testcase triển khai cho hai feature bị hoãn |
 | Requirements mapping | 32 FR, 28 US, 111 AC, 4 VI | Đối chiếu liên kết nguồn, không tự nghiệm thu requirements |
-| Parent case design | 111 ID duy nhất; 102 có expected logical, 9 BLOCKED_EXPECTED | Có GWT/profile/bước; 102 không đồng nghĩa đã có đủ build/fixture để chạy |
-| Full AC acceptance | 0 PASS, 0 FAIL, 111 NOT RUN; trong đó 9 thiếu expected | Dependency BLOCKED là trục riêng, không cộng thêm vào 111 để tăng mẫu số |
+| Parent case design | 111 ID duy nhất; 106 có expected theo tài liệu AC, 5 có expected theo PO-2026-12-13-01/02 (tài liệu AC chưa đồng bộ) | Có GWT/profile/bước; 102 không đồng nghĩa đã có đủ build/fixture để chạy |
+| Full AC acceptance | 0 PASS, 0 FAIL, 111 NOT RUN; không còn AC thiếu expected | Dependency BLOCKED là trục riêng, không cộng thêm vào 111 để tăng mẫu số |
 | Android mock subset | 38 nhóm assertion: cuối cùng 37 PASS/0 FAIL/1 NOT RUN, gắn 19 AC | Có assertion chạy không có nghĩa toàn bộ 19 AC đạt; 1 NOT RUN thuộc AC-033 |
 | Node regression mới | 85 PASS/0 FAIL/0 skipped | Gồm 4 test bổ sung; không quy đổi số test thành số AC |
 | Android history | 42 attempts: 37 PASS/2 FAIL/3 NOT RUN | Giữ false FAIL của harness và các lần font chưa chạy; không thay bằng kết quả cuối |
 
-Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M03/M08/M09 review đúng chủ đề mới mở expected; không suy từ code hoặc test title.
+**Cập nhật 16/12/2026 (không chạy lại):** chín AC từng incomplete đã có expected. AC-018/022/065/083 theo [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC. AC-036/089/092/100/109 theo [PO-2026-12-13-01](../../../../docs/product/decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu) và [PO-2026-12-13-02](../../../../docs/product/decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ. Không suy expected từ code hoặc test title; kết quả vẫn NOT RUN.
 
 ## Cách đọc bảng
 
@@ -93,12 +93,12 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-015](../../../../docs/product/acceptance-criteria.md#ac-015) | FR-005 / US-005 / VI-1 | [TC-W4-015](../test-cases/test-cases.md#tc-w4-015) / DESIGNED | NOT RUN | [TC-W4-015-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-01); [TC-W4-015-A37-02 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-02); [TC-W4-015-A37-03 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-03); [TC-W4-015-A37-04 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-04); [TC-W4-015-A37-05 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-05); [TC-W4-015-A37-06 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-06); [TC-W4-015-A37-07 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-07); [TC-W4-015-A37-08 PASS](../test-cases/android-api37-test-cases.md#tc-w4-015-a37-08) |
 | [AC-016](../../../../docs/product/acceptance-criteria.md#ac-016) | FR-005 / US-005 / VI-1 | [TC-W4-016](../test-cases/test-cases.md#tc-w4-016) / DESIGNED | NOT RUN | [TC-W4-016-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-016-a37-01) |
 | [AC-017](../../../../docs/product/acceptance-criteria.md#ac-017) | FR-005 / US-005 / VI-1 | [TC-W4-017](../test-cases/test-cases.md#tc-w4-017) / DESIGNED | NOT RUN | [TC-W4-017-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-017-a37-01); [TC-W4-017-A37-02 PASS](../test-cases/android-api37-test-cases.md#tc-w4-017-a37-02) |
-| [AC-018](../../../../docs/product/acceptance-criteria.md#ac-018) | FR-005 / US-005 / VI-1 | [TC-W4-018](../test-cases/test-cases.md#tc-w4-018) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-018](../../../../docs/product/acceptance-criteria.md#ac-018) | FR-005 / US-005 / VI-1 | [TC-W4-018](../test-cases/test-cases.md#tc-w4-018) / DESIGNED | NOT RUN | — |
 | [AC-111](../../../../docs/product/acceptance-criteria.md#ac-111) | FR-005 / US-005 / VI-1 | [TC-W4-111](../test-cases/test-cases.md#tc-w4-111) / DESIGNED | NOT RUN | [A37-01 FAIL harness](../test-cases/android-api37-test-cases.md#tc-w4-111-a37-01); [A37-02 PASS](../test-cases/android-api37-test-cases.md#tc-w4-111-a37-02); [A37-03 PASS subset](../test-cases/android-api37-test-cases.md#tc-w4-111-a37-03) |
 | [AC-019](../../../../docs/product/acceptance-criteria.md#ac-019) | FR-006 / US-006 / VI-1 | [TC-W4-019](../test-cases/test-cases.md#tc-w4-019) / DESIGNED | NOT RUN | — |
 | [AC-020](../../../../docs/product/acceptance-criteria.md#ac-020) | FR-006 / US-006 / VI-1 | [TC-W4-020](../test-cases/test-cases.md#tc-w4-020) / DESIGNED | NOT RUN | [TC-W4-020-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-020-a37-01) |
 | [AC-021](../../../../docs/product/acceptance-criteria.md#ac-021) | FR-006 / US-006 / VI-1 | [TC-W4-021](../test-cases/test-cases.md#tc-w4-021) / DESIGNED | NOT RUN | [TC-W4-021-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-021-a37-01) |
-| [AC-022](../../../../docs/product/acceptance-criteria.md#ac-022) | FR-006 / US-006 / VI-1 | [TC-W4-022](../test-cases/test-cases.md#tc-w4-022) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-022](../../../../docs/product/acceptance-criteria.md#ac-022) | FR-006 / US-006 / VI-1 | [TC-W4-022](../test-cases/test-cases.md#tc-w4-022) / DESIGNED | NOT RUN | — |
 | [AC-023](../../../../docs/product/acceptance-criteria.md#ac-023) | FR-007 / US-007 / VI-1 | [TC-W4-023](../test-cases/test-cases.md#tc-w4-023) / DESIGNED | NOT RUN | — |
 | [AC-024](../../../../docs/product/acceptance-criteria.md#ac-024) | FR-007, FR-018 / US-007 / VI-1 | [TC-W4-024](../test-cases/test-cases.md#tc-w4-024) / DESIGNED | NOT RUN | — |
 | [AC-025](../../../../docs/product/acceptance-criteria.md#ac-025) | FR-007, FR-018 / US-007 / VI-1 | [TC-W4-025](../test-cases/test-cases.md#tc-w4-025) / DESIGNED | NOT RUN | — |
@@ -112,7 +112,7 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-033](../../../../docs/product/acceptance-criteria.md#ac-033) | FR-008 / US-008 / VI-1 | [TC-W4-033](../test-cases/test-cases.md#tc-w4-033) / DESIGNED | NOT RUN | [TC-W4-033-A37-01 NOT RUN](../test-cases/android-api37-test-cases.md#tc-w4-033-a37-01) |
 | [AC-034](../../../../docs/product/acceptance-criteria.md#ac-034) | FR-009 / US-009 / VI-3 | [TC-W4-034](../test-cases/test-cases.md#tc-w4-034) / DESIGNED | NOT RUN | — |
 | [AC-035](../../../../docs/product/acceptance-criteria.md#ac-035) | FR-009 / US-009 / VI-3 | [TC-W4-035](../test-cases/test-cases.md#tc-w4-035) / DESIGNED | NOT RUN | — |
-| [AC-036](../../../../docs/product/acceptance-criteria.md#ac-036) | FR-009 / US-009 / VI-3 | [TC-W4-036](../test-cases/test-cases.md#tc-w4-036) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-036](../../../../docs/product/acceptance-criteria.md#ac-036) | FR-009 / US-009 / VI-3 | [TC-W4-036](../test-cases/test-cases.md#tc-w4-036) / DESIGNED | NOT RUN | — |
 | [AC-037](../../../../docs/product/acceptance-criteria.md#ac-037) | FR-012, FR-013, FR-014 / US-010 / VI-1 | [TC-W4-037](../test-cases/test-cases.md#tc-w4-037) / DESIGNED | NOT RUN | — |
 | [AC-038](../../../../docs/product/acceptance-criteria.md#ac-038) | FR-012, FR-013, FR-014 / US-010 / VI-1 | [TC-W4-038](../test-cases/test-cases.md#tc-w4-038) / DESIGNED | NOT RUN | — |
 | [AC-039](../../../../docs/product/acceptance-criteria.md#ac-039) | FR-014 / US-010 / VI-1 | [TC-W4-039](../test-cases/test-cases.md#tc-w4-039) / DESIGNED | NOT RUN | — |
@@ -141,7 +141,7 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-062](../../../../docs/product/acceptance-criteria.md#ac-062) | FR-018, FR-032 / US-015 / VI-2 | [TC-W4-062](../test-cases/test-cases.md#tc-w4-062) / DESIGNED | NOT RUN | — |
 | [AC-063](../../../../docs/product/acceptance-criteria.md#ac-063) | FR-018 / US-015 / VI-2 | [TC-W4-063](../test-cases/test-cases.md#tc-w4-063) / DESIGNED | NOT RUN | [TC-W4-063-A37-01 PASS](../test-cases/android-api37-test-cases.md#tc-w4-063-a37-01) |
 | [AC-064](../../../../docs/product/acceptance-criteria.md#ac-064) | FR-018 / US-015 / VI-2 | [TC-W4-064](../test-cases/test-cases.md#tc-w4-064) / DESIGNED | NOT RUN | [TC-W4-064-A37-01 PASS subset](../test-cases/android-api37-test-cases.md#tc-w4-064-a37-01); [TC-W4-064-L01 PASS logic](../test-cases/test-cases.md#tc-w4-064-l01) |
-| [AC-065](../../../../docs/product/acceptance-criteria.md#ac-065) | FR-018, FR-032 / US-015 / VI-2 | [TC-W4-065](../test-cases/test-cases.md#tc-w4-065) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-065](../../../../docs/product/acceptance-criteria.md#ac-065) | FR-018, FR-032 / US-015 / VI-2 | [TC-W4-065](../test-cases/test-cases.md#tc-w4-065) / DESIGNED | NOT RUN | — |
 | [AC-110](../../../../docs/product/acceptance-criteria.md#ac-110) | FR-018 / US-015 / VI-2 | [TC-W4-110](../test-cases/test-cases.md#tc-w4-110) / DESIGNED | NOT RUN | [TC-W4-064-L01 PASS logic subset](../test-cases/test-cases.md#tc-w4-064-l01) |
 | [AC-066](../../../../docs/product/acceptance-criteria.md#ac-066) | FR-019, FR-020 / US-016 / VI-2 | [TC-W4-066](../test-cases/test-cases.md#tc-w4-066) / DESIGNED | NOT RUN | — |
 | [AC-067](../../../../docs/product/acceptance-criteria.md#ac-067) | FR-019, FR-020 / US-016 / VI-2 | [TC-W4-067](../test-cases/test-cases.md#tc-w4-067) / DESIGNED | NOT RUN | — |
@@ -160,16 +160,16 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-080](../../../../docs/product/acceptance-criteria.md#ac-080) | FR-024 / US-019 / VI-1 | [TC-W4-080](../test-cases/test-cases.md#tc-w4-080) / DESIGNED | NOT RUN | — |
 | [AC-081](../../../../docs/product/acceptance-criteria.md#ac-081) | FR-023, FR-024 / US-019 / VI-1 | [TC-W4-081](../test-cases/test-cases.md#tc-w4-081) / DESIGNED | NOT RUN | [TC-W4-081-L01 PASS](../test-cases/test-cases.md#tc-w4-081-l01) |
 | [AC-082](../../../../docs/product/acceptance-criteria.md#ac-082) | FR-023, FR-024 / US-019 / VI-1 | [TC-W4-082](../test-cases/test-cases.md#tc-w4-082) / DESIGNED | NOT RUN | — |
-| [AC-083](../../../../docs/product/acceptance-criteria.md#ac-083) | FR-024 / US-019 / VI-1 | [TC-W4-083](../test-cases/test-cases.md#tc-w4-083) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-083](../../../../docs/product/acceptance-criteria.md#ac-083) | FR-024 / US-019 / VI-1 | [TC-W4-083](../test-cases/test-cases.md#tc-w4-083) / DESIGNED | NOT RUN | — |
 | [AC-084](../../../../docs/product/acceptance-criteria.md#ac-084) | FR-024, FR-025 / US-020 / VI-1 | [TC-W4-084](../test-cases/test-cases.md#tc-w4-084) / DESIGNED | NOT RUN | [TC-W4-084-A37-01 PASS warm offline subset](../test-cases/android-api37-test-cases.md#tc-w4-084-a37-01) |
 | [AC-085](../../../../docs/product/acceptance-criteria.md#ac-085) | FR-025 / US-020 / VI-1 | [TC-W4-085](../test-cases/test-cases.md#tc-w4-085) / DESIGNED | NOT RUN | — |
 | [AC-086](../../../../docs/product/acceptance-criteria.md#ac-086) | FR-024, FR-025 / US-020 / VI-1 | [TC-W4-086](../test-cases/test-cases.md#tc-w4-086) / DESIGNED | NOT RUN | — |
 | [AC-087](../../../../docs/product/acceptance-criteria.md#ac-087) | FR-026 / US-021 / VI-4 | [TC-W4-087](../test-cases/test-cases.md#tc-w4-087) / DESIGNED | NOT RUN | — |
 | [AC-088](../../../../docs/product/acceptance-criteria.md#ac-088) | FR-026 / US-021 / VI-4 | [TC-W4-088](../test-cases/test-cases.md#tc-w4-088) / DESIGNED | NOT RUN | — |
-| [AC-089](../../../../docs/product/acceptance-criteria.md#ac-089) | FR-026 / US-021 / VI-4 | [TC-W4-089](../test-cases/test-cases.md#tc-w4-089) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-089](../../../../docs/product/acceptance-criteria.md#ac-089) | FR-026 / US-021 / VI-4 | [TC-W4-089](../test-cases/test-cases.md#tc-w4-089) / DESIGNED | NOT RUN | — |
 | [AC-090](../../../../docs/product/acceptance-criteria.md#ac-090) | FR-027 / US-022 / VI-4 | [TC-W4-090](../test-cases/test-cases.md#tc-w4-090) / DESIGNED | NOT RUN | — |
 | [AC-091](../../../../docs/product/acceptance-criteria.md#ac-091) | FR-027 / US-022 / VI-4 | [TC-W4-091](../test-cases/test-cases.md#tc-w4-091) / DESIGNED | NOT RUN | — |
-| [AC-092](../../../../docs/product/acceptance-criteria.md#ac-092) | FR-027 / US-022 / VI-4 | [TC-W4-092](../test-cases/test-cases.md#tc-w4-092) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-092](../../../../docs/product/acceptance-criteria.md#ac-092) | FR-027 / US-022 / VI-4 | [TC-W4-092](../test-cases/test-cases.md#tc-w4-092) / DESIGNED | NOT RUN | — |
 | [AC-093](../../../../docs/product/acceptance-criteria.md#ac-093) | FR-028 / US-023 / VI-4 | [TC-W4-093](../test-cases/test-cases.md#tc-w4-093) / DESIGNED | NOT RUN | — |
 | [AC-094](../../../../docs/product/acceptance-criteria.md#ac-094) | FR-028 / US-023 / VI-4 | [TC-W4-094](../test-cases/test-cases.md#tc-w4-094) / DESIGNED | NOT RUN | — |
 | [AC-095](../../../../docs/product/acceptance-criteria.md#ac-095) | FR-029 / US-024 / VI-4 | [TC-W4-095](../test-cases/test-cases.md#tc-w4-095) / DESIGNED | NOT RUN | — |
@@ -177,7 +177,7 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-097](../../../../docs/product/acceptance-criteria.md#ac-097) | FR-029 / US-024 / VI-4 | [TC-W4-097](../test-cases/test-cases.md#tc-w4-097) / DESIGNED | NOT RUN | — |
 | [AC-098](../../../../docs/product/acceptance-criteria.md#ac-098) | FR-030 / US-025 / VI-4 | [TC-W4-098](../test-cases/test-cases.md#tc-w4-098) / DESIGNED | NOT RUN | — |
 | [AC-099](../../../../docs/product/acceptance-criteria.md#ac-099) | FR-030 / US-025 / VI-4 | [TC-W4-099](../test-cases/test-cases.md#tc-w4-099) / DESIGNED | NOT RUN | — |
-| [AC-100](../../../../docs/product/acceptance-criteria.md#ac-100) | FR-030 / US-025 / VI-4 | [TC-W4-100](../test-cases/test-cases.md#tc-w4-100) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-100](../../../../docs/product/acceptance-criteria.md#ac-100) | FR-030 / US-025 / VI-4 | [TC-W4-100](../test-cases/test-cases.md#tc-w4-100) / DESIGNED | NOT RUN | — |
 | [AC-101](../../../../docs/product/acceptance-criteria.md#ac-101) | FR-031 / US-026 / VI-4 | [TC-W4-101](../test-cases/test-cases.md#tc-w4-101) / DESIGNED | NOT RUN | — |
 | [AC-102](../../../../docs/product/acceptance-criteria.md#ac-102) | FR-031 / US-026 / VI-4 | [TC-W4-102](../test-cases/test-cases.md#tc-w4-102) / DESIGNED | NOT RUN | — |
 | [AC-103](../../../../docs/product/acceptance-criteria.md#ac-103) | FR-010 / US-027 / VI-3 | [TC-W4-103](../test-cases/test-cases.md#tc-w4-103) / DESIGNED | NOT RUN | — |
@@ -186,4 +186,4 @@ Chín AC incomplete giữ nguyên: AC-018/022/036/065/083/089/092/100/109. M01/M
 | [AC-106](../../../../docs/product/acceptance-criteria.md#ac-106) | FR-011 / US-028 / VI-3 | [TC-W4-106](../test-cases/test-cases.md#tc-w4-106) / DESIGNED | NOT RUN | — |
 | [AC-107](../../../../docs/product/acceptance-criteria.md#ac-107) | FR-011 / US-028 / VI-3 | [TC-W4-107](../test-cases/test-cases.md#tc-w4-107) / DESIGNED | NOT RUN | — |
 | [AC-108](../../../../docs/product/acceptance-criteria.md#ac-108) | FR-011 / US-028 / VI-3 | [TC-W4-108](../test-cases/test-cases.md#tc-w4-108) / DESIGNED | NOT RUN | — |
-| [AC-109](../../../../docs/product/acceptance-criteria.md#ac-109) | FR-011 / US-028 / VI-3 | [TC-W4-109](../test-cases/test-cases.md#tc-w4-109) / BLOCKED_EXPECTED | NOT RUN | — |
+| [AC-109](../../../../docs/product/acceptance-criteria.md#ac-109) | FR-011 / US-028 / VI-3 | [TC-W4-109](../test-cases/test-cases.md#tc-w4-109) / DESIGNED | NOT RUN | — |

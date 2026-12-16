@@ -13,6 +13,8 @@ Bộ này có **111 case TC-W4-001–111**, mỗi case trỏ về một AC chín
 
 Expected dưới đây lấy từ AC, không tạo yêu cầu sản phẩm mới. Chín AC incomplete giữ nguyên câu hỏi ở nguồn và chưa có pass/fail oracle cho nhánh chưa chốt. Đọc thêm [nguồn AC](../../../../docs/product/acceptance-criteria.md), [PO hiện hành](../../../../docs/product/decision-log.md#po-2026-12-02-01) và [handoff](../handoff/qa-handoff.md). Các biến thể [logic chạy trực tiếp bằng Node](#logic-variants) có actual/evidence riêng ở cuối file.
 
+**Cập nhật 16/12/2026:** chín AC trên đã có expected. AC-018/022/065/083 theo [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC. AC-036/089/092/100/109 theo [PO-2026-12-13-01](../../../../docs/product/decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu) và [PO-2026-12-13-02](../../../../docs/product/decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ. Kết quả vẫn NOT RUN.
+
 ## Regression bổ sung trong audit W4-20261203-003
 
 Bốn case dưới đây là subset logic, có actual tại [execution](../executions/W4-20261203-003.md) và [raw diagnostics](../evidence/W4-20261203-003/logic-case-results.json). Chúng không đổi số 111 parent case hoặc trạng thái nghiệm thu của AC.
@@ -345,7 +347,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-014"></a>
@@ -360,7 +362,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-015"></a>
@@ -375,7 +377,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-016"></a>
@@ -390,7 +392,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-017"></a>
@@ -405,23 +407,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-018"></a>
-### TC-W4-018 — Biên ngày chưa quyết định
+### TC-W4-018 — Ngày khởi hành và kết thúc
 
 - **Truy vết:** [AC-018](../../../../docs/product/acceptance-criteria.md#ac-018); FR-005 / US-005 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-005](#fixture-us-005); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** input chạm một biên ngày chưa có policy/representation chi tiết được review.
-- **When:** tôi nhập ngày đó và gửi form.
-- **Expected:** kết quả nhận/chặn cụ thể cho biên này chưa được chốt, nên criterion INCOMPLETE/BLOCKED; không dùng một giới hạn tự đặt làm expected.
+- **Given:** ngày hiện tại được xác định tại Asia/Ho_Chi_Minh và chuyến dài1–3ngày.
+- **When:** người dùng gửi ngày lịch YYYY-MM-DD.
+- **Expected:** nhận ngày hôm nay hoặc tương lai, không thêm trần đặt trước theo ngày; năm0001–9999 và ngày cuối chuyến không vượt9999-12-31. Chặn ngày quá khứ, ngày không tồn tại, năm0000; thiếu ngày hiện tại tại điểm đến thì giữ input và cho thử lại. Việc nhận ngày tương lai không miễn kiểm tra hiệu lực giá/giờ.
+- **Nguồn expected:** [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC.
 - **Bước chạy:**
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI; EXPECTED-PENDING: PD-05. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+- **Điều kiện:** DEP-W4-ENV; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL theo PO-2026-12-08-01.
 
 <a id="tc-w4-019"></a>
 ### TC-W4-019 — Nhập theo người thành tổng nhóm
@@ -435,7 +438,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
   2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
   3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-020"></a>
@@ -450,7 +453,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
   2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
   3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-021"></a>
@@ -465,23 +468,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
   2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
   3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-022"></a>
-### TC-W4-022 — Đổi người hoặc biên số lớn chưa chốt
+### TC-W4-022 — Tổng nhóm và biên số tiền
 
 - **Truy vết:** [AC-022](../../../../docs/product/acceptance-criteria.md#ac-022); FR-006 / US-006 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-006](#fixture-us-006); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** tổng nhóm đã có và thao tác chạm nhánh đổi people sau per-person hoặc biên số chưa chốt.
-- **When:** tôi đổi số người hoặc nhập giá trị ở biên representation đó.
-- **Expected:** không được sinh tổng sai do overflow/làm tròn; kết quả tính lại/nhận/chặn cụ thể còn INCOMPLETE/BLOCKED theo PD-03/05.
+- **Given:** ngân sách là tổng nhóm nguyên VND trong khoảng1–9.007.199.254.740.991 (giới hạn biểu diễn chính xác, không phải ngân sách khuyến nghị).
+- **When:** người dùng gửi ngân sách hoặc đổi số người trong1–10.
+- **Expected:** giữ nguyên tổng khi đổi người, chỉ bình quân tham khảo thay đổi. Giá trị nhập chuẩn là chữ số nguyên thập phân; chặn0, âm, số lẻ, ký hiệu mũ và vượt trần, không cắt/làm tròn để nhận. Overflow tính chi phí giữ unknown và không xác nhận; dấu phân nhóm chỉ dùng hiển thị.
+- **Nguồn expected:** [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC.
 - **Bước chạy:**
   1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
   2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
-  3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING; EXPECTED-PENDING: PD-03/05. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  3. Đối chiếu tổng nhóm, bình quân tham khảo và snapshot; giá trị bị chặn không bị cắt/làm tròn để nhận.
+- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL theo PO-2026-12-08-01.
 
 <a id="tc-w4-023"></a>
 ### TC-W4-023 — Luồng model thật qua backend
@@ -679,19 +683,20 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-036"></a>
-### TC-W4-036 — Relevance rubric chưa khóa
+### TC-W4-036 — Độ phù hợp sở thích theo ngưỡng PO
 
 - **Truy vết:** [AC-036](../../../../docs/product/acceptance-criteria.md#ac-036); FR-009 / US-009 / VI-3; Should.
 - **Fixture/đầu vào:** [profile US-009](#fixture-us-009); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** AI trả lịch theo preference và cần đánh giá mức phù hợp.
-- **When:** output được đánh giá với persona/tag constraints.
-- **Expected:** kết quả fit theo rubric/target chưa được xác định nên criterion này INCOMPLETE/BLOCKED, không có PASS relevance hoặc ngưỡng tự đặt.
+- **Given:** bộ lịch đánh giá đã khóa manifest trước khi chạy, gồm lịch Gemini đủ điều kiện, lịch không chọn sở thích và lịch dự phòng.
+- **When:** mức phù hợp được đánh giá theo thẻ sở thích đã chọn.
+- **Expected:** mỗi POI chỉ tính một lần; một lịch đạt khi ít nhất 50% điểm khớp một thẻ sở thích; criterion đạt khi ít nhất 80% lịch Gemini đủ điều kiện đạt. Lịch không có sở thích và lịch dự phòng được báo riêng.
+- **Nguồn expected:** [PO-2026-12-13-02](../../../../docs/product/decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ.
 - **Bước chạy:**
-  1. Chọn sở thích và ghi constraints ban đầu.
-  2. Tạo lịch theo fixture đủ hoặc thiếu coverage trong Given.
-  3. Đối chiếu POI/lý do với dữ liệu tag và các safeguard; không chấm fit bằng model tự nhận.
-- **Điều kiện:** DEP-W4-DATA; DEP-W4-API-AI; DEP-W4-EVAL; DEP-W4-SCOPE; EXPECTED-PENDING: PD-06. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  1. Nhận manifest/expected đã khóa (lượt pilot cùng M08), ghi danh sách lịch và thẻ sở thích từng lịch.
+  2. Với từng lịch, đếm POI duy nhất và số POI khớp ít nhất một thẻ đã chọn theo dữ liệu tag; không chấm bằng model tự nhận.
+  3. Tính tỉ lệ lịch Gemini đủ điều kiện đạt; ghi riêng lịch không sở thích và lịch dự phòng.
+- **Điều kiện:** DEP-W4-DATA; DEP-W4-API-AI; DEP-W4-EVAL (pilot 12×3, manifest khóa trước). Định nghĩa "lịch Gemini đủ điều kiện" cần ghi trong manifest do M01/M08 duyệt. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: expected theo PO-2026-12-13-02, tài liệu AC chưa đồng bộ.
 
 <a id="tc-w4-037"></a>
 ### TC-W4-037 — Ledger đúng coverage và units
@@ -1050,7 +1055,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-061"></a>
@@ -1065,7 +1070,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-062"></a>
@@ -1080,7 +1085,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-063"></a>
@@ -1095,7 +1100,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-064"></a>
@@ -1110,23 +1115,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-065"></a>
-### TC-W4-065 — Opening boundary chưa chốt
+### TC-W4-065 — Biên giờ mở cửa và ngoại lệ
 
 - **Truy vết:** [AC-065](../../../../docs/product/acceptance-criteria.md#ac-065); FR-018, FR-032 / US-015 / VI-2; Must.
 - **Fixture/đầu vào:** [profile US-015](#fixture-us-015); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** thời gian hoạt động chạm đúng biên cửa sổ/ngoại lệ chưa có contract được review.
-- **When:** required opening check chạy.
-- **Expected:** expected đúng biên inclusive/exclusive/date exceptions chưa xác định, criterion INCOMPLETE/BLOCKED; không tự chọn endpoint để pass.
+- **Given:** giờ hoạt động có nguồn, đúng ngày địa phương Asia/Ho_Chi_Minh và còn hiệu lực.
+- **When:** kiểm tra lượt tham quan có giờ bắt đầu nhỏ hơn giờ kết thúc.
+- **Expected:** cho bắt đầu đúng giờ mở và kết thúc đúng giờ đóng; cả lượt phải nằm trong cùng một phiên, không ghép qua nghỉ trưa. Ngoại lệ ngày thay lịch tuần; đóng cả ngày chặn cả phần tràn từ phiên hôm trước. Phiên qua đêm cần dữ liệu ghi rõ; phần sau0giờ có thể thuộc phiên hôm trước nhưng không tự tạo hoạt động xuyên ngày. Ngoài phiên là hard; thiếu dữ liệu hoặc hết hiệu lực là unknown, không mặc định24/7 và không xác nhận.
+- **Nguồn expected:** [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC.
 - **Bước chạy:**
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING; EXPECTED-PENDING: PD-05. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL theo PO-2026-12-08-01.
 
 <a id="tc-w4-066"></a>
 ### TC-W4-066 — Diff và atomic Confirm
@@ -1305,7 +1311,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-078"></a>
@@ -1320,7 +1326,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-079"></a>
@@ -1335,7 +1341,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-080"></a>
@@ -1350,7 +1356,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-081"></a>
@@ -1365,7 +1371,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-082"></a>
@@ -1380,23 +1386,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-083"></a>
-### TC-W4-083 — Mixed-record recovery còn pending
+### TC-W4-083 — Phục hồi đọc danh sách bản lưu hỗn hợp
 
 - **Truy vết:** [AC-083](../../../../docs/product/acceptance-criteria.md#ac-083); FR-024 / US-019 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-019](#fixture-us-019); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** storage có cả record hợp lệ và record lỗi.
-- **When:** tôi mở danh sách chuyến.
-- **Expected:** record lỗi không bị tự xóa, còn kết quả danh sách và phục hồi từng phần cụ thể INCOMPLETE/BLOCKED tới PD-08 được review.
+- **Given:** mảng storage có bản schema0.2 hợp lệ và bản lỗi/không hỗ trợ hoặc ID trùng.
+- **When:** người dùng mở danh sách hoặc thử đọc lại.
+- **Expected:** hiển thị/mở các chuyến hợp lệ có ID duy nhất và thông báo số bản chưa đọc được, cho thử lại; giữ nguyên dữ liệu gốc, không xóa/migrate/chọn tùy tiện ID trùng. Khi còn bản lỗi/ID trùng chặn ghi cập nhật danh sách để không overwrite, giữ lịch hiện tại khi lưu thất bại. Nếu mọi bản đều lỗi vẫn thông báo lỗi, không nói chưa từng lưu. JSON hỏng/không phải mảng/storage lỗi thì read-error toàn danh sách và cho thử lại, không sửa dữ liệu.
+- **Nguồn expected:** [PO-2026-12-08-01](../../../../docs/product/decision-log.md#po-2026-12-08-01), đã đồng bộ trong tài liệu AC.
 - **Bước chạy:**
   1. Ghi raw storage và current trước thao tác; nhận đúng fixture/trigger/reset an toàn.
   2. Theo Given lưu mới/cập nhật, chọn record, bấm lặp hoặc kích hoạt read/write/legacy fault bằng cơ chế được bàn giao.
   3. Đối chiếu ID, số record, nội dung, raw bytes và thời điểm success; bỏ thao tác nếu phải clear dữ liệu để test qua.
-- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE; AC-083 EXPECTED-PENDING; EXPECTED-PENDING: PD-08. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+- **Điều kiện:** DEP-W4-ENV; native fixture DEP-W4-STORAGE. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL theo PO-2026-12-08-01.
 
 <a id="tc-w4-084"></a>
 ### TC-W4-084 — Cold-start offline đúng snapshot
@@ -1455,7 +1462,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi title/content/activity/POI của hai record trước rename.
   2. Mở rename QA-A; lưu, hủy hoặc gây write-fail theo Given.
   3. Đối chiếu đúng title record đích và record khác; không tự truncate/normalize hoặc đặt max title.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-089 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-089 expected đã chốt (PO-2026-12-13-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-088"></a>
@@ -1470,23 +1477,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi title/content/activity/POI của hai record trước rename.
   2. Mở rename QA-A; lưu, hủy hoặc gây write-fail theo Given.
   3. Đối chiếu đúng title record đích và record khác; không tự truncate/normalize hoặc đặt max title.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-089 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-089 expected đã chốt (PO-2026-12-13-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-089"></a>
-### TC-W4-089 — Title validation còn pending
+### TC-W4-089 — Tên chuyến: bỏ khoảng trắng hai đầu, 1–80 ký tự, cho phép trùng
 
 - **Truy vết:** [AC-089](../../../../docs/product/acceptance-criteria.md#ac-089); FR-026 / US-021 / VI-4; Should.
 - **Fixture/đầu vào:** [profile US-021](#fixture-us-021); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** title nhập rỗng/dài/chạm biên chưa có policy được duyệt.
+- **Given:** một chuyến đã lưu và tên mới có khoảng trắng hai đầu, rỗng sau khi bỏ khoảng trắng, dài đúng 1 hoặc 80 ký tự, dài 81 ký tự, hoặc trùng tên chuyến khác.
 - **When:** tôi lưu tên mới.
-- **Expected:** expected nhận/chặn/format cho biên đó chưa xác định, criterion INCOMPLETE/BLOCKED; không tự truncate hoặc đặt độ dài tối đa.
+- **Expected:** tên được bỏ khoảng trắng hai đầu; tên dài 1–80 ký tự được lưu, kể cả khi trùng tên chuyến khác; tên rỗng sau khi bỏ khoảng trắng hoặc dài hơn 80 ký tự không được lưu. Chỉ đổi bản lưu cục bộ, không đổi nội dung lịch trình.
+- **Nguồn expected:** [PO-2026-12-13-01](../../../../docs/product/decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ.
 - **Bước chạy:**
   1. Ghi title/content/activity/POI của hai record trước rename.
-  2. Mở rename QA-A; lưu, hủy hoặc gây write-fail theo Given.
-  3. Đối chiếu đúng title record đích và record khác; không tự truncate/normalize hoặc đặt max title.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-089 EXPECTED-PENDING; EXPECTED-PENDING: PD-08. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  2. Lưu lần lượt từng biến thể trong Given; mỗi lượt chỉ đổi một record.
+  3. Đối chiếu title đã lưu của record đích, record còn lại và nội dung lịch trình không đổi.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; rename chưa có trên `main` (theo M06, #40) nên BLOCKED tới build có chức năng. Cách đếm ký tự có dấu tổ hợp/emoji chưa ghi trong record PO: ghi actual, không tự chốt. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: expected theo PO-2026-12-13-01, tài liệu AC chưa đồng bộ.
 
 <a id="tc-w4-090"></a>
 ### TC-W4-090 — Delete một chuyến sau xác nhận
@@ -1500,7 +1508,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw hai record và current trước delete.
   2. Chọn đúng record, mở xác nhận xóa rồi confirm/cancel hoặc trigger lỗi theo Given.
   3. Đối chiếu chỉ record đích đổi sau thành công; trường hợp active-target chưa chốt giữ NOT RUN.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-092 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-092 expected đã chốt (PO-2026-12-13-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-091"></a>
@@ -1515,23 +1523,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ghi raw hai record và current trước delete.
   2. Chọn đúng record, mở xác nhận xóa rồi confirm/cancel hoặc trigger lỗi theo Given.
   3. Đối chiếu chỉ record đích đổi sau thành công; trường hợp active-target chưa chốt giữ NOT RUN.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-092 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-092 expected đã chốt (PO-2026-12-13-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-092"></a>
-### TC-W4-092 — Delete active record chưa quyết định
+### TC-W4-092 — Xóa chuyến: chặn chuyến đang mở, chuyến khác cần xác nhận
 
 - **Truy vết:** [AC-092](../../../../docs/product/acceptance-criteria.md#ac-092); FR-027 / US-022 / VI-4; Should.
 - **Fixture/đầu vào:** [profile US-022](#fixture-us-022); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** record được chọn xóa đang là current được mở.
-- **When:** tôi xác nhận xóa record đó.
-- **Expected:** expected current/save-later cuối cùng còn INCOMPLETE/BLOCKED theo PD-08; không tự chọn reset/giữ current hoặc tự khôi phục record để báo pass.
+- **Given:** có hai chuyến đã lưu, một chuyến đang được mở.
+- **When:** tôi chọn xóa chuyến đang mở; hoặc chọn xóa chuyến còn lại rồi xác nhận hoặc hủy.
+- **Expected:** chuyến đang mở không bị xóa; chuyến khác chỉ bị xóa sau khi tôi xác nhận, hủy thì giữ nguyên. Chỉ áp dụng cho bản lưu cục bộ, không đổi nội dung chuyến còn lại.
+- **Nguồn expected:** [PO-2026-12-13-01](../../../../docs/product/decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ.
 - **Bước chạy:**
-  1. Ghi raw hai record và current trước delete.
-  2. Chọn đúng record, mở xác nhận xóa rồi confirm/cancel hoặc trigger lỗi theo Given.
-  3. Đối chiếu chỉ record đích đổi sau thành công; trường hợp active-target chưa chốt giữ NOT RUN.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; AC-092 EXPECTED-PENDING; EXPECTED-PENDING: PD-08. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  1. Ghi raw hai record và chuyến đang mở trước thao tác.
+  2. Thử xóa chuyến đang mở; với chuyến còn lại, mở xác nhận rồi hủy, sau đó xóa và xác nhận.
+  3. Đối chiếu chỉ record đích bị xóa sau khi xác nhận; chuyến đang mở và nội dung record khác không đổi.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-STORAGE; DEP-W4-CONTRACT; delete chưa có trên `main` (theo M06, #40) nên BLOCKED tới build có chức năng. Cách chặn (ẩn nút hay báo lỗi) chưa ghi trong record PO: ghi actual. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: expected theo PO-2026-12-13-01, tài liệu AC chưa đồng bộ.
 
 <a id="tc-w4-093"></a>
 ### TC-W4-093 — Home CTA vào đúng tác vụ
@@ -1620,7 +1629,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ở guest, mở các màn thông tin trong Given.
   2. Đọc disclosure và đối chiếu với dataflow/payload/log/retention evidence được owner bàn giao.
   3. Kiểm không bị ép auth/cloud và không claim mọi dữ liệu chỉ local khi có backend/provider.
-- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI; AC-100 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI; AC-100 expected đã chốt (PO-2026-12-13-02). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-099"></a>
@@ -1635,23 +1644,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Ở guest, mở các màn thông tin trong Given.
   2. Đọc disclosure và đối chiếu với dataflow/payload/log/retention evidence được owner bàn giao.
   3. Kiểm không bị ép auth/cloud và không claim mọi dữ liệu chỉ local khi có backend/provider.
-- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI; AC-100 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI; AC-100 expected đã chốt (PO-2026-12-13-02). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-100"></a>
-### TC-W4-100 — Retention evidence còn pending
+### TC-W4-100 — Lưu trữ bản lưu và log tối thiểu
 
 - **Truy vết:** [AC-100](../../../../docs/product/acceptance-criteria.md#ac-100); FR-030 / US-025 / VI-4; Could.
 - **Fixture/đầu vào:** [profile US-025](#fixture-us-025); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** release dùng provider nhưng retention/logging thực chưa được review.
-- **When:** tôi xem disclosure và dữ liệu được xử lý theo release data flow.
-- **Expected:** expected retention/disclosure cụ thể còn INCOMPLETE/BLOCKED theo PD-02; không có PASS privacy-retention bằng giả định.
+- **Given:** chuyến đã lưu trên thiết bị; release dùng backend/provider.
+- **When:** tôi mở lại app nhiều lần và xem phần công bố dữ liệu.
+- **Expected:** bản lưu trên thiết bị được giữ đến khi tôi xóa chuyến hoặc xóa dữ liệu app; chỉ giữ log kỹ thuật tối thiểu; chính sách của bên thứ ba được công bố riêng.
+- **Nguồn expected:** [PO-2026-12-13-02](../../../../docs/product/decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ.
 - **Bước chạy:**
-  1. Ở guest, mở các màn thông tin trong Given.
-  2. Đọc disclosure và đối chiếu với dataflow/payload/log/retention evidence được owner bàn giao.
-  3. Kiểm không bị ép auth/cloud và không claim mọi dữ liệu chỉ local khi có backend/provider.
-- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI; AC-100 EXPECTED-PENDING; EXPECTED-PENDING: PD-02. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  1. Ở guest, lưu một chuyến và ghi raw record.
+  2. Đóng/mở app nhiều lần, kiểm record còn nguyên; đọc phần công bố dữ liệu.
+  3. Đối chiếu log/dataflow do owner bàn giao với yêu cầu log tối thiểu và chính sách bên thứ ba.
+- **Điều kiện:** DEP-W4-ENV; real AI privacy DEP-W4-API-AI. Danh mục "log kỹ thuật tối thiểu" và tài liệu chính sách bên thứ ba cần owner bàn giao (M09/M01). Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: expected theo PO-2026-12-13-02, tài liệu AC chưa đồng bộ.
 
 <a id="tc-w4-101"></a>
 ### TC-W4-101 — Hướng dẫn khớp luồng thực
@@ -1740,7 +1750,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Nhận source/version/mode/interval contract và expected từng chặng.
   2. Chạy travel check với fixture trong Given rồi mở Timeline/review.
   3. Đối chiếu claim với nguồn; ghi thiếu coverage, không suy ETA/buffer/severity hoặc tự thêm required input.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 expected đã chốt (PO-2026-12-13-02). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-107"></a>
@@ -1755,7 +1765,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Nhận source/version/mode/interval contract và expected từng chặng.
   2. Chạy travel check với fixture trong Given rồi mở Timeline/review.
   3. Đối chiếu claim với nguồn; ghi thiếu coverage, không suy ETA/buffer/severity hoặc tự thêm required input.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 expected đã chốt (PO-2026-12-13-02). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-108"></a>
@@ -1770,23 +1780,24 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Nhận source/version/mode/interval contract và expected từng chặng.
   2. Chạy travel check với fixture trong Given rồi mở Timeline/review.
   3. Đối chiếu claim với nguồn; ghi thiếu coverage, không suy ETA/buffer/severity hoặc tự thêm required input.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 expected đã chốt (PO-2026-12-13-02). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-109"></a>
-### TC-W4-109 — Biên và taxonomy travel còn pending
+### TC-W4-109 — Dự phòng 10 phút mỗi chặng
 
 - **Truy vết:** [AC-109](../../../../docs/product/acceptance-criteria.md#ac-109); FR-011 / US-028 / VI-3; Should.
 - **Fixture/đầu vào:** [profile US-028](#fixture-us-028); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** case chạm biên khoảng chuyển hoặc mode/source mismatch chưa có contract.
-- **When:** travel check được chạy cho case đó.
-- **Expected:** expected buffer/biên/severity cụ thể INCOMPLETE/BLOCKED theo PD-05; không tự chọn ETA, buffer hoặc taxonomy.
+- **Given:** hai hoạt động liên tiếp có chặng di chuyển với nguồn ước tính và phương tiện.
+- **When:** travel check chạy cho chặng đó, gồm biến thể đủ đúng biên, thiếu, thiếu nguồn và sai phương tiện.
+- **Expected:** chặng đạt khi khoảng giữa hai hoạt động đủ thời gian di chuyển cộng 10 phút dự phòng, đủ đúng biên vẫn đạt; thiếu thì cảnh báo. Thiếu nguồn hoặc sai phương tiện thì kết quả chưa xác định. Các chặn an toàn giữ nguyên.
+- **Nguồn expected:** [PO-2026-12-13-02](../../../../docs/product/decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); `acceptance-criteria.md` còn ghi INCOMPLETE_EXPECTED, chờ M01 đồng bộ.
 - **Bước chạy:**
-  1. Nhận source/version/mode/interval contract và expected từng chặng.
-  2. Chạy travel check với fixture trong Given rồi mở Timeline/review.
-  3. Đối chiếu claim với nguồn; ghi thiếu coverage, không suy ETA/buffer/severity hoặc tự thêm required input.
-- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT; AC-109 EXPECTED-PENDING; EXPECTED-PENDING: PD-05. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
+  1. Nhận source/version/mode/interval và thời gian di chuyển từng chặng.
+  2. Chạy travel check với từng biến thể trong When rồi mở Timeline/review.
+  3. Đối chiếu đạt/cảnh báo/chưa xác định với khoảng thời gian; không tự suy ETA khi thiếu nguồn.
+- **Điều kiện:** DEP-W4-SCOPE; DEP-W4-DATA; DEP-W4-CONTRACT. Theo M09 (#43) `travelEstimate` hiện là `null` nên nhánh có nguồn đang BLOCKED. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: expected theo PO-2026-12-13-02, tài liệu AC chưa đồng bộ.
 
 <a id="tc-w4-110"></a>
 ### TC-W4-110 — Chưa kiểm hoặc đang kiểm vẫn chặn Confirm
@@ -1800,7 +1811,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Tạo draft từ snapshot current và áp biến thể thời gian/dữ liệu của Given.
   2. Bấm Check; với stale case, đổi draft hoặc tạo check mới trước khi response cũ về bằng harness có sẵn.
   3. Thử Confirm và đối chiếu target/revision, conflict/unknown cùng current; không apply khi check chưa đủ điều kiện.
-- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; opening/check mới DEP-W4-DATA và DEP-W4-CONTRACT; AC-065 expected đã chốt (PO-2026-12-08-01). Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-111"></a>
@@ -1815,7 +1826,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
   1. Mở Planner; điền form mẫu, giữ optional trống; ghi trạng thái current và số lần gửi.
   2. Áp biến thể trong Given/When của case, sửa một trường mỗi lượt; thử gửi.
   3. Kiểm request, dữ liệu form, nhãn lỗi/focus; case accessibility cần runtime và ghi setting.
-- **Điều kiện:** DEP-W4-ENV; AC-018 thêm EXPECTED-PENDING; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Điều kiện:** DEP-W4-ENV; AC-018 expected đã chốt (PO-2026-12-08-01); DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="logic-variants"></a>

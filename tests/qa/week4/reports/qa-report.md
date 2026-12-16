@@ -108,7 +108,7 @@ M06 sở hữu implementation storage; M09 phối hợp contract/runtime. M03/M0
 ## Đối chiếu đầu ra issue #44
 
 - Có bộ case/mapping và evidence truy xuất build/source/test/runtime context; chưa có 111 kết quả nghiệm thu ứng dụng.
-- DS3-P01 giữ OPEN; 9 AC incomplete, QR02/03 và G1–G8 giữ nguyên.
+- DS3-P01 giữ OPEN; QR02/03 và G1–G8 giữ nguyên. Cập nhật 16/12/2026: 9 AC từng incomplete đã có expected QA theo PO-2026-12-08-01 và PO-2026-12-13-01/02 (xem [test cases](../test-cases/test-cases.md)); 5 AC chờ M01 đồng bộ tài liệu AC; kết quả vẫn NOT RUN.
 - [Demo checklist](../handoff/demo-checklist.md) ghi các mốc chưa chạy thực tế. Không ghép bằng chứng nhiều build thành demo tích hợp thành công.
 - Chuẩn bị [PR handoff](../handoff/pr-handoff.md), chưa commit/push/tạo PR hoặc tự nghiệm thu. M09 review repro/environment, M08 review AI, M01 quyết định acceptance.
 

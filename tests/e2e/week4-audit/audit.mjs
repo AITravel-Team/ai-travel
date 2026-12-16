@@ -45,10 +45,12 @@ const native = json(`${nativeDir}/native-summary.json`);
 const checks = [];
 function check(name, ok, details = null) { checks.push({ name, status: ok ? 'PASS' : 'FAIL', details }); }
 const incomplete = acs.filter((a) => /Spec Readiness[^\n]*INCOMPLETE_EXPECTED/.test(a.body)).map((a) => a.id).sort();
-const expectedIncomplete = [18, 22, 36, 65, 83, 89, 92, 100, 109].map((n) => `AC-${String(n).padStart(3, '0')}`);
+// AC-018/022/065/083 were specified in the AC document by PO-2026-12-08-01. AC-036/089/092/100/109 have QA expected
+// from PO-2026-12-13-01/02 but the AC document still marks them incomplete until M01 syncs it.
+const expectedIncomplete = [36, 89, 92, 100, 109].map((n) => `AC-${String(n).padStart(3, '0')}`);
 check('111 unique source AC', acs.length === 111 && new Set(acs.map((a) => a.id)).size === 111);
 check('111 unique parent case headings', cases.length === 111 && new Set(cases.map((a) => a.id)).size === 111);
-check('nine incomplete AC unchanged', JSON.stringify(incomplete) === JSON.stringify(expectedIncomplete), incomplete);
+check('incomplete AC in AC document match the known list',JSON.stringify(incomplete) === JSON.stringify(expectedIncomplete), incomplete);
 check('32 FR and 28 US definitions present', frDefinitions.length === 32 && storyDefinitions.length === 28);
 const attempts = fs.readdirSync(path.join(root,nativeDir),{withFileTypes:true}).filter(e=>e.isDirectory())
   .flatMap(e=>{const p=`${nativeDir}/${e.name}/results.json`;return fs.existsSync(path.join(root,p))?json(p):[];});
