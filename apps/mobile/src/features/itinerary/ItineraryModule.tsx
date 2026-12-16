@@ -1,3 +1,4 @@
+import type { ArchivedTripPresentation } from '../../services/storage/tripPresentationCore';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
 import type { Itinerary, Draft, MockCheck } from '../../contracts/types';
@@ -13,24 +14,30 @@ import { SC05_ReviewConfirmationView } from './SC05_ReviewConfirmationView';
 import { ActionButton } from '../../components/ui/ActionButton';
 
 export interface ItineraryModuleProps {
+  archivedPresentation?:ArchivedTripPresentation|null;
+  validation?: import('@ai-travel/domain').ValidationResult;
   itinerary: Itinerary;
   saving?: boolean;
   onViewSaved?: () => void;
   saveFeedback?: { kind: 'success' | 'error'; message: string } | null;
   onSaveTrip?: (itinerary: Itinerary) => void;
+  onOpenMap?: () => void;
   state: ItineraryReducerState;
   dispatch: (action: ItineraryReducerAction) => void;
-  checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck;
+  checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck | Promise<MockCheck>;
 }
 
 export function ItineraryModule({
   onSaveTrip,
+  onOpenMap,
   state,
   dispatch,
   saving = false,
   onViewSaved,
   saveFeedback,
   checkDraft,
+  validation,
+  archivedPresentation,
 }: ItineraryModuleProps) {
   usePreventRemove(!!state.draft, () => {
     if (stateRef.current.draft) setDiscard(true);
@@ -42,11 +49,13 @@ export function ItineraryModule({
   const [discard, setDiscard] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const confirmLock = useRef(false);
+  const checkEpoch = useRef(0);
   const stateRef = useRef(state);
   stateRef.current = state;
   const runCheck = checkDraft ?? validateDraft;
   useEffect(
     () => () => {
+      checkEpoch.current++;
       if (timer.current) clearTimeout(timer.current);
     },
     [],
@@ -77,6 +86,7 @@ export function ItineraryModule({
   }, [state.draft, view, dispatch]);
 
   function review() {
+    const epoch = ++checkEpoch.current;
     const draft = state.draft;
     if (!draft) return;
     setView('SC05');
@@ -91,12 +101,31 @@ export function ItineraryModule({
       },
     });
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
+    timer.current = setTimeout(async () => {
+      let result: MockCheck;
+      try {
+        result = await runCheck(
+          draft,
+          stateRef.current.currentItinerary.inputSnapshot.numberOfDays,
+        );
+      } catch {
+        result = {
+          draftId: draft.id,
+          draftRevision: draft.revision,
+          status: 'error',
+          conflicts: [],
+          consequences: ['Chưa thể kiểm tra. Hãy thử lại khi có kết nối.'],
+        };
+      }
       const current = stateRef.current.draft;
-      if (current?.id === draft.id && current.revision === draft.revision)
+      if (
+        checkEpoch.current === epoch &&
+        current?.id === draft.id &&
+        current.revision === draft.revision
+      )
         dispatch({
           type: 'SET_CHECK_RESULT',
-          checkResult: runCheck(draft, stateRef.current.currentItinerary.inputSnapshot.numberOfDays),
+          checkResult: result,
         });
     }, 350);
   }
@@ -128,6 +157,14 @@ export function ItineraryModule({
         <SC05_ReviewConfirmationView
           draft={state.draft}
           checkResult={state.checkResult}
+          onAcknowledge={() => {
+            const check = state.checkResult;
+            if (check?.serverValidation?.status === 'soft-warning')
+              dispatch({
+                type: 'SET_CHECK_RESULT',
+                checkResult: { ...check, acknowledgment: { ...check.serverValidation } },
+              });
+          }}
           onConfirmBatch={confirm}
           onReject={() => setDiscard(true)}
           onBackToEdit={() => {
@@ -137,6 +174,9 @@ export function ItineraryModule({
         />
       ) : (
         <SC03_TimelineView
+          onOpenMap={onOpenMap}
+          archivedPresentation={archivedPresentation}
+          validation={validation}
           itinerary={state.currentItinerary}
           saving={saving}
           onViewSaved={onViewSaved}

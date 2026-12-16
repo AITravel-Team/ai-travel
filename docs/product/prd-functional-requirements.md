@@ -7,9 +7,28 @@ approval: approved_by_PO_business_only
 acceptance_record: PO-2026-11-30-03
 product_policy_baseline: PO-2026-11-30-01
 finalization_decision: PO-2026-11-30-02
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
 
+
 # AI Travel PRD — Functional Requirements
+
+## Expected Must đã chốt — 08/12/2026
+
+[PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
+
+
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
 
 Phụ lục chi tiết của [PRD business specification approved](prd.md), không phải Feature Map thứ hai. FEAT IDs/MoSCoW theo [M03 §0.6](../design/m03-ux-flow-screen-specification.md#balanced-mvp-proposed); nguồn BR-01..10 tại [Approved Scope §3](week-03-mvp-scope.md). Tất cả32FR dưới đây **APPROVED BUSINESS SPECIFICATION** theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03), không là quyền code hoặc trạng thái implementation/verification DONE.
 
@@ -28,15 +47,15 @@ FR-001..032 là namespace PRD mới để Task05 liên kết US/AC, không đổ
 
 - **Feature ID:** [FEAT-02](../design/m03-ux-flow-screen-specification.md#feat-02).
 - **Requirement Name:** Xem catalog và chi tiết có nguồn.
-- **Description:** Cung cấp danh sách POI thuộc catalog phát hành và chi tiết thông tin có nguồn, quyền dùng, ngày kiểm và giới hạn giờ/giá. Đường từ chi tiết vào Planner không tự thêm POI vào lịch.
+- **Description:** Catalog và Detail liên kết đúng ID gốc; hiển thị giá, giờ, giới thiệu dài và các đề mục câu chuyện từ editorial data. Provenance/quyền dùng/trạng thái draft vẫn lưu trong dữ liệu nhưng không bắt buộc phơi thành khối trên trang chi tiết.
 - **User Goal:** Hiểu căn cứ trước khi chọn chuyến.
 - **Actor:** Người dùng guest/PER-01; backend/validator/storage thực thi phần tương ứng, không yêu cầu đăng nhập.
 - **Preconditions:** Catalog release có version/quyền dùng được xác minh cho case phát hành.
-- **Main Flow:** 1) Mở Khám phá; 2) chọn POI trong catalog; 3) xem tên gốc/khu vực, thông tin có nguồn và giới hạn giờ/giá; 4) vào Planner theo đường đã duyệt, không tự thêm POI vào current.
-- **Alternative Flow:** POI chưa có một trường không-required cho việc đọc: hiện unknown và nguồn còn thiếu; ảnh lỗi dùng placeholder, không thay bằng ảnh nhận là bằng chứng.
+- **Main Flow:** 1) Mở Khám phá; 2) chọn POI; 3) xem tên/khu vực, giá, giờ, giới thiệu chia đoạn và câu chuyện đánh số theo dữ liệu; 4) mở Planner không tự thêm POI vào current. Không có mục lục, khối địa chỉ riêng, khối nguồn cuối bài hoặc nút về đầu trang.
+- **Alternative Flow:** Giá verified bằng0 hiện Free; giá/giờ estimated giữ nhãn ước tính hoặc khung giờ tham quan dự kiến; thiếu dữ liệu hiện chưa có, ảnh lỗi dùng placeholder. Ẩn nhãn draft không nâng dữ liệu thành verified.
 - **Exception Flow:** Catalog/nguồn chưa đủ release: không gắn verified hoặc bịa thông tin; thông báo chưa tải/không đủ dữ liệu và cho thử lại.
 - **Business Rules:** BR-03/10; dẫn [nguồn BR](week-03-mvp-scope.md), không tạo bộ BR song song.
-- **Expected Outcome:** Danh sách và chi tiết cùng tham chiếu đúng POI ID/version; trường thiếu hiển thị unknown và current không bị sửa khi xem POI.
+- **Expected Outcome:** Danh sách và Detail cùng POI ID/version; bài dài không gửi vào Gemini; không mất nguồn/địa chỉ/draft trong dữ liệu dù UI không có các khối đó.
 - **Priority:** Must; core target còn phải qua gates.
 - **Dependencies:** **Nghiệp vụ/runtime:** Nguồn catalog và quyền dùng; Planner nhận ý định người dùng, không nhận mutation ngầm từ Explore. **Prerequisites hiện thực đề xuất:** Không có FR prerequisite; vẫn cần logical contracts và pending inputs tương ứng. **Pending/gates:** PD-01; xem [register](prd.md#pending-decisions). Prerequisites phân tích để review, không là quyền code hoặc lịch cam kết.
 - **Research/Decision Reference:** PER-01; INS-01/05/09. [Evidence Register](../research/evidence-register.md); [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01). Evidence kỹ thuật/safety có thể là BR/PO, không giả có survey riêng.
@@ -141,26 +160,26 @@ FR-001..032 là namespace PRD mới để Task05 liên kết US/AC, không đổ
 
 <a id="fr-006"></a>
 
-### FR-006 — Giữ tổng ngân sách nhóm khi đổi basis
+### FR-006 — Nhập tổng ngân sách nhóm và xem bình quân
 
 - **Feature ID:** [FEAT-01](../design/m03-ux-flow-screen-specification.md#feat-01).
-- **Requirement Name:** Giữ tổng ngân sách nhóm khi đổi basis.
-- **Description:** Quy đổi giá trị mới nhập theo người/cả nhóm thành tổng nhóm nguyên VND chuẩn; đổi basis chỉ đổi cách hiển thị, không tính ngược tổng từ giá/người đã làm tròn.
+- **Requirement Name:** Nhập tổng ngân sách nhóm và xem bình quân.
+- **Description:** Số tiền mới nhập luôn là tổng nhóm nguyên VND. Không có control chuyển cơ sở ngân sách. Bình quân mỗi người chỉ là giá trị tham khảo dẫn xuất.
 - **User Goal:** Ngân sách không đổi ngoài ý muốn.
 - **Actor:** Người dùng guest/PER-01; backend/validator/storage thực thi phần tương ứng, không yêu cầu đăng nhập.
 - **Preconditions:** Form có số người hợp lệ và giá trị ngân sách mới do người dùng nhập.
-- **Main Flow:** 1) Nhập per-person thì nhân người thành tổng nhóm nguyên VND; per-group giữ tổng nhập; 2) chuyển basis chỉ đổi cách hiển thị; 3) khi chia lẻ hiển thị xấp xỉ; 4) chỉ tính lại tổng khi người dùng nhập giá trị mới.
-- **Alternative Flow:** Đổi số người giữ/nghĩa nhập thế nào nếu trước đó basis per-person còn PD-05; không suy chính sách từ việc switch basis.
+- **Main Flow:** 1) Nhập tổng ngân sách cả nhóm; 2) kiểm tra tiền nguyên dương/an toàn; 3) hiển thị bình quân = tổng nhóm / số người, có nhãn xấp xỉ khi làm tròn; 4) gửi tổng nhóm vào lập lịch, không nhân lại số người.
+- **Alternative Flow:** Đổi số người chỉ cập nhật bình quân và quantity dự toán, không thay tổng ngân sách đã nhập. Bản nháp cũ theo người phải giữ tổng nhóm tương đương khi được đọc; không tự sửa record đã lưu.
 - **Exception Flow:** Input không biểu diễn an toàn hoặc không hợp lệ: báo lỗi, không tính tổng bằng số làm tròn; không dùng display/person để tính ngược.
 - **Business Rules:** BR-02; dẫn [nguồn BR](week-03-mvp-scope.md), không tạo bộ BR song song.
-- **Expected Outcome:** Tổng nhóm không drift qua nhiều lần switch basis; giá chia lẻ có nhãn xấp xỉ, chỉ giá trị mới do người dùng nhập làm tính lại tổng theo policy được duyệt.
+- **Expected Outcome:** Tổng nhóm đúng số tiền người dùng nhập, không drift khi đổi số người; giá bình quân không dùng tính ngược tổng.
 - **Priority:** Must; core target còn phải qua gates.
 - **Dependencies:** **Nghiệp vụ/runtime:** Số người và giá trị mới người dùng nhập; switching basis khác sửa people. **Prerequisites hiện thực đề xuất:** [FR-005](#fr-005). **Pending/gates:** PD-03/05; xem [register](prd.md#pending-decisions). Prerequisites phân tích để review, không là quyền code hoặc lịch cam kết.
 - **Research/Decision Reference:** PER-01; INS-02/03; D02/D11/D12. [Evidence Register](../research/evidence-register.md); [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01). Evidence kỹ thuật/safety có thể là BR/PO, không giả có survey riêng.
 - **Screen/Flow/Figma Reference:** [input](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1658), [inputPerson](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-1064); [M03 flow](../design/m03-ux-flow-screen-specification.md#product-architecture-v2); [design gaps](prd.md#design-alignment).
-- **Verification Method:** Chuỗi switch nhiều lần không drift; chia không hết; nhập per-person/group; đổi people và big-number theo policy sau review, không hardcode trần mới.
+- **Verification Method:** Nhập tổng4triệu/2người được tổng4triệu, bình quân2triệu; đổi4người vẫn tổng4triệu, bình quân1triệu; chia lẻ/nhập mới/tiền không an toàn và bản nháp cũ giữ tổng.
 - **Verifier:** M10 kiểm thử; M09 review logic/contract; M08 dữ liệu/AI khi liên quan; M01 nghiệm thu scope. Đây là hướng trách nhiệm P10, không assign mới.
-- **Specification Status:** APPROVED BUSINESS SPECIFICATION theo PO-2026-11-30-03; technical contract/implementation/verification chưa được nghiệm thu.
+- **Specification Status:** Điều chỉnh nghiệp vụ theo [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); không là xác nhận implementation/native/release PASS.
 
 <a id="fr-007"></a>
 
@@ -287,11 +306,11 @@ FR-001..032 là namespace PRD mới để Task05 liên kết US/AC, không đổ
 - **User Goal:** Hiểu căn cứ trước hành động.
 - **Actor:** Người dùng guest/PER-01; backend/validator/storage thực thi phần tương ứng, không yêu cầu đăng nhập.
 - **Preconditions:** Có kết quả được công bố hoặc check result cho draft.
-- **Main Flow:** 1) Hiển thị hoạt động/ngày/giờ cùng input budget và estimate riêng; 2) nêu check coverage/nguồn/giới hạn; 3) initial budget soft-only có nhãn proposal, cảnh báo rõ và explicit ack riêng trước chấp nhận/lưu; 4) cho quay lại chỉnh sửa hoặc tạo lại; 5) chỉ phản ánh current/saved state sau user intent và guard hợp lệ.
+- **Main Flow:** 1) Hiển thị ngày/hoạt động/giờ và ngân sách đầu vào tách dự toán; 2) giữ nguồn tạo Gemini/thuật toán và trạng thái proposal; 3) soft cần xác nhận đã xem lại lịch/chi phí riêng trước nhận/lưu; 4) cho quay lại chỉnh/tạo lại; 5) current/saved chỉ đổi sau intent và guard hợp lệ. Không có các banner cảnh báo/nguồn dự toán mở rộng đã bỏ.
 - **Alternative Flow:** Mock/test vẫn nhãn mẫu; kết quả AI thật không bị gọi verified toàn diện chỉ vì JSON hợp lệ.
 - **Exception Flow:** Check error/unknown/stale không thành success; nếu bắt buộc thiếu thì không có đường apply bypass.
 - **Business Rules:** BR-04/05/06/08; dẫn [nguồn BR](week-03-mvp-scope.md), không tạo bộ BR song song.
-- **Expected Outcome:** Người dùng thấy đúng ngày/hoạt động, nguồn/coverage, cảnh báo và trạng thái proposal; không nhầm unknown hoặc proposal chưa chấp nhận với current đã cập nhật; dữ liệu cũ không bị ghi đè do hiển thị kết quả.
+- **Expected Outcome:** Đúng ngày/hoạt động, nguồn tạo và trạng thái proposal; khoảng dự toán vẫn là dự kiến. Không nhầm proposal với current, không coi ẩn banner là bỏ kiểm tra.
 - **Priority:** Must; core target còn phải qua gates.
 - **Dependencies:** **Nghiệp vụ/runtime:** Nhận kết quả generation/validation/cost và user intent; trình bày proposal không đồng nghĩa sửa current. **Prerequisites hiện thực đề xuất:** [FR-014](#fr-014), [FR-018](#fr-018). **Pending/gates:** PD-05/09; xem [register](prd.md#pending-decisions). Prerequisites phân tích để review, không là quyền code hoặc lịch cam kết.
 - **Research/Decision Reference:** PER-01; INS-08/09; D06/D09; Task03. [Evidence Register](../research/evidence-register.md); [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01); [PO-2026-11-30-02](decision-log.md#po-2026-11-30-02). Evidence kỹ thuật/safety có thể là BR/PO, không giả có survey riêng.
@@ -373,26 +392,26 @@ FR-001..032 là namespace PRD mới để Task05 liên kết US/AC, không đổ
 
 <a id="fr-016"></a>
 
-### FR-016 — Trình bày cảnh báo ngân sách mở rộng
+### FR-016 — Phân loại ngân sách nội bộ, không yêu cầu khối cảnh báo mở rộng
 
 - **Feature ID:** [FEAT-13](../design/m03-ux-flow-screen-specification.md#feat-13).
-- **Requirement Name:** Trình bày cảnh báo ngân sách mở rộng.
-- **Description:** Bổ sung trình bày chênh lệch/range và nguyên nhân budget over/at-risk trong Should ưu tiên cao, kế thừa core review/ack/blocker policy cho cả initial proposal và draft.
+- **Requirement Name:** Phân loại ngân sách nội bộ, không yêu cầu khối cảnh báo mở rộng.
+- **Description:** Theo hướng hiện hành, không triển khai các khối warning/nguồn dự toán mở rộng trên Proposal/Timeline. Giữ phân loại ngân sách, ledger và guard nội bộ.
 - **User Goal:** Cân nhắc vượt tiền có chủ đích.
 - **Actor:** Người dùng guest/PER-01; backend/validator/storage thực thi phần tương ứng, không yêu cầu đăng nhập.
 - **Preconditions:** Should ưu tiên cao đủ data/capacity/QA; budget classification core đã chạy.
-- **Main Flow:** 1) Hiện chênh/range và nguyên nhân theo cùng coverage; 2) cho review soft khi mọi required costs đủ; 3) chỉ confirm với acknowledgment hợp lệ và không blocker khác; 4) không auto cắt lịch/đổi budget.
-- **Alternative Flow:** Nếu chưa triển khai enhancementShould, core FR-014/018/019 vẫn bắt buộc nêu budget soft và acknowledgment; không giảm safety hoặc đổi FEAT-13 thành Must.
+- **Main Flow:** 1) Tính khoảng dự toán theo ledger; 2) giữ kết luận budget trong kết quả kiểm tra; 3) trình bày khoảng chi phí dự kiến gọn; 4) giữ bước xác nhận xem lại và nhận/lưu riêng theo FR-019/020/023.
+- **Alternative Flow:** Không có nút Xem phạm vi và nguồn dự toán hoặc danh sách cảnh báo lặp lại. Không thay kiểm tra bằng việc ẩn UI.
 - **Exception Flow:** Required price unknown không trở thành soft; state hard/error/unknown/stale khác vẫn chặn dù người dùng chấp nhận vượt tiền.
 - **Business Rules:** BR-05/06/08; dẫn [nguồn BR](week-03-mvp-scope.md), không tạo bộ BR song song.
-- **Expected Outcome:** Cảnh báo mở rộng khớp cùng ledger/coverage; ack không vượt hard/error/unknown required/stale. Khi chưa triển khai enhancement, core budget checking và explicit acknowledgment không bị bỏ.
+- **Expected Outcome:** Giao diện gọn; budget classification và required blockers vẫn tác động đúng điều kiện nhận/lưu/confirm.
 - **Priority:** Should — ưu tiên cao trong Should; conditional, không mặc định cam kết triển khai.
 - **Dependencies:** **Nghiệp vụ/runtime:** Budget classification và guard/ack có sẵn; enhancement không thay safety core. **Prerequisites hiện thực đề xuất:** [FR-014](#fr-014), [FR-018](#fr-018), [FR-019](#fr-019). **Pending/gates:** PD-03/04/09; xem [register](prd.md#pending-decisions). Prerequisites phân tích để review, không là quyền code hoặc lịch cam kết.
 - **Research/Decision Reference:** PER-01; INS-03; policy mới. [Evidence Register](../research/evidence-register.md); [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01); [PO-2026-11-30-02](decision-log.md#po-2026-11-30-02). Evidence kỹ thuật/safety có thể là BR/PO, không giả có survey riêng.
 - **Screen/Flow/Figma Reference:** [timeline](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1685), [review](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=143-1750), [soft](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=144-1402); [M03 flow](../design/m03-ux-flow-screen-specification.md#product-architecture-v2); [design gaps](prd.md#design-alignment).
-- **Verification Method:** Các nhánh over/risk/within/unknown cùng hard khác; acknowledgment không override hard và threshold lowbudget chưa thêm.
+- **Verification Method:** Kiểm over/at-risk/within/unknown trong kết quả hệ thống; màn hình không có các khối/nút đã bỏ; hard/unknown/error/stale không vượt guard.
 - **Verifier:** M10 kiểm thử; M09 review logic/contract; M08 dữ liệu/AI khi liên quan; M01 nghiệm thu scope. Đây là hướng trách nhiệm P10, không assign mới.
-- **Specification Status:** APPROVED BUSINESS SPECIFICATION theo PO-2026-11-30-03; technical contract/implementation/verification chưa được nghiệm thu.
+- **Specification Status:** UI enhancement cũ được thay thế theo [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01); không đóng data/QA gates.
 
 ## Adaptive Itinerary
 
@@ -444,19 +463,19 @@ FR-001..032 là namespace PRD mới để Task05 liên kết US/AC, không đổ
 
 <a id="fr-019"></a>
 
-### FR-019 — Xác nhận đã đọc soft warning
+### FR-019 — Xác nhận đã xem lại proposal/draft có soft result
 
 - **Feature ID:** [FEAT-17](../design/m03-ux-flow-screen-specification.md#feat-17).
-- **Requirement Name:** Xác nhận đã đọc soft warning.
-- **Description:** Yêu cầu thao tác explicit đã đọc soft warning riêng khỏi Confirm/Save. Draft acknowledgment ràng buộc check/draft/revision; initial acknowledgment ràng buộc proposal/validation hiện hành và được review trực tiếp tại Timeline, không cần draft giả.
+- **Requirement Name:** Xác nhận đã xem lại proposal/draft có soft result.
+- **Description:** Giữ acknowledgment riêng gắn đúng target/revision/check khi có soft result. Người dùng xác nhận đã xem lại lịch và chi phí dự kiến; không bắt đọc các banner/nguồn đã bỏ.
 - **User Goal:** Review có chủ đích trước áp dụng.
 - **Actor:** Người dùng guest/PER-01; backend/validator/storage thực thi phần tương ứng, không yêu cầu đăng nhập.
 - **Preconditions:** Có kết quả validation/check hiện hành chỉ có soft và không blocker. Initial generation có proposal trên Timeline; draft có ID/revision ở luồng chỉnh sửa.
-- **Main Flow:** 1) Hiển thị warning/estimate/input budget/coverage để review; 2) người dùng thực hiện acknowledgment riêng, không tự tick hoặc suy từ Save; 3) ack initial gắn đúng proposal và validation hiện hành, ack draft gắn check/draft/revision; 4) chấp nhận/lưu proposal hoặc Confirm draft là user intent tường minh sau đó; 5) boundary kiểm ack và blockers ngoài UI. Không bắt buộc thêm nút, field names hoặc draft giả bằng đặc tả này.
+- **Main Flow:** 1) Hiển thị lịch và khoảng chi phí dự kiến; 2) người dùng chọn Tôi đã xem lại lịch trình và chi phí dự kiến; 3) kiểm ack đúng target/revision/validation hiện hành; 4) nhận/lưu/confirm bằng intent riêng. Không tự sinh ack khi nhấn Save.
 - **Alternative Flow:** Không-soft không cần ack mới; no-soft initial giữ Timeline → manual Save. Với proposal soft, người dùng quay lại chỉnh sửa/tạo lại thay vì chấp nhận; data/validation đổi luôn invalidate ack.
 - **Exception Flow:** Ack thiếu/khác proposal/check/revision hoặc validation đã đổi không cho accept/save/confirm; hard/error/unknown required/stale không được bypass. Lifecycle/identity/state representation vẫn PD-04/09 pending, không tự chốt schema.
 - **Business Rules:** BR-05/08; dẫn [nguồn BR](week-03-mvp-scope.md), không tạo bộ BR song song.
-- **Expected Outcome:** Thiếu hoặc không khớp acknowledgment thì không chấp nhận/lưu proposal soft hay confirm draft soft. Đổi dữ liệu/validation làm mất hiệu lực ack; Save không tự tạo ack và ack không bypass blocker.
+- **Expected Outcome:** Ack không tự apply/save, không vượt hard/unknown/error/stale; data/check đổi làm ack cũ vô hiệu. Không yêu cầu UI cảnh báo mở rộng.
 - **Priority:** Must; core target còn phải qua gates.
 - **Dependencies:** **Nghiệp vụ/runtime:** Kết quả soft hiện hành và đúng đối tượng; Confirm/Save sử dụng ack, không là prerequisite tạo ack. **Prerequisites hiện thực đề xuất:** [FR-018](#fr-018). **Pending/gates:** PD-04/09; xem [register](prd.md#pending-decisions). Prerequisites phân tích để review, không là quyền code hoặc lịch cam kết.
 - **Research/Decision Reference:** PER-01; INS-08; D09/D13; PO-21/11. [Evidence Register](../research/evidence-register.md); [PO-2026-11-30-01](decision-log.md#po-2026-11-30-01); [PO-2026-11-30-02](decision-log.md#po-2026-11-30-02). Evidence kỹ thuật/safety có thể là BR/PO, không giả có survey riêng.

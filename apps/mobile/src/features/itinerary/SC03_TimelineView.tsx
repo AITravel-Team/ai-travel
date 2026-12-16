@@ -1,3 +1,5 @@
+import type { ArchivedTripPresentation } from '../../services/storage/tripPresentationCore';
+import { itineraryOrigin } from './itineraryOrigin';
 import { useRef } from 'react';
 import type { ComponentRef } from 'react';
 import { View, Text, ScrollView } from 'react-native';
@@ -5,6 +7,7 @@ import type { Itinerary } from '../../contracts/types';
 import { semanticTheme as t } from '../../theme';
 import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
+import { TripCostSummary } from '../../components/ui/TripCostSummary';
 import { DayTabs } from '../../components/ui/DayTabs';
 import { DayHeader, shortDate } from '../../components/ui/DayHeader';
 import { TimelineCard } from '../../components/ui/TimelineCard';
@@ -14,10 +17,13 @@ import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
 import { getTimelineBudgetDisplay, getVisibleTimelineDays } from './itineraryViewModel';
 
 export interface SC03TimelineViewProps {
+  archivedPresentation?:ArchivedTripPresentation|null;
+  validation?: import('@ai-travel/domain').ValidationResult;
   itinerary: Itinerary;
   selectedDayIndex?: number;
   onSelectDay?: (n: number) => void;
   onStartEditing: () => void;
+  onOpenMap?: () => void;
   onSaveTrip?: () => void;
   saving?: boolean;
   onViewSaved?: () => void;
@@ -36,10 +42,13 @@ export function tripDateRange(itinerary: Itinerary) {
 }
 
 export function SC03_TimelineView({
+  validation,
+  archivedPresentation,
   itinerary,
   selectedDayIndex = 1,
   onSelectDay,
   onStartEditing,
+  onOpenMap,
   onSaveTrip,
   saving = false,
   onViewSaved,
@@ -50,128 +59,47 @@ export function SC03_TimelineView({
   const positions = useRef<Record<number, number>>({});
   const visibleDays = getVisibleTimelineDays(itinerary);
   const budgetDisplay = getTimelineBudgetDisplay(itinerary);
+  const sample = itinerary.id.startsWith('fallback-sample-');
 
   return (
     <PrototypeLayout
       hideNavigation={saving || saveFeedback?.kind === 'error'}
-      title={
-        saving
-          ? 'Đang lưu lịch trình'
-          : saveFeedback?.kind === 'error'
-            ? 'Lưu chưa thành công'
-            : 'Lịch trình mẫu'
-      }
-      subtitle={`${itinerary.inputSnapshot.region} · ${tripDateRange(itinerary)} · ${itinerary.inputSnapshot.travelerCount} người`}
+      title={saving ? 'Đang lưu lịch trình' : saveFeedback?.kind === 'error' ? 'Lưu chưa thành công' : itinerary.inputSnapshot.region}
+      subtitle={`${tripDateRange(itinerary)} · ${itinerary.inputSnapshot.numberOfDays} ngày · ${itinerary.inputSnapshot.travelerCount} người`}
       scrollRef={scroll}
       actions={
-        <>
-          <ActionButton
-            label="Chỉnh sửa lịch trình"
+        <View style={{flexDirection:'row',gap:12}}>
+          <View style={{flex:1}}><ActionButton
+            label="Chỉnh sửa"
+            accessibilityLabel="Chỉnh sửa lịch trình"
+            variant="outline"
             disabled={saving || visibleDays.length === 0}
             onPress={onStartEditing}
-          />
-          <ActionButton
+          /></View>
+          <View style={{flex:1}}><ActionButton
             label={saving ? 'Đang lưu lịch trình…' : 'Lưu lịch trình'}
             busy={saving}
-            variant="secondary"
+            variant="primary"
             onPress={() => onSaveTrip?.()}
             disabled={!onSaveTrip || visibleDays.length === 0}
-          />
-        </>
+          /></View>
+        </View>
       }
     >
       {saveFeedback && (
         <FeedbackBanner severity={saveFeedback.kind} message={saveFeedback.message} />
       )}
-      <Text accessibilityRole="header" style={{ ...type.section, color: t.color.text.primary }}>
-        {itinerary.inputSnapshot.region}
-      </Text>
       <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-        Dữ liệu mẫu · Giá và giờ chưa được xác minh
+        {sample ? 'Lịch trình dự phòng từ thuật toán — không phải kết quả AI. Giờ, thời lượng và chi phí cần được xác nhận trước khi đi.' : validation
+          ? 'Đã kiểm tra trong phạm vi dữ liệu phát hành; chưa xác minh đầy đủ thời gian di chuyển thực tế.'
+          : 'Chưa có kết quả kiểm tra kèm theo lịch này.'}
       </Text>
 
-      <View
-        style={{
-          padding: t.spacing.lg,
-          gap: t.spacing.sm,
-          borderRadius: t.radius.media,
-          borderWidth: 1,
-          borderColor: t.color.border.subtle,
-          backgroundColor: t.color.surface.default,
-        }}
-      >
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            gap: t.spacing.sm,
-            flexWrap: 'wrap',
-          }}
-        >
-          <Text style={{ ...type.label, color: t.color.text.secondary }}>
-            Ngân sách cả nhóm
-          </Text>
-          <Text style={{ ...type.bodyStrong, color: t.color.action.primary }}>
-            {budgetDisplay.groupTotalVnd.toLocaleString('vi-VN')} VND
-          </Text>
-        </View>
-        {budgetDisplay.basisNote && (
-          <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-            {budgetDisplay.basisNote}
-          </Text>
-        )}
-        <Text
-          style={{
-            ...type.caption,
-            color: budgetDisplay.isCoverageKnown
-              ? t.color.text.secondary
-              : t.color.feedback.unknown.foreground,
-          }}
-        >
-          {budgetDisplay.coverage}
-        </Text>
-        {budgetDisplay.totalActivitiesCount > 0 && (
-          <View style={{ gap: t.spacing.xs, paddingTop: t.spacing.xs }}>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                gap: t.spacing.sm,
-                flexWrap: 'wrap',
-              }}
-            >
-              <Text style={{ ...type.label, color: t.color.text.secondary }}>
-                Tổng ước tính mẫu (chưa xác minh)
-              </Text>
-              <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>
-                {budgetDisplay.sampleKnownTotalVnd.toLocaleString('vi-VN')} (mẫu · chưa chốt đơn vị)
-              </Text>
-            </View>
-            <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-              Chỉ là số liệu mẫu tham khảo, không phải tổng chi phí hay sổ chi tiêu thực tế.
-            </Text>
-          </View>
-        )}
-        {budgetDisplay.sampleUnknownCount > 0 && (
-          <View
-            style={{
-              marginTop: t.spacing.xs,
-              paddingHorizontal: t.spacing.md,
-              paddingVertical: t.spacing.sm,
-              borderRadius: t.radius.control,
-              borderWidth: 1,
-              borderColor: t.color.feedback.unknown.foreground,
-              borderStyle: 'dashed',
-              backgroundColor: t.color.feedback.unknown.surface,
-            }}
-          >
-            <Text style={{ ...type.caption, color: t.color.feedback.unknown.foreground }}>
-              ? Có {budgetDisplay.sampleUnknownCount} hoạt động chưa có giá mẫu (chưa xác minh).
-            </Text>
-          </View>
-        )}
-      </View>
-
+      <Text style={{...type.caption,color:t.color.text.secondary}}>{itineraryOrigin(itinerary.id,Boolean(validation),archivedPresentation?.origin)}</Text>
+      {onOpenMap&&<TextAction label="Xem lịch trình trên bản đồ" onPress={onOpenMap}/>}
+      <TripCostSummary itinerary={itinerary} validation={validation} archivedLedger={archivedPresentation?.validation.costLedger}/>
+      {archivedPresentation&&!validation&&<Text style={{...type.caption,color:t.color.text.secondary}}>Dự toán tại thời điểm lưu · Chưa kiểm tra lại dữ liệu hiện hành.</Text>}
+      {!validation&&budgetDisplay.sampleUnknownCount>0&&<FeedbackBanner severity="unknown" message={`Chưa có giá cho ${budgetDisplay.sampleUnknownCount} hoạt động`}/>}
       {visibleDays.length === 0 ? (
         <FeedbackBanner
           severity="unknown"
@@ -204,10 +132,18 @@ export function SC03_TimelineView({
                   detail="Không có hoạt động mẫu nào được ghi nhận cho ngày này."
                 />
               ) : (
-                day.activities.map((a) => <TimelineCard key={a.id} activity={a} />)
+                day.activities.map((a) => (
+                  <TimelineCard
+                    key={a.id}
+                    activity={a}
+                    dataLabel={validation ? 'Giờ dự kiến · Theo dữ liệu phát hành' : 'Giờ dự kiến · Chưa có kết quả kiểm tra kèm theo'}
+                  />
+                ))
               )}
               <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-                Giá và giờ minh họa, chưa được xác minh thực tế.
+                {validation
+                  ? 'Giờ hoạt động là đề xuất; hãy kiểm tra thay đổi thực tế trước chuyến đi.'
+                  : 'Giờ và chi phí chưa được kiểm tra lại khi mở lịch này.'}
               </Text>
             </View>
           ))}

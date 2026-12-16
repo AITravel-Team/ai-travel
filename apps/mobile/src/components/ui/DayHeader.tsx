@@ -24,16 +24,8 @@ export function DayHeader({
         paddingVertical: t.spacing.sm,
       }}
     >
-      <View
-        style={{
-          width: 4,
-          height: 28,
-          borderRadius: 2,
-          backgroundColor: t.color.action.accent,
-        }}
-      />
       <View style={{ flex: 1, gap: t.spacing.xs }}>
-        <Text accessibilityRole="header" style={{ ...type.section, color: t.color.text.primary }}>
+        <Text accessibilityRole="header" style={{ ...type.section, fontSize: 24, color: t.color.text.primary }}>
           Ngày {dayIndex} · {shortDate(date)}
         </Text>
         <Text style={{ ...type.label, color: t.color.text.secondary }}>{subtitle}</Text>

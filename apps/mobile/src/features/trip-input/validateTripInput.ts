@@ -171,6 +171,12 @@ export function validateTripInput(
     }
   }
 
+  if (numberOfDays !== undefined && isCalendarDate(startDate)) {
+    const last = new Date(startDate + 'T00:00:00Z');
+    last.setUTCDate(last.getUTCDate() + numberOfDays - 1);
+    if (last.getUTCFullYear() > 9999) fieldErrors.startDate = 'out-of-range';
+  }
+
   let travelerCount: number | undefined;
   if (travelersText.length === 0) {
     fieldErrors.travelerCount = 'required';
@@ -235,6 +241,10 @@ export function validateTripInput(
       startDate,
       numberOfDays,
       travelerCount,
+      ...(values.transport?.trim() ? { transport: values.transport.trim() } : {}),
+      ...(values.optionalPreferences?.split(',').some(value => value.trim())
+        ? { optionalPreferences: values.optionalPreferences.split(',').map(value => value.trim()).filter(Boolean) }
+        : {}),
       budget: {
         rawAmount: budgetAmount,
         basis: budgetBasis,

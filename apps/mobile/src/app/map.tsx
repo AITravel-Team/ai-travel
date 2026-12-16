@@ -1,0 +1,5 @@
+import {useLocalSearchParams,useRouter} from 'expo-router';
+import {MapScreen} from '../features/map/MapScreen';
+import {useDiscoveryCatalog} from '../prototype/useDiscoveryCatalog';
+import {usePrototype} from '../prototype/PrototypeProvider';
+export default function MapRoute(){const router=useRouter(),p=usePrototype(),{state,reload}=useDiscoveryCatalog();const params=useLocalSearchParams<{mode?:string;source?:string;poiId?:string;from?:string}>();const itinerary=params.source==='proposal'?p.proposal?.itinerary??null:p.itinerary;return <MapScreen state={state} itinerary={itinerary} initialMode={params.mode==='itinerary'?'itinerary':'places'} initialPoiId={typeof params.poiId==='string'?params.poiId:undefined} draftActive={p.draftActive} onRetry={reload} onBack={()=>{if(router.canGoBack())router.back();else router.replace(params.mode==='itinerary'?'/timeline':'/explore');}} onOpenPoi={id=>router.push({pathname:'/destination',params:{id,from:'map'}})} onOpenPlanner={()=>router.push('/trip-input')}/>;}

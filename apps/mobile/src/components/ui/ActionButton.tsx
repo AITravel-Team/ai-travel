@@ -10,6 +10,8 @@ export interface ActionButtonProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'danger';
   onPress: () => void;
   accessibilityLabel?: string;
+  accessibilityHint?: string;
+  expanded?: boolean;
 }
 export function ActionButton({
   label,
@@ -18,6 +20,8 @@ export function ActionButton({
   variant = 'primary',
   onPress,
   accessibilityLabel,
+  accessibilityHint,
+  expanded,
 }: ActionButtonProps) {
   const type = useComponentTypography();
   const [focused, setFocused] = useState(false);
@@ -36,7 +40,8 @@ export function ActionButton({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel || label}
-        accessibilityState={{ disabled: blocked, busy }}
+        accessibilityState={{ disabled: blocked, busy, ...(expanded === undefined ? {} : {expanded}) }}
+        accessibilityHint={accessibilityHint}
         aria-busy={busy}
         aria-disabled={blocked}
         disabled={blocked}

@@ -15,17 +15,17 @@ export function DiffRow({
     <View
       style={{
         gap: t.spacing.sm,
-        padding: t.spacing.lg,
-        borderWidth: 1,
+        paddingVertical: t.spacing.lg,
+        borderBottomWidth: 1,
         borderColor: t.color.border.subtle,
-        borderRadius: t.radius.media,
+
       }}
     >
       <Text style={{ ...type.bodyStrong, color: t.color.text.primary }}>{title}</Text>
       {(
         [
-          { label: 'Cũ', value: before, color: t.color.feedback.error.foreground },
-          { label: 'Mới', value: after, color: t.color.feedback.success.foreground },
+          { label: 'Cũ', value: before, color: t.color.text.secondary },
+          { label: 'Mới', value: after, color: t.color.text.primary },
         ] as const
       ).map((row) => (
         <View key={row.label} style={{ flexDirection: 'row', gap: t.spacing.sm }}>

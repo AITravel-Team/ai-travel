@@ -1,3 +1,7 @@
+## Nhánh review AC-001
+
+Xem [catalog71, checklist và bằng chứng gọn](ac-001-review/README.md). Trạng thái chờ team/PO xác nhận, không coi mở PR là nghiệm thu. Các phần bên dưới giữ bối cảnh baseline cũ.
+
 # W4-10 / M10 — Hồ sơ kiểm thử Week4
 
 Bắt đầu từ [QA Report](reports/qa-report.md) để xem kết quả, [báo cáo audit](reports/audit-report.md) để xem khoảng trống/dependency và [coverage](traceability/coverage-report.md) để đối chiếu từng AC với case/evidence.

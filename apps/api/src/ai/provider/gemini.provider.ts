@@ -13,25 +13,21 @@
  */
 
 import { buildItineraryPrompt } from '../prompts/itinerary.prompt';
-import { parseCandidateItinerary } from '../structured-output/parse';
+import { itineraryResponseSchema, parseProviderResponse } from '../structured-output/response-schema';
 import type { AiAdapterResult } from '../structured-output/types';
-import {
-  createProviderFailure,
-  type AiAdapter,
-  type AiGenerateRequest,
-} from './adapter';
+import { createProviderFailure, type AiAdapter, type AiGenerateRequest } from './adapter';
 
 // Experimental sandbox defaults only; not an approved production provider/model/timeout policy.
 const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_TIMEOUT_MS = 15_000;
-const GEMINI_API_BASE_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models';
+const GEMINI_API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export interface GeminiProviderOptions {
   apiKey?: string;
   model?: string;
   timeoutMs?: number;
   fetchFn?: typeof fetch;
+  maxOutputTokens?: number;
 }
 
 export interface GeminiUsageMetadata {
@@ -49,6 +45,7 @@ export interface GeminiGenerateTelemetry {
 
 interface GeminiApiResponse {
   candidates?: Array<{
+    finishReason?: string;
     content?: {
       parts?: Array<{
         text?: string;
@@ -63,34 +60,46 @@ interface GeminiApiResponse {
 }
 
 export class GeminiProvider implements AiAdapter {
+  private readonly maxOutputTokens?: number;
   private readonly apiKey?: string;
   private readonly model: string;
   private readonly timeoutMs: number;
   private readonly fetchFn: typeof fetch;
 
   constructor(options: GeminiProviderOptions = {}) {
+    this.maxOutputTokens = options.maxOutputTokens;
     this.apiKey = options.apiKey;
     this.model = options.model ?? DEFAULT_GEMINI_MODEL;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.fetchFn = options.fetchFn ?? fetch;
   }
 
+  async countInputTokens(request:AiGenerateRequest):Promise<{tokens:number;method:string}>{
+    const apiKey=(this.apiKey??process.env.GEMINI_API_KEY??'').trim();
+    const prompt=buildItineraryPrompt(request);
+    const response=await this.fetchFn(`${GEMINI_API_BASE_URL}/${encodeURIComponent(this.model)}:countTokens`,{
+      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},signal:AbortSignal.timeout(this.timeoutMs),
+      body:JSON.stringify({generateContentRequest:{model:`models/${this.model}`,systemInstruction:{parts:[{text:prompt.systemInstruction}]},contents:[{role:'user',parts:[{text:prompt.userPrompt}]}],generationConfig:{responseMimeType:'application/json',responseJsonSchema:itineraryResponseSchema(request)}}})
+    });
+    if(!response.ok)throw Error('TOKEN_COUNT_HTTP_'+response.status);
+    const body=await response.json() as {totalTokens?:number};
+    if(!Number.isSafeInteger(body.totalTokens)||body.totalTokens!<0)throw Error('TOKEN_COUNT_INVALID');
+    return {tokens:body.totalTokens!,method:'gemini_countTokens'};
+  }
+
   async generate(request: AiGenerateRequest): Promise<AiAdapterResult> {
     const telemetry = await this.generateWithTelemetry(request);
+    console.info('[PlannerUsage]',{provider:'gemini',model:telemetry.model,latencyMs:telemetry.latencyMs,usage:telemetry.usage??null});
     return telemetry.result;
   }
 
-  async generateWithTelemetry(
-    request: AiGenerateRequest,
-  ): Promise<GeminiGenerateTelemetry> {
+  async generateWithTelemetry(request: AiGenerateRequest): Promise<GeminiGenerateTelemetry> {
     const startedAt = Date.now();
     const apiKey = (this.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
 
     if (!apiKey) {
       return {
-        result: createProviderFailure(
-          'Missing GEMINI_API_KEY environment variable.',
-        ),
+        result: createProviderFailure('Missing GEMINI_API_KEY environment variable.'),
         model: this.model,
         latencyMs: Date.now() - startedAt,
       };
@@ -123,17 +132,17 @@ export class GeminiProvider implements AiAdapter {
           ],
           generationConfig: {
             response_mime_type: 'application/json',
+            response_json_schema: itineraryResponseSchema(request),
+            ...(this.maxOutputTokens ? { maxOutputTokens: this.maxOutputTokens } : {}),
           },
         }),
         signal: controller.signal,
       });
 
       if (!response.ok) {
-        const errorBody = await response.text().catch(() => '');
+        // Do not expose provider body; it can echo submitted data or credentials.
         return {
-          result: createProviderFailure(
-            `Gemini API returned HTTP ${response.status}${errorBody ? `: ${errorBody.slice(0, 200)}` : ''}`,
-          ),
+          result: createProviderFailure(`Gemini API returned HTTP ${response.status}`),
           model: this.model,
           latencyMs: Date.now() - startedAt,
         };
@@ -142,9 +151,7 @@ export class GeminiProvider implements AiAdapter {
       const payload = (await response.json()) as GeminiApiResponse;
       if (payload.error?.message) {
         return {
-          result: createProviderFailure(
-            `Gemini API error: ${payload.error.message}`,
-          ),
+          result: createProviderFailure('Gemini API returned an error.'),
           model: this.model,
           latencyMs: Date.now() - startedAt,
           usage: payload.usageMetadata,
@@ -152,6 +159,10 @@ export class GeminiProvider implements AiAdapter {
       }
 
       const parts = payload.candidates?.[0]?.content?.parts ?? [];
+      if (payload.candidates?.[0]?.finishReason === 'MAX_TOKENS') return {
+        result: createProviderFailure('GEMINI_OUTPUT_TRUNCATED'), model:this.model,
+        latencyMs:Date.now()-startedAt, usage:payload.usageMetadata,
+      };
       const rawText = parts
         .map((part) => (typeof part.text === 'string' ? part.text : ''))
         .join('')
@@ -159,18 +170,14 @@ export class GeminiProvider implements AiAdapter {
 
       if (!rawText) {
         return {
-          result: createProviderFailure(
-            'Gemini API returned empty candidate text.',
-          ),
+          result: createProviderFailure('Gemini API returned empty candidate text.'),
           model: this.model,
           latencyMs: Date.now() - startedAt,
           usage: payload.usageMetadata,
         };
       }
 
-      const result = parseCandidateItinerary(rawText, {
-        tripDays: request.input.tripDays,
-      });
+      const result = parseProviderResponse(rawText, request);
 
       return {
         result,
@@ -180,11 +187,10 @@ export class GeminiProvider implements AiAdapter {
       };
     } catch (error) {
       const isAbort =
-        error instanceof Error &&
-        (error.name === 'AbortError' || error.name === 'TimeoutError');
+        error instanceof Error && (error.name === 'AbortError' || error.name === 'TimeoutError');
       const message = isAbort
         ? `Gemini API request timed out after ${this.timeoutMs}ms.`
-        : `Gemini API network error: ${error instanceof Error ? error.message : String(error)}`;
+        : 'Gemini API network error.';
 
       return {
         result: createProviderFailure(message),

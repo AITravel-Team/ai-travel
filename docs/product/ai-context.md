@@ -1,11 +1,86 @@
 ---
 status: draft
-updated: 2026-12-02
+updated: 2026-12-12
 ---
 
 # AI Travel — AI Context
 
+## Map utilities — GeoJSON người dùng
+
+[FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../testing/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.
+
+
+## Map — kiểm tra ba mục11/12/2026
+
+[Evidence](../testing/week4/map-experience/final-three-checks/README.md):lỗi từng chặng có lý do/retry riêng giữ tuyến tốt;292tests/typecheckPASS. Native Expo Go đã tạo đề xuất→Map→ngày 2→Detail/GoogleMaps→trở lại giữ ngày/POI; walking live1,1km/14phút. Người dùng chỉ cóiPhone, không Android thật:GPS vật lý/iPhone chưa kiểm chứng. Không đổi Planner/dataset/release guards.
+
+
+## Map6 — vị trí theo yêu cầu11/12/2026
+
+[FR-033.6 / AC032–041](initiatives/embedded-map/current-location.md) được người dùng giao triển khai. Chỉ xin quyền khi bấm, một fix foreground, vòng sai số, từ chối/Settings/timeout/cancel; không lưu/gửi fix vào Planner. [Evidence](../testing/week4/map-experience/current-location/README.md):288tests/typecheckPASS, web và Android Expo Go với GPS mô phỏng; chưa GPS vật lý/iOS/standalone/fullTalkBack. Mục này bổ sung giới hạn không định vị của spec cũ, không cho background tracking hoặc release acceptance.
+
+
+## Map1–5 — triển khai local11/12/2026
+
+[USER-MAP-03](decision-log.md#user-2026-12-11-map-03--triển-khai-map-15): đã bổ sung ngày/màu, thẻ, bảng kéo, routing car/foot dev opt-in, chỉ đường và deadline catalog. [Evidence/giới hạn](../testing/week4/map-experience/upgrade-1-5/README.md).277tests/typecheckPASS; không đồng nghĩa release/20AC PASS. Public routing production vẫn tắt, không hỗ trợ xe máy; không đổi Planner guards hoặc dữ liệu. Phần “chỉ sửa docs” bên dưới mô tả tác vụ trước.
+
+
+## Yêu cầu Map 1–5 — 11/12/2026
+
+[USER-MAP-02](decision-log.md#user-2026-12-11-map-02) cập nhật [đặc tả1–5](initiatives/embedded-map/upgrade-1-5.md): theo ngày, thẻ POI, danh sách kéo, routing thực tế và mở chỉ đường ngoài. [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md) SPECIFIED/NOT RUN. Runtime map nền vẫn dùng minh họa; chưa chọn provider routing/quota/quyền sử dụng. Lần restart Android còn tải catalog chưa xác minh xong; không suy ổn định từ smoke trước. Không đổi Must baseline hay guard Planner; tác vụ cập nhật này chỉ sửa docs.
+
+
+## Cập nhật Must — 10/12/2026
+
+[Evidence mới](../testing/week4/must-closure/must-progress-2026-12-10.md): APK QA Android độc lập đã tạo Gemini/ack/save và cold-process reopen khi tắt mạng/không API mapping/không Metro. AC084 có native scenarioPASS trên emulator, không coi toàn bộrelease đạt. Test355/355;5caseAI chẩn đoán có mode/unknown đúng guard. Dữ liệu/pilot12x3/TalkBack đầy đủ/iOS/owner review vẫn mở; các đoạn ExpoGo-only phía dưới là lịch sử.
+
+
+## Expected Must đã chốt — 08/12/2026
+
+[PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
+
+
+## Đối chiếu Must và QA local — 08/12/2026
+
+Theo yêu cầu PO tiếp tục hoàn thiện và đối chiếu nghiệm thu: đã sửa lưu snapshot/dự toán khi lỗi ghi, chọn đúng record sau save, hiển thị chi phí từng ngày, lý do review hard rõ ràng và giữ guard/ack; calculator full cost đã bật policy estimated; đã kiểm native save/reopen, còn review dữ liệu vận hành. [Ma trận 67 AC Must, source/evidence và blockers](../testing/week4/must-closure/README.md). Quyết định PO-2026-12-08-01 mới chốt bốn expected Must; không tự đóng các AC conditional hoặc release gates.
+
+Native Android16/API36 trên AVD QA đã kiểm tạo Gemini → nhận/lưu → reopen → draft hard block → ack/confirm/update → force-stop/radio/API off đọc local → offline check error → discard. Metro vẫn phục vụ dev bundle qua ADB; không coi là standalone offline/iOS/a11y PASS. Full release vẫn NOT READY vì dữ liệu chi phí/POI, expected pending và device/pilot gates.
+
+## Snapshot kỹ thuật Planner — 08/12/2026
+
+Theo task PO trực tiếp “Gemini-first Full Candidate Planning”, Generation không còn giới hạn 8.000 ký tự/top-K. Runtime gửi toàn bộ POI đủ điều kiện (67/71 trong pilot hiện tại) cho Gemini với native countTokens và budget riêng model/provider. DTO không gửi ảnh/stories; dữ liệu gốc và public contract giữ nguyên. Validation/ack tiếp tục chặn hard/unknown; có bounded time repair được revalidate và hash lại. Đây là local implementation, không nâng dữ liệu estimated thành verified hay nghiệm thu sản phẩm.
+
+[Evidence và giới hạn](../../data/poi/experiments/planner-full-candidates-final/report.md): 4/4 ca cuối nhận Gemini proposal, 1 HTTP503 retry; Luồng hiện hành đã giản lược theo yêu cầu PO: Gemini (tối đa hai attempts) → thuật toán dự phòng khi bật; không khởi tạo provider khác. Routing chỉ là estimate từ tọa độ, không xác minh đường thực tế. Các snapshot 07/12 bên dưới vẫn giữ làm lịch sử.
+
+## Hướng yêu cầu đã đồng bộ — 07/12/2026
+
+[PO-2026-12-07-01](decision-log.md#po-2026-12-07-01): ngân sách chỉ nhập tổng nhóm; ẩn các khối warning/nguồn dự toán trên Proposal/Timeline; POI Detail chỉ giữ giá/giờ, giới thiệu và câu chuyện, không có nhãn draft/địa chỉ riêng/mục lục/nguồn cuối bài/nút về đầu/thông tin bổ sung. Trạng thái dữ liệu, provenance, guard và ack xem lại vẫn giữ nội bộ. PRD/FR/US/AC/Story Map/RTM đã có amendment cùng ID; không đánh giá thiếu các UI cũ đã bỏ, không suy thành nghiệm thu release.
+
+## Snapshot local hiện tại — 07/12/2026
+
+Yêu cầu hiện tại: cập nhật app và tài liệu theo [Figma R2 484:107](../design/heritage-editorial-r2.md). Quyền triển khai giao diện này đến từ yêu cầu trực tiếp của người dùng; không tự thay đổi phạm vi nghiệp vụ hoặc trạng thái nghiệm thu DS chính thức. Các snapshot 04/12 và cũ hơn bên dưới là lịch sử, không mô tả đầy đủ runtime hiện tại.
+
+- Mobile đã có API mode và luồng tạo → kiểm tra độc lập → xem cảnh báo → nhận lịch → chỉnh draft → kiểm tra/xác nhận → lưu local. Không tự thay lịch đã lưu khi AI trả kết quả.
+- Catalog lập lịch local: `data/poi/releases/catalog150-planner71/release.json`, 71 POI gốc có dữ liệu ước lượng được gắn trạng thái. Không suy thành Planner Verified hoặc đã import MySQL. Explore đọc chung catalog API; nội dung biên tập là sidecar riêng. 71 bài destination stories giữ draft, liên kết ID gốc; không gửi bài dài vào Planner. Xem [báo cáo](../testing/week4/r2/destination-stories.md).
+- Chuỗi provider local đã được triển khai trước đợt R2: Gemini → thuật toán dự phòng khi được bật (đã giản lược ngày 08/12/2026). Mỗi provider tối đa hai lần với lỗi có thể phục hồi; lỗi cấu hình/auth/quota không bị lặp vô hạn. Kết quả dự phòng ghi rõ nguồn, không gắn nhãn AI.
+- Người dùng xác nhận Free plan; key chỉ ở server. Cấu hình model/quota phải xem cấu hình server hiện hành, không chép key vào tài liệu hay app. Xem [API runtime notes](../../apps/api/README.md#planner-recovery-local).
+- UI: Ivory/Deep Teal, Cormorant Garamond + Plus Jakarta Sans; ba bước Planner giữ validation cũ và không mặc định trường bắt buộc. Xem [handoff R2](../design/heritage-editorial-r2.md) và [QA R2](../testing/week4/r2/README.md).
+- Chưa suy native/accessibility/offline release readiness từ kiểm tra web, test hoặc các lần provider trả JSON hợp lệ.
+
+
 <a id="week4-current-authorization"></a>
+## Cập nhật cấu hình local — 04/12/2026
+
+MySQL8.0.46 local3307 đã kết nối và migration cài; runtime read-only. Người dùng xác nhận Gemini Free tier, model gemini-3.1-flash-lite/key được cấu hình server-only;1smoke request HTTP200/JSON PASS, chưa có itinerary/pilot thật. Dataset vẫn BLOCKED: worksheet4records cần field/rights/ID review, không dùng fixture làm seed. Không suy release readiness từ kết nối. Xem apps/api/README và docs/testing/week4/README; các audit cấu hình thiếu bên dưới là snapshot trước setup.
+
+## Bổ sung 04/12/2026 — implementation phase và cấu hình còn thiếu
+
+[PO-2026-12-04-02](decision-log.md#po-2026-12-04-02): tiếp tục source local, chưa commit/push. Shared contracts ở packages/domain; unknown/error là required-check state, Conflict chỉhard/soft. Audit máy: MySQL9.2.0 hiện có, chưa MySQL8 local xác nhận, chưa Gemini key/model, không Android device kết nối. Dataset4candidates/3fixtures chưa đủ rights/facts/coverage. Xem [setup/commands](../../apps/api/README.md) và [phase QA](../testing/week4/README.md#week4-phase-execution-20261204). Không coi synthetic E2E là live/native acceptance.
+
+## Bổ sung 04/12/2026 — triển khai kỹ thuật local
+
+[PO-2026-12-04-01](decision-log.md#po-2026-12-04-01) duyệt phương án kỹ thuật M09 và tiếp tục Week4 local VI1→VI2. Không push/merge; data/account/native evidence vẫn là dependencies, không tự nâng PASS. Xem [M09 specification](../architecture/m09-technical-proposal.md#week4-local-completion-proposal).
+
 ## Hiện hành — Week4 execution authorized, 02/12/2026
 
 [PO-2026-12-02-01](decision-log.md#po-2026-12-02-01) **GRANTED WITH DEPENDENCIES** cho toàn bộ10Issue [#35–#44](https://github.com/AITravel-Team/ai-travel/issues?q=is%3Aissue%20is%3Aopen%20label%3Aweek4). Làm source đúng scope/allowlist khi phần việc đủ đầu vào; không xin lại quyền code đã được duyệt. Chặn riêng schema/provider/contracts/data/AC chưa chốt, không chặn cả Issue. Không tự coi READY là đang làm hoặc DONE.
@@ -21,7 +96,7 @@ Week3 vẫn ACCEPTED WITH CONDITIONS; interaction PARTIAL, DS3-P01 OPEN ở#44;9
 
 ## Final acceptance — PO-2026-12-01-05
 
-Week3 Documentation: **ACCEPTED WITH CONDITIONS**. DS3.0 và Visual Design: **ACCEPTED**; Electric Getaway/43 màn là official. Prototype Interaction QA/Task07C: **PARTIAL**. DS3-P01: **OPEN**, chuyển backlog QA Week4, không chặn nghiệm thu tài liệu theo quyết định PO này. Không tiếp tục sửa prototype nếu không có bằng chứng mới. Week4 Readiness: **CONDITIONAL**; Implementation Authorization: **NOT GRANTED**; Release Readiness: **NOT READY**. Giữ29Features/32FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. [Quyết định](decision-log.md#po-2026-12-01-05).
+Week3 Documentation: **ACCEPTED WITH CONDITIONS**. DS3.0 và Visual Design: **ACCEPTED**; Electric Getaway/43 màn là official. Prototype Interaction QA/Task07C: **PARTIAL**. DS3-P01: **OPEN**, chuyển backlog QA Week4, không chặn nghiệm thu tài liệu theo quyết định PO này. Không tiếp tục sửa prototype nếu không có bằng chứng mới. Week4 Readiness: **CONDITIONAL**; Implementation Authorization: **NOT GRANTED**; Release Readiness: **NOT READY**. Giữ29Features/32 FR/28US/111AC/4VI;9AC incomplete,technical/data dependencies,QR02/03,G1–G8 không đổi. [Quyết định](decision-log.md#po-2026-12-01-05).
 
 
 - Visual hiện hành: [PO-2026-12-01-03](decision-log.md#po-2026-12-01-03) duyệt DS3 Electric Getaway/full43 screens. [DS3](../design/design-system.md#design-system-v30), [official Home](https://www.figma.com/design/IffevFvfisugbKOirCFs3U?node-id=306-284), [handoff](task07-design-handoff.md#ds3-current-handoff). DS2.1/prototype cũ là archive; các mô tả DS2.1 bên dưới giữ lịch sử. Present luồng chính đã bấm, không native/persistence/AI PASS; pending requirements/technical giữ nguyên, Week3 đã nghiệm thu có điều kiện, chưa cấp quyền Week4.

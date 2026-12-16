@@ -1,3 +1,9 @@
+import { TripDatePicker } from '../../components/ui/TripDatePicker';
+import type { ReactNode } from 'react';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { DiscoveryMedia } from '../discovery/DiscoveryMedia';
+import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { TextField } from '../../components/ui/TextField';
 import { ActionButton } from '../../components/ui/ActionButton';
@@ -43,6 +49,8 @@ function parseTravelerCount(value: string): number | undefined {
 }
 
 export interface TripInputScreenProps {
+  isLive?: boolean;
+  guided?: boolean;
   values: TripInputFormValues;
   todayAtDestination?: string;
   canonicalGroupTotalVnd?: number;
@@ -80,7 +88,10 @@ function formatVnd(amount: number): string {
   return `${amount.toLocaleString('vi-VN')} VND`;
 }
 
+function GuidedLayout({title,subtitle,children,actions,onBack,step}:{title:string;subtitle?:string;children?:ReactNode;actions?:ReactNode;onBack?:()=>void;step:number}){return <SafeAreaView style={{flex:1,backgroundColor:semanticTheme.color.surface.canvas}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,gap:12,width:'100%',maxWidth:600,alignSelf:'center'}}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Pressable accessibilityRole="button" accessibilityLabel="Quay lại" disabled={!onBack} onPress={onBack} style={{minHeight:48,minWidth:48,justifyContent:'center'}}><Text>←</Text></Pressable><Text style={{fontSize:12,color:semanticTheme.color.action.primary}}>AI TRAVEL</Text><Text style={{fontSize:11,color:semanticTheme.color.text.secondary}}>Bước {step}/3</Text></View><View style={{flexDirection:'row',gap:4}}>{[1,2,3].map(n=><View key={n} style={{flex:1,height:3,backgroundColor:n<=step?semanticTheme.color.action.primary:semanticTheme.color.border.subtle}}/>)}</View><Text style={{fontSize:22,fontWeight:'600',color:semanticTheme.color.text.primary}}>{title}</Text><Text style={{fontSize:12,color:semanticTheme.color.text.secondary}}>{step===1?'Bắt đầu hành trình theo cách của riêng bạn.':step===2?'AI sẽ lựa chọn địa điểm phù hợp với ngân sách của bạn.':'Cá nhân hóa trải nghiệm · Không bắt buộc'}</Text>{children}</ScrollView><View style={{padding:16,width:'100%',maxWidth:600,alignSelf:'center'}}>{actions}</View></SafeAreaView>}
 export function TripInputScreen({
+  isLive = false,
+  guided = false,
   values,
   todayAtDestination,
   canonicalGroupTotalVnd,
@@ -90,6 +101,10 @@ export function TripInputScreen({
   onBudgetAmountEdited,
   onGenerate,
 }: TripInputScreenProps) {
+  const [step, setStep] = useState(1);
+  const [showErrors, setShowErrors] = useState(false);
+  const typography = useComponentTypography();
+  const styles = createStyles(typography);
   const [budgetFocused, setBudgetFocused] = useState(false);
   const daysInputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const regionRef = useRef<ComponentRef<typeof Pressable>>(null);
@@ -102,14 +117,12 @@ export function TripInputScreen({
   const budgetAmountInputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const context = useMemo(() => ({ todayAtDestination }), [todayAtDestination]);
   const validation = useMemo(
-    () => validateTripInput(
-      prepareTripInputForValidation(values, canonicalGroupTotalVnd),
-      context,
-    ),
+    () => validateTripInput(prepareTripInputForValidation(values, canonicalGroupTotalVnd), context),
     [values, context, canonicalGroupTotalVnd],
   );
 
   function getError(field: TripInputField): string | undefined {
+    if (guided && !showErrors) return undefined;
     if (validation.ready) return undefined;
     const code = validation.fieldErrors[field];
     return code === undefined ? undefined : issueMessage(code);
@@ -249,7 +262,14 @@ export function TripInputScreen({
 
     onGenerate({
       ...result.value,
-      ...(values.optionalPreferences?.trim() ? { optionalPreferences: values.optionalPreferences.split(',').map(v => v.trim()).filter(Boolean) } : {}),
+      ...(values.optionalPreferences?.trim()
+        ? {
+            optionalPreferences: values.optionalPreferences
+              .split(',')
+              .map((v) => v.trim())
+              .filter(Boolean),
+          }
+        : {}),
       ...(values.transport?.trim() ? { transport: values.transport.trim() } : {}),
       budget: {
         ...result.value.budget,
@@ -270,8 +290,7 @@ export function TripInputScreen({
     !validation.ready && validation.contextError === 'destination-date-unavailable';
   const validationErrorCount = validation.ready
     ? 0
-    : Object.keys(validation.fieldErrors).length
-      + (validation.contextError === undefined ? 0 : 1);
+    : Object.keys(validation.fieldErrors).length + (validation.contextError === undefined ? 0 : 1);
 
   const total =
     canonicalGroupTotalVnd ??
@@ -289,12 +308,24 @@ export function TripInputScreen({
     !budgetFocused && /^\d+$/.test(values.budgetAmount)
       ? `${Number(values.budgetAmount).toLocaleString('vi-VN')} VND`
       : values.budgetAmount;
+  const Layout = guided ? GuidedLayout : PrototypeLayout;
   return (
-    <PrototypeLayout
-      title={'Lên lịch cho\nchuyến đi của bạn.'}
-      subtitle="Bắt đầu với năm thông tin cần thiết. Những lựa chọn khác có thể để trống."
-      actions={<ActionButton label="Tạo lịch trình mẫu" busy={isSubmitting} disabled={!validation.ready} onPress={submit} />}
+    <Layout
+      step={step}
+      title={guided ? ['Bạn muốn đi đâu?', 'Ngân sách chuyến đi', 'Du lịch theo cách của bạn'][step - 1]! : 'Lên lịch cho\nchuyến đi của bạn.'}
+      subtitle={guided ? `Bước ${step}/3 · ${step === 3 ? 'Cá nhân hóa · Không bắt buộc' : 'Đà Nẵng – Hội An'}` : 'Bắt đầu với năm thông tin cần thiết. Những lựa chọn khác có thể để trống.'}
+      onBack={guided && step > 1 ? () => {setStep(step - 1);setShowErrors(false)} : undefined}
+      actions={
+        <ActionButton
+          label={guided && step < 3 ? 'Tiếp tục' : isLive ? 'Tạo lịch trình' : 'Tạo lịch trình mẫu'}
+          busy={isSubmitting}
+          disabled={guided ? isSubmitting : !validation.ready}
+          onPress={() => {if(!guided){submit();return;}setShowErrors(true);const fields: TripInputField[]=step===1?['region','startDate','numberOfDays','travelerCount']:['budgetBasis','budgetAmount'];if(step<3){if(!validation.ready && (fields.some(k=>validation.fieldErrors[k]) || (step===1 && validation.contextError)))return;setStep(step+1);setShowErrors(false);}else submit();}}
+        />
+      }
     >
+      {(!guided || step===1) && <>
+      {guided && <View style={styles.row}>{[['Đà Nẵng','cau-rong'],['Hội An','hoi-an']].map(([name,photo])=><View key={name} style={styles.half}><DiscoveryMedia photo={photo as 'cau-rong'|'hoi-an'} name={name!} aspectRatio={1.3}/><Text style={styles.value}>{name}</Text></View>)}</View>}
       <View style={{ gap: semanticTheme.spacing.xs }}>
         <Pressable
           ref={regionRef}
@@ -314,21 +345,8 @@ export function TripInputScreen({
           </Text>
         )}
       </View>
-      <TextField
-        ref={startDateInputRef}
-        label="Ngày đi"
-        required
-        accessibilityLabel="Ngày khởi hành, bắt buộc"
-        value={dateDisplay}
-        onChangeText={changeDate}
-        placeholder="DD/MM/YYYY"
-        autoCorrect={false}
-        autoCapitalize="none"
-        editable={!isSubmitting}
-        errorText={dateError}
-        helperText={dateContextError ? 'Chưa thể kiểm tra ngày tại điểm đến.' : undefined}
-      />
-      <View style={styles.row}>
+      <TripDatePicker ref={startDateInputRef} value={values.startDate} onChange={v=>updateField('startDate',v)} minimum={todayAtDestination} errorText={dateError} disabled={isSubmitting}/>
+      {!guided && <View style={styles.row}>
         <View style={styles.half}>
           <TextField
             ref={daysInputRef}
@@ -358,6 +376,10 @@ export function TripInputScreen({
           />
         </View>
       </View>
+      }
+      {guided && <View style={{gap:semanticTheme.spacing.md,padding:12,backgroundColor:semanticTheme.color.surface.default,borderRadius:14}}>{([{key:'numberOfDays',label:'Số ngày',max:3},{key:'travelerCount',label:'Số người',max:10}] as const).map(item=><View key={item.key} style={[styles.row,{alignItems:'center'}]}><Text style={[styles.value,{flex:1}]}>{item.label}</Text><ActionButton label={'−'} variant="outline" disabled={!/^\d+$/.test(values[item.key])||Number(values[item.key])<=1||isSubmitting} onPress={()=>updateField(item.key,String(Number(values[item.key])-1))}/><Text style={styles.value}>{values[item.key] || '—'}</Text><ActionButton label={'+'} variant="outline" disabled={Number(values[item.key])>=item.max||isSubmitting} onPress={()=>updateField(item.key,String(values[item.key]?Number(values[item.key])+1:1))}/></View>)}</View>}
+      </>}
+      {(!guided || step===2) && <>
       <View style={{ gap: semanticTheme.spacing.xs }}>
         <View
           accessibilityRole="radiogroup"
@@ -390,7 +412,7 @@ export function TripInputScreen({
               >
                 <Text
                   style={[
-                    semanticTheme.typography.action,
+                    typography.action,
                     {
                       color: selected
                         ? theme.color.action.onPrimary
@@ -425,9 +447,11 @@ export function TripInputScreen({
         errorText={budgetError}
         onSubmitEditing={submit}
       />
+      {guided && <View style={{flexDirection:'row',flexWrap:'wrap',gap:semanticTheme.spacing.sm}}>{[1000000,2000000,3000000,5000000].map(amount=><View key={amount} style={{width:'47%'}}><ActionButton variant="outline" label={formatVnd(amount)} disabled={isSubmitting} onPress={()=>updateField('budgetAmount',String(amount))}/></View>)}</View>}
+      {guided && <Text style={styles.meta}>Ngân sách bình quân mỗi người: {total!==undefined && Number(values.travelerCount)>0 ? formatVnd(Math.round(total/Number(values.travelerCount))) : 'Chưa xác định'}. Không phải dự toán chi phí.</Text>}
       <Text
         style={{
-          ...semanticTheme.typography.bodyStrong,
+          ...typography.bodyStrong,
           color: semanticTheme.color.action.primary,
         }}
       >
@@ -440,61 +464,81 @@ export function TripInputScreen({
         Gồm ăn uống, di chuyển nội vùng, vé tham quan. Không gồm lưu trú, đi/đến khu vực và chi cá
         nhân.
       </Text>
+      </>}
+      {(!guided || step===3) && <>
       <Text
         accessibilityRole="header"
         style={{
-          ...semanticTheme.typography.section,
+          ...typography.section,
           color: semanticTheme.color.text.primary,
         }}
       >
         Thêm lựa chọn của bạn
       </Text>
       <Text style={styles.meta}>Không bắt buộc, không tự gán giá trị.</Text>
-      <TextField label="Sở thích · tùy chọn" placeholder="Chưa chọn" value={values.optionalPreferences || ''} onChangeText={(v) => updateField('optionalPreferences', v)} />
-      <TextField label="Phương tiện · tùy chọn" placeholder="Chưa chọn" value={values.transport || ''} onChangeText={(v) => updateField('transport', v)} />
-      <Text style={styles.meta}>Kết quả ở giai đoạn này là lịch trình mẫu.</Text>
-      {!validation.ready && (
+      {guided && <View style={{flexDirection:'row',flexWrap:'wrap',gap:semanticTheme.spacing.sm}}>{['Biển','Di sản','Ẩm thực','Thiên nhiên','Vui chơi','Check-in','Cà phê','Nghệ thuật','Mua sắm'].map(label=>{const selected=(values.optionalPreferences||'').split(',').map(x=>x.trim()).includes(label);return <Pressable key={label} accessibilityRole="checkbox" accessibilityState={{checked:selected}} disabled={isSubmitting} onPress={()=>{const current=(values.optionalPreferences||'').split(',').map(x=>x.trim()).filter(Boolean);updateField('optionalPreferences',(selected?current.filter(x=>x!==label):[...current,label]).join(', '))}} style={{width:'30%',minHeight:64,padding:semanticTheme.spacing.sm,borderRadius:semanticTheme.radius.control,backgroundColor:selected?semanticTheme.color.surface.selected:semanticTheme.color.surface.default,justifyContent:'center'}}><Text style={styles.value}>{label}</Text></Pressable>})}</View>}
+      <TextField
+        label="Sở thích · tùy chọn"
+        placeholder="Chưa chọn"
+        value={values.optionalPreferences || ''}
+        onChangeText={(v) => updateField('optionalPreferences', v)}
+      />
+      <TextField
+        label="Phương tiện · tùy chọn"
+        placeholder="Chưa chọn"
+        value={values.transport || ''}
+        onChangeText={(v) => updateField('transport', v)}
+      />
+      {guided && <View style={{gap:semanticTheme.spacing.sm}}>{['Xe máy','Ô tô','Đi bộ','Chưa quyết định'].map(label=><Pressable key={label} accessibilityRole="radio" accessibilityState={{checked:label==='Chưa quyết định'?!values.transport:values.transport===label}} disabled={isSubmitting} onPress={()=>updateField('transport',label==='Chưa quyết định'?'':label)} style={styles.region}><Text style={styles.value}>{label}</Text></Pressable>)}<Text style={styles.value}>Tóm tắt chuyến đi</Text><Text style={styles.meta}>{values.region} · {values.numberOfDays} ngày · {values.travelerCount} người{'\n'}Ngân sách nhóm: {total===undefined?'Chưa xác định':formatVnd(total)}</Text></View>}
+      <Text style={styles.meta}>
+        {isLive
+          ? 'Thông tin chuyến đi được gửi đến dịch vụ AI để tạo đề xuất. Bạn sẽ xem lại trước khi nhận và lưu lịch.'
+          : 'Kết quả ở giai đoạn này là lịch trình mẫu.'}
+      </Text>
+      </>}
+      {(!guided || showErrors) && !validation.ready && (
         <Text accessibilityLiveRegion="polite" style={styles.error}>
           {validationErrorCount} mục cần hoàn thiện hoặc sửa trước khi tạo lịch trình.
         </Text>
       )}
-    </PrototypeLayout>
+    </Layout>
   );
 }
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: semanticTheme.spacing.md },
-  half: { flex: 1, minWidth: 0 },
-  region: {
-    minHeight: semanticTheme.layout.controlMinHeight,
-    borderWidth: 1,
-    borderColor: semanticTheme.color.border.control,
-    borderRadius: semanticTheme.radius.control,
-    paddingHorizontal: semanticTheme.spacing.lg,
-    paddingVertical: semanticTheme.spacing.sm,
-    gap: semanticTheme.spacing.xs,
-  },
-  label: {
-    ...semanticTheme.typography.label,
-    color: semanticTheme.color.text.secondary,
-  },
-  value: {
-    ...semanticTheme.typography.bodyStrong,
-    color: semanticTheme.color.text.primary,
-  },
-  basis: {
-    flex: 1,
-    minHeight: semanticTheme.layout.controlMinHeight,
-    padding: semanticTheme.spacing.lg,
-    borderColor: semanticTheme.color.border.control,
-    borderRadius: semanticTheme.radius.control,
-    justifyContent: 'center',
-  },
-  error: {
-    ...semanticTheme.typography.label,
-    color: semanticTheme.color.feedback.error.foreground,
-  },
-  meta: {
-    ...semanticTheme.typography.caption,
-    color: semanticTheme.color.text.secondary,
-  },
-});
+const createStyles = (typography: ReturnType<typeof useComponentTypography>) =>
+  StyleSheet.create({
+    row: { flexDirection: 'row', alignItems: 'flex-start', gap: semanticTheme.spacing.md },
+    half: { flex: 1, minWidth: 0 },
+    region: {
+      minHeight: semanticTheme.layout.controlMinHeight,
+      borderWidth: 1,
+      borderColor: semanticTheme.color.border.control,
+      borderRadius: semanticTheme.radius.control,
+      paddingHorizontal: semanticTheme.spacing.lg,
+      paddingVertical: semanticTheme.spacing.sm,
+      gap: semanticTheme.spacing.xs,
+    },
+    label: {
+      ...typography.label,
+      color: semanticTheme.color.text.secondary,
+    },
+    value: {
+      ...typography.bodyStrong,
+      color: semanticTheme.color.text.primary,
+    },
+    basis: {
+      flex: 1,
+      minHeight: semanticTheme.layout.controlMinHeight,
+      padding: semanticTheme.spacing.lg,
+      borderColor: semanticTheme.color.border.control,
+      borderRadius: semanticTheme.radius.control,
+      justifyContent: 'center',
+    },
+    error: {
+      ...typography.label,
+      color: semanticTheme.color.feedback.error.foreground,
+    },
+    meta: {
+      ...typography.caption,
+      color: semanticTheme.color.text.secondary,
+    },
+  });

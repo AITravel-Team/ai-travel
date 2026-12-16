@@ -1,0 +1,1269 @@
+{
+  "source": "user-supplied poi-71-cover-images",
+  "publicReleaseApproved": false,
+  "pois": [
+    {
+      "poiId": "catalog150-001",
+      "name": "Phố cổ Hội An",
+      "coverImage": "images/catalog150-001.webp",
+      "images": [
+        "images/catalog150-001.webp"
+      ],
+      "sourceTitle": "Phố cổ Hội An – Viên ngọc di sản giữa lòng miền Trung",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 539,
+      "height": 433,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "470af742fc4bff019e24706d0cc643a88ff6241fee835fc0ddfd56a1fcb5d6cd",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-003",
+      "name": "Chùa Linh Ứng Sơn Trà",
+      "coverImage": "images/catalog150-003.webp",
+      "images": [
+        "images/catalog150-003.webp"
+      ],
+      "sourceTitle": "Chùa Linh Ứng Sơn Trà Đà Nẵng - Kinh nghiệm chiêm bái A - Z",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 562,
+      "height": 452,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "f87d09199b0b8594f73f6eab9f0b612d0fd9d43cd4bec69d5472046f575c911d",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-004",
+      "name": "Ngũ Hành Sơn",
+      "coverImage": "images/catalog150-004.webp",
+      "images": [
+        "images/catalog150-004.webp"
+      ],
+      "sourceTitle": "Ngũ Hành Sơn Đà Nẵng - Danh thắng đẹp vùng Non Nước",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 563,
+      "height": 450,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "304b7aea3420675c475f6158e8bf70d8e2bae97e8855c22e3fa72abb07a55b71",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-005",
+      "name": "Bảo tàng Điêu khắc Chăm",
+      "coverImage": "images/catalog150-005.webp",
+      "images": [
+        "images/catalog150-005.webp"
+      ],
+      "sourceTitle": "Bảo tàng điêu khắc Chăm - Đà Nẵng - Tạp chí Kiến Trúc",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 563,
+      "height": 452,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "0d1bebd8b6be191b4fdafb46da8327dbd35a52b32a0e27b65c4cae25efda690f",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-006",
+      "name": "Bảo tàng Đà Nẵng",
+      "coverImage": "images/catalog150-006.webp",
+      "images": [
+        "images/catalog150-006.webp"
+      ],
+      "sourceTitle": "Bảo tàng Đà Nẵng mở cửa miễn phí đón khách tham quan ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "5f5a33661742f53690c835ae97db76ef254404765007bd023b730d46ff1dd62f",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-008",
+      "name": "Nhà thờ Chính tòa Đà Nẵng",
+      "coverImage": "images/catalog150-008.webp",
+      "images": [
+        "images/catalog150-008.webp"
+      ],
+      "sourceTitle": "Nhà thờ Chính Toà Đà Nẵng: Lịch sử, kiến trúc và lưu ý khi tham quan",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 449,
+      "height": 451,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "e01351ad6ecb11c21f04ba2b04eb70aebaf1cc52bb47397834693bccfaa9c2b3",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-009",
+      "name": "Thành Điện Hải",
+      "coverImage": "images/catalog150-009-replacement.png",
+      "images": [
+        "images/catalog150-009-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-b2f85466-4f2c-4263-8f73-6df15f24d6bc.png",
+      "width": 452,
+      "height": 678,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "3c36552e0775c18939ee1283b24ebbe75901518a6f6af2a08aaa9693b7639ccf",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 1 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-009.webp",
+        "sha256": "f86d87955ecbbb7fbba2e77d5ab17b6ebfd78d7f87df4c93c042ce9a60187694",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Ảnh toàn cảnh nhà cao tầng; chưa đủ căn cứ đại diện Thành Điện Hải."
+      },
+      "replacementOrder": 1
+    },
+    {
+      "poiId": "catalog150-016",
+      "name": "Chùa Pháp Lâm",
+      "coverImage": "images/catalog150-016.webp",
+      "images": [
+        "images/catalog150-016.webp"
+      ],
+      "sourceTitle": "Chùa Pháp Lâm – Địa điểm du lịch tâm linh hấp dẫn ở Đà Nẵng ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 573,
+      "height": 457,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c141f6cc32d7d3ad3622dfceb0356e037382de7c08c6ffe3e424dc31a318fd40",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-017",
+      "name": "Chùa Nam Sơn",
+      "coverImage": "images/catalog150-017.webp",
+      "images": [
+        "images/catalog150-017.webp"
+      ],
+      "sourceTitle": "Chùa Nam Sơn: Khám phá vẻ đẹp tâm linh bật nhất tại Đà Nẵng ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 595,
+      "height": 479,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "754778d6efe59fed544c1f57c5b00d17817fc46710ce7c4c9afa653fb5374779",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-019",
+      "name": "Chùa Quán Thế Âm",
+      "coverImage": "images/catalog150-019.webp",
+      "images": [
+        "images/catalog150-019.webp"
+      ],
+      "sourceTitle": "Chùa Quan Thế Âm Đà Nẵng - Ngôi Chùa Quan Âm Ngũ Hành Sơn Hương ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 499,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "1a3f082b81907b843003c12974126664bf160cbdaf576fdae7435e1820f998ed",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-021",
+      "name": "Hội quán Quảng Đông",
+      "coverImage": "images/catalog150-021.webp",
+      "images": [
+        "images/catalog150-021.webp"
+      ],
+      "sourceTitle": "Hội quán Quảng Đông Hội An - Cẩm nang khám phá từ A-Z không nên bỏ lỡ",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "da06975959d5625f3f49420e78c82db61b109c1cc7c80b5ab83ffbb5e503e336",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-022",
+      "name": "Hội quán Triều Châu",
+      "coverImage": "images/catalog150-022.webp",
+      "images": [
+        "images/catalog150-022.webp"
+      ],
+      "sourceTitle": "Hội quán Triều Châu - Dấu ấn kiến trúc người Hoa tinh tế ở Hội An",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 500,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "4dcccd901f0eb90720fc831717f64de36f473799f706611cd76690638cd16ce5",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-023",
+      "name": "Hội quán Hải Nam",
+      "coverImage": "images/catalog150-023.webp",
+      "images": [
+        "images/catalog150-023.webp"
+      ],
+      "sourceTitle": "HỘI QUÁN HẢI NAM - DẤU ẤN GIAO THOA VĂN HÓA TRÊN ĐẤT ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 480,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "b0efc0d85b308bdc0266770275512ce9548a7ca4566bd9edd6f81bb3cedec7f2",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-024",
+      "name": "Hội quán Ngũ Bang",
+      "coverImage": "images/catalog150-024.webp",
+      "images": [
+        "images/catalog150-024.webp"
+      ],
+      "sourceTitle": "Hội quán Ngũ Bang (Hội An) Hội quán Ngũ Bang còn có tên là hội ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "3ff9dd01c1aad754f32515605e6b00b654175703b4e15b0a102673dd29f52ca3",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-025",
+      "name": "Nhà cổ Tấn Ký",
+      "coverImage": "images/catalog150-025.webp",
+      "images": [
+        "images/catalog150-025.webp"
+      ],
+      "sourceTitle": "Nhà cổ Tấn Ký – “bảo tàng sống” hơn 200 năm tuổi ở Hội An có gì ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 447,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c4e6f66d61faf7ef5fc3cab78d39509cf0e8504e12fda3f88d5a744afe86e737",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-026",
+      "name": "Nhà cổ Phùng Hưng",
+      "coverImage": "images/catalog150-026.webp",
+      "images": [
+        "images/catalog150-026.webp"
+      ],
+      "sourceTitle": "Nhà cổ Phùng Hưng Hội An di tích lịch sử văn hóa quốc gia từ 1993",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 516,
+      "height": 410,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "df9f7d897639c125add7de0a8a4a0e1e11b4eac3266bd809e7e92cf6f0970433",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-027",
+      "name": "Nhà cổ Đức An",
+      "coverImage": "images/catalog150-027.webp",
+      "images": [
+        "images/catalog150-027.webp"
+      ],
+      "sourceTitle": "Nhà cổ Đức An ở Hội An - nét đẹp cổ kính trong lòng phố hội",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 447,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "5162ac544286ef5b1262d735ebedb90c9c6a765b25a5f7856d3e25ecea1a3a03",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-028",
+      "name": "Nhà cổ Quân Thắng",
+      "coverImage": "images/catalog150-028.webp",
+      "images": [
+        "images/catalog150-028.webp"
+      ],
+      "sourceTitle": "Nhà cổ Quân Thắng (Hội An, Việt Nam) - Đánh giá - Tripadvisor",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "74d6ac5903439fffd83d3b2da68e8b3cbd193a41d52a8ce99d41cda5cedea335",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-030",
+      "name": "Chùa Chúc Thánh",
+      "coverImage": "images/catalog150-030-replacement.png",
+      "images": [
+        "images/catalog150-030-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-76a399c1-1ff7-4122-930c-d3e33bcb354f.png",
+      "width": 511,
+      "height": 391,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "69997db88aedf7f1cb7632d900cac960af301f18857852e9d1d241ac3a4fa1ff",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 2 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-030.webp",
+        "sha256": "76888430bf77069004b3f152657b3b13a8cb52c427c431d2f603a3a1be1599b7",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Ảnh kiến trúc cầu bên mặt nước; không khớp ảnh chùa cần hiển thị."
+      },
+      "replacementOrder": 2
+    },
+    {
+      "poiId": "catalog150-033",
+      "name": "Bảo tàng Gốm sứ Mậu dịch",
+      "coverImage": "images/catalog150-033.webp",
+      "images": [
+        "images/catalog150-033.webp"
+      ],
+      "sourceTitle": "Bảo tàng gốm sứ mậu dịch Hội An, tái hiện một thời thương cảng ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "5774a7a1fc0c0edc64d0c972275ed23f3a2ff9fdddd333249cdecda42bd49380",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-034",
+      "name": "Bảo tàng Văn hóa Dân gian",
+      "coverImage": "images/catalog150-034.webp",
+      "images": [
+        "images/catalog150-034.webp"
+      ],
+      "sourceTitle": "Bảo tàng văn hóa dân gian Hội An - Nơi lưu giữ giá trị truyền thống ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 500,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "a9c5d64a52314e83b16f56e050891854a964000c474068c7c2ddd7415ac955e0",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-035",
+      "name": "Bảo tàng Di sản Vô giá",
+      "coverImage": "images/catalog150-035.webp",
+      "images": [
+        "images/catalog150-035.webp"
+      ],
+      "sourceTitle": "Bảo tàng di sản vô giá của Réhahn",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 503,
+      "height": 403,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "22634b3142c9c14de182779320f866852beb9ee286cea09de9ef1198eb6af0d1",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-036",
+      "name": "Bãi biển Mỹ Khê",
+      "coverImage": "images/catalog150-036.webp",
+      "images": [
+        "images/catalog150-036.webp"
+      ],
+      "sourceTitle": "Bãi biển Mỹ Khê Đà Nẵng – Review chi tiết ăn ở, vui chơi, đi lại ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "63715e1b28d696b042db2a9f453fbabc86b9314729b4ced000f2e4c2d8609205",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-037",
+      "name": "Bán đảo Sơn Trà",
+      "coverImage": "images/catalog150-037-replacement.png",
+      "images": [
+        "images/catalog150-037-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-881eede3-9cd5-46fc-819f-504d73f272f6.png",
+      "width": 619,
+      "height": 323,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2876088937410fefe1a88a97c9b26685096c81665c8e21add7ad046b81bc7aa5",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 3 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-037.webp",
+        "sha256": "fadc093bd9ee36ece2be989c07f56589c862143b3437f38aacd3f4c1f77a160a",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Cảnh đá dạng cột cần xác minh lại địa điểm trước khi đại diện Sơn Trà."
+      },
+      "replacementOrder": 3
+    },
+    {
+      "poiId": "catalog150-038",
+      "name": "Đỉnh Bàn Cờ",
+      "coverImage": "images/catalog150-038.webp",
+      "images": [
+        "images/catalog150-038.webp"
+      ],
+      "sourceTitle": "Đỉnh Bàn Cờ: Kinh Nghiệm Khám Phá \"nóc Nhà\" Đà Nẵng Từ A-Z",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 479,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "a1020f4e9cc505ebbb7e48c5edbd5bbc2863337ae3252dcbfadf07b141a8d346",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-039",
+      "name": "Đèo Hải Vân",
+      "coverImage": "images/catalog150-039.webp",
+      "images": [
+        "images/catalog150-039.webp"
+      ],
+      "sourceTitle": "Đèo Hải Vân - Đường chinh phục “thiên hạ ĐỆ NHẤT HÙNG QUAN”",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 500,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c566bc1b68688fefc091f4c1318a703fa526b91ad7bcb88ff5bbe5cc2464b548",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-040",
+      "name": "Hải Vân Quan",
+      "coverImage": "images/catalog150-040.webp",
+      "images": [
+        "images/catalog150-040.webp"
+      ],
+      "sourceTitle": "Hải Vân Quan-mở cửa đón khách sau 2 năm trùng tu",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 516,
+      "height": 409,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "a728d6f6d053d92a77a90565bcb1dd611810481cc5ca5c6c9b37a7e74cd7f890",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-042",
+      "name": "Bãi biển Non Nước",
+      "coverImage": "images/catalog150-042-replacement.png",
+      "images": [
+        "images/catalog150-042-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-db190a1d-ecb9-4303-afcb-b9dec3480e16.png",
+      "width": 638,
+      "height": 480,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "ff2fe7bd0d2463a20fd1fe53d05d8aa130819628bb2b13322c8a9fcd078b4a2e",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 4 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-042.webp",
+        "sha256": "2b69d1b9b5de0df3d0ae4a88ef085d455a8a42542779365175e2c48e86bff31a",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Cảnh vịnh/núi cần kiểm tra lại trước khi đại diện biển Non Nước."
+      },
+      "replacementOrder": 4
+    },
+    {
+      "poiId": "catalog150-057",
+      "name": "Suối Lương",
+      "coverImage": "images/catalog150-057.webp",
+      "images": [
+        "images/catalog150-057.webp"
+      ],
+      "sourceTitle": "Suối Lương Đà Nẵng: điểm vui chơi, picnic HOT 2026 cho giới trẻ ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 572,
+      "height": 455,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "fab152036ecd0dd05f196fa6558499a9d8e0d002e867df419c0d322644659a68",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-059",
+      "name": "Công viên Biển Đông",
+      "coverImage": "images/catalog150-059.webp",
+      "images": [
+        "images/catalog150-059.webp"
+      ],
+      "sourceTitle": "Công viên Biển Đông – Thiên đường lễ hội tại Đà Nẵng",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 585,
+      "height": 465,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "cbe491c5c3094582a42a6e1353ec19ca867f14fa7a3e11f2c8000fad9c116ba2",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-060",
+      "name": "Công viên APEC",
+      "coverImage": "images/catalog150-060.webp",
+      "images": [
+        "images/catalog150-060.webp"
+      ],
+      "sourceTitle": "Công viên APEC Đà Nẵng có gì đẹp? Giá vé, giờ mở cửa và kinh ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 564,
+      "height": 452,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "224b055e7dba63c907e14f13e3f8fbcebb56303e9838bc57a78f705f6f267acc",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-062",
+      "name": "Bãi biển Cửa Đại",
+      "coverImage": "images/catalog150-062.webp",
+      "images": [
+        "images/catalog150-062.webp"
+      ],
+      "sourceTitle": "Bãi biển Cửa Đại Hội An: Có gì chơi, nên đi mùa nào?",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 498,
+      "height": 400,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "823d23b8cc65f8cd02f3ce9905391e7091ceb7013a1b6366106309b12758c4e4",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-065",
+      "name": "Bãi Ông – Cù Lao Chàm",
+      "coverImage": "images/catalog150-065.webp",
+      "images": [
+        "images/catalog150-065.webp"
+      ],
+      "sourceTitle": "Bãi Ông Cù Lao Chàm: cách đi, giá vé, hoạt động và kinh nghiệm ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 563,
+      "height": 450,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "bf0901db4dc66ebd1c859067b1716b5a32f36ab85263dbc2e0738ee97845c5fc",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-066",
+      "name": "Sun World Bà Nà Hills",
+      "coverImage": "images/catalog150-066.webp",
+      "images": [
+        "images/catalog150-066.webp"
+      ],
+      "sourceTitle": "Khu du lịch Ba Na Hills SunWorld (Đà Nẵng, Việt Nam) - Đánh giá ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 512,
+      "height": 413,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "b26f231f8272b588107739cc13c077e9f54cc78da03652a1d49a0fbddd7f3d39",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-072",
+      "name": "Công viên suối khoáng nóng Núi Thần Tài",
+      "coverImage": "images/catalog150-072.webp",
+      "images": [
+        "images/catalog150-072.webp"
+      ],
+      "sourceTitle": "Công viên suối khoáng nóng Núi Thần Tài – Hot Spring Park - Cổng ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 498,
+      "height": 400,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "73a8a3c2825868555edb0e59e52a93f210d2eb667c96e97212d309b9ce1144d0",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-075",
+      "name": "Công viên nước Mikazuki 365",
+      "coverImage": "images/catalog150-075.webp",
+      "images": [
+        "images/catalog150-075.webp"
+      ],
+      "sourceTitle": "Công viên nước Mikazuki 365 – Thiên đường vui chơi giải trí bậc ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 498,
+      "height": 400,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c19bf39adeb66a33bd6439e9925a3ca51f2a0c37d359a00830cdc88a4b94d2a0",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-076",
+      "name": "Bảo tàng tranh 3D Art in Paradise",
+      "coverImage": "images/catalog150-076.webp",
+      "images": [
+        "images/catalog150-076.webp"
+      ],
+      "sourceTitle": "Bảo Tàng Tranh 3D Art in Paradise Đà Nẵng tại Đà Nẵng | VnGuide",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 498,
+      "height": 400,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "0cff70124139a1fc7d623de6303b661915f4ad2a3bd1d1543d6ea1e37ad60e89",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-077",
+      "name": "Cầu Rồng",
+      "coverImage": "images/catalog150-077.webp",
+      "images": [
+        "images/catalog150-077.webp"
+      ],
+      "sourceTitle": "Cầu Rồng phun lửa giữa sông Hàn, vậy 45 lít dầu diesel được giấu ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 580,
+      "height": 463,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "08d9272eeda55b3ddd7b606f7886fcecc4a71427f4b750b5ce79f150510d0eda",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-079",
+      "name": "Cầu Sông Hàn",
+      "coverImage": "images/catalog150-079.webp",
+      "images": [
+        "images/catalog150-079.webp"
+      ],
+      "sourceTitle": "Cầu sông Hàn Đà Nẵng – cầu quay DUY NHẤT ở Việt Nam có gì ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 517,
+      "height": 415,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "d934710e5836e5eb06c05f09312ce772eb25a8068e2e15020502e14a50a556e0",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-080",
+      "name": "Cầu Trần Thị Lý",
+      "coverImage": "images/catalog150-080.webp",
+      "images": [
+        "images/catalog150-080.webp"
+      ],
+      "sourceTitle": "Cầu Trần Thị Lý Đà Nẵng: cánh buồm giữa sông Hàn có gì đặc biệt?",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 553,
+      "height": 444,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "3c3c04c93c6e5682226cb6036544bf055f70eee910694868e0844d02ec970501",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-081",
+      "name": "Tượng Cá chép hóa rồng",
+      "coverImage": "images/catalog150-081.webp",
+      "images": [
+        "images/catalog150-081.webp"
+      ],
+      "sourceTitle": "Tượng cá chép hóa rồng Đà Nẵng – biểu tượng du lịch Đà thành",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 500,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "dba909eb0bcd08a8fdc2a0b186d2bb352ddf62f47eea3de396439d881d0ef318",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-083",
+      "name": "Đảo Ký Ức Hội An",
+      "coverImage": "images/catalog150-083.webp",
+      "images": [
+        "images/catalog150-083.webp"
+      ],
+      "sourceTitle": "Đảo Ký Ức Hội An - Điểm đến không thể bỏ lỡ trên hành trình khám ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 552,
+      "height": 439,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c5c43d7af30c8a9393909689e09253337793bf0abe5b0ea2af699f62c2c833ed",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-086",
+      "name": "Chợ Hàn",
+      "coverImage": "images/catalog150-086.webp",
+      "images": [
+        "images/catalog150-086.webp"
+      ],
+      "sourceTitle": "Chợ Hàn Đà Nẵng 2026: Bỏ túi kinh nghiệm ĂN – CHƠI chi tiết ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 598,
+      "height": 476,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "6701e0dd6ef3f82481198ceea561e851152aed31dfe2702012aa0237414a08e4",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-087",
+      "name": "Chợ Cồn",
+      "coverImage": "images/catalog150-087.webp",
+      "images": [
+        "images/catalog150-087.webp"
+      ],
+      "sourceTitle": "Chợ Cồn Đà Nẵng: Cẩm Nang Food Tour Phá Đảo Từ A-Z [2026]",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 572,
+      "height": 460,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "df1e4b5a1e0847f174bb72b8df2372ac3a2917b116a044e827a1e4b98851734c",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-088",
+      "name": "Chợ đêm Sơn Trà",
+      "coverImage": "images/catalog150-088.webp",
+      "images": [
+        "images/catalog150-088.webp"
+      ],
+      "sourceTitle": "Chợ đêm Sơn Trà Đà Nẵng: ăn gì, mua gì, đi lúc nào vui nhất?",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 558,
+      "height": 451,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "cda41a014a80636c4921dae5feffbdeb5426278ad817135caa8e0ec10316a053",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-089",
+      "name": "Chợ Bắc Mỹ An",
+      "coverImage": "images/catalog150-089.webp",
+      "images": [
+        "images/catalog150-089.webp"
+      ],
+      "sourceTitle": "Chợ Bắc Mỹ An Đà Nẵng: Thiên đường ẩm thực địa phương!",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2000990dbecaf293e941ac5a566757f5ce7b4b8a8ec0f5b2c41553bc8bc0dfea",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-090",
+      "name": "Làng đá mỹ nghệ Non Nước",
+      "coverImage": "images/catalog150-090.webp",
+      "images": [
+        "images/catalog150-090.webp"
+      ],
+      "sourceTitle": "Làng đá mỹ nghệ Non Nước - Điểm du lịch nổi tiếng ở Đà Nẵng",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 499,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "3c5a7c9fbf6dfa074d1aee80c95fa87f291d051479b6b1e0ef1a17d56fd6aa9d",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-091",
+      "name": "Làng nước mắm Nam Ô",
+      "coverImage": "images/catalog150-091-replacement.png",
+      "images": [
+        "images/catalog150-091-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-fa6eabaa-2c11-48fe-af30-f22c041c12db.png",
+      "width": 693,
+      "height": 442,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c867cb26601a64e247316ed53492cd79dc9980e42c10987e8787cfcd8238efb2",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 5 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-091.webp",
+        "sha256": "a5bf26fb38b16382ff50c4aa891a53e8d1f1cc8c1418bcfd94fa68ac934468a5",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Ảnh thao tác làm bánh/thủ công; chưa thể dùng đại diện làng nước mắm."
+      },
+      "replacementOrder": 5
+    },
+    {
+      "poiId": "catalog150-094",
+      "name": "Làng nghề chiếu Cẩm Nê",
+      "coverImage": "images/catalog150-094.webp",
+      "images": [
+        "images/catalog150-094.webp"
+      ],
+      "sourceTitle": "Làng chiếu Cẩm Nê Đà Nẵng: Kinh nghiệm tham quan chi tiết 2025 ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 525,
+      "height": 422,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "17a32a188a08bcb3a622029042168b3139cd1223a5fe3dd9e749b416b818e5a8",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-095",
+      "name": "Chợ Hội An",
+      "coverImage": "images/catalog150-095.webp",
+      "images": [
+        "images/catalog150-095.webp"
+      ],
+      "sourceTitle": "Chợ Hội An – Kinh nghiệm ĂN-CHƠI chi tiết, mới nhất 2026 ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2f5f7173a5e4039718f71c9d1ea900a9460e1a843e711f49d1b6229449a059bd",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-096",
+      "name": "Chợ đêm Nguyễn Hoàng",
+      "coverImage": "images/catalog150-096.webp",
+      "images": [
+        "images/catalog150-096.webp"
+      ],
+      "sourceTitle": "Chợ đêm Nguyễn Hoàng Hội An - Khu chợ đêm nhộn nhịp nhất đô ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 499,
+      "height": 400,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "83ab85cad817c7fd9a79ab18aee602d67e4facb3017081ec02becf9ede5c18c0",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-097",
+      "name": "Làng gốm Thanh Hà",
+      "coverImage": "images/catalog150-097.webp",
+      "images": [
+        "images/catalog150-097.webp"
+      ],
+      "sourceTitle": "Làng Gốm Thanh Hà - Nơi Gìn Giữ Hồn Gốm Truyền Thống",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 563,
+      "height": 452,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "f9c1d517390c72f0e14eb0adfc0be710f5be7f7e8ebad9f2650648e407de4066",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-099",
+      "name": "Làng mộc Kim Bồng",
+      "coverImage": "images/catalog150-099.webp",
+      "images": [
+        "images/catalog150-099.webp"
+      ],
+      "sourceTitle": "Làng mộc Kim Bồng Hội An: nên ghé khi nào và trải nghiệm gì?",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 558,
+      "height": 451,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "714691fe0067b1c44136505edb597ff16a1b5ab4f639b7bee23bc628db568c74",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-101",
+      "name": "Bảo tàng Nghề y truyền thống",
+      "coverImage": "images/catalog150-101.webp",
+      "images": [
+        "images/catalog150-101.webp"
+      ],
+      "sourceTitle": "BẢO TÀNG NGHỀ Y TRUYỀN THỐNG HỘI AN Từ thế kỷ 16-17, đô ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "83c7fa77d332ba03dc9268762a077f866786264040a264882ed08ad7f6e845e9",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-102",
+      "name": "Bảo tàng Hội An",
+      "coverImage": "images/catalog150-102.webp",
+      "images": [
+        "images/catalog150-102.webp"
+      ],
+      "sourceTitle": "Bảo tàng Hội An: top 5 bảo tàng nên ghé",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "b7b89c61522160764984dd13beaf293bbfe6963543d5027b4e7de7e7b5b0115b",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-103",
+      "name": "Bảo tàng Thổ sản",
+      "coverImage": "images/catalog150-103.webp",
+      "images": [
+        "images/catalog150-103.webp"
+      ],
+      "sourceTitle": "Bảo tàng Thổ sản Hội An mở cửa tại 57 Trần Phú, lưu giữ hồn quê ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 570,
+      "height": 455,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2f191bc5c9d8df41408f687cd86471a8a2ba8cc0683e222fe5a3d897d40c175d",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-104",
+      "name": "Nhà thờ tộc Trần",
+      "coverImage": "images/catalog150-104.webp",
+      "images": [
+        "images/catalog150-104.webp"
+      ],
+      "sourceTitle": "Nhà thờ tộc Trần Hội An, bảo tàng lưu giữ giá trị lịch sử văn hóa",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "27331543d3f4667935635ec9194e6650ac8d3c6b518f6ab911b7cb7343de79a1",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-105",
+      "name": "Nhà thờ tộc Nguyễn Tường",
+      "coverImage": "images/catalog150-105.webp",
+      "images": [
+        "images/catalog150-105.webp"
+      ],
+      "sourceTitle": "Nhà thờ tộc Nguyễn Tường Hội An: Điểm đến của những câu ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2dac45a9a47699f8ebb6e5398088802ed34abd016c00b89a696b4c9b421f24a4",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-106",
+      "name": "Đình Cẩm Phô",
+      "coverImage": "images/catalog150-106.webp",
+      "images": [
+        "images/catalog150-106.webp"
+      ],
+      "sourceTitle": "Đình Cẩm Phô: Ngôi đình cổ nổi tiếng bậc nhất Hội An",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 500,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "23ec82db0d8556613baffc6660a8c1172f8b2269b2b185d5fb86e4f9ec9e28a2",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-107",
+      "name": "Giếng cổ Bá Lễ",
+      "coverImage": "images/catalog150-107-replacement.png",
+      "images": [
+        "images/catalog150-107-replacement.png"
+      ],
+      "sourceTitle": "Ảnh thay thế do người dùng chỉ định theo thứ tự",
+      "sourceFile": "codex-clipboard-9c082547-9593-4642-bc79-aaa3a5725aa6.png",
+      "width": 554,
+      "height": 554,
+      "reviewStatus": "USER_ASSIGNED_ORDER_NOT_INDEPENDENTLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "31017f92b914e952e8f3b4d6dfba6d8dd7e21e06ad1c4b6b042ab0229f1a8fee",
+      "displayEnabled": true,
+      "localReviewNote": "Người dùng yêu cầu ghép ảnh số 6 vào POI theo danh sách6mục; không nâng quyền sử dụng/verification.",
+      "previousCover": {
+        "coverImage": "images/catalog150-107.webp",
+        "sha256": "8f350afa42fccbc08965400c14b3b027551e6a503b2613b3dd1e5e31e12d4513",
+        "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+        "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+        "localReviewNote": "Ảnh hành lang/công trình đá; chưa thể hiện giếng cần nhận diện."
+      },
+      "replacementOrder": 6
+    },
+    {
+      "poiId": "catalog150-108",
+      "name": "Chùa Hải Tạng",
+      "coverImage": "images/catalog150-108.webp",
+      "images": [
+        "images/catalog150-108.webp"
+      ],
+      "sourceTitle": "Chùa Hải Tạng Tại Cù Lao Chàm - Tour Du Lịch Giá Rẻ Đà Nẵng ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 447,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "846989d495cde088a8a492e7e81b5cd50f12337978e8e4f63d7a457322deaa73",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-109",
+      "name": "Chùa An Long",
+      "coverImage": "images/catalog150-109.webp",
+      "images": [
+        "images/catalog150-109.webp"
+      ],
+      "sourceTitle": "Chùa An Long (Đà Nẵng, Việt Nam) - Đánh giá - Tripadvisor",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 448,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c5fe222ffdc118c3c229620792033cd2e6280d6f26c098aa85a5c786fd280e84",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-111",
+      "name": "Chùa Bồ Đề",
+      "coverImage": "images/catalog150-111.webp",
+      "images": [
+        "images/catalog150-111.webp"
+      ],
+      "sourceTitle": "Chùa Bồ Đề Đà Nẵng – điểm du lịch tâm lịch không thể bỏ qua",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 499,
+      "height": 399,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "9cfc8a66967561fb6707cef052e29e4ab141125aa072787467841595bcf2ea14",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-113",
+      "name": "Đình làng Bồ Bản",
+      "coverImage": "images/catalog150-113.webp",
+      "images": [
+        "images/catalog150-113.webp"
+      ],
+      "sourceTitle": "Đình Làng Bồ Bản: Nơi lòng người hội tụ",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 493,
+      "height": 389,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "c919336727cdc38e900145d3fa71b485eff433b90430970599cdcab21b441cac",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-117",
+      "name": "Bãi Bắc",
+      "coverImage": "images/catalog150-117.webp",
+      "images": [
+        "images/catalog150-117.webp"
+      ],
+      "sourceTitle": "Bãi Bắc – Khu Du Lịch Đẹp Hút Hồn Tại Sơn Trà Đà Nẵng – Du Lịch ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 600,
+      "height": 478,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "4d55e0c40c1c7b43e6c8472ae7c73ec8f51b224bfc6bebbd899731b5eebc8b70",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-120",
+      "name": "Bãi biển Tiên Sa",
+      "coverImage": "images/catalog150-120.webp",
+      "images": [
+        "images/catalog150-120.webp"
+      ],
+      "sourceTitle": "Bãi Biển Tiên sa (Đà Nẵng, Việt Nam) - Đánh giá - Tripadvisor",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 554,
+      "height": 443,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "d4b86b4050dd39fdd5b83ff93f9282cdb11cea7b375912a33412466c5722ea05",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-130",
+      "name": "Vườn tượng An Hội",
+      "coverImage": "images/catalog150-130.webp",
+      "images": [
+        "images/catalog150-130.webp"
+      ],
+      "sourceTitle": "Vườn tượng điêu khắc An Hội (Hội An, Việt Nam) - Đánh giá ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 425,
+      "height": 424,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "2e350a2938d3b0884384b10a75b0dacb1cf4d223d321946cf6ac3c692663149e",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-131",
+      "name": "Công viên Đất nung Thanh Hà",
+      "coverImage": "images/catalog150-131.webp",
+      "images": [
+        "images/catalog150-131.webp"
+      ],
+      "sourceTitle": "Công viên đất nung Thanh Hà - Làng gốm Thanh Hà - Hội An - Việt ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 448,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "e4e936dfca9d566ef1dda89e68559e0c391127c8b1723291219bfb1b53e71304",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-134",
+      "name": "Công viên Kỳ quan Thế giới",
+      "coverImage": "images/catalog150-134.webp",
+      "images": [
+        "images/catalog150-134.webp"
+      ],
+      "sourceTitle": "Công viên kỳ quan thế giới Đà Nẵng: vị trí, 9 công trình và lưu ý",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 577,
+      "height": 457,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "7f68e9a60899be52d7bd45e632a5a776b0d76787c169fc8b504a77bb4bc9de7b",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-140",
+      "name": "CSO Gallery",
+      "coverImage": "images/catalog150-140.webp",
+      "images": [
+        "images/catalog150-140.webp"
+      ],
+      "sourceTitle": "CSO Gallery Hội An: Điểm tham quan với nhiều bộ sưu tập độc đáo",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 558,
+      "height": 451,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "be2ef00c9996b8169b9faebdb955e74ae74bc090e80c0cc6face543652fd8496",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    },
+    {
+      "poiId": "catalog150-144",
+      "name": "Chợ Mân Thái",
+      "coverImage": "images/catalog150-144.webp",
+      "images": [
+        "images/catalog150-144.webp"
+      ],
+      "sourceTitle": "Chợ Mân Thái Sơn Trà | Thiên đường hải sản tươi ngon – Du Lịch ...",
+      "sourceFile": "điểm du lịch đà nẵng - Tìm trên Google.html",
+      "width": 565,
+      "height": 447,
+      "reviewStatus": "TITLE_MATCH_NOT_VISUALLY_VERIFIED",
+      "license": "UNKNOWN",
+      "sha256": "4a3e36fd30d5180dcae9ec792bcdbe4fd1ce621d5c12da705a8741abfe856994",
+      "displayEnabled": true,
+      "localReviewNote": "Ghép ID/name khớp catalog; chưa xác minh độc lập quyền sử dụng/địa điểm."
+    }
+  ],
+  "applicationUseAuthorization": {
+    "status": "USER_AUTHORIZED_APP_USE",
+    "authorizedOn": "2026-12-11",
+    "authority": "PO/user in chat",
+    "evidenceText": "accept vậy app dụng vào app đi các quyền sử dụng đó là cho phép xác minh bạn cứ làm tiếp đi",
+    "scope": "Use the supplied 71 covers in this application",
+    "independentLicenseVerification": false
+  }
+}

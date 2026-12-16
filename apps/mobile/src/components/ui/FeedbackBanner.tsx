@@ -23,12 +23,12 @@ export function FeedbackBanner({
     <View
       accessibilityLiveRegion="polite"
       style={{
-        paddingHorizontal: t.spacing.lg,
+        paddingHorizontal: 0,
         paddingVertical: t.spacing.md,
-        borderRadius: t.radius.control,
+        borderRadius: 0,
         gap: t.spacing.xs,
-        backgroundColor: c.surface,
-        borderWidth: 1,
+        backgroundColor: t.color.surface.canvas,
+        borderWidth: 0,
         borderColor: c.foreground,
         borderStyle: severity === 'unknown' ? 'dashed' : 'solid',
       }}
@@ -36,7 +36,7 @@ export function FeedbackBanner({
       <Text style={{ ...type.bodyStrong, color: c.foreground }}>
         {marker} {message}
       </Text>
-      {!!detail && <Text style={{ ...type.caption, color: c.foreground }}>{detail}</Text>}
+      {!!detail && <Text style={{ ...type.body, color: t.color.text.secondary }}>{detail}</Text>}
       {onAction && actionLabel ? (
         <ActionButton variant="secondary" label={actionLabel} onPress={onAction} />
       ) : null}

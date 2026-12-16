@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-11T10:31:26.524Z",
+  "verificationMeaning": "Source-verified published facts only; no guarantee of future operations, no blanket POI verification.",
+  "reviewDeadlineMeaning": "validUntil is the existing internal recheck deadline, not provider guaranteed validity.",
+  "sources": [
+    {
+      "sourceUrl": "https://www.rehahnphotographer.com/precious-heritage-museum/",
+      "sourceType": "OPERATOR",
+      "publishedAt": null,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "evidenceText": [
+        "Opening Time: from 8am to 8pm, 7/7",
+        "FREE ENTRANCE"
+      ],
+      "verifiedFields": [
+        {
+          "poiId": "catalog150-035",
+          "field": "hours",
+          "value": "08:00-20:00 daily"
+        },
+        {
+          "poiId": "catalog150-035",
+          "field": "costItems[0]",
+          "value": "0 VND entrance/person"
+        }
+      ],
+      "licenseStatus": "Facts paraphrased; no image rights inferred",
+      "retrievedOn": "2026-12-11",
+      "fetchedAt": null,
+      "extractionMethod": "web_page_review",
+      "verificationStatus": "SOURCE_VERIFIED_PUBLISHED_FACTS"
+    },
+    {
+      "sourceUrl": "https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/cho-dem-da-nang",
+      "sourceType": "SECONDARY_TRAVEL_GUIDE",
+      "publishedAt": null,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "verificationStatus": "CONFLICTING_HOURS_REMAIN_ESTIMATED",
+      "evidenceSummary": "Market subsection lists 18:00-24:00. The 18:00-22:00 line belongs to river cruises, not the market; previous review misattribution corrected. Proposed 18:00-22:00 is a conservative visit window only.",
+      "retrievedOn": "2026-12-11",
+      "fetchedAt": null,
+      "extractionMethod": "web_page_review"
+    },
+    {
+      "sourceUrl": "https://visitdanang.travel/vi/kham-pha-cho-dem-son-tra-diem-vui-choi-nhon-nhip-giua-long-da-nang-11481",
+      "sourceType": "TOURISM_REFERENCE",
+      "publishedAt": "2026-07-14",
+      "verificationStatus": "CONFLICTING_HOURS_REMAIN_ESTIMATED",
+      "evidenceSummary": "Lists market 17:30-23:30; information-counter 18:00-22:00 is not market opening hours.",
+      "retrievedOn": "2026-12-11",
+      "fetchedAt": null,
+      "extractionMethod": "web_page_review"
+    },
+    {
+      "sourceUrl": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/hoai-river",
+      "sourceType": "SECONDARY_TRAVEL_GUIDE",
+      "publishedAt": null,
+      "verificationStatus": "RECOMMENDED_VISIT_WINDOW_NOT_OPERATOR_CONFIRMED",
+      "evidenceSummary": "An Hoi night-market visit recommended between 17:00 and 23:00; does not establish current exceptions.",
+      "retrievedOn": "2026-12-11",
+      "fetchedAt": null,
+      "extractionMethod": "web_page_review"
+    }
+  ],
+  "unverifiedFieldsRetained": [
+    "All visit durations",
+    "Broader cost coverage remains estimated",
+    "All other POI operational values",
+    "Image rights",
+    "POI-wide verified status"
+  ],
+  "activeRuntimeChanged": false,
+  "originalReleasePreserved": true
+}

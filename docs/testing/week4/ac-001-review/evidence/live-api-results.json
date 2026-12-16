@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-11T10:43:47.621Z",
+  "releaseId": "catalog150-planner71-20261211-v2",
+  "proposalRequests": 1,
+  "results": [
+    {
+      "case": "active-version-and-71-original-ids",
+      "pass": true
+    },
+    {
+      "case": "detail-catalog150-035",
+      "pass": true
+    },
+    {
+      "case": "detail-catalog150-088",
+      "pass": true
+    },
+    {
+      "case": "detail-catalog150-096",
+      "pass": true
+    },
+    {
+      "case": "old-version-explicit-conflict-no-silent-rebind",
+      "pass": true
+    },
+    {
+      "case": "live-generated-independent-check",
+      "status": "soft-warning",
+      "pass": true
+    },
+    {
+      "case": "unknown-transport-still-blocked",
+      "pass": true
+    },
+    {
+      "case": "hard-conflict-still-blocked",
+      "pass": true
+    }
+  ]
+}

@@ -191,7 +191,9 @@ test('unknown and error feedback remain labeled, distinct from success; optional
     message: 'Chưa xác định',
   });
   assert.equal(unknown.records[0].style.borderStyle, 'dashed');
-  assert.equal(unknown.records[0].style.backgroundColor, '#F5EFFB');
+  assert.equal(unknown.records[0].style.backgroundColor, '#F7F5EF');
+  assert.ok(unknown.records.some(r=>r.host==='Text'&&r.style.color==='#67458B'));
+  assert.match(unknown.html, /Chưa xác định/);
   const error = renderComponent(FeedbackBanner, {
     severity: 'error',
     message: 'Lỗi đọc',

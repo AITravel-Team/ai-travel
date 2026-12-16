@@ -9,9 +9,28 @@ product_policy_baseline: PO-2026-11-30-01
 finalization_decision: PO-2026-11-30-02
 implementation_baseline: d7bc5c8a70fd24d16bd21c1ec4a7728ebc0b29ba
 execution_authorized: false
+amended: 2026-12-07
+amendment_record: PO-2026-12-07-01
 ---
 
+
 # PRD — AI Travel Balanced MVP (business specification approved)
+
+## Expected Must đã chốt — 08/12/2026
+
+[PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
+
+
+## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
+
+Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.
+
+- **Ngân sách đầu vào:** chỉ nhập tổng tiền cả nhóm. Không chọn cơ sở hoặc nhập theo người; số người chỉ dùng tính bình quân tham khảo và quantity chi phí. Đổi số người không tự nhân lại tổng nhóm.
+- **Proposal/Timeline:** giữ nguồn Gemini/thuật toán và khoảng chi phí dự kiến. Không yêu cầu các khối cảnh báo giải thích lặp lại, danh sách nguồn hoặc nút Xem phạm vi và nguồn dự toán. Hệ thống vẫn lưu ledger/coverage/evidence, kiểm tra hard/unknown/error/stale, và giữ xác nhận xem lại khi có soft result. Không mặc định giá thiếu là0 hoặc dữ liệu estimated là verified.
+- **POI Detail:** giá → giờ tham quan → giới thiệu đầy đủ → các đề mục câu chuyện động. Không hiển thị nhãn bản nháp, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Dữ liệu draft/địa chỉ/nguồn/quyền ảnh vẫn được lưu; không coi ẩn nhãn là đã xác minh. Không yêu cầu xóa đoạn vị trí trong câu chuyện.
+- Chỉ là thay đổi yêu cầu nêu trên; các pending/gates, dữ liệu cần xác minh và kiểm thử native còn mở giữ nguyên. Các đoạn mô tả cũ chưa được sửa ở phụ lục/lịch sử phải đọc theo phạm vi override này.
+
+
 
 ## 0. Cách đọc, authority và trạng thái
 
@@ -83,7 +102,7 @@ Yêu cầu FR-001..032 có đủ actor/preconditions/main/alternative/exception/
 | [FR-003](prd-functional-requirements.md#fr-003) — Gợi ý khám phá theo tag sở thích | 04 | Should; VI-3 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-004](prd-functional-requirements.md#fr-004) — Lọc giá POI có đơn vị rõ | 05 | Could; VI-4 / conditional support | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-005](prd-functional-requirements.md#fr-005) — Nhập và kiểm tra nhu cầu chuyến đi | 01 | Must; VI-1 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
-| [FR-006](prd-functional-requirements.md#fr-006) — Giữ tổng ngân sách nhóm khi đổi basis | 01 | Must; VI-1 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
+| [FR-006](prd-functional-requirements.md#fr-006) — Nhập tổng ngân sách nhóm và xem bình quân | 01 | Must; VI-1 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-007](prd-functional-requirements.md#fr-007) — Tạo lịch bằng AI thật qua backend | 06 | Must; VI-1 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-008](prd-functional-requirements.md#fr-008) — Phục hồi generation và xử lý kết quả muộn | 06 | Must; VI-1 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-009](prd-functional-requirements.md#fr-009) — Cá nhân hóa lịch bằng sở thích đã chọn | 07 | Should; VI-3 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
@@ -93,7 +112,7 @@ Yêu cầu FR-001..032 có đủ actor/preconditions/main/alternative/exception/
 | [FR-013](prd-functional-requirements.md#fr-013) — Lập ledger hoạt động và chặng | 12 | Must; VI-1/VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-014](prd-functional-requirements.md#fr-014) — Tính dự toán tổng và kết luận ngân sách | 10 | Must; VI-1/VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-015](prd-functional-requirements.md#fr-015) — Phân bố dự toán theo ngày | 11 | Should; VI-3 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
-| [FR-016](prd-functional-requirements.md#fr-016) — Trình bày cảnh báo ngân sách mở rộng | 13 | Should; VI-3/VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
+| [FR-016](prd-functional-requirements.md#fr-016) — Phân loại ngân sách nội bộ; ẩn khối cảnh báo mở rộng | 13 | Should; VI-3/VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-017](prd-functional-requirements.md#fr-017) — Chỉnh sửa nhiều tên và giờ trong draft | 14 | Must; VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-018](prd-functional-requirements.md#fr-018) — Kiểm tra draft đúng revision và tập required checks | 17 | Must; VI-1/VI-2 | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
 | [FR-019](prd-functional-requirements.md#fr-019) — Xác nhận đã đọc soft warning | 17 | Must; VI-2/VI-1 soft guard | Method tại FR; M10 kiểm thử/M09 logic, M08 AI-data/M01 acceptance theo P10 |
@@ -242,7 +261,7 @@ Failure surface của cùng luồng Planner→edit→save. Severity bên dưới
 | --- | --- | --- | --- |
 | EC-01 Input | Thiếu/sai5 required; days0/4,people0/11,budget0/âm/thập phân — cao | Không gửi; “Kiểm tra lại thông tin được đánh dấu.” Lỗi chữ đúng field | Sửa tại chỗ, giữ field khác; FR-005 test. Min/maxname/date/budget chưa chốt không tự invent |
 | EC-02 Precision/boundary | Chia VND không hết/switchbasis/peoplechanged/hugevalue — cao | Giữ group canonical, xấp xỉdisplay; policy khi đổi số người/bounds cònPD-05 | Không tính ngược rounded; test FR-006, chưa chốt mới chưa implement nhánh đó |
-| EC-03 Data coverage | Không đủ POI/chuyến không thể tạo — cao | Không bịa POI hoặc nới vùng/ngày; “Chưa thể tạo lịch đáp ứng yêu cầu này.” | Về form giữ input/điều chỉnh tường minh hoặc thử lại nếu nguyên nhân tạm thời; FR-007/A05 |
+| EC-03 Data coverage | Không đủ POI/chuyến không thể tạo — cao | Không bịa POI hoặc nới vùng/ngày; “ thể tạo lịch đáp ứng yêu cầu này.” | Về form giữ input/điều chỉnh tường minh hoặc thử lại nếu nguyên nhân tạm thời; FR-007/A05 |
 | EC-04 Integration | Model sai cấu trúc — cao | Independentreject, không current update; “Chưa nhận được lịch trình hợp lệ.” | Giữ input/current; retry có kiểm soát theo FR-008, không tự sửa JSON rồi nhận verified |
 | EC-05 Grounding | POI ngoài whitelist/giá-giờ bịa — cao | Khôngpublish là lịch đạt; validatorreject; không source bịa | Dataset/modeldebug có red action; người dùng retry/back, testforeignIDvàA11 |
 | EC-06 Network | Timeout/5xx/hết quota429 — cao | Error/unknown phù hợp, “Chưa thể tạo lịch. Thông tin đã nhập vẫn được giữ.” | Tối đa1auto retry tạm thời, manualretry/back; timeout/backoff/statusdetails PD-02; không bật billing |
@@ -393,3 +412,15 @@ Task04 PRD v0.2 và32 FR đã được PO nghiệm thu nghiệp vụ tại PO-20
 | --- | --- | --- | --- |
 |0.1|2026-11-30|Historical draft trước PO-02|PRD draft +32 FR,11 NFR,8 AI requirements,11 DR,21 EC,RTM/VI/designgap/pending và review; không đổi scope nguồn|
 |0.2|2026-11-30|PO-02 finalization; PO-03 accepted business specification|Timeline initial soft proposal/ack,32 FR Description/Outcome riêng, dependency có phân loại, AI-001..AI-008, đồng bộ BR/VI/EC/design/pending; không đổi Feature/FR mapping|
+
+## Phần mở rộng được duyệt 11/12/2026 — FR-033
+
+Bản đồ nhúng Explore/lịch trình: [Map 1–5](initiatives/embedded-map/upgrade-1-5.md) gồm FR-033.1 theo ngày, FR-033.2 thẻ POI, FR-033.3 bảng danh sách, FR-033.4 routing. Mục5 chỉ đường ngoài dùng FR-029/US-024 hiện có. Bổ sung AC-MAP-012–031; routing provider/quota/quyền sử dụng chưa chốt, không gọi trả phí. Đã có [implementation local/evidence](../testing/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance; routing chỉ dev opt-in car/foot, production tắt. Không sửa32 FR baseline hoặc tự nâng ưu tiên Must.
+
+### FR-033.6 — Vị trí hiện tại theo yêu cầu
+
+Theo yêu cầu người dùng11/12/2026, [mục6](initiatives/embedded-map/current-location.md) xin foreground khi bấm, lấy một fix, hiển thị vị trí/sai số và xử lý từ chối/timeout; không theo dõi nền hoặc sửa Planner. AC-MAP-032–041, chưa release acceptance.
+
+### FR-033.7 — Tiện ích hỗ trợ trên Map
+
+[GeoJSON utilities](initiatives/embedded-map/utilities.md):cơ sở y tế,công an,nhà thuốc táchkhỏi catalog du lịch/Planner,filter/search/thẻ/chỉđường,không mặc định24h/cấp cứu hoặc tự verified. AC042–047.

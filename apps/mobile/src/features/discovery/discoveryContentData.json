@@ -1,0 +1,879 @@
+[
+  {
+    "id": "POI-01",
+    "name": "Bà Nà Hills",
+    "category": "vui chơi",
+    "summary": "Một góc núi cao với cảnh quan và không gian vui chơi của Đà Nẵng.",
+    "paragraphs": [
+      "Bà Nà Hills là khu du lịch trên dãy Trường Sơn, được biết đến với hành trình cáp treo và các khu tham quan trên núi. Cảnh quan cùng những không gian giải trí tạo nên một sắc thái khác với vùng biển của Đà Nẵng.",
+      "Điểm đến có nhiều sản phẩm tham quan và dịch vụ khác nhau. Hãy đối chiếu đúng loại vé, khu vực trải nghiệm và thông tin từ Sun World trước khi sắp xếp chuyến đi."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://upload.wikimedia.org/wikipedia/commons/2/21/Panoramic_View_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "author": "Thevu69",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_View_2.jpg"
+    },
+    "sources": [
+      {
+        "title": "Sun World Bà Nà Hills",
+        "url": "https://sunworld.vn/vi/banahills/cam-nang-du-lich/cam-nang-du-lich-ba-na-hills"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/359114064"
+      }
+    ]
+  },
+  {
+    "id": "POI-02",
+    "name": "Bãi biển Mỹ Khê",
+    "category": "tham quan",
+    "summary": "Biển xanh và nhịp sống ven bờ trong lòng Đà Nẵng.",
+    "paragraphs": [
+      "Mỹ Khê là một trong những không gian biển của Đà Nẵng, nơi cảnh quan bờ cát kết nối với đời sống đô thị. Bạn có thể khám phá không gian ven biển hoặc dành một khoảng nghỉ giữa hành trình.",
+      "Hoạt động dưới nước cần tuân theo hướng dẫn tại bãi biển và điều kiện thời tiết thực tế. Khả năng tiếp cận bờ biển không đồng nghĩa mọi khu vực đều an toàn để tắm biển."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg/1280px-My_Khe_Beach%2C_Da_Nang%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": ". Ray in Manila",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:My_Khe_Beach,_Da_Nang,_Vietnam.jpg"
+    },
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://danangfantasticity.com/en/bien-my-khe"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/relation/19000664"
+      }
+    ]
+  },
+  {
+    "id": "POI-03",
+    "name": "Phố cổ Hội An",
+    "category": "văn hóa",
+    "summary": "Chậm lại giữa những nếp nhà và không gian di sản.",
+    "paragraphs": [
+      "Phố cổ Hội An là Di sản Văn hóa Thế giới, mang dấu ấn của một đô thị thương cảng với các nhà cổ, hội quán và công trình tín ngưỡng. Dạo qua từng tuyến phố là cách tiếp cận nhiều lớp văn hóa trong cùng một không gian.",
+      "Mỗi di tích có phạm vi tham quan và thông tin vé riêng cần đối chiếu. Hãy phân biệt việc đi dạo trong phố với tham quan bên trong các công trình có thu phí."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg/1280px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Steffen Schmitz (more photos)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-02.jpg"
+    },
+    "sources": [
+      {
+        "title": "Trung tâm Bảo tồn Di sản Hội An",
+        "url": "https://hoianheritage.danang.gov.vn/index.php/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html"
+      },
+      {
+        "title": "Wikidata · nguồn định danh",
+        "url": "https://www.wikidata.org/wiki/Q5965459"
+      }
+    ],
+    "notice": "Thông tin về các gói vé và phí tham quan đang được đối chiếu. Không áp dụng một giá chung cho mọi công trình trong phố cổ."
+  },
+  {
+    "id": "POI-13",
+    "name": "Chợ Cồn",
+    "category": "mua sắm",
+    "summary": "Một điểm dừng để khám phá nhịp chợ và ẩm thực Đà Nẵng.",
+    "paragraphs": [
+      "Chợ Cồn là khu chợ tại Đà Nẵng có các gian hàng mua sắm và ăn uống. Không gian chợ cho bạn một góc nhìn gần với sinh hoạt thường ngày của thành phố.",
+      "Trước khi mua hàng hoặc gọi món, hãy hỏi rõ giá và phần phục vụ. Chi phí tại từng gian hàng không phải một mức vé chung cho toàn bộ chợ."
+    ],
+    "address": "290, Đường Hùng Vương",
+    "photo": null,
+    "sources": [
+      {
+        "title": "Thông tin Chợ Cồn",
+        "url": "https://visitdanang.travel/vi/cho-con-da-nang"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/204790989"
+      }
+    ]
+  },
+  {
+    "id": "poi-dn-cau-rong",
+    "name": "Cầu Rồng",
+    "category": "tham quan",
+    "summary": "Nhận diện Đà Nẵng qua hình dáng cây cầu bắc ngang sông Hàn.",
+    "paragraphs": [
+      "Cầu Rồng bắc qua sông Hàn với hình tượng rồng trong thiết kế. Đây là một điểm nhận diện của cảnh quan đô thị Đà Nẵng, có thể quan sát từ các không gian ven sông.",
+      "Hãy chọn khu vực quan sát phù hợp và tuân theo hướng dẫn giao thông tại chỗ. Thông tin về sự kiện hoặc chương trình biểu diễn cần được kiểm tra riêng trước chuyến đi."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/C%E1%BA%A7u_R%E1%BB%93ng.jpg/1280px-C%E1%BA%A7u_R%E1%BB%93ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Bùi Thụy Đào Nguyên",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_R%E1%BB%93ng.jpg"
+    },
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://danangfantasticity.com/en/places-to-visit/dragon-bridge"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/694831926"
+      }
+    ]
+  },
+  {
+    "id": "poi-dn-bao-tang-cham",
+    "name": "Bảo tàng Điêu khắc Chăm",
+    "category": "lịch sử",
+    "summary": "Một điểm hẹn với nghệ thuật điêu khắc và văn hóa Chăm.",
+    "paragraphs": [
+      "Bảo tàng Điêu khắc Chăm là không gian tìm hiểu nghệ thuật và di sản văn hóa Chăm tại Đà Nẵng. Những hiện vật trưng bày mở ra một cách khám phá thành phố qua lịch sử và nghệ thuật.",
+      "Khi tham quan, hãy theo dõi thuyết minh cùng chỉ dẫn tại từng khu trưng bày. Giờ hoạt động và điều kiện vé cần được đối chiếu từ website bảo tàng vì các nguồn đang có thông tin khác nhau."
+    ],
+    "address": "02 đường 2 tháng 9, Đà Nẵng",
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Le_mus%C3%A9e_Cham_%28Da_Nang%29_%284395751687%29.jpg/1280px-Le_mus%C3%A9e_Cham_%28Da_Nang%29_%284395751687%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Jean-Pierre Dalbéra from Paris, France",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_Cham_(Da_Nang)_(4395751687).jpg"
+    },
+    "sources": [
+      {
+        "title": "Website bảo tàng",
+        "url": "https://chammuseum.vn/"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/302872188"
+      }
+    ],
+    "notice": "Các nguồn đang ghi giờ hoạt động khác nhau. Hãy đối chiếu trực tiếp website bảo tàng trước khi đi."
+  },
+  {
+    "id": "poi-dn-ngu-hanh-son",
+    "name": "Ngũ Hành Sơn",
+    "category": "văn hóa",
+    "summary": "Khám phá cảnh quan núi đá cùng không gian văn hóa tâm linh.",
+    "paragraphs": [
+      "Ngũ Hành Sơn là cụm năm ngọn núi ở Đà Nẵng, gắn với những hang động và công trình tín ngưỡng. Cảnh quan thiên nhiên cùng các điểm tham quan tạo nên nhiều cách tiếp cận trong cùng khu vực.",
+      "Cần phân biệt các điểm và dịch vụ như Thủy Sơn, động Âm Phủ hay thang máy. Không nên coi một mức vé là chi phí bao trọn mọi trải nghiệm trong toàn bộ quần thể."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marble_Mountains_View_3.JPG/1280px-Marble_Mountains_View_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Dragfyre",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_Mountains_View_3.JPG"
+    },
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://danangfantasticity.com/en/heritage-landscape/the-marble-mountains"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/relation/8552348"
+      }
+    ],
+    "notice": "Vé tham quan, động Âm Phủ và thang máy là các sản phẩm khác nhau; không gộp thành một khoảng giá chung."
+  },
+  {
+    "id": "poi-dn-chua-linh-ung",
+    "name": "Chùa Linh Ứng – Sơn Trà",
+    "category": "văn hóa",
+    "summary": "Một không gian tín ngưỡng trong cảnh quan Sơn Trà.",
+    "paragraphs": [
+      "Chùa Linh Ứng được ghi nhận tại khu vực Sơn Trà, Đà Nẵng. Đây là một điểm dừng dành cho hành trình khám phá các không gian văn hóa và tín ngưỡng của thành phố.",
+      "Đà Nẵng có nhiều chùa cùng tên Linh Ứng. Hãy đối chiếu đúng địa điểm trên Sơn Trà và tuân theo hướng dẫn tham quan, trang phục tại nơi thờ tự."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/486703049"
+      }
+    ]
+  },
+  {
+    "id": "poi-dn-ban-dao-son-tra",
+    "name": "Đỉnh Bàn Cờ",
+    "category": "tham quan",
+    "summary": "Một điểm nhìn trong hành trình khám phá Sơn Trà.",
+    "paragraphs": [
+      "Đỉnh Bàn Cờ là điểm ngắm cảnh được ghi nhận trong khu vực Sơn Trà. Địa điểm này dành cho người muốn tìm hiểu một góc cảnh quan khác của Đà Nẵng ngoài khu trung tâm.",
+      "Thông tin tại đây chỉ đại diện cho điểm Bàn Cờ, không bao quát toàn bộ bán đảo. Điều kiện tiếp cận và hướng dẫn di chuyển cần được kiểm tra tại thời điểm bạn đi."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/1538334281"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-204885903",
+    "name": "Chợ Hàn",
+    "category": "mua sắm",
+    "summary": "Ghé một khu chợ trong trung tâm Đà Nẵng.",
+    "paragraphs": [
+      "Chợ Hàn là một địa điểm mua sắm được ghi nhận tại Đà Nẵng. Bạn có thể đưa nơi đây vào danh sách khám phá đời sống thương mại và nhịp sinh hoạt của thành phố.",
+      "Giá bán và lựa chọn hàng hóa phụ thuộc từng gian hàng. Hãy trao đổi trực tiếp với người bán trước khi quyết định mua sắm."
+    ],
+    "address": "119, Trần Phú",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/204885903"
+      }
+    ]
+  },
+  {
+    "id": "poi-dn-cho-dem-helio",
+    "name": "Chợ đêm Helio",
+    "category": "vui chơi",
+    "summary": "Lưu lại điểm đến này và kiểm tra thông tin hoạt động trước khi đi.",
+    "paragraphs": [
+      "Chợ đêm Helio thuộc nhóm không gian vui chơi và ăn uống của Đà Nẵng. Tuy nhiên, thông báo từ cổng du lịch thành phố cho biết khu này đã tạm dừng để nâng cấp.",
+      "Hiện chưa có xác nhận mở lại trong bộ nguồn đã đối chiếu. Bạn nên kiểm tra thông báo mới từ đơn vị quản lý trước khi cân nhắc ghé thăm."
+    ],
+    "address": "Đường 2 Tháng 9",
+    "photo": null,
+    "sources": [
+      {
+        "title": "Thông báo tạm dừng hoạt động",
+        "url": "https://danangfantasticity.com/en/news/helio-center-temporarily-suspended"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/7301996085"
+      }
+    ],
+    "notice": "Có thông báo tạm dừng từ 05/09/2025. Chưa có xác nhận mở lại trong các nguồn đã đối chiếu."
+  },
+  {
+    "id": "osm-way-149699484",
+    "name": "Công viên Biển Đông",
+    "category": "tham quan",
+    "summary": "Một khoảng không gian công cộng trong hành trình ven biển.",
+    "paragraphs": [
+      "Công viên Biển Đông là một công viên được ghi nhận tại Đà Nẵng. Đây là một lựa chọn để tìm hiểu không gian công cộng khi bạn khám phá thành phố.",
+      "Hãy xem hướng dẫn sử dụng khu vực và các thông báo tại chỗ. Lịch sự kiện, dịch vụ hoặc hoạt động cụ thể không được mặc định từ thông tin về công viên."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/149699484"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-675604354",
+    "name": "Công viên APEC",
+    "category": "tham quan",
+    "summary": "Cảnh quan đô thị và dấu ấn giao lưu văn hóa.",
+    "paragraphs": [
+      "Công viên APEC là một không gian công cộng của Đà Nẵng, gắn với các tác phẩm điêu khắc và dấu ấn giao lưu văn hóa APEC. Kiến trúc cùng khuôn viên tạo nên một điểm dừng giữa hành trình khám phá thành phố.",
+      "Bạn có thể quan sát không gian cảnh quan và các tác phẩm theo hướng dẫn tại công viên. Các hoạt động hoặc chương trình đang diễn ra cần được kiểm tra riêng."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://visitdanang.travel/vi/cong-vien-apec-da-nang"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/675604354"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-1574932306",
+    "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+    "category": "văn hóa",
+    "summary": "Dành một điểm dừng cho mỹ thuật trong hành trình thành phố.",
+    "paragraphs": [
+      "Bảo tàng Mỹ thuật Đà Nẵng là địa điểm dành cho người muốn khám phá mỹ thuật và không gian trưng bày. Cách tiếp cận qua nghệ thuật mang đến một nhịp tham quan khác với biển, cầu và các khu chợ.",
+      "Nội dung triển lãm cùng thông tin vé có thể thay đổi. Hãy tham khảo thông báo của bảo tàng trước khi chọn ngày ghé thăm."
+    ],
+    "address": "78, Đường Lê Duẩn, Đà Nẵng",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/1574932306"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-1368599361",
+    "name": "Bảo tàng Đà Nẵng",
+    "category": "lịch sử",
+    "summary": "Tìm hiểu thành phố qua một điểm dừng về lịch sử và văn hóa.",
+    "paragraphs": [
+      "Bảo tàng Đà Nẵng là địa điểm tìm hiểu lịch sử và văn hóa trong hành trình khám phá thành phố. Đây là một lựa chọn cho người muốn bổ sung chiều sâu thông tin bên cạnh các điểm ngắm cảnh.",
+      "Hãy đối chiếu đúng cơ sở và lối vào từ đơn vị quản lý. Thông tin của một chi nhánh không được mặc định áp dụng cho các cơ sở khác."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/1368599361"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-1474583779",
+    "name": "Nhà trưng bày Hoàng Sa",
+    "category": "lịch sử",
+    "summary": "Một địa chỉ tìm hiểu nội dung trưng bày về Hoàng Sa tại Đà Nẵng.",
+    "paragraphs": [
+      "Nhà trưng bày Hoàng Sa là địa điểm thuộc nhóm lịch sử trong bộ địa điểm Đà Nẵng. Không gian này dành cho hành trình tìm hiểu nội dung trưng bày về Hoàng Sa.",
+      "Bạn nên theo dõi thông tin giới thiệu và hướng dẫn tham quan từ đơn vị quản lý. Lịch mở cửa cùng các chương trình cụ thể cần được kiểm tra trước khi đến."
+    ],
+    "address": "284, Đường Hoàng Sa",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/1474583779"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-5817580453",
+    "name": "Art in Paradise Đà Nẵng",
+    "category": "vui chơi",
+    "summary": "Một lựa chọn khám phá nghệ thuật 3D trong thành phố.",
+    "paragraphs": [
+      "Art in Paradise Đà Nẵng được ghi nhận là một bảo tàng 3D trên đường Trần Nhân Tông. Đây là điểm đến thuộc nhóm vui chơi và trải nghiệm hình ảnh trong danh sách khám phá Đà Nẵng.",
+      "Hãy đối chiếu nội dung trải nghiệm và điều kiện vé trực tiếp từ địa điểm. Các hình ảnh minh họa không phải cam kết rằng mọi khu trưng bày đều đang hoạt động."
+    ],
+    "address": "Trần Nhân Tông",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/5817580453"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-1204900824",
+    "name": "Bãi tắm Non Nước",
+    "category": "tham quan",
+    "summary": "Một điểm biển khác để khám phá tại Đà Nẵng.",
+    "paragraphs": [
+      "Bãi tắm Non Nước là địa điểm ven biển được ghi nhận tại Đà Nẵng. Bạn có thể cân nhắc nơi đây khi tìm thêm những không gian biển cho hành trình của mình.",
+      "Theo dõi biển báo, hướng dẫn cứu hộ và thời tiết tại chỗ. Không suy ra điều kiện tắm biển từ việc khu vực có thể tiếp cận."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/1204900824"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-5273998823",
+    "name": "Cầu Trần Thị Lý",
+    "category": "tham quan",
+    "summary": "Một điểm nhận diện trong cảnh quan những cây cầu của Đà Nẵng.",
+    "paragraphs": [
+      "Cầu Trần Thị Lý là địa điểm tham quan được ghi nhận tại Đà Nẵng. Cây cầu bổ sung một góc nhìn về cảnh quan đô thị trong danh sách khám phá thành phố.",
+      "Hãy sử dụng các khu vực tiếp cận phù hợp và chú ý giao thông. Điểm tham quan không đồng nghĩa toàn bộ mặt cầu là không gian dừng chụp ảnh."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/5273998823"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-7276380289",
+    "name": "Cầu Sông Hàn",
+    "category": "tham quan",
+    "summary": "Khám phá một cây cầu gắn với tên dòng sông của thành phố.",
+    "paragraphs": [
+      "Cầu Sông Hàn là một địa điểm trong hành trình tìm hiểu các cây cầu tại Đà Nẵng. Bạn có thể quan sát cây cầu như một phần của cảnh quan hai bờ sông.",
+      "Các hoạt động đặc biệt hoặc lịch vận hành cần được kiểm tra từ nguồn quản lý. Thông tin giới thiệu tại đây không khẳng định một sự kiện đang diễn ra."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/7276380289"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-5116302323",
+    "name": "Mì Quảng Ếch",
+    "category": "ăn uống",
+    "summary": "Một địa chỉ ẩm thực để bạn tham khảo tại Đà Nẵng.",
+    "paragraphs": [
+      "Mì Quảng Ếch được ghi nhận là một địa chỉ ăn uống trên đường Ông Ích Khiêm, Đà Nẵng. Đây là một lựa chọn trong nhóm khám phá ẩm thực của thành phố.",
+      "Thực đơn, giá món và phần phục vụ cần được hỏi trực tiếp tại quán. Hiện không có mức chi phí cố định áp dụng cho mọi lựa chọn ăn uống tại đây."
+    ],
+    "address": "441, Đường Ông Ích Khiêm",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/5116302323"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-5485483822",
+    "name": "Hải sản Bé Anh",
+    "category": "ăn uống",
+    "summary": "Một địa chỉ ăn uống trong danh sách khám phá Đà Nẵng.",
+    "paragraphs": [
+      "Nhà hàng hải sản Bé Anh được ghi nhận trong nhóm địa điểm ăn uống tại Đà Nẵng. Bạn có thể xem đây như một gợi ý để tìm hiểu thêm trước khi lựa chọn bữa ăn.",
+      "Hãy hỏi giá, đơn vị tính và phần phục vụ trước khi gọi món. Những lựa chọn theo thực đơn không được quy đổi thành một tổng chi phí mặc định."
+    ],
+    "address": "Lô 14-15 Hồ Nghinh, Phước Mỹ, Sơn Trà, Đà Nẵng",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/5485483822"
+      }
+    ]
+  },
+  {
+    "id": "poi-ha-chua-cau",
+    "name": "Chùa Cầu",
+    "category": "lịch sử",
+    "summary": "Một điểm nhấn kiến trúc trong không gian phố cổ Hội An.",
+    "paragraphs": [
+      "Chùa Cầu là cây cầu có mái che trong khu phố cổ Hội An, gắn với dấu ấn giao lưu văn hóa của đô thị. Công trình là một điểm dừng để quan sát kiến trúc khi đi qua phố cổ.",
+      "Hãy theo dõi hướng dẫn tham quan và bảo tồn tại chỗ. Các điều kiện tiếp cận bên trong công trình cùng thông tin vé cần được đối chiếu riêng."
+    ],
+    "address": null,
+    "photo": {
+      "uri": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg/1280px-2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Chainwit.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg"
+    },
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/39268284"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-320722329",
+    "name": "Hội quán Phúc Kiến",
+    "category": "văn hóa",
+    "summary": "Khám phá kiến trúc và không gian tín ngưỡng trong phố cổ.",
+    "paragraphs": [
+      "Hội quán Phúc Kiến là một công trình văn hóa và tín ngưỡng của cộng đồng người Hoa tại Hội An. Cổng, sân và không gian thờ tự thể hiện một lớp giao lưu văn hóa trong đô thị thương cảng.",
+      "Bạn có thể chú ý đến bố cục kiến trúc và chi tiết trang trí khi tham quan. Hãy giữ sự tôn trọng đối với các hoạt động tín ngưỡng và hướng dẫn của người quản lý."
+    ],
+    "address": "46, Trần Phú, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://danangfantasticity.com/en/hoi-quan-phuc-kien"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/320722329"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-565300448",
+    "name": "Hội quán Quảng Triệu",
+    "category": "văn hóa",
+    "summary": "Một điểm dừng văn hóa trên đường Trần Phú, Hội An.",
+    "paragraphs": [
+      "Hội quán Quảng Triệu được ghi nhận trên đường Trần Phú trong phố cổ Hội An. Đây là một địa điểm thuộc nhóm văn hóa để bạn tìm hiểu thêm trong hành trình dạo phố.",
+      "Thông tin tham quan của hội quán cần được đối chiếu riêng. Không mặc định rằng vé hoặc giờ của một công trình lân cận cũng áp dụng tại đây."
+    ],
+    "address": "176, Trần Phú, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/565300448"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-595299310",
+    "name": "Nhà cổ Tấn Ký",
+    "category": "lịch sử",
+    "summary": "Tìm hiểu không gian nhà phố truyền thống của Hội An.",
+    "paragraphs": [
+      "Nhà cổ Tấn Ký là một công trình nhà phố ở Hội An, nằm trên tuyến Nguyễn Thái Học. Không gian nhà với các nếp nối tiếp và sân trời giúp người tham quan hình dung cách tổ chức đời sống trong đô thị cổ.",
+      "Khi ghé thăm, bạn có thể quan sát kết cấu gỗ và cách các gian nhà liên hệ với nhau. Thông tin thuyết minh tại chỗ là nguồn bổ sung cho những chi tiết kiến trúc và câu chuyện gia đình."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "Cục Du lịch Quốc gia Việt Nam",
+        "url": "https://vietnamtourism.vn/index.php/tourism/items/1635"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/595299310"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-4279640089",
+    "name": "Nhà cổ Phùng Hưng",
+    "category": "lịch sử",
+    "summary": "Một địa chỉ nhà cổ trên đường Nguyễn Thị Minh Khai.",
+    "paragraphs": [
+      "Nhà cổ Phùng Hưng được ghi nhận tại Hội An, trên đường Nguyễn Thị Minh Khai. Đây là một điểm dừng thuộc nhóm lịch sử trong hành trình tìm hiểu không gian nhà cổ của đô thị.",
+      "Hãy kiểm tra đúng tên và địa chỉ khi đến nơi vì bộ nguồn có các nhãn địa điểm gần nhau. Điều kiện tham quan và vé cần được đối chiếu với người quản lý."
+    ],
+    "address": "4, Nguyễn Thị Minh Khai, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/4279640089"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-2076855866",
+    "name": "Nhà cổ Đức An",
+    "category": "lịch sử",
+    "summary": "Thêm một nếp nhà vào hành trình khám phá phố cổ.",
+    "paragraphs": [
+      "Nhà cổ Đức An được ghi nhận trên đường Trần Phú, Hội An. Địa điểm nằm trong nhóm nhà cổ để bạn tìm hiểu thêm khi khám phá không gian đô thị lịch sử.",
+      "Hãy dành sự chú ý cho phần thuyết minh và hướng dẫn tại công trình. Các chi tiết về lịch sử, hiện vật và điều kiện vào tham quan nên được đối chiếu tại nguồn quản lý."
+    ],
+    "address": "129, Trần Phú, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/2076855866"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-2076855954",
+    "name": "Nhà cổ Quân Thắng",
+    "category": "lịch sử",
+    "summary": "Một điểm tham khảo cho hành trình tìm hiểu nhà cổ Hội An.",
+    "paragraphs": [
+      "Nhà cổ Quân Thắng được ghi nhận tại đường Trần Phú ở Hội An. Bạn có thể cân nhắc địa điểm này khi muốn tìm hiểu thêm những không gian nhà cổ trong cùng khu phố.",
+      "Thông tin của từng nhà cổ cần được xem riêng, thay vì áp dụng chung giờ và vé cho toàn tuyến. Hãy kiểm tra hướng dẫn tham quan trước khi ghé."
+    ],
+    "address": "77, Trần Phú, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/2076855954"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-2076856032",
+    "name": "Bảo tàng Gốm sứ Mậu dịch",
+    "category": "văn hóa",
+    "summary": "Một điểm dừng theo chủ đề gốm sứ và mậu dịch ở Hội An.",
+    "paragraphs": [
+      "Bảo tàng Gốm sứ Mậu dịch được ghi nhận trên đường Trần Phú, Hội An. Địa điểm bổ sung chủ đề gốm sứ vào hành trình tìm hiểu các bảo tàng trong phố cổ.",
+      "Hãy xem nội dung giới thiệu và chỉ dẫn trưng bày tại chỗ. Thông tin về hiện vật, giờ tham quan và điều kiện vé cần được đối chiếu từ đơn vị quản lý."
+    ],
+    "address": "80, Trần Phú",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/2076856032"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-3189923484",
+    "name": "Bảo tàng Văn hóa Sa Huỳnh",
+    "category": "lịch sử",
+    "summary": "Một điểm tìm hiểu theo chủ đề văn hóa Sa Huỳnh ở Hội An.",
+    "paragraphs": [
+      "Bảo tàng Văn hóa Sa Huỳnh được ghi nhận trong nhóm bảo tàng tại Hội An. Đây là điểm tham khảo cho người muốn bổ sung chủ đề lịch sử và văn hóa vào hành trình phố cổ.",
+      "Các nội dung trưng bày cần được đọc cùng thuyết minh của bảo tàng. Thông tin tham quan thực tế chưa được mặc định từ những bảo tàng khác trong khu vực."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/3189923484"
+      }
+    ]
+  },
+  {
+    "id": "osm-way-631074714",
+    "name": "Bảo tàng Văn hóa Dân gian",
+    "category": "văn hóa",
+    "summary": "Khám phá một chủ đề văn hóa trong hành trình Hội An.",
+    "paragraphs": [
+      "Bảo tàng Văn hóa Dân gian được ghi nhận tại Hội An. Địa điểm mang thêm một hướng tìm hiểu văn hóa cho hành trình khám phá hệ thống bảo tàng của phố cổ.",
+      "Hãy đối chiếu nội dung trưng bày và hướng dẫn tham quan từ đơn vị quản lý. Các chương trình đang diễn ra không được suy ra chỉ từ tên của bảo tàng."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/631074714"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-12344125229",
+    "name": "Bảo tàng Di sản Vô giá",
+    "category": "văn hóa",
+    "summary": "Tìm hiểu những câu chuyện văn hóa qua dự án của nhiếp ảnh gia Réhahn.",
+    "paragraphs": [
+      "Bảo tàng Di sản Vô giá tại Hội An trưng bày dự án nhiếp ảnh và sưu tầm văn hóa của Réhahn. Các bức chân dung, trang phục và câu chuyện giới thiệu sự đa dạng của các cộng đồng dân tộc tại Việt Nam.",
+      "Không gian này nằm trên đường Phan Bội Châu. Website bảo tàng có thông tin trực tiếp về tham quan; hãy đối chiếu nguồn trước chuyến đi và tôn trọng hướng dẫn đối với tác phẩm trưng bày."
+    ],
+    "address": "26, Phan Bội Châu, Hội An",
+    "photo": {
+      "uri": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Precious-Heritage-Museum-Vietnam-Hoian-Rehahn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "author": "Fiorellaoliva20",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Precious-Heritage-Museum-Vietnam-Hoian-Rehahn.jpg"
+    },
+    "sources": [
+      {
+        "title": "Precious Heritage Museum",
+        "url": "https://www.rehahnphotographer.com/precious-heritage-museum/"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/12344125229"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Thời lượng nguồn gợi ý",
+        "value": "45–60 phút",
+        "note": "Khuyến nghị từ website bảo tàng, không phải thời lượng tối thiểu bắt buộc."
+      },
+      {
+        "label": "Giá nguồn công bố",
+        "value": "Miễn phí vào bảo tàng",
+        "note": "Website đơn vị quản lý công bố; thông tin tham quan vẫn cần đối chiếu trước chuyến đi."
+      },
+      {
+        "label": "Giờ nguồn công bố",
+        "value": "08:00–20:00 hằng ngày",
+        "note": "Theo website bảo tàng; không phải trạng thái mở cửa trực tiếp."
+      }
+    ]
+  },
+  {
+    "id": "osm-node-4171964390",
+    "name": "Làng gốm Thanh Hà",
+    "category": "văn hóa",
+    "summary": "Một hướng khám phá nghề thủ công tại Hội An.",
+    "paragraphs": [
+      "Làng gốm Thanh Hà được ghi nhận là địa điểm khám phá văn hóa tại Hội An. Bạn có thể tìm hiểu thêm về không gian làng nghề và các hoạt động được tổ chức tại thời điểm ghé thăm.",
+      "Phạm vi làng nghề khác với từng cơ sở trải nghiệm hoặc công viên trong khu vực. Hãy hỏi rõ dịch vụ và phần chi phí trước khi lựa chọn một hoạt động."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/4171964390"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-10709738006",
+    "name": "Làng mộc Kim Bồng",
+    "category": "văn hóa",
+    "summary": "Tìm hiểu dấu ấn nghề mộc bên không gian Hội An.",
+    "paragraphs": [
+      "Nghề mộc Kim Bồng gắn với các hoạt động xây dựng nhà gỗ, đồ dùng và phương tiện đường thủy của vùng Hội An. Làng nghề là một hướng khám phá văn hóa thủ công bên cạnh hành trình phố cổ.",
+      "Hãy kiểm tra cơ sở và hoạt động đang tiếp đón khách trước khi đến. Một thông tin về làng không đồng nghĩa mọi xưởng hoặc chương trình trải nghiệm đều đang mở."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "Cổng du lịch Đà Nẵng",
+        "url": "https://danangfantasticity.com/en/nghe-thu-cong-truyen-thong-da-nang/nghe-moc-kim-bong-hoi-an"
+      },
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/10709738006"
+      }
+    ]
+  },
+  {
+    "id": "poi-ha-cho-hoi-an",
+    "name": "Chợ Hội An",
+    "category": "mua sắm",
+    "summary": "Một điểm dừng để quan sát nhịp mua bán của phố Hội.",
+    "paragraphs": [
+      "Chợ Hội An là địa điểm mua sắm được ghi nhận trong khu vực Hội An. Không gian chợ có thể bổ sung góc nhìn về sinh hoạt thương mại vào hành trình khám phá đô thị.",
+      "Hãy lựa chọn từng gian hàng và hỏi rõ giá trước khi mua. Các quán ăn riêng lẻ ngoài chợ không được coi là một phần của cùng địa điểm chỉ vì cùng nằm trong Hội An."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/way/35952504"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-6099308589",
+    "name": "Chợ đêm Nguyễn Hoàng",
+    "category": "mua sắm",
+    "summary": "Một địa điểm mua sắm được ghi nhận trên phố Nguyễn Hoàng.",
+    "paragraphs": [
+      "Chợ đêm tại đường Nguyễn Hoàng là một địa điểm trong danh sách khám phá Hội An. Bạn có thể tìm hiểu thêm về không gian mua sắm này khi sắp xếp hành trình phố cổ.",
+      "Lịch hoạt động và những gian hàng có mặt cần được kiểm tra tại thời điểm đi. Thông tin giới thiệu không khẳng định chợ đang mở vào lúc bạn xem."
+    ],
+    "address": "Nguyễn Hoàng, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/6099308589"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-4279536690",
+    "name": "Bánh mì Phượng",
+    "category": "ăn uống",
+    "summary": "Một địa chỉ ăn uống để tham khảo trên đường Phan Châu Trinh.",
+    "paragraphs": [
+      "Bánh mì Phượng được ghi nhận tại Hội An trong nhóm địa điểm ẩm thực. Bạn có thể tìm hiểu địa chỉ này khi muốn bổ sung một lựa chọn ăn uống cho chuyến đi.",
+      "Hãy xem thực đơn và hỏi giá phần ăn tại quán. Giờ hoạt động, món đang phục vụ và chi phí thực tế cần được đối chiếu trực tiếp."
+    ],
+    "address": "2B, Phan Châu Trinh, Hội An",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/4279536690"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-5447215326",
+    "name": "Morning Glory Signature",
+    "category": "ăn uống",
+    "summary": "Một lựa chọn nhà hàng trên đường Nguyễn Phúc Chu, Hội An.",
+    "paragraphs": [
+      "Morning Glory Signature được ghi nhận là nhà hàng tại đường Nguyễn Phúc Chu ở Hội An. Đây là một địa chỉ ăn uống để bạn tìm hiểu thêm trước khi chọn bữa ăn.",
+      "Hãy đối chiếu thực đơn và thông tin từ nhà hàng. Những món ăn, suất phục vụ hoặc tổng chi phí không được mặc định khi chưa có nguồn phù hợp."
+    ],
+    "address": "41, Nguyễn Phúc Chu",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/5447215326"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-6892599587",
+    "name": "Cao lầu Bá Lễ",
+    "category": "ăn uống",
+    "summary": "Một địa chỉ ẩm thực trong khu vực đường Trần Hưng Đạo.",
+    "paragraphs": [
+      "Cao lầu Bá Lễ được ghi nhận trong nhóm địa điểm ăn uống tại Hội An. Địa chỉ này là một lựa chọn để bạn tham khảo khi khám phá ẩm thực của phố Hội.",
+      "Hãy hỏi rõ món, phần ăn và giá tại quán trước khi gọi. Thông tin về món ăn hoặc mức giá của một nơi khác không được áp dụng thay cho địa điểm này."
+    ],
+    "address": "49/3, Trần Hưng Đạo",
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/6892599587"
+      }
+    ]
+  },
+  {
+    "id": "wd-Q141622910",
+    "name": "Bãi biển An Bàng",
+    "category": "tham quan",
+    "summary": "Một không gian biển trong danh sách khám phá Hội An.",
+    "paragraphs": [
+      "An Bàng là bãi biển được ghi nhận trong dữ liệu địa điểm của Hội An. Đây là một lựa chọn để tìm hiểu thêm khi bạn muốn kết hợp không gian biển với chuyến đi phố cổ.",
+      "Vị trí tiếp cận và điều kiện tại bãi biển cần được đối chiếu trước khi đi. Tọa độ cụ thể của địa điểm này vẫn đang được bổ sung trong bộ dữ liệu hiện tại."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "Wikidata · nguồn định danh",
+        "url": "https://www.wikidata.org/wiki/Q141622910"
+      }
+    ]
+  },
+  {
+    "id": "osm-node-7127464285",
+    "name": "Bảo tàng Nghề y truyền thống Hội An",
+    "category": "văn hóa",
+    "summary": "Một điểm tìm hiểu theo chủ đề nghề y trong phố cổ.",
+    "paragraphs": [
+      "Bảo tàng Nghề y truyền thống Hội An được ghi nhận trong nhóm địa điểm văn hóa của Hội An. Tên gọi mở ra một chủ đề khác để bạn tìm hiểu khi khám phá các bảo tàng trong khu vực.",
+      "Hãy theo dõi nội dung giới thiệu và hướng dẫn tại bảo tàng. Những chi tiết về hiện vật, lịch tham quan hoặc hoạt động trải nghiệm cần được đối chiếu từ nguồn quản lý."
+    ],
+    "address": null,
+    "photo": null,
+    "sources": [
+      {
+        "title": "OpenStreetMap · nguồn địa điểm",
+        "url": "https://www.openstreetmap.org/node/7127464285"
+      }
+    ]
+  }
+]
