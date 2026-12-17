@@ -1,3 +1,4 @@
+import { Badge } from '../../components/ui/V5Primitives';
 import type { Draft, MockCheck } from '../../contracts/types';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import {
@@ -29,6 +30,7 @@ export function SC05_ReviewConfirmationView(props: SC05ReviewConfirmationViewPro
       subtitle={header.subtitle}
       actions={<ReviewConfirmationActions {...props} />}
     >
+      <Badge label={`Bản nháp · ${props.draft.pendingChanges.length} thay đổi`}/>
       <ReviewConfirmationPanel {...props} renderActions={false} />
       {props.checkResult?.serverValidation?.status === 'soft-warning' && (
         <ActionButton

@@ -1,3 +1,5 @@
+import { v5 } from '../../theme';
+import { Badge } from '../../components/ui/V5Primitives';
 import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { useEffect, useRef } from 'react';
 import { View, Text } from 'react-native';
@@ -6,7 +8,6 @@ import type { MockGenerationAttempt } from './mockGenerationState';
 import { retryMockGeneration } from './mockGenerationState';
 import { semanticTheme as t } from '../../theme';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
-import { HeritageMedia } from '../../components/ui/HeritageMedia';
 import { ActionButton } from '../../components/ui/ActionButton';
 import { TextAction } from '../../components/ui/TextAction';
 import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
@@ -95,9 +96,10 @@ export function GenerationScreen({
         )
       }
     >
-      {loading && (
-        <HeritageMedia photo="oldTown" height={174} />
-      )}
+      <Badge label={isLive ? 'AI Planner' : 'AI Planner · Dữ liệu mẫu'}/>
+      {!loading && <Text style={{...typography.body,color:v5.colors.primary}}>
+        {attempt.input.region} · {attempt.input.numberOfDays} ngày · {attempt.input.travelerCount} người
+      </Text>}
       <FeedbackBanner
         severity={loading ? 'info' : failed ? 'error' : 'unknown'}
         message={
@@ -137,7 +139,7 @@ export function GenerationScreen({
               style={{
                 width: `${width * 100}%`,
                 height: i === 0 ? 20 : 12,
-                borderRadius: 4,
+                borderRadius: v5.radius.sm,
                 backgroundColor: t.color.action.selectedSurface,
               }}
             />

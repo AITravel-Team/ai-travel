@@ -8,29 +8,58 @@ import { useComponentTypography } from '../../components/ui/ComponentTypography'
 import { IconButton } from '../../components/ui/IconButton';
 import { ActionButton } from '../../components/ui/ActionButton';
 import { TextAction } from '../../components/ui/TextAction';
-import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
-import { semanticTheme as t } from '../../theme';
+import { Card, Badge, EmptyState } from '../../components/ui/V5Primitives';
+import { v5 } from '../../theme';
 import { selectDiscoveryPlace } from './discoveryPresentation';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { DestinationCover } from './DestinationCover';
 export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,onOpenMap,navigation}:DestinationDetailScreenProps){
   const type=useComponentTypography();
   const place=state.status==='ready'?selectDiscoveryPlace(state.catalog,destinationId):undefined;
-  if(!place)return <HeritagePage navigation={navigation}><TextAction label="Quay lại Khám phá" onPress={onBack}/>{state.status==='ready'?<FeedbackBanner severity="unknown" message="Không tìm thấy địa điểm"/>:<DiscoveryCatalogStatus state={state} onRetry={onRetry}/>}</HeritagePage>;
+  const {colors:c,space:s}=v5;
+  const header=<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
+    <View><IconButton label="Quay lại" source={require('../../assets/figma/back.png')} onPress={onBack}/></View>
+    <Text style={{...type.bodyStrong,color:c.primary,flex:1}}>Chi tiết điểm đến</Text>
+    {place&&onOpenMap&&<TextAction label="Bản đồ" accessibilityLabel="Xem vị trí trên bản đồ" onPress={onOpenMap}/>}
+  </View>;
+  if(!place)return <HeritagePage navigation={navigation}>
+    {header}
+    {state.status==='ready'?<EmptyState title="Không tìm thấy địa điểm"
+      detail="Địa điểm không còn trong danh mục hiện tại hoặc liên kết không hợp lệ."
+      action={<ActionButton label="Quay lại Khám phá" onPress={onBack}/>}/>:
+      <DiscoveryCatalogStatus state={state} onRetry={onRetry}/>}
+  </HeritagePage>;
   const story=selectDestinationStory(storyData.pois as readonly DestinationStory[],place.id);
-  return <HeritagePage navigation={navigation} actions={<ActionButton label="Lập kế hoạch chuyến đi" onPress={onOpenPlanner}/>}>
-    <View style={{flexDirection:'row',alignItems:'center',marginTop:-t.spacing.xl}}><IconButton label="Quay lại" source={require('../../assets/figma/back.png')} onPress={onBack}/><Text style={{...type.title,fontSize:18,lineHeight:25,letterSpacing:1.44,color:t.color.text.primary,flex:1,textAlign:'center',paddingEnd:t.layout.controlMinHeight}}>AI TRAVEL</Text></View>
-    <View style={{height:300,borderRadius:t.radius.media,overflow:'hidden'}}><DestinationCover place={place} aspectRatio={358/300}/></View>
-    <Text accessibilityRole="header" style={{...type.title,color:t.color.text.primary}}>{place.name}</Text>
-    <Text style={{...type.body,color:t.color.text.secondary}}>{place.content?.category||place.tags[0]||'Điểm đến'} · {place.region}</Text>
-    <Text accessibilityLabel={'Giá vé: '+place.priceText} style={{...type.section,fontSize:24,color:t.color.action.primary}}>{place.priceText}</Text>
-    <View style={{gap:t.spacing.sm,paddingVertical:t.spacing.lg,borderTopWidth:1,borderBottomWidth:1,borderColor:t.color.border.subtle}}>
-      <Text style={{...type.bodyStrong,color:t.color.text.primary}}>Giờ tham quan</Text>
-      <Text style={{...type.body,color:t.color.text.secondary}}>{place.openingHoursText}</Text>
+  const address=place.content?.address?.trim()||story?.address?.trim();
+  const coordinates=state.status==='ready'&&state.catalog.find(p=>p.id===place.id)?.coordinates;
+  return <HeritagePage navigation={navigation} actions={<ActionButton label="Lập lịch trình" onPress={onOpenPlanner}/>}>
+    {header}
+    <View style={{aspectRatio:1.65,borderRadius:v5.radius.hero,overflow:'hidden'}}>
+      <DestinationCover place={place} aspectRatio={1.65}/>
     </View>
-    {onOpenMap&&<TextAction label="Xem vị trí trên bản đồ" onPress={onOpenMap}/>}
+    <View style={{gap:s.sm}}>
+      <View style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',gap:s.sm}}>
+        <Badge label={place.content?.category||place.tags[0]||'Điểm đến'}/>
+        <Text style={{...type.label,color:c.secondary}}>{place.region}</Text>
+      </View>
+      <Text accessibilityRole="header" style={{...type.title,color:c.text}}>{place.name}</Text>
+      <Text style={{...type.body,color:c.secondary}}>{address?'Địa chỉ tham khảo · '+address:'Chưa có địa chỉ cụ thể'}</Text>
+      {!coordinates&&<Text style={{...type.caption,color:c.secondary}}>Chưa có tọa độ cho địa điểm này.</Text>}
+    </View>
+    <Card>
+      <Text style={{...type.label,color:c.secondary}}>Chi phí tham khảo</Text>
+      <Text style={{...type.bodyStrong,color:c.primary}}>{place.priceText}</Text>
+      <View style={{height:1,backgroundColor:c.divider}}/>
+      <Text style={{...type.label,color:c.secondary}}>Giờ tham quan tham khảo</Text>
+      <Text style={{...type.body,color:c.text}}>{place.openingHoursText}</Text>
+    </Card>
+    <Text style={{...type.caption,color:c.secondary}}>{place.evidenceText}</Text>
+    {story?.editorialStatus==='draft'&&<Text style={{...type.caption,color:c.secondary}}>Bài giới thiệu đang được biên tập, chưa xác minh đầy đủ.</Text>}
     <DestinationArticle key={place.id} story={story}/>
-    {!story&&<><Text accessibilityRole="header" style={{...type.section,color:t.color.text.primary}}>Giới thiệu</Text><Text style={{...type.body,color:t.color.text.primary}}>{place.content?.summary||'Chưa có giới thiệu ngắn cho địa điểm này.'}</Text></>}
-    {!story&&place.content?.paragraphs.map((paragraph,index)=><Text key={index} style={{...type.body,color:t.color.text.primary}}>{paragraph}</Text>)}
+    {!story&&<>
+      <Text accessibilityRole="header" style={{...type.section,color:c.primary}}>Giới thiệu</Text>
+      <Text style={{...type.body,color:c.text}}>{place.content?.summary||'Chưa có giới thiệu ngắn cho địa điểm này.'}</Text>
+      {place.content?.paragraphs.map((paragraph,index)=><Text key={index} style={{...type.body,color:c.text}}>{paragraph}</Text>)}
+    </>}
   </HeritagePage>;
 }

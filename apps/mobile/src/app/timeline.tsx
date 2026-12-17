@@ -33,8 +33,9 @@ export default function TimelineRoute() {
     return (
       <PrototypeLayout
         title="Chưa có lịch trình"
+        subtitle="Lập hành trình mới trong AI Planner hoặc mở lại một chuyến đã lưu trong Chuyến đi."
         actions={
-          <ActionButton label="Tạo lịch trình mẫu" onPress={() => router.replace('/trip-input')} />
+          <ActionButton label={p.isLive ? "Lập lịch trình" : "Tạo lịch trình mẫu"} onPress={() => router.replace('/trip-input')} />
         }
       />
     );

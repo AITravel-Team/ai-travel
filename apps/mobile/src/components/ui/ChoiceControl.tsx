@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { FocusRing } from './FocusRing';
 import { useComponentTypography } from './ComponentTypography';
 export function ChoiceControl({
@@ -63,7 +63,7 @@ export function ChoiceControl({
                   paddingHorizontal: t.spacing.lg,
                   paddingVertical: t.spacing.md,
                   justifyContent: 'center',
-                  borderRadius: t.radius.control,
+                  borderRadius: v5.radius.sm,
                   borderWidth: 1,
                   borderColor: selected ? t.color.action.primary : t.color.border.control,
                   backgroundColor: disabled

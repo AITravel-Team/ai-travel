@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject, ComponentRef } from 'react';
 import { BottomNavigation } from './BottomNavigation';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { heritage as h } from '../../theme/heritage';
 export function HeritagePage({children,actions,navigation,inset=h.layout.inset,scrollRef}:{children:ReactNode;actions?:ReactNode;navigation?:ReactNode;inset?:number;scrollRef?:RefObject<ComponentRef<typeof ScrollView>|null>}) {
   const internalScrollRef=useRef<ComponentRef<typeof ScrollView>>(null);
@@ -35,11 +35,11 @@ export function HeritagePage({children,actions,navigation,inset=h.layout.inset,s
     const hidden=Keyboard.addListener('keyboardDidHide',()=>setKeyboardInset(0));
     return ()=>{shown.remove();hidden.remove();if(focusTimer.current)clearTimeout(focusTimer.current);};
   },[pageRef]);
-  return <SafeAreaView edges={['top','bottom']} style={{flex:1,backgroundColor:t.color.surface.canvas}}>
+  return <SafeAreaView edges={v5.layout.edges} style={{flex:1,backgroundColor:t.color.surface.canvas}}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}>
-    <ScrollView scrollEventThrottle={16} onScroll={event=>{offset.current=event.nativeEvent.contentOffset.y;}} onFocus={event=>{focusedTarget.current=event.nativeEvent.target;if(Keyboard.isVisible())revealFocusedControl();}} onBlur={event=>{if(focusedTarget.current===event.nativeEvent.target)focusedTarget.current=undefined;}} onTouchEnd={()=>{if(Keyboard.isVisible())revealFocusedControl();}} keyboardDismissMode="on-drag" ref={pageRef} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:inset,paddingTop:Platform.OS==='web'?h.layout.headerTop:t.spacing.lg,paddingBottom:t.spacing.xl+(Platform.OS==='android'?keyboardInset:0),gap:t.spacing.lg,width:'100%',maxWidth:600,alignSelf:'center'}}>{children}</ScrollView>
+    <ScrollView scrollEventThrottle={16} onScroll={event=>{offset.current=event.nativeEvent.contentOffset.y;}} onFocus={event=>{focusedTarget.current=event.nativeEvent.target;if(Keyboard.isVisible())revealFocusedControl();}} onBlur={event=>{if(focusedTarget.current===event.nativeEvent.target)focusedTarget.current=undefined;}} onTouchEnd={()=>{if(Keyboard.isVisible())revealFocusedControl();}} keyboardDismissMode="on-drag" ref={pageRef} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:inset,paddingTop:Platform.OS==='web'?h.layout.headerTop:t.spacing.lg,paddingBottom:t.spacing.xl+(Platform.OS==='android'?keyboardInset:0),gap:t.spacing.lg,width:'100%',maxWidth:v5.layout.maxWidth,alignSelf:'center'}}>{children}</ScrollView>
     </KeyboardAvoidingView>
-    {actions&&<View style={{paddingHorizontal:inset,paddingVertical:t.spacing.md,gap:t.spacing.sm,width:'100%',maxWidth:600,alignSelf:'center'}}>{actions}</View>}
+    {actions&&<View style={{paddingHorizontal:inset,paddingVertical:t.spacing.md,gap:t.spacing.sm,width:'100%',maxWidth:v5.layout.maxWidth,alignSelf:'center'}}>{actions}</View>}
     {navigation===undefined?<BottomNavigation/>:navigation}
   </SafeAreaView>;
 }

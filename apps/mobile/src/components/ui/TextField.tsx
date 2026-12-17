@@ -2,7 +2,7 @@ import { forwardRef, useState } from 'react';
 import type { ComponentRef } from 'react';
 import { TextInput, Text, View, Platform } from 'react-native';
 import type { TextInputProps } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
 export interface TextFieldProps extends TextInputProps {
   label: string;
@@ -24,9 +24,9 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             position: 'relative',
             borderRadius: t.radius.control,
             borderWidth: 1,
-            borderColor: errorText ? t.color.feedback.error.foreground : t.color.border.control,
+            borderColor: errorText ? t.color.feedback.error.foreground : v5.colors.outline,
             paddingHorizontal: t.spacing.lg,
-            paddingVertical: t.spacing.md,
+            paddingVertical: label ? v5.space.sm : 0,
             gap: t.spacing.xs,
             minHeight: t.layout.controlMinHeight,
             backgroundColor: disabled ? t.color.surface.disabled : t.color.surface.default,
@@ -77,9 +77,10 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             style={[
               {
                 ...type.bodyStrong,
+                fontSize: v5.type.bodyLarge.fontSize,
                 color: disabled ? t.color.text.disabled : t.color.text.primary,
                 padding: 0,
-                minHeight: t.layout.controlMinHeight,
+                minHeight: v5.touch,
               },
               Platform.OS === 'web' ? { outlineWidth: 0, outlineStyle: 'solid' } : undefined,
               style,

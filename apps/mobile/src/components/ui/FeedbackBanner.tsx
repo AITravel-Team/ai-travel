@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { ActionButton } from './ActionButton';
 import { useComponentTypography } from './ComponentTypography';
 export interface FeedbackBannerProps {
@@ -23,12 +23,12 @@ export function FeedbackBanner({
     <View
       accessibilityLiveRegion="polite"
       style={{
-        paddingHorizontal: 0,
+        paddingHorizontal: v5.space.lg,
         paddingVertical: t.spacing.md,
-        borderRadius: 0,
+        borderRadius: v5.radius.control,
         gap: t.spacing.xs,
-        backgroundColor: t.color.surface.canvas,
-        borderWidth: 0,
+        backgroundColor: c.surface,
+        borderWidth: severity === 'unknown' ? 1 : 0,
         borderColor: c.foreground,
         borderStyle: severity === 'unknown' ? 'dashed' : 'solid',
       }}

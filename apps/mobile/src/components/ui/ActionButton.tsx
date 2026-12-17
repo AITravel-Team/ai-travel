@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import { Pressable, Text, ActivityIndicator, View } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { FocusRing } from './FocusRing';
 import { useComponentTypography } from './ComponentTypography';
 export interface ActionButtonProps {
   label: string;
   busy?: boolean;
   disabled?: boolean;
-  variant?: 'primary' | 'secondary' | 'outline' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'ai';
   onPress: () => void;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -28,12 +28,12 @@ export function ActionButton({
   const activation = useRef(false);
   const blocked = busy || disabled;
   const inactive = disabled && !busy;
-  const inverse = variant === 'primary' || variant === 'danger';
+  const inverse = variant === 'ai' || variant === 'primary' || variant === 'danger';
   const foreground = inactive
     ? t.color.text.disabled
     : inverse
       ? t.color.surface.default
-      : t.color.text.primary;
+      : t.color.action.primary;
   return (
     <View style={{ position: 'relative', isolation: 'isolate' }}>
       <FocusRing visible={focused && !blocked} />
@@ -69,9 +69,11 @@ export function ActionButton({
           alignItems: 'center',
           justifyContent: 'center',
           borderWidth: inverse ? 0 : 1,
-          borderColor: inactive ? t.color.surface.disabled : t.color.border.control,
+          borderColor: inactive ? t.color.surface.disabled : v5.colors.outline,
           backgroundColor: inactive
             ? t.color.surface.disabled
+            : variant === 'ai'
+              ? pressed ? v5.colors.brandInk : v5.colors.brand
             : variant === 'primary'
               ? pressed
                 ? t.color.action.primaryPressed

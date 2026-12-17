@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { FocusRing } from './FocusRing';
 
 export function IconButton({
@@ -42,9 +42,9 @@ export function IconButton({
           source={source}
           accessible={false}
           style={{
-            width: 24,
-            height: 24,
-            tintColor: disabled ? t.color.text.disabled : t.color.text.primary,
+            width: v5.icon.nav,
+            height: v5.icon.nav,
+            tintColor: disabled ? t.color.text.disabled : v5.colors.primary,
           }}
         />
       </Pressable>
