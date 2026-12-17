@@ -23,7 +23,7 @@ Nguồn: [case](../test-cases/test-cases.md), [matrix](../traceability/ac-tracea
 | QA-W4-OBS-01 | NOT VERIFIED như app defect | Đối chứng font recreation/IME overlay trên build và phiên keyboard/focus đầy đủ |
 | QA-W4-OBS-02 | OPEN; lỗi đo ở ranh giới Appium/Gboard trên API 37; chưa xác nhận app defect | W4-004 FAIL vì `is_keyboard_shown` còn true sau lệnh hide. Ảnh retest cho thấy bàn phím đầy đủ đã ẩn nhưng thanh IME nổi vẫn phủ một phần field, nên predicate chưa phân biệt được hai trạng thái. W4-005: lần 1 không ghi actual ổn định; lần 2 dừng trước assertion bàn phím vì validation text chưa render tại thời điểm đọc; lần 3 NOT RUN vì Appium ném lỗi khi ẩn Gboard ở precondition. Chưa có predicate thay thế được kiểm chứng nên không sửa harness/expected; M09/M10 cần đối chứng IME và xác nhận cách đo trên cùng build. App defect chưa được chứng minh. |
 | QA-W4-OBS-03 | TalkBack NOT RUN; collector chưa quan sát focus tới target | Service bound/touch exploration true, nhưng thao tác ADB giữ focus ở `AI TRAVEL`; cần quan sát trực tiếp bằng TalkBack hoặc phương pháp thao tác đã kiểm chứng |
-| QA-W4-SPEC-01 / DS3-P01 | OPEN | 9 incomplete expected / root cause-fix-retest DS3-P01 chưa đủ |
+| QA-W4-SPEC-01 / DS3-P01 | SPEC-01: expected đã có theo PO (16/12), chờ M01 đồng bộ tài liệu AC; DS3-P01 OPEN | 9 AC từng incomplete: AC-018/022/065/083 theo PO-2026-12-08-01 (đã đồng bộ tài liệu AC); AC-036/089/092/100/109 theo PO-2026-12-13-01/02 (tài liệu AC chưa đồng bộ). Kết quả vẫn NOT RUN / root cause-fix-retest DS3-P01 chưa đủ |
 
 Đợt audit W4-003 bổ sung 4 test lớp clock/process/file. W4-004 bổ sung 2 regression cross-module, chạy 87 test Node/typecheck và Android API 37; W4-005 chỉ triage một keyboard case. Không có app fix hoặc owner xác nhận nhận việc. Chi tiết actual/evidence ở [execution W4-004](../executions/W4-20261203-004.md) và [keyboard triage W4-005](../executions/W4-20261203-005.md); dependency native/ack/API/pilot vẫn mở.
 
@@ -53,7 +53,7 @@ Câu ghi nhận ở snapshot W4-20261202-003: chưa ghi runtime defect mới vì
 | DEP-W4-NATIVE-STORAGE / DEP-W4-STORAGE | Native persistence/cold-start/legacy fault | M06 implementation, M09 runtime/contract, M02 fixture | Build/device/fixture 0.2/0.1 và cơ chế seed/reset an toàn |
 | DEP-W4-EVAL | Pilot/rubric/heldout/quota | M08/M10; M02/M09; M01 thresholds | Khóa manifest/expected/heldout trước chạy, đủ điều kiện quota; không đóng gates từ kế hoạch |
 | DEP-W4-SCOPE-COULD / DEP-W4-SCOPE | Should/Could chưa được chọn hoặc chưa đủ capacity/data | M01 + owner | Selection/phạm vi/dependency đúng phần được xác nhận; không dùng N/A để bỏ phần còn chờ |
-| EXPECTED-PENDING | 9 AC incomplete | Theo readiness §5 | Expected cụ thể được review đúng thẩm quyền |
+| EXPECTED-PENDING | Đã gỡ khỏi case (16/12): 9 AC có expected theo PO-2026-12-08-01 và PO-2026-12-13-01/02 | M01 | Đồng bộ `acceptance-criteria.md` cho AC-036/089/092/100/109 |
 
 PD/G ghi trong matrix là ngữ cảnh; không mặc định mọi assertion fixture đều bị chặn bởi toàn bộ register.
 
