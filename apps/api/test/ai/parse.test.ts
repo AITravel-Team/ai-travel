@@ -267,7 +267,7 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
     }
   });
 
-  it('requires REFUSAL reason per contract v0.3 and rejects invalid type or attached candidate', () => {
+  it('requires non-empty string REFUSAL reason per CONTRACT-02 and rejects empty, whitespace, invalid type, missing or attached candidate', () => {
     const validRefusal = JSON.stringify({
       kind: 'REFUSAL',
       reason: 'Không đủ POI phù hợp trong whitelist cho 3 ngày.',
@@ -287,7 +287,7 @@ describe('parseModelOutput (DRAFT — PASS (verified via native test runner))', 
       assert.equal(resNoReason.errorCode, 'SCHEMA_MISMATCH');
     }
 
-    for (const badReason of [123, null, {}]) {
+    for (const badReason of ['', '   ', '\n\t  ', 123, null, {}, [], true]) {
       const invalidReasonRefusal = JSON.stringify({
         kind: 'REFUSAL',
         reason: badReason,

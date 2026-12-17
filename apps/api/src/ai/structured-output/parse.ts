@@ -168,11 +168,11 @@ export function parseModelOutput(
         'REFUSAL output must not include candidate data.',
       );
     }
-    // Contract v0.3 §2.4: REFUSAL requires reason; Candidate reason remains optional.
-    if (typeof parsed.reason !== 'string') {
+    // Contract v0.4 §6.3 (CONTRACT-02): REFUSAL requires a non-empty string reason; Candidate reason remains optional.
+    if (!isNonEmptyString(parsed.reason)) {
       return failure(
         'SCHEMA_MISMATCH',
-        'REFUSAL reason is required and must be a string.',
+        'REFUSAL reason is required and must be a non-empty string.',
       );
     }
     const refusal: AiRefusalResult = {
