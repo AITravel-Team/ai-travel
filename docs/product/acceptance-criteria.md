@@ -43,7 +43,7 @@ amendment_record: PO-2026-12-07-01
 
 
 
-Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), baseline lịch sử có9expected incomplete. [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt4Must018/022/065/083; còn5conditional036/089/092/100/109. Execution phải xem báo cáo có ngày, không suy PASS từ tài liệu.
+Nguồn chi tiết Given/When/Then duy nhất cho [User Stories](user-stories.md); truy từ [32 FR](prd-functional-requirements.md) và [BR nguồn](week-03-mvp-scope.md). Policy PRD approved theo [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03); các AC được **nghiệm thu tài liệu nghiệp vụ có điều kiện** theo [PO-2026-11-30-04](decision-log.md#po-2026-11-30-04), baseline lịch sử có9expected incomplete. [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt4Must018/022/065/083; [PO-2026-12-13-01](decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu) và [PO-2026-12-13-02](decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm) chốt5conditional036/089/092/100/109 (cả9AC đã có expected SPECIFIED_LOGICAL; execution và các PD/gates vẫn chờ bằng chứng thực tế). Execution phải xem báo cáo có ngày, không suy PASS từ tài liệu.
 
 **AC ID** ổn định AC-001 trở đi được cấp theo scenario, không là test result. Một AC có Given/When/Then là observable logical behavior, không tự là API/schema/enum hoặc technical handoff. Mỗi criterion liên kết story/FR/BR; conditional scope kế thừa story, không tự chọn triển khai Could.
 
@@ -632,17 +632,17 @@ Context: [US-009](user-stories.md#us-009); Should; VI-3.
 
 <a id="ac-036"></a>
 
-### AC-036 — Relevance rubric chưa khóa
+### AC-036 — Độ phù hợp sở thích theo ngưỡng PO
 
-**Given** AI trả lịch theo preference và cần đánh giá mức phù hợp.
+**Given** bộ lịch đánh giá đã khóa manifest trước khi chạy, gồm lịch Gemini đủ điều kiện, lịch không chọn sở thích và lịch dự phòng.
 
-**When** output được đánh giá với persona/tag constraints.
+**When** mức phù hợp được đánh giá theo thẻ sở thích đã chọn.
 
-**Then** kết quả fit theo rubric/target chưa được xác định nên criterion này INCOMPLETE/BLOCKED, không có PASS relevance hoặc ngưỡng tự đặt.
+**Then** mỗi POI chỉ tính một lần; một lịch đạt khi ít nhất 50% điểm khớp một thẻ sở thích; criterion đạt khi ít nhất 80% lịch Gemini đủ điều kiện đạt. Lịch không có sở thích và lịch dự phòng được báo riêng.
 
 - **Story / FR / BR:** [US-009](user-stories.md#us-009); [FR-009](prd-functional-requirements.md#fr-009); BR-01, BR-03, BR-04 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Non-functional / Pending; Scenario nghiệp vụ trong FR.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-06: rubric và target relevance chưa có baseline; policy grounded/tag đã kiểm ở AC khác, quality verdict còn blocked.; xem [pending register](prd.md#pending-decisions).
+- **Loại / Edge Case:** Non-functional; Scenario nghiệp vụ trong FR.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-13-02](decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); chỉ chốt ngưỡng đánh giá của AC này (Should / VI-3), không tự đóng pilot/G5.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-010 — Hiểu dự toán khác ngân sách đầu vào
@@ -1493,17 +1493,17 @@ Context: [US-021](user-stories.md#us-021); Should; VI-4.
 
 <a id="ac-089"></a>
 
-### AC-089 — Title validation còn pending
+### AC-089 — Tên chuyến: bỏ khoảng trắng hai đầu, 1–80 ký tự, cho phép trùng
 
-**Given** title nhập rỗng/dài/chạm biên chưa có policy được duyệt.
+**Given** một chuyến đã lưu và tên mới có khoảng trắng hai đầu, rỗng sau khi bỏ khoảng trắng, dài đúng 1 hoặc 80 ký tự, dài 81 ký tự, hoặc trùng tên chuyến khác.
 
 **When** tôi lưu tên mới.
 
-**Then** expected nhận/chặn/format cho biên đó chưa xác định, criterion INCOMPLETE/BLOCKED; không tự truncate hoặc đặt độ dài tối đa.
+**Then** tên được bỏ khoảng trắng hai đầu; tên dài 1–80 ký tự được lưu, kể cả khi trùng tên chuyến khác; tên rỗng sau khi bỏ khoảng trắng hoặc dài hơn 80 ký tự không được lưu. Chỉ đổi bản lưu cục bộ, không đổi nội dung lịch trình.
 
 - **Story / FR / BR:** [US-021](user-stories.md#us-021); [FR-026](prd-functional-requirements.md#fr-026); BR-09 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Input Validation / Pending; EC-20.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 title policy/limits/active-record representation cần review trước executable AC.; xem [pending register](prd.md#pending-decisions).
+- **Loại / Edge Case:** Input Validation; EC-20.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-13-01](decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu); chỉ chốt policy tên chuyến cục bộ (Should / VI-4), không tự phê duyệt implementation rename/schema `title` chưa có trên main.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-022 — Xóa một chuyến có chủ đích
@@ -1542,17 +1542,17 @@ Context: [US-022](user-stories.md#us-022); Should; VI-4.
 
 <a id="ac-092"></a>
 
-### AC-092 — Delete active record chưa quyết định
+### AC-092 — Xóa chuyến: chặn chuyến đang mở, chuyến khác cần xác nhận
 
-**Given** record được chọn xóa đang là current được mở.
+**Given** có hai chuyến đã lưu, một chuyến đang được mở.
 
-**When** tôi xác nhận xóa record đó.
+**When** tôi chọn xóa chuyến đang mở; hoặc chọn xóa chuyến còn lại rồi xác nhận hoặc hủy.
 
-**Then** expected current/save-later cuối cùng còn INCOMPLETE/BLOCKED theo PD-08; không tự chọn reset/giữ current hoặc tự khôi phục record để báo pass.
+**Then** chuyến đang mở không bị xóa; chuyến khác chỉ bị xóa sau khi tôi xác nhận, hủy thì giữ nguyên. Chỉ áp dụng cho bản lưu cục bộ, không đổi nội dung chuyến còn lại.
 
 - **Story / FR / BR:** [US-022](user-stories.md#us-022); [FR-027](prd-functional-requirements.md#fr-027); BR-09 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Alternative / Pending; EC-20.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-08 delete-current/save-later semantics chưa duyệt; không có expected state cuối để báo pass.; xem [pending register](prd.md#pending-decisions).
+- **Loại / Edge Case:** Alternative; EC-20.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-13-01](decision-log.md#po-2026-12-13-01--quản-lý-chuyến-đi-đã-lưu); chỉ chốt quy tắc xóa bản lưu cục bộ (Should / VI-4), không tự phê duyệt implementation delete chưa có trên main.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-023 — Tìm điểm bắt đầu từ Trang chủ
@@ -1674,17 +1674,17 @@ Context: [US-025](user-stories.md#us-025); Could; VI-4.
 
 <a id="ac-100"></a>
 
-### AC-100 — Retention evidence còn pending
+### AC-100 — Lưu trữ bản lưu và log tối thiểu
 
-**Given** release dùng provider nhưng retention/logging thực chưa được review.
+**Given** chuyến đã lưu trên thiết bị; release dùng backend/provider.
 
-**When** tôi xem disclosure và dữ liệu được xử lý theo release data flow.
+**When** tôi mở lại app nhiều lần và xem phần công bố dữ liệu.
 
-**Then** expected retention/disclosure cụ thể còn INCOMPLETE/BLOCKED theo PD-02; không có PASS privacy-retention bằng giả định.
+**Then** bản lưu trên thiết bị được giữ đến khi tôi xóa chuyến hoặc xóa dữ liệu app; chỉ giữ log kỹ thuật tối thiểu; chính sách của bên thứ ba được công bố riêng.
 
 - **Story / FR / BR:** [US-025](user-stories.md#us-025); [FR-030](prd-functional-requirements.md#fr-030); BR-09, BR-10 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Non-functional / Pending; Scenario nghiệp vụ trong FR.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-02: project/provider retention/logging/data-flow review chưa có evidence, không tự đặt thời gian.; xem [pending register](prd.md#pending-decisions).
+- **Loại / Edge Case:** Non-functional; Scenario nghiệp vụ trong FR.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-13-02](decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); chỉ chốt chính sách lưu thiết bị/log tối thiểu của AC này (Could / VI-4), không thay thế bằng chứng retention/disclosure vận hành hoặc đóng PD-02.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## US-026 — Tìm hướng dẫn và giới hạn khi cần
@@ -1821,17 +1821,17 @@ Context: [US-028](user-stories.md#us-028); Should; VI-3.
 
 <a id="ac-109"></a>
 
-### AC-109 — Biên và taxonomy travel còn pending
+### AC-109 — Dự phòng 10 phút mỗi chặng
 
-**Given** case chạm biên khoảng chuyển hoặc mode/source mismatch chưa có contract.
+**Given** hai hoạt động liên tiếp có chặng di chuyển với nguồn ước tính và phương tiện.
 
-**When** travel check được chạy cho case đó.
+**When** travel check chạy cho chặng đó, gồm biến thể đủ đúng biên, thiếu, thiếu nguồn và sai phương tiện.
 
-**Then** expected buffer/biên/severity cụ thể INCOMPLETE/BLOCKED theo PD-05; không tự chọn ETA, buffer hoặc taxonomy.
+**Then** chặng đạt khi khoảng giữa hai hoạt động đủ thời gian di chuyển cộng 10 phút dự phòng, đủ đúng biên vẫn đạt; thiếu thì cảnh báo. Thiếu nguồn hoặc sai phương tiện thì kết quả chưa xác định. Các chặn an toàn giữ nguyên.
 
 - **Story / FR / BR:** [US-028](user-stories.md#us-028); [FR-011](prd-functional-requirements.md#fr-011); BR-01, BR-04, BR-05 ([nguồn](week-03-mvp-scope.md)).
-- **Loại / Edge Case:** Boundary / Pending; EC-18.
-- **Spec Readiness / Pending:** INCOMPLETE_EXPECTED / BLOCKED — PD-05 travel data/applicability/buffer-boundary/taxonomy chưa review; giữ safeguard không full claim ở AC khác.; xem [pending register](prd.md#pending-decisions).
+- **Loại / Edge Case:** Boundary; EC-18.
+- **Spec Readiness:** SPECIFIED_LOGICAL theo [PO-2026-12-13-02](decision-log.md#po-2026-12-13-02--độ-phù-hợp-lưu-trữ-và-chuyển-điểm); chỉ chốt biên dự phòng 10 phút của AC này (Should / VI-3), giữ nguyên các chặn an toàn.
 - **Approval / Execution:** CONDITIONAL BUSINESS-DOCUMENT ACCEPTANCE — PO-2026-11-30-04; NOT RUN. Không có PASS, không tự chốt technical representation.
 
 ## AC bổ sung — Embedded Map (11/12/2026)
