@@ -158,15 +158,15 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 
 - **Truy vết:** [AC-001](../../../product/acceptance-criteria.md#ac-001); FR-001 / US-001 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-001](#fixture-us-001); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** catalog release có POI và manifest nguồn/quyền/version đã review.
-- **When:** tôi mở catalog rồi chọn một POI.
-- **Expected:** detail hiển thị đúng POI và thông tin nguồn/giới hạn tương ứng, không tự sửa current.
+- **Given:** catalog release và editorial data liên kết bằng ID gốc.
+- **When:** tôi mở chi tiết một POI.
+- **Expected:** tôi thấy đúng POI, giá/giờ, giới thiệu đầy đủ và đề mục động; không có nhãn draft, khối địa chỉ riêng, mục lục, danh sách nguồn cuối bài, nút Về đầu trang hoặc Thông tin bổ sung và bản quyền ảnh. Nguồn/địa chỉ/draft vẫn tồn tại trong dữ liệu; không tự sửa current.
 - **Bước chạy:**
   1. Mở Khám phá và ghi ID của POI được chọn.
-  2. Mở detail; lặp lại với biến thể trường optional thiếu, ảnh lỗi hoặc lỗi đọc theo Given của case.
-  3. Đối chiếu ID/nguồn/giới hạn; kiểm trạng thái lỗi và đường thử lại.
+  2. Mở detail; đối chiếu giá/giờ, giới thiệu đầy đủ, đề mục động và kiểm không hiển thị các khối đã bỏ theo PO-2026-12-07-01.
+  3. Đối chiếu ID/nguồn trong dữ liệu gốc; kiểm trạng thái lỗi và đường thử lại khi đọc lỗi.
 - **Điều kiện:** DEP-W4-DATA; DEP-W4-ENV; DS3 visual cần DEP-W4-DS3-UI. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-002"></a>
 ### TC-W4-002 — Trường thiếu và ảnh lỗi không giả verified
@@ -424,49 +424,49 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: INCOMPLETE_EXPECTED / BLOCKED.
 
 <a id="tc-w4-019"></a>
-### TC-W4-019 — Nhập theo người thành tổng nhóm
+### TC-W4-019 — Nhập tiền luôn là tổng cả nhóm
 
 - **Truy vết:** [AC-019](../../../product/acceptance-criteria.md#ac-019); FR-006 / US-006 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-006](#fixture-us-006); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** số người hợp lệ và tôi nhập một giá trị VND nguyên dương theo người.
-- **When:** tôi xác nhận giá trị mới.
-- **Expected:** tổng nhóm bằng giá trị nhập nhân số người, không dùng dự toán chi phí làm input budget.
+- **Given:** tôi đã chọn 2 người và nhập 4.000.000 VND.
+- **When:** tôi tiếp tục bước lập lịch.
+- **Expected:** ngân sách nhóm là 4.000.000 VND, không nhân thành 8.000.000; bình quân tham khảo 2.000.000 VND/người.
 - **Bước chạy:**
-  1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
-  2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
-  3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+  1. Điền input hợp lệ (2 người, 4.000.000 VND) rồi tiếp tục bước lập lịch.
+  2. Kiểm ngân sách nhóm là 4.000.000 VND và bình quân tham khảo là 2.000.000 VND/người.
+  3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot gửi lên API/validator.
+- **Điều kiện:** DEP-W4-ENV; DEP-W4-CONTRACT. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-020"></a>
-### TC-W4-020 — Switch basis không drift
+### TC-W4-020 — Không có control chuyển cơ sở ngân sách
 
 - **Truy vết:** [AC-020](../../../product/acceptance-criteria.md#ac-020); FR-006 / US-006 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-006](#fixture-us-006); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** đã có tổng nhóm chuẩn.
-- **When:** tôi chuyển per-group/per-person nhiều lần mà không nhập giá trị mới.
-- **Expected:** tổng nhóm không đổi qua các lần chuyển.
+- **Given:** tôi đang ở bước ngân sách.
+- **When:** tôi xem và nhập ngân sách.
+- **Expected:** chỉ có trường tổng ngân sách chuyến đi; không có lựa chọn Cả nhóm/Mỗi người và không bắt chọn basis để tiếp tục.
 - **Bước chạy:**
-  1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
-  2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
-  3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+  1. Mở form lập lịch tới bước ngân sách.
+  2. Kiểm tra chỉ có trường tổng ngân sách chuyến đi, không có toggle Cả nhóm/Mỗi người.
+  3. Nhập ngân sách hợp lệ và xác nhận có thể tiếp tục mà không cần chọn basis.
+- **Điều kiện:** DEP-W4-ENV; DEP-W4-CONTRACT. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-021"></a>
-### TC-W4-021 — Chia lẻ có nhãn xấp xỉ
+### TC-W4-021 — Bình quân làm tròn không đổi tổng
 
 - **Truy vết:** [AC-021](../../../product/acceptance-criteria.md#ac-021); FR-006 / US-006 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-006](#fixture-us-006); áp đúng biến thể trong Given/When bên dưới.
 - **Given:** tổng nhóm chia số người không hết.
-- **When:** tôi xem theo người rồi quay về nhóm.
-- **Expected:** tôi thấy giá/người xấp xỉ và tổng nhóm gốc không bị tính ngược từ giá đã làm tròn.
+- **When:** tôi xem bình quân mỗi người.
+- **Expected:** bình quân có nhãn xấp xỉ khi làm tròn; tổng nhóm giữ nguyên số tiền đã nhập, không tính ngược từ bình quân.
 - **Bước chạy:**
-  1. Điền input hợp lệ rồi nhập budget theo basis của Given; ghi tổng nhóm.
-  2. Chuyển nhóm/người nhiều lần mà không nhập mới; quay về nhóm; chạy riêng biến thể nhập giá trị mới.
-  3. Đối chiếu tổng nhóm, nhãn xấp xỉ và snapshot; không dùng rounding cụ thể chưa duyệt làm policy.
-- **Điều kiện:** DEP-W4-ENV; nhánh representation mới DEP-W4-CONTRACT; AC-022 EXPECTED-PENDING. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+  1. Nhập số người và tổng ngân sách chia không hết (ví dụ 3 người, 1.000.000 VND).
+  2. Xem hiển thị bình quân mỗi người và xác nhận có nhãn xấp xỉ khi làm tròn.
+  3. Kiểm tra tổng nhóm giữ nguyên đúng số tiền đã nhập và không bị tính ngược.
+- **Điều kiện:** DEP-W4-ENV; DEP-W4-CONTRACT. Chỉ blocker của nhánh được chạy mới áp dụng.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-022"></a>
 ### TC-W4-022 — Đổi người hoặc biên số lớn chưa chốt
@@ -709,19 +709,19 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-038"></a>
-### TC-W4-038 — Nguồn và input budget tách estimate
+### TC-W4-038 — Nguồn nội bộ và budget tách estimate
 
 - **Truy vết:** [AC-038](../../../product/acceptance-criteria.md#ac-038); FR-012, FR-013, FR-014 / US-010 / VI-1; Must.
 - **Fixture/đầu vào:** [profile US-010](#fixture-us-010); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** có input budget và ledger có nguồn/range.
-- **When:** tôi xem Timeline/detail.
-- **Expected:** input budget và chi phí dự toán hiển thị riêng; giá/giờ model tự sinh không được dùng như nguồn xác minh.
+- **Given:** ledger có source/coverage và input budget độc lập.
+- **When:** tôi xem Proposal/Timeline.
+- **Expected:** khoảng chi phí dự kiến không bị thay bằng ngân sách đầu vào; ledger/nguồn vẫn đối soát được ở dữ liệu và kiểm thử, không yêu cầu nút Xem phạm vi và nguồn dự toán hoặc danh sách nguồn trên UI.
 - **Bước chạy:**
-  1. Nhận fixture ledger và phép tính độc lập đã review cho case.
-  2. Mở Timeline/detail, đối chiếu từng khoản, unit, quantity, coverage và budget nhập.
-  3. Kiểm subtotal/range/kết luận ở Given của case và guard khi thiếu required data.
+  1. Nhận fixture ledger và input budget độc lập.
+  2. Mở Proposal/Timeline, đối chiếu khoảng chi phí dự kiến với ngân sách đầu vào để xác nhận không bị ghi đè.
+  3. Đối soát ledger/nguồn trong dữ liệu và kiểm thử; xác nhận UI không bị bắt buộc có nút Xem phạm vi và nguồn dự toán hoặc danh sách nguồn.
 - **Điều kiện:** DEP-W4-DATA; DEP-W4-CONTRACT; DEP-W4-ENV. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-039"></a>
 ### TC-W4-039 — High bằng budget thuộc trong dự toán
@@ -829,49 +829,48 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 - **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
 
 <a id="tc-w4-046"></a>
-### TC-W4-046 — Giải thích chênh lệch budget
+### TC-W4-046 — Không yêu cầu khối cảnh báo ngân sách mở rộng
 
 - **Truy vết:** [AC-046](../../../product/acceptance-criteria.md#ac-046); FR-016 / US-012 / VI-3; Should.
 - **Fixture/đầu vào:** [profile US-012](#fixture-us-012); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** Should FEAT-13 được triển khai và required costs đủ.
-- **When:** tôi xem over/at-risk warning.
-- **Expected:** tôi thấy range/chênh lệch và coverage cùng nguồn để review thay vì chỉ một nhãn màu.
+- **Given:** hệ thống đã phân loại budget dựa trên ledger.
+- **When:** tôi xem proposal hoặc timeline.
+- **Expected:** tôi thấy khoảng chi phí dự kiến gọn; không có các khối cảnh báo giải thích hoặc danh sách nguồn mở rộng đã bỏ.
 - **Bước chạy:**
-  1. Mở warning và ghi range, coverage, current/record trước thao tác.
-  2. Thực hiện review/ack/tiếp tục theo Given bằng build có lifecycle đã review.
-  3. Kiểm guard ưu tiên blocker và core safeguard dù enhancement chưa được chọn.
+  1. Mở proposal hoặc timeline sau khi hệ thống phân loại budget dựa trên ledger.
+  2. Kiểm tra hiển thị khoảng chi phí dự kiến gọn, không có khối cảnh báo giải thích hoặc danh sách nguồn mở rộng đã bỏ theo PO-2026-12-07-01.
 - **Điều kiện:** DEP-W4-DATA; DEP-W4-CONTRACT; DEP-W4-ENV. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-047"></a>
-### TC-W4-047 — Warning không override blocker
+### TC-W4-047 — Ẩn cảnh báo không override blocker
 
 - **Truy vết:** [AC-047](../../../product/acceptance-criteria.md#ac-047); FR-016 / US-012 / VI-3; Should.
 - **Fixture/đầu vào:** [profile US-012](#fixture-us-012); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** tôi đã đọc budget warning nhưng còn hard/error/unknown required/stale.
-- **When:** tôi muốn tiếp tục.
-- **Expected:** guard vẫn chặn chấp nhận/lưu/confirm; acknowledgment budget không ghi đè blocker khác.
+- **Given:** UI không có các banner cảnh báo nhưng kết quả còn hard/error/unknown required/stale.
+- **When:** tôi muốn nhận/lưu/confirm.
+- **Expected:** guard vẫn chặn; việc không có banner hoặc đã xác nhận xem lại không ghi đè blocker.
 - **Bước chạy:**
-  1. Mở warning và ghi range, coverage, current/record trước thao tác.
-  2. Thực hiện review/ack/tiếp tục theo Given bằng build có lifecycle đã review.
-  3. Kiểm guard ưu tiên blocker và core safeguard dù enhancement chưa được chọn.
+  1. Mở màn hình với kết quả còn hard/error/unknown required/stale khi UI không hiển thị các banner cảnh báo đã bỏ.
+  2. Thử nhận/lưu/confirm và thực hiện ack budget nếu có.
+  3. Xác nhận guard vẫn chặn hoàn toàn, không ghi đè blocker.
 - **Điều kiện:** DEP-W4-DATA; DEP-W4-CONTRACT; DEP-W4-ENV. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-048"></a>
-### TC-W4-048 — Core warning không phụ thuộc enhancement
+### TC-W4-048 — Soft result giữ xác nhận xem lại riêng
 
 - **Truy vết:** [AC-048](../../../product/acceptance-criteria.md#ac-048); FR-016 / US-012 / VI-3; Should.
 - **Fixture/đầu vào:** [profile US-012](#fixture-us-012); áp đúng biến thể trong Given/When bên dưới.
-- **Given:** phần trình bày warning mở rộng chưa được chọn trong Should.
-- **When:** core nhận kết quả budget soft.
-- **Expected:** core vẫn nêu warning và yêu cầu ack/guard theo policy, không bỏ safeguard vì FEAT-13 chưa làm.
+- **Given:** core có soft result và không còn enhancement cảnh báo mở rộng.
+- **When:** tôi xem lịch và chi phí dự kiến.
+- **Expected:** tôi vẫn cần xác nhận xem lại riêng trước nhận/lưu; không bắt đọc khối nguồn hoặc cảnh báo đã bỏ, không tự áp dụng/lưu lịch.
 - **Bước chạy:**
-  1. Mở warning và ghi range, coverage, current/record trước thao tác.
-  2. Thực hiện review/ack/tiếp tục theo Given bằng build có lifecycle đã review.
-  3. Kiểm guard ưu tiên blocker và core safeguard dù enhancement chưa được chọn.
+  1. Mở proposal/draft có soft result khi không hiển thị enhancement cảnh báo mở rộng.
+  2. Thử nhận/lưu khi chưa xác nhận xem lại riêng và kiểm guard chặn tự áp dụng/lưu lịch.
+  3. Thực hiện xác nhận xem lại riêng và kiểm có thể tiếp tục mà không bắt đọc khối nguồn/cảnh báo đã bỏ.
 - **Điều kiện:** DEP-W4-DATA; DEP-W4-CONTRACT; DEP-W4-ENV. Chỉ blocker của nhánh được chạy mới áp dụng.
-- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL.
+- **Actual / evidence / kết quả:** chưa chạy / chưa có / **NOT RUN**; Spec: SPECIFIED_LOGICAL (đồng bộ [PO-2026-12-07-01](../../../product/decision-log.md#po-2026-12-07-01)).
 
 <a id="tc-w4-049"></a>
 ### TC-W4-049 — Proposal khác current và saved
