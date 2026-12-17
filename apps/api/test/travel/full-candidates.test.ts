@@ -155,3 +155,15 @@ test('legacy character bounds no longer limit a valid token-budgeted provider re
  assert.ok(adapter);assert.equal((await adapter.generate({input:{region:input.region,tripDays:1,travelerCount:1,budgetGroupTotalVnd:1000},poiWhitelist:[]})).kind,'REFUSAL');
  assert.equal(configuredAdapter({...env,AI_MODEL_CONTEXT_TOKENS:undefined}),null);
 });
+
+test('trip region constrains every eligible candidate without narrowing combined trips', async () => {
+    const { eligiblePlannerPois } = await import('../../src/travel/planner-shortlist');
+    const release = testRelease();
+    const poi = release.pois[0]!;
+    const pois = [{ ...poi, region: 'Đà Nẵng' }, { ...poi, id: 'hoi-an', region: 'Hội An' }];
+    for (const region of ['Đà Nẵng', 'Hội An']) {
+        const selected = eligiblePlannerPois(pois, { ...input, region }, now);
+        assert.deepEqual(selected.map(p => p.region), [region]);
+    }
+    assert.equal(eligiblePlannerPois(pois, { ...input, region: 'Đà Nẵng – Hội An' }, now).length, 2);
+});

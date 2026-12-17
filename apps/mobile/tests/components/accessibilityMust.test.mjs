@@ -6,7 +6,7 @@ const empty={region:'',startDate:'',numberOfDays:'',travelerCount:'',budgetAmoun
 const base={values:empty,todayAtDestination:'2026-12-10',onValuesChange(){},onBudgetAmountEdited(){},onGenerate(){throw Error('must stay disabled');}};
 test('AC-017: initially empty Planner names missing requirements without red errors or fabricated defaults',()=>{
  const r=renderComponent(HeritagePlannerScreen,base);
- assert.match(r.html,/Cần hoàn thành: chọn Đà Nẵng và Hội An; chọn ngày khởi hành hợp lệ; nhập số ngày từ 1 đến 3; nhập số người từ 1 đến 10/);
+ assert.match(r.html,/Cần hoàn thành: chọn khu vực chuyến đi; chọn ngày khởi hành hợp lệ; nhập số ngày từ 1 đến 3; nhập số người từ 1 đến 10/);
  const cta=r.records.find(x=>x.accessibilityLabel==='Tiếp tục');assert.equal(cta.accessibilityState.disabled,true);assert.match(cta.accessibilityHint,/ngày khởi hành/);
  assert.ok(r.records.filter(x=>x.host==='TextInput').every(x=>!x.value));
 });

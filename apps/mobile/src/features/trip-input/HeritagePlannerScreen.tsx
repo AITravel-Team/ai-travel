@@ -16,6 +16,7 @@ import { useComponentTypography } from '../../components/ui/ComponentTypography'
 import { semanticTheme as t } from '../../theme';
 import { heritage as h } from '../../theme/heritage';
 const region='Đà Nẵng – Hội An';
+const regionPhotoHeight = 116;
 function Stepper({label,value,onChange,max,errorText}:{label:string;value:string;onChange:(v:string)=>void;max:number;errorText?:string}){
   const type=useComponentTypography();const {fontScale}=useWindowDimensions();const n=Number(value);return <View style={{flexDirection:'row',alignItems:'center',minHeight:48,gap:t.spacing.sm}}>
     <Text style={{...type.bodyStrong,flex:1,color:t.color.text.primary}}>{label}</Text>
@@ -52,12 +53,13 @@ export function HeritagePlannerScreen({values:storedValues,onValuesChange,onBudg
   const total=getGroupTotalVnd(values.budgetAmount,'group',Number(values.travelerCount));
   const validation=validateTripInput(prepareTripInputForValidation(values),{todayAtDestination});
   const errors=validation.ready?{}:validation.fieldErrors;
-  const stepReady=step===1?!validation.contextError&&!['region','startDate','numberOfDays','travelerCount'].some(k=>Object.hasOwn(errors,k)):validation.ready;
+  const transportReady=values.transport==='Xe máy'||values.transport==='Ô tô';
+  const stepReady=step===1?!validation.contextError&&!['region','startDate','numberOfDays','travelerCount'].some(k=>Object.hasOwn(errors,k)):validation.ready&&(step!==3||transportReady);
   const selected=(values.optionalPreferences??'').split(',').map(v=>v.trim()).filter(Boolean);
   const toggle=(label:string)=>update('optionalPreferences',(selected.includes(label)?selected.filter(x=>x!==label):[...selected,label]).join(', '));
   const title=step===1?'Bạn muốn đi đâu?':step===2?'Ngân sách chuyến đi':'Đi theo cách của bạn';
-  const subtitle=step===1?'Chọn hành trình kết hợp Đà Nẵng và Hội An.':step===2?'Nhập tổng ngân sách dành cho tất cả người tham gia.':'Sở thích và phương tiện là tùy chọn.';
-  const fieldNames:Record<string,string>={region:'chọn Đà Nẵng và Hội An',startDate:'chọn ngày khởi hành hợp lệ',numberOfDays:'nhập số ngày từ 1 đến 3',travelerCount:'nhập số người từ 1 đến 10',budgetAmount:'nhập tổng ngân sách hợp lệ'};
+  const subtitle=step===1?'Chọn Đà Nẵng, Hội An hoặc cả hai khu vực.':step===2?'Nhập tổng ngân sách dành cho tất cả người tham gia.':'Chọn phương tiện di chuyển. Sở thích có thể để trống.';
+  const fieldNames:Record<string,string>={region:'chọn khu vực chuyến đi',startDate:'chọn ngày khởi hành hợp lệ',numberOfDays:'nhập số ngày từ 1 đến 3',travelerCount:'nhập số người từ 1 đến 10',budgetAmount:'nhập tổng ngân sách hợp lệ'};
   const relevant=step===1?['region','startDate','numberOfDays','travelerCount']:['budgetAmount'];
   const incomplete=relevant.filter(k=>Object.hasOwn(errors,k)).map(k=>fieldNames[k]);
   const blockedReason=validation.contextError?'Chưa xác định được ngày hiện tại tại điểm đến.':incomplete.length?'Cần hoàn thành: '+incomplete.join('; ')+'.':undefined;
@@ -69,8 +71,44 @@ export function HeritagePlannerScreen({values:storedValues,onValuesChange,onBudg
     <Text ref={titleRef} accessible accessibilityRole="header" tabIndex={-1} style={{...type.title,...v5.type.displayMobile,color:v5.colors.primary}}>{title}</Text>
     <Text style={{...type.body,color:t.color.text.secondary}}>{subtitle}</Text>
     {step===1?<>
-      <View style={{flexDirection:'row',gap:h.layout.gap}}>{(['bridge','oldTown'] as const).map((photo,i)=><Pressable key={photo} accessibilityRole="button" accessibilityLabel={'Chọn hành trình Đà Nẵng – Hội An từ '+(i?'Hội An':'Đà Nẵng')} accessibilityState={{selected:values.region===region}} onPress={()=>update('region',values.region===region?'':region)} style={{flex:1,minWidth:48,gap:t.spacing.sm}}><View style={{aspectRatio:1.55,borderRadius:v5.radius.card,overflow:'hidden',borderWidth:values.region===region?2:0,borderColor:t.color.action.primary}}><Image accessible={false} source={heritagePhotos[photo]} resizeMode="cover" style={{width:'100%',height:'100%'}}/></View><Text style={{...type.bodyStrong,color:t.color.text.primary}}>{i?'Hội An':'Đà Nẵng'}</Text><Text style={{...type.caption,color:t.color.text.secondary}}>{values.region===region?'Đã chọn cả hai khu vực':'Chưa chọn'}</Text></Pressable>)}</View>
-      <Pressable accessibilityRole="checkbox" accessibilityLabel="Chọn Đà Nẵng và Hội An" accessibilityState={{checked:values.region===region}} aria-checked={values.region===region} onPress={()=>update('region',values.region===region?'':region)} style={{minHeight:v5.touch,paddingHorizontal:v5.space.md,backgroundColor:values.region===region?v5.colors.successSurface:v5.colors.surface,borderRadius:v5.radius.control,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={{...type.bodyStrong,color:t.color.text.primary}}>Đà Nẵng &amp; Hội An</Text><Text style={{...type.body,color:t.color.text.secondary}}>{values.region===region?'Đã chọn ✓':'Chưa chọn'}</Text></Pressable>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: t.spacing.sm }}>
+        <Text accessibilityRole="header" style={{ ...type.bodyStrong, color: t.color.text.primary }}>1. Chọn khu vực</Text>
+        <Text style={{ ...type.caption, color: t.color.feedback.error.foreground }}>Bắt buộc</Text>
+      </View>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Khu vực chuyến đi" style={{ gap: t.spacing.sm }}>
+        <View style={{ flexDirection: 'row', gap: h.layout.gap }}>
+          {([{ photo: 'bridge', destination: 'Đà Nẵng' }, { photo: 'oldTown', destination: 'Hội An' }] as const).map(({ photo, destination }) => {
+            const checked = values.region === destination;
+            return (
+              <Pressable key={photo} accessibilityRole="radio" accessibilityLabel={'Chọn ' + destination}
+                accessibilityState={{ checked }} onPress={() => update('region', destination)}
+                style={{ flex: 1, minWidth: 48, overflow: 'hidden', borderRadius: v5.radius.card, borderWidth: 1,
+                  borderColor: checked ? v5.colors.primary : v5.colors.divider,
+                  backgroundColor: checked ? v5.colors.successSurface : v5.colors.surface }}>
+                <View style={{ width: '100%', height: regionPhotoHeight, overflow: 'hidden' }}>
+                  <Image accessible={false} source={heritagePhotos[photo]} resizeMode="cover"
+                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: regionPhotoHeight }} />
+                </View>
+                <View style={{ minHeight: v5.touch, paddingHorizontal: v5.space.md, flexDirection: 'row',
+                  alignItems: 'center', justifyContent: 'space-between', gap: t.spacing.sm }}>
+                  <Text style={{ ...type.bodyStrong, color: t.color.text.primary, flex: 1 }}>{destination}</Text>
+                  <RegionRadio checked={checked} />
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Pressable accessibilityRole="radio" accessibilityLabel="Chọn Đà Nẵng và Hội An"
+          accessibilityState={{ checked: values.region === region }} onPress={() => update('region', region)}
+          style={{ minHeight: v5.touch, paddingHorizontal: v5.space.md, borderWidth: 1,
+            backgroundColor: values.region === region ? v5.colors.successSurface : v5.colors.surface,
+            borderColor: values.region === region ? v5.colors.primary : v5.colors.divider,
+            borderRadius: v5.radius.control, flexDirection: 'row', alignItems: 'center',
+            justifyContent: 'space-between', gap: t.spacing.sm }}>
+          <Text style={{ ...type.bodyStrong, color: t.color.text.primary, flex: 1 }}>Kết hợp cả Đà Nẵng &amp; Hội An</Text>
+          <RegionRadio checked={values.region === region} />
+        </Pressable>
+      </View>
       <TripDatePicker value={values.startDate} onChange={v=>update('startDate',v)} minimum={todayAtDestination} errorText={values.startDate&&errors.startDate?'Chọn ngày hợp lệ, không trước hôm nay.':undefined}/>
       <Card>
       <Stepper label="Số ngày" value={values.numberOfDays} onChange={v=>update('numberOfDays',v)} max={3} errorText={values.numberOfDays&&errors.numberOfDays?'Số ngày phải là số nguyên từ 1 đến 3.':undefined}/>
@@ -95,14 +133,22 @@ export function HeritagePlannerScreen({values:storedValues,onValuesChange,onBudg
       <TextAction expanded={preferencesOpen} label="Sở thích khác · tùy chọn" onPress={()=>setPreferencesOpen(!preferencesOpen)}/>
       {preferencesOpen&&<TextField label="Sở thích của bạn" value={values.optionalPreferences??''} onChangeText={v=>update('optionalPreferences',v)}/>}
       <Text style={{...type.bodyStrong,color:t.color.text.primary}}>Phương tiện di chuyển</Text>
-      <ActionButton expanded={transportOpen} accessibilityLabel={'Phương tiện di chuyển: '+(values.transport||'Chưa quyết định')} label={values.transport||'Chưa quyết định'} variant="outline" onPress={()=>setTransportOpen(!transportOpen)}/>
-      {transportOpen&&<View style={{gap:t.spacing.sm}}>{['Xe máy','Ô tô','Đi bộ','Chưa quyết định'].map(label=><TextAction key={label} label={label} onPress={()=>{update('transport',label==='Chưa quyết định'?'':label);setTransportOpen(false);}}/>) }<TextField label="Phương tiện khác · tùy chọn" value={values.transport??''} onChangeText={v=>update('transport',v)}/></View>}
+      <ActionButton expanded={transportOpen} accessibilityLabel={'Phương tiện di chuyển: '+(transportReady?values.transport:'Chọn phương tiện')} label={transportReady?values.transport!:'Chọn phương tiện'} variant="outline" onPress={()=>setTransportOpen(!transportOpen)}/>
+      {transportOpen&&<View style={{gap:t.spacing.sm}}>{['Xe máy','Ô tô'].map(label=><TextAction key={label} label={label} onPress={()=>{update('transport',label);setTransportOpen(false);}}/>) }</View>}
       <Card><Text style={{...type.section,color:v5.colors.primary}}>Tóm tắt chuyến đi</Text>
       <Text style={{...type.body,color:t.color.text.primary}}>{values.region} · {values.startDate}{'\n'}{values.numberOfDays} ngày · {values.travelerCount} người · Ngân sách {total?.toLocaleString('vi-VN')} đ</Text></Card>
       <Text style={{...type.caption,color:t.color.text.secondary}}>Thông tin chuyến đi được gửi đến dịch vụ AI. Bạn sẽ xem lại trước khi nhận và lưu lịch.</Text>
     </>}
+    {step===3&&!transportReady&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>Chọn Xe máy hoặc Ô tô để tạo lịch trình.</Text>}
     {!stepReady&&blockedReason&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>{blockedReason}</Text>}
-    <ActionButton accessibilityHint={!stepReady?blockedReason:undefined} label={step===3?'Tạo lịch trình':'Tiếp tục'} disabled={!stepReady||isSubmitting} busy={isSubmitting} onPress={()=>{if(step<3)setStep(step+1);else if(validation.ready)onGenerate(validation.value);}}/>
+    <ActionButton accessibilityHint={!stepReady?blockedReason:undefined} label={step===3?'Tạo lịch trình':'Tiếp tục'} disabled={!stepReady||isSubmitting} busy={isSubmitting} onPress={()=>{if(step<3)setStep(step+1);else if(validation.ready&&transportReady)onGenerate(validation.value);}}/>
     {step>1&&<TextAction label="Quay lại" onPress={()=>setStep(step-1)}/>}
   </HeritagePage>;
+}
+
+function RegionRadio({ checked }: { checked: boolean }) {
+  return <View accessible={false} style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 1.5,
+    borderColor: checked ? v5.colors.primary : t.color.text.secondary, alignItems: 'center', justifyContent: 'center' }}>
+    {checked && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: v5.colors.primary }} />}
+  </View>;
 }

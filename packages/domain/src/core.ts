@@ -211,7 +211,7 @@ export function minutes(value: unknown): number | null {
   return Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 }
 export function validTripInput(v: unknown): v is TripInput {
-  if (!isRecord(v) || !['Đà Nẵng – Hội An', 'Đà Nẵng - Hội An'].includes(String(v.region)))
+  if (!isRecord(v) || !['Đà Nẵng', 'Hội An', 'Đà Nẵng – Hội An', 'Đà Nẵng - Hội An'].includes(String(v.region)))
     return false;
   const b = v.budget;
   return (

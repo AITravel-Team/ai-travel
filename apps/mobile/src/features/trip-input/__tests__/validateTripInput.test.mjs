@@ -238,3 +238,9 @@ test('AC-022 group total is positive integer VND up to the safe-integer ceiling,
   }
   for(const budgetAmount of ['0','-1','1.5','1e6','9007199254740992']) assert.equal(validateTripInput({...validValues,budgetAmount},dateContext).ready,false);
 });
+
+test('accepts each individual destination and the combined region', () => {
+  for (const region of ['Đà Nẵng', 'Hội An', 'Đà Nẵng – Hội An']) {
+    assert.equal(validateTripInput({ ...validValues, region }, dateContext).ready, true);
+  }
+});

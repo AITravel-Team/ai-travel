@@ -256,7 +256,7 @@ Context: [US-005](user-stories.md#us-005); Must; VI-1.
 
 ### AC-013 — Gửi nhu cầu đúng phạm vi
 
-**Given** tôi ở chế độ guest và có khu vực Đà Nẵng–Hội An, ngày theo policy,1–3ngày,1–10người,VND nguyên dương.
+**Given** tôi ở chế độ guest và đã chọn Đà Nẵng, Hội An hoặc cả hai khu vực, ngày theo policy,1–3ngày,1–10người,VND nguyên dương.
 
 **When** tôi gửi năm trường required.
 

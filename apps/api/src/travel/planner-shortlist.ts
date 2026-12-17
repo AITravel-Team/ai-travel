@@ -43,7 +43,7 @@ export function plannerShortlist(pois:readonly CatalogPoi[],input:TripInput,opti
  const preferences=normalize((input.optionalPreferences??[]).join(' '));
  const seed=options.seed??JSON.stringify(input);const now=options.now??Date.now();
  const count=input.numberOfDays===1?6:12;
- const pools=['Đà Nẵng','Hội An'].map(region=>pois.filter(p=>p.region===region&&!p.tags.includes('ISLAND_ACCESS_REQUIRES_CONFIRMATION')&&!normalize(p.name).includes('cu lao cham')&&isPlanningEvidenceCurrent(p.durationEvidence,now)&&isPlanningEvidenceCurrent(p.hours?.evidence??null,now)&&visitFits(p,input)));
+ const pools=['Đà Nẵng','Hội An'].map(region=>pois.filter(p=>p.region===region&&poiMatchesTripRegion(p.region,input.region)&&!p.tags.includes('ISLAND_ACCESS_REQUIRES_CONFIRMATION')&&!normalize(p.name).includes('cu lao cham')&&isPlanningEvidenceCurrent(p.durationEvidence,now)&&isPlanningEvidenceCurrent(p.hours?.evidence??null,now)&&visitFits(p,input)));
  const selected:CatalogPoi[][]=[[],[]];
  const score=(p:CatalogPoi,chosen:CatalogPoi[])=>{
   const relevance=p.tags.some(tag=>categoryHints[tag]?.some(h=>preferences.includes(h)))?12:0;
@@ -65,8 +65,12 @@ export function plannerShortlist(pois:readonly CatalogPoi[],input:TripInput,opti
  return result;
 }
 
+export function poiMatchesTripRegion(poiRegion: string, tripRegion: string): boolean {
+  const combined = tripRegion === 'Đà Nẵng – Hội An' || tripRegion === 'Đà Nẵng - Hội An';
+  return combined ? poiRegion === 'Đà Nẵng' || poiRegion === 'Hội An' : poiRegion === tripRegion;
+}
 export function eligiblePlannerPois(pois:readonly CatalogPoi[],input:TripInput,now=Date.now()):CatalogPoi[]{
- return pois.filter(p=>['Đà Nẵng','Hội An'].includes(p.region)&&p.name.trim()&&!p.tags.includes('ISLAND_ACCESS_REQUIRES_CONFIRMATION')&&!normalize(p.name).includes('cu lao cham')&&isPlanningEvidenceCurrent(p.durationEvidence,now)&&isPlanningEvidenceCurrent(p.hours?.evidence??null,now)&&visitFits(p,input));
+ return pois.filter(p=>poiMatchesTripRegion(p.region,input.region)&&p.name.trim()&&!p.tags.includes('ISLAND_ACCESS_REQUIRES_CONFIRMATION')&&!normalize(p.name).includes('cu lao cham')&&isPlanningEvidenceCurrent(p.durationEvidence,now)&&isPlanningEvidenceCurrent(p.hours?.evidence??null,now)&&visitFits(p,input));
 }
 
 export function promptHours(p: CatalogPoi): string | null {
