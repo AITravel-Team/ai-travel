@@ -153,7 +153,7 @@ for(const doc of historicDocs){
 }
 const packageFile=`${qa}/evidence/${auditExecution}/review-files.json`;
 const review=json(packageFile);const allowed=(f)=>[`${qa}/`,'apps/mobile/tests/','apps/api/test/','tests/e2e/'].some(p=>f.startsWith(p));
-check('review package within allowlist and files exist',review.files.every(f=>allowed(f)&&fs.existsSync(path.join(root,f))),{files:review.files.length,png:review.files.filter(f=>f.endsWith('.png')).length});
+check('review package within allowlist and files exist',review.files.map(current).every(f=>allowed(f)&&!f.split(/[\\/]/).includes('..')&&fs.existsSync(path.join(root,f))),{files:review.files.length,png:review.files.filter(f=>f.endsWith('.png')).length});
 check('unrelated startup captures omitted from review package',!review.files.some(f=>/\/(native-smoke|native-launch-[234]|a11y-precondition(?:-2)?|expo-menu)\.png$/.test(f)));
 for(const dir of fs.readdirSync(path.join(root,qa,'evidence'),{withFileTypes:true}).filter(e=>e.isDirectory())){
   const record=`${qa}/executions/${dir.name}.md`;

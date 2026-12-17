@@ -50,3 +50,11 @@ test('compareFileHash distinguishes Windows CRLF line endings from real text mut
   assert.equal(binaryCmp.match, false);
   assert.equal(binaryCmp.mode, 'changed');
 });
+
+test('CRLF manifest versus LF checkout still rejects changed text and binary files', () => {
+  const text = Buffer.from('Địa điểm\n');
+  const original = sha256Buffer(Buffer.from('Địa điểm\r\n'));
+  assert.equal(compareFileHash('a.md', text, original).mode, 'crlf-normalized');
+  assert.equal(compareFileHash('a.md', Buffer.from('Khác\n'), original).match, false);
+  assert.equal(compareFileHash('a.png', text, original).match, false);
+});

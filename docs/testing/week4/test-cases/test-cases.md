@@ -81,7 +81,7 @@ Bốn case dưới đây là subset logic, có actual tại [execution](../execu
 **US-005:** QA input mẫu: Đà Nẵng–Hội An; ngày QA_TRIP_DATE_ISO hợp lệ theo ngày điểm đến; 2 ngày, 3 người, 1.000.000 VND/cả nhóm; optional trống. Biến thể days 0/1/3/4, people 0/1/10/11; required trống; chữ lớn/TalkBack. Ngày ở biên chưa chốt của AC-018 cần expected riêng.
 
 <a id="fixture-us-006"></a>
-**US-006:** QA budget: 3 người; nhập/người 100.000 VND để đối chiếu tổng 300.000; tổng nhóm 1.000.000 VND chia 3 để kiểm xấp xỉ và basis-switch; không đổi số người trong invariant test. AC-022 chờ expected people-change/biên.
+**US-006:** Nhập 1.000.000 VND cho 3 người, kiểm tra bình quân xấp xỉ. Đổi số người, tổng nhóm phải giữ nguyên. Kiểm tra biên số nguyên VND theo AC-022, không có lựa chọn cơ sở ngân sách.
 
 <a id="fixture-us-007"></a>
 **US-007:** REQ-FX-US007: dataset/version được review; output hợp lệ, POI ngoài whitelist, cấu trúc sai, required unknown/hard, không đủ POI và source text có chỉ dẫn lạ. Fault triggers do M08/M09 bàn giao.

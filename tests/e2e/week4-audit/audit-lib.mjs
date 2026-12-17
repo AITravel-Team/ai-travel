@@ -31,7 +31,9 @@ export function compareFileHash(filePath, rawBytes, expectedSha256) {
   if (isTextFilePath(filePath)) {
     const lfBytes = Buffer.from(rawBytes.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
     const lfSha256 = sha256Buffer(lfBytes);
-    if (lfSha256 === expectedSha256) {
+    // Git archives may use LF even when the original manifest hashed CRLF.
+    const crlfBytes = Buffer.from(lfBytes.toString('utf8').replace(/\n/g, '\r\n'));
+    if (lfSha256 === expectedSha256 || sha256Buffer(crlfBytes) === expectedSha256) {
       return { match: true, mode: 'crlf-normalized', exactSha256, lfSha256 };
     }
   }
