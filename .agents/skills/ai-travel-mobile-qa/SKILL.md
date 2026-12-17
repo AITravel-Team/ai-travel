@@ -9,8 +9,8 @@ Kiểm thử app AI Travel trên Android, ghi mọi kết luận kèm bằng ch�
 
 ## Luật bắt buộc (đọc trước mọi bước)
 
-1. **Quyền và phạm vi:** đọc `docs/product/ai-context.md`, Issue được giao (M10 là #44) và allowlist. M10 chỉ sửa `apps/mobile/tests/**`, `apps/api/test/**`, `tests/e2e/**`, `docs/testing/week4/**`. **Không sửa source app để test PASS**; báo owner sửa rồi retest.
-2. **Expected lấy từ nguồn đã duyệt:** `docs/product/acceptance-criteria.md`, RTM, D/PO trong Decision Log, case trong `docs/testing/week4/test-cases/`. Không đổi expected để PASS. AC incomplete giữ nguyên.
+1. **Quyền và phạm vi:** đọc `docs/product/ai-context.md`, Issue được giao (M10 là #44) và allowlist. M10 chỉ sửa `apps/mobile/tests/**`, `apps/api/test/**`, `tests/e2e/**`, `tests/qa/week4/**` (Issue #44 ghi `docs/testing/week4/**`; thư mục đã chuyển sang `tests/qa/`, chờ M01 xác nhận allowlist mới). **Không sửa source app để test PASS**; báo owner sửa rồi retest.
+2. **Expected lấy từ nguồn đã duyệt:** `docs/product/acceptance-criteria.md`, RTM, D/PO trong Decision Log, case trong `tests/qa/week4/test-cases/`. Không đổi expected để PASS. AC incomplete giữ nguyên.
 3. **Cổng kiểm chứng (từ verification-before-completion):** trước mọi câu "PASS / xong / đã sửa", xác định lệnh chứng minh → chạy mới, đầy đủ → đọc output và exit code → chỉ khẳng định đúng phần output xác nhận. Kết quả cũ, commit khác, "chắc là chạy" đều không đủ.
 4. **Bốn trục tách biệt** trong mọi báo cáo: Product Approval, Artifact Location (branch/commit/PR), Implementation Status, Verification Status.
 5. **Từ vựng trạng thái:** `PASS`, `FAIL`, `BLOCKED` (thiếu đầu vào/dependency, ghi owner), `NOT RUN` (chưa chạy hoặc lỗi môi trường/harness trước assertion). Không nâng NOT RUN/BLOCKED thành PASS; không retry để làm mất lần FAIL.
@@ -27,7 +27,7 @@ Kiểm thử app AI Travel trên Android, ghi mọi kết luận kèm bằng ch�
 | App mode | Mock (không đặt `EXPO_PUBLIC_API_URL`) | Real API/AI cần M08/M09 và được ghi riêng |
 | Runtime | Expo Go SDK 58 + Metro `127.0.0.1:8081` | Expo Go = warm; cold-start offline cần APK |
 | Execution ID | `W4-YYYYMMDD-NNN` (UTC+07) | Mỗi ID một thư mục, không dùng lại |
-| Evidence | `docs/testing/week4/evidence/<ID>/` | Execution: `docs/testing/week4/executions/<ID>.md` |
+| Evidence | `tests/qa/week4/evidence/<ID>/` | Execution: `tests/qa/week4/executions/<ID>.md` |
 | Tooling | `%TEMP%/ai-travel-qa-api37` | Cài theo [tests/e2e/android-api37/README.md](../../../tests/e2e/android-api37/README.md) |
 
 Biến dùng chung (PowerShell):
@@ -36,7 +36,7 @@ Biến dùng chung (PowerShell):
 $root = (git rev-parse --show-toplevel); $q = Join-Path $env:TEMP 'ai-travel-qa-api37'
 $py = Join-Path $q 'python/Scripts/python.exe'; $adb = Join-Path $env:LOCALAPPDATA 'Android/Sdk/platform-tools/adb.exe'
 $env:PATH = "$q\bin;$env:PATH"; $env:PYTHONIOENCODING = 'utf-8'; $env:PYTHONDONTWRITEBYTECODE = '1'
-$ev = "$root/docs/testing/week4/evidence/<ID>"; $log = "$root/tests/e2e/android-api37/command-log.mjs"
+$ev = "$root/tests/qa/week4/evidence/<ID>"; $log = "$root/tests/e2e/android-api37/command-log.mjs"
 ```
 
 ## Quy trình
@@ -120,4 +120,4 @@ Khi gặp sai khác, dừng và ghi đủ trước khi đi tiếp:
 | [templates/execution-template.md](templates/execution-template.md) | Khi viết execution doc |
 | [scripts/probe_labels.py](scripts/probe_labels.py) | Bước Orient |
 | `.agents/skills/verification-before-completion/SKILL.md` | Gốc của cổng kiểm chứng |
-| `docs/testing/week4/README.md`, `reports/qa-report.md` | Trạng thái QA hiện hành |
+| `tests/qa/week4/README.md`, `reports/qa-report.md` | Trạng thái QA hiện hành |

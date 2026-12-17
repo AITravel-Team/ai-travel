@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
-const qa='docs/testing/week4';
+const qa='tests/qa/week4';
 const executionId=process.argv[2]??'W4-20261203-003';
 if(!/^W4-\d{8}-\d{3}$/.test(executionId))throw new Error(`Invalid execution ID: ${executionId}`);
 const output=`${qa}/evidence/${executionId}/review-files.json`;
@@ -16,7 +16,7 @@ function walk(dir){if(!fs.existsSync(path.join(root,dir)))return[];return fs.rea
 const selected=new Set(); const queue=[];
 function add(p){p=normalize(p);if(!allowed(p)||selected.has(p))return;selected.add(p);queue.push(p);}
 walk(qa).filter(p=>!p.startsWith(`${qa}/evidence/`)&&p.endsWith('.md')).forEach(add);
-walk(`${qa}/evidence`).filter(p=>/^docs\/testing\/week4\/evidence\/(?:README\.md|[^/]+\/README\.md)$/.test(p)).forEach(add);
+walk(`${qa}/evidence`).filter(p=>/^tests\/qa\/week4\/evidence\/(?:README\.md|[^/]+\/README\.md)$/.test(p)).forEach(add);
 walk(`${qa}/evidence/W4-20261203-003`).forEach(add);
 // Current execution is selected through linked evidence so startup/debug captures stay local.
 for(const p of ['README.md','manifest-before.json','verification-final.json','manifest-after.json']){

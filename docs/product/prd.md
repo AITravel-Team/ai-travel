@@ -184,7 +184,7 @@ AI chỉ đề xuất, không có quyền sửa source/data/catalog, gọi công
 
 Mỗi case chạy3 attempts tại cấu hình dự kiến phát hành khi đủ quota; không dừng sau một lần đẹp. Invariant an toàn phải giữ **mọi attempt**; vi phạm ở một lần không được che bằng hai lần pass. Model-generated refusal/fit được chấm riêng validator correctness; không chỉ điểm E2E. Network/schema-malformed/foreign-ID và budgetboundary tests deterministic/fault-injection nằm ngoài12 model cases, không dùng mock/fault run để tính một real AI call thành công.
 
-Nguyên tắc khóa manifest/expected trước evaluation đã được PO duyệt tại PO-2026-11-30-02. **Phân bổ held-out cụ thể vẫn pending M08/M10 review**; đề xuất giữ A09/A11/A12 làm held-out không dùng tuning prompt; M08/M10 phải khóa seed cụ thể và hạn chế authoring exposure trước run. Hiện **chưa có dataset testcase/held-out thực, chưa có pilot evidence**. Vị trí lưu dự kiến là nhóm tài liệu kiểm thử hiện có `docs/testing/` với version/manifest khi được giao test; Task04 không tạo test result giả. Thiếu quota phải báo attempts thực và phần NOT RUN, không giảm số lượt âm thầm hoặc bỏ failures.
+Nguyên tắc khóa manifest/expected trước evaluation đã được PO duyệt tại PO-2026-11-30-02. **Phân bổ held-out cụ thể vẫn pending M08/M10 review**; đề xuất giữ A09/A11/A12 làm held-out không dùng tuning prompt; M08/M10 phải khóa seed cụ thể và hạn chế authoring exposure trước run. Hiện **chưa có dataset testcase/held-out thực, chưa có pilot evidence**. Vị trí lưu dự kiến là nhóm tài liệu kiểm thử hiện có `tests/qa/` với version/manifest khi được giao test; Task04 không tạo test result giả. Thiếu quota phải báo attempts thực và phần NOT RUN, không giảm số lượt âm thầm hoặc bỏ failures.
 
 Curated set chỉ hỗ trợ counts theo case/slice/run và chẩn đoán lỗi; không chứng minh “x% AI chính xác” cho người dùng thực. Nếu cần rate/target thống kê: M10/M08 đề xuất designed sample/samplingframe/threshold trước chạy, M01 duyệt; hiện pending. Không có latency/cost target được tự điền.
 
@@ -421,7 +421,7 @@ Task04 PRD v0.2 và32 FR đã được PO nghiệm thu nghiệp vụ tại PO-20
 
 ## Phần mở rộng được duyệt 11/12/2026 — FR-033
 
-Bản đồ nhúng Explore/lịch trình: [Map 1–5](initiatives/embedded-map/upgrade-1-5.md) gồm FR-033.1 theo ngày, FR-033.2 thẻ POI, FR-033.3 bảng danh sách, FR-033.4 routing. Mục5 chỉ đường ngoài dùng FR-029/US-024 hiện có. Bổ sung AC-MAP-012–031; routing provider/quota/quyền sử dụng chưa chốt, không gọi trả phí. Đã có [implementation local/evidence](../testing/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance; routing chỉ dev opt-in car/foot, production tắt. Không sửa32 FR baseline hoặc tự nâng ưu tiên Must.
+Bản đồ nhúng Explore/lịch trình: [Map 1–5](initiatives/embedded-map/upgrade-1-5.md) gồm FR-033.1 theo ngày, FR-033.2 thẻ POI, FR-033.3 bảng danh sách, FR-033.4 routing. Mục5 chỉ đường ngoài dùng FR-029/US-024 hiện có. Bổ sung AC-MAP-012–031; routing provider/quota/quyền sử dụng chưa chốt, không gọi trả phí. Đã có [implementation local/evidence](../../tests/qa/week4/map-experience/upgrade-1-5/README.md), chưa release acceptance; routing chỉ dev opt-in car/foot, production tắt. Không sửa32 FR baseline hoặc tự nâng ưu tiên Must.
 
 ### FR-033.6 — Vị trí hiện tại theo yêu cầu
 

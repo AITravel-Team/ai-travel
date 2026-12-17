@@ -57,7 +57,7 @@ Node tests không thay thế kiểm thử ứng dụng. Panel kịch bản gener
 
 E2E scripts tại tests/e2e dùng Playwright cài riêng, không là dependency runtime. Cài tool ngoài repo, đặt PLAYWRIGHT_MODULE tới module playwright và EVIDENCE_DIR tới thư mục bằng chứng, sau đó chạy `node --experimental-strip-types apps/mobile/tests/e2e/week2.cjs` và `.../recovery-and-layout.cjs` từ root. Chrome cần có sẵn.
 
-Kết quả và giới hạn: [Local Week 2 review](../../docs/testing/w2-10/frontend-v21/README.md). Native Android đang kẹt spinner Expo Go trong môi trường kiểm thử; iOS/thiết bị thật/cold-start offline và Figma pixel parity chưa được nghiệm thu. Không coi bundle export hoặc web tests là native PASS.
+Kết quả và giới hạn: [Local Week 2 review](../../tests/qa/w2-10/frontend-v21/README.md). Native Android đang kẹt spinner Expo Go trong môi trường kiểm thử; iOS/thiết bị thật/cold-start offline và Figma pixel parity chưa được nghiệm thu. Không coi bundle export hoặc web tests là native PASS.
 
 ## Bản gửi review DS v2.1
 

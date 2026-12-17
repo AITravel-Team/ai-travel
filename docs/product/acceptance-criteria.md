@@ -1836,7 +1836,7 @@ Context: [US-028](user-stories.md#us-028); Should; VI-3.
 
 ## AC bổ sung — Embedded Map (11/12/2026)
 
-[AC-MAP-001–011](initiatives/embedded-map/README.md) cho bản nền; [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md) cho nâng cấp1–5 (FR-033/US-029, FR-029/US-024). Tiêu chí mới đã có [evidence local một phần](../testing/week4/map-experience/upgrade-1-5/README.md), chưa nghiệm thu trọn bộ; namespace riêng, không đổi111 AC baseline và không tự nghiệm thu release.
+[AC-MAP-001–011](initiatives/embedded-map/README.md) cho bản nền; [AC-MAP-012–031](initiatives/embedded-map/acceptance-criteria.md) cho nâng cấp1–5 (FR-033/US-029, FR-029/US-024). Tiêu chí mới đã có [evidence local một phần](../../tests/qa/week4/map-experience/upgrade-1-5/README.md), chưa nghiệm thu trọn bộ; namespace riêng, không đổi111 AC baseline và không tự nghiệm thu release.
 
 ### Map6 — Định vị theo yêu cầu
 

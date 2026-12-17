@@ -10,4 +10,4 @@ Release dùng trong `.env.example`: [catalog150-planner71-20261211-v2](releases/
 
 Editorial sidecar trong `handoff/` phục vụ summary/địa chỉ/constraints; bài dài và ảnh mobile ghép theo ID, không gửi cả câu chuyện/ảnh vào Gemini. Ảnh có xác nhận user cho phép dùng trong app, license độc lập vẫn UNKNOWN, publicReleaseApproved=false.
 
-Review và file checklist tại [AC-001](../../../docs/testing/week4/ac-001-review/README.md). Bằng chứng pilot36lượt thuộc bản cũ67candidate, chỉ có1smokeGemini thật trênv2/69candidate; không suy toàn bộ Must/release PASS. Không importDB khi review file này.
+Review và file checklist tại [AC-001](../../../tests/qa/week4/ac-001-review/README.md). Bằng chứng pilot36lượt thuộc bản cũ67candidate, chỉ có1smokeGemini thật trênv2/69candidate; không suy toàn bộ Must/release PASS. Không importDB khi review file này.

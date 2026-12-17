@@ -20,7 +20,7 @@ pnpm --filter @ai-travel/mobile typecheck
 pnpm --filter @ai-travel/mobile test:week4
 ```
 
-Các test tự động dùng fixture/mock, không coi là bằng chứng AI thật. Evidence live trước đó và checklist PO/team tại [AC-001 review](../../docs/testing/week4/ac-001-review/README.md).
+Các test tự động dùng fixture/mock, không coi là bằng chứng AI thật. Evidence live trước đó và checklist PO/team tại [AC-001 review](../../tests/qa/week4/ac-001-review/README.md).
 
 ## Contract và giới hạn
 

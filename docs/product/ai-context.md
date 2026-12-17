@@ -13,22 +13,22 @@ D03/D04 áp dụng cho MVP gốc. Khi làm FR-034–037, đọc [quyết định
 
 ## Map utilities — GeoJSON người dùng
 
-[FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../testing/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.
+[FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../../tests/qa/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.
 
 
 ## Map — kiểm tra ba mục11/12/2026
 
-[Evidence](../testing/week4/map-experience/final-three-checks/README.md):lỗi từng chặng có lý do/retry riêng giữ tuyến tốt;292tests/typecheckPASS. Native Expo Go đã tạo đề xuất→Map→ngày 2→Detail/GoogleMaps→trở lại giữ ngày/POI; walking live1,1km/14phút. Người dùng chỉ cóiPhone, không Android thật:GPS vật lý/iPhone chưa kiểm chứng. Không đổi Planner/dataset/release guards.
+[Evidence](../../tests/qa/week4/map-experience/final-three-checks/README.md):lỗi từng chặng có lý do/retry riêng giữ tuyến tốt;292tests/typecheckPASS. Native Expo Go đã tạo đề xuất→Map→ngày 2→Detail/GoogleMaps→trở lại giữ ngày/POI; walking live1,1km/14phút. Người dùng chỉ cóiPhone, không Android thật:GPS vật lý/iPhone chưa kiểm chứng. Không đổi Planner/dataset/release guards.
 
 
 ## Map6 — vị trí theo yêu cầu11/12/2026
 
-[FR-033.6 / AC032–041](initiatives/embedded-map/current-location.md) được người dùng giao triển khai. Chỉ xin quyền khi bấm, một fix foreground, vòng sai số, từ chối/Settings/timeout/cancel; không lưu/gửi fix vào Planner. [Evidence](../testing/week4/map-experience/current-location/README.md):288tests/typecheckPASS, web và Android Expo Go với GPS mô phỏng; chưa GPS vật lý/iOS/standalone/fullTalkBack. Mục này bổ sung giới hạn không định vị của spec cũ, không cho background tracking hoặc release acceptance.
+[FR-033.6 / AC032–041](initiatives/embedded-map/current-location.md) được người dùng giao triển khai. Chỉ xin quyền khi bấm, một fix foreground, vòng sai số, từ chối/Settings/timeout/cancel; không lưu/gửi fix vào Planner. [Evidence](../../tests/qa/week4/map-experience/current-location/README.md):288tests/typecheckPASS, web và Android Expo Go với GPS mô phỏng; chưa GPS vật lý/iOS/standalone/fullTalkBack. Mục này bổ sung giới hạn không định vị của spec cũ, không cho background tracking hoặc release acceptance.
 
 
 ## Map1–5 — triển khai local11/12/2026
 
-[USER-MAP-03](decision-log.md#user-2026-12-11-map-03--triển-khai-map-15): đã bổ sung ngày/màu, thẻ, bảng kéo, routing car/foot dev opt-in, chỉ đường và deadline catalog. [Evidence/giới hạn](../testing/week4/map-experience/upgrade-1-5/README.md).277tests/typecheckPASS; không đồng nghĩa release/20AC PASS. Public routing production vẫn tắt, không hỗ trợ xe máy; không đổi Planner guards hoặc dữ liệu. Phần “chỉ sửa docs” bên dưới mô tả tác vụ trước.
+[USER-MAP-03](decision-log.md#user-2026-12-11-map-03--triển-khai-map-15): đã bổ sung ngày/màu, thẻ, bảng kéo, routing car/foot dev opt-in, chỉ đường và deadline catalog. [Evidence/giới hạn](../../tests/qa/week4/map-experience/upgrade-1-5/README.md).277tests/typecheckPASS; không đồng nghĩa release/20AC PASS. Public routing production vẫn tắt, không hỗ trợ xe máy; không đổi Planner guards hoặc dữ liệu. Phần “chỉ sửa docs” bên dưới mô tả tác vụ trước.
 
 
 ## Yêu cầu Map 1–5 — 11/12/2026
@@ -77,11 +77,11 @@ Yêu cầu hiện tại: cập nhật app và tài liệu theo [Figma R2 484:107
 <a id="week4-current-authorization"></a>
 ## Cập nhật cấu hình local — 04/12/2026
 
-MySQL8.0.46 local3307 đã kết nối và migration cài; runtime read-only. Người dùng xác nhận Gemini Free tier, model gemini-3.1-flash-lite/key được cấu hình server-only;1smoke request HTTP200/JSON PASS, chưa có itinerary/pilot thật. Dataset vẫn BLOCKED: worksheet4records cần field/rights/ID review, không dùng fixture làm seed. Không suy release readiness từ kết nối. Xem apps/api/README và docs/testing/week4/README; các audit cấu hình thiếu bên dưới là snapshot trước setup.
+MySQL8.0.46 local3307 đã kết nối và migration cài; runtime read-only. Người dùng xác nhận Gemini Free tier, model gemini-3.1-flash-lite/key được cấu hình server-only;1smoke request HTTP200/JSON PASS, chưa có itinerary/pilot thật. Dataset vẫn BLOCKED: worksheet4records cần field/rights/ID review, không dùng fixture làm seed. Không suy release readiness từ kết nối. Xem apps/api/README và tests/qa/week4/README; các audit cấu hình thiếu bên dưới là snapshot trước setup.
 
 ## Bổ sung 04/12/2026 — implementation phase và cấu hình còn thiếu
 
-[PO-2026-12-04-02](decision-log.md#po-2026-12-04-02): tiếp tục source local, chưa commit/push. Shared contracts ở packages/domain; unknown/error là required-check state, Conflict chỉhard/soft. Audit máy: MySQL9.2.0 hiện có, chưa MySQL8 local xác nhận, chưa Gemini key/model, không Android device kết nối. Dataset4candidates/3fixtures chưa đủ rights/facts/coverage. Xem [setup/commands](../../apps/api/README.md) và [phase QA](../testing/week4/README.md#week4-phase-execution-20261204). Không coi synthetic E2E là live/native acceptance.
+[PO-2026-12-04-02](decision-log.md#po-2026-12-04-02): tiếp tục source local, chưa commit/push. Shared contracts ở packages/domain; unknown/error là required-check state, Conflict chỉhard/soft. Audit máy: MySQL9.2.0 hiện có, chưa MySQL8 local xác nhận, chưa Gemini key/model, không Android device kết nối. Dataset4candidates/3fixtures chưa đủ rights/facts/coverage. Xem [setup/commands](../../apps/api/README.md) và [phase QA](../../tests/qa/week4/README.md#week4-phase-execution-20261204). Không coi synthetic E2E là live/native acceptance.
 
 ## Bổ sung 04/12/2026 — triển khai kỹ thuật local
 
@@ -113,7 +113,7 @@ Week3 Documentation: **ACCEPTED WITH CONDITIONS**. DS3.0 và Visual Design: **AC
 - Policy approved: catalog nhóm xác minh, realAI qua NestJS/whitelist/independent checks; ledger range/coverage/unknown; budget soft khi đủ required data; explicit ack đúng check/draft/revision; openinghours ngoài giờ xác minh hard/requiredmissing unknown. Travel-time bắt buộc cho fullfeasibility claim, không implicit mode/ETA.
 - Gemini DeveloperAPI/model là ứng viên thử nghiệm ưu tiên nếu khả dụng, không provider/model cuối đã xác nhận. Retry tự động tối đa1 có kiểm soát, không billing/paid, không silent mock. Pilot12×3 được duyệt khi quota cho phép, **chưa chạy**.
 - [Q04–Q08](decision-log.md#week3-decision-queue) đã duyệt từng phần; data thực/freshness/coverage, taxonomy/contract/representation, model/quota/latency/cost/retention, BAauthor/reviewer/capacity và thresholds tiếp tục PENDING. Không yêu cầu chốt lại policy đã duyệt, không đóng toàn queue.
-- Native/runtime/a11y/offline cold-start chưa nghiệm thu đầy đủ; [evidence frontend](../testing/w2-10/frontend-v21/README.md) giữ đúng commit/phạm vi. Không có PASS mới từ đồng bộ tài liệu.
+- Native/runtime/a11y/offline cold-start chưa nghiệm thu đầy đủ; [evidence frontend](../../tests/qa/w2-10/frontend-v21/README.md) giữ đúng commit/phạm vi. Không có PASS mới từ đồng bộ tài liệu.
 - [PO-2026-11-30-02](decision-log.md#po-2026-11-30-02) chấp thuận có điều kiện Task04, chọn Timeline review/ack riêng cho initial budget-soft proposal. Ack đúng proposal/validation hiện hành, đổi data/check thì invalidate; không Save-as-ack, không draft giả, không tự overwrite current/record. Hard/error/unknown required vẫn chặn; no-soft giữ manual Save. Lifecycle/identity/contract/state còn M03/M09 review.
 - Pilot manifest/expected results phải khóa trước evaluation;12×3 giữ nguyên, held-out allocation chờ M08/M10. Quota/metrics/capacity và G1–G8 chưa có PASS mới.
 - [PO-2026-11-30-03](decision-log.md#po-2026-11-30-03) chính thức nghiệm thu [PRD v0.2](prd.md)/[32 FR](prd-functional-requirements.md) nghiệp vụ và chấp thuận QR dispositions; không approve technical contract/implementation/release.

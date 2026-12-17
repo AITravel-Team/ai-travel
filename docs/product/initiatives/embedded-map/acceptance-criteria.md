@@ -225,4 +225,4 @@ Routing provider, profile, quota miễn phí, quyền sử dụng và cache/rete
 
 ## Evidence triển khai11/12/2026
 
-[Báo cáo Map1–5](../../../testing/week4/map-experience/upgrade-1-5/README.md) ghi277tests, web live và Android smoke theo phạm vi. Chưa nghiệm thu trọn từng AC; đặc biệt AC-MAP-028/TalkBack150%+200% và native routing/iOS/production chưa đủ evidence. Không nâng đồng loạt tiêu chí thành PASS.
+[Báo cáo Map1–5](../../../../tests/qa/week4/map-experience/upgrade-1-5/README.md) ghi277tests, web live và Android smoke theo phạm vi. Chưa nghiệm thu trọn từng AC; đặc biệt AC-MAP-028/TalkBack150%+200% và native routing/iOS/production chưa đủ evidence. Không nâng đồng loạt tiêu chí thành PASS.
