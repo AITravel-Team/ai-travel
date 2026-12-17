@@ -1,3 +1,4 @@
+import { usePublishedContent } from '../../services/usePublishedContent';
 import storyData from './poi71DestinationStories.json';
 import { selectDestinationStory, type DestinationStory } from './destinationStories';
 import { DestinationArticle } from './DestinationArticle';
@@ -14,9 +15,18 @@ import { v5 } from '../../theme';
 import { selectDiscoveryPlace } from './discoveryPresentation';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { DestinationCover } from './DestinationCover';
+function readPublishedStory(value: unknown): DestinationStory | undefined {
+  if (!value || typeof value !== 'object' || !('story' in value)) return;
+  const story = value.story as Partial<DestinationStory> | undefined;
+  if (story && typeof story.poiId === 'string' && story.id === story.poiId
+    && typeof story.summary === 'string' && typeof story.introduction === 'string'
+    && Array.isArray(story.destinationStory) && Array.isArray(story.editorialSources))
+    return story as DestinationStory;
+}
 export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,onOpenMap,navigation}:DestinationDetailScreenProps){
   const type=useComponentTypography();
   const place=state.status==='ready'?selectDiscoveryPlace(state.catalog,destinationId):undefined;
+  const publishedStory=usePublishedContent(place && state.status==='ready' && !state.isMock ? 'stories/'+encodeURIComponent(place.id) : null, readPublishedStory);
   const {colors:c,space:s}=v5;
   const header=<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
     <View><IconButton label="Quay lại" source={require('../../assets/figma/back.png')} onPress={onBack}/></View>
@@ -30,7 +40,7 @@ export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenP
       action={<ActionButton label="Quay lại Khám phá" onPress={onBack}/>}/>:
       <DiscoveryCatalogStatus state={state} onRetry={onRetry}/>}
   </HeritagePage>;
-  const story=selectDestinationStory(storyData.pois as readonly DestinationStory[],place.id);
+  const story=publishedStory?.poiId===place.id?publishedStory:selectDestinationStory(storyData.pois as readonly DestinationStory[],place.id);
   const address=place.content?.address?.trim()||story?.address?.trim();
   const coordinates=state.status==='ready'&&state.catalog.find(p=>p.id===place.id)?.coordinates;
   return <HeritagePage navigation={navigation} actions={<ActionButton label="Lập lịch trình" onPress={onOpenPlanner}/>}>

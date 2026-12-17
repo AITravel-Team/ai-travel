@@ -1,3 +1,4 @@
+import { ContentController } from './content.controller';
 import {plannerRecovery} from './planner-runtime';
 import { FileCatalogRepository } from './file-catalog';
 import { Module } from '@nestjs/common';
@@ -9,7 +10,7 @@ import { APP_FILTER } from '@nestjs/core';
 import { ApiExceptionFilter } from './api-exception.filter';
 
 @Module({
-  controllers: [TravelController],
+  controllers: [TravelController, ContentController],
   providers: [
     { provide: APP_FILTER, useClass: ApiExceptionFilter },
     {

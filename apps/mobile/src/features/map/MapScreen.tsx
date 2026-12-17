@@ -1,3 +1,4 @@
+import { usePublishedContent } from '../../services/usePublishedContent';
 import {v5} from '../../theme';
 import {utilityIconSources} from './utilityIcons';
 import utilityData from './utilityData.json';
@@ -28,6 +29,13 @@ import {createRoutingClient,routeErrorMessage,initialRoutingMode,routeKey,routin
 const EMPTY:never[]=[];
 const COLORS=[t.color.action.primary,primitiveTokens.color.warning,primitiveTokens.color.info];
 const routingClient=createRoutingClient({headers:Platform.OS==='web'?undefined:{'User-Agent':'AITravel/0.1 (+https://github.com/AITravel-Team/ai-travel)'}});
+function readPublishedUtilities(value: unknown): UtilityPoint[] | undefined {
+  if (!value || typeof value !== 'object' || !('points' in value) || !Array.isArray(value.points)) return;
+  if (!value.points.every(p => p && typeof p.key === 'string' && typeof p.name === 'string'
+    && typeof p.sourceUrl === 'string' && ['hospital', 'police', 'pharmacy'].includes(p.utilityKind)
+    && Number.isFinite(p.coordinates?.lat) && Number.isFinite(p.coordinates?.lng))) return;
+  return value.points as UtilityPoint[];
+}
 const ROUTING_ENABLED=__DEV__&&process.env.EXPO_PUBLIC_MAP_ROUTING_ENABLED==='true';
 function imageUri(id:string){
  const source=poiCoverSource(id);if(!source)return undefined;
@@ -75,7 +83,8 @@ export function MapScreen({state,itinerary,initialMode,initialPoiId,draftActive,
  const listRef=useRef<ComponentRef<typeof ScrollView>>(null),positions=useRef(new Map<string,number>());
  const catalog=state.status==='ready'?state.catalog:EMPTY;
  const [utilityCategory,setUtilityCategory]=useState<UtilityKind|null>(null),[utilityQuery,setUtilityQuery]=useState('');
- const utilityPoints=utilityData.points as UtilityPoint[];
+ const publishedUtilities=usePublishedContent(mode==='utilities'?'utilities':null,readPublishedUtilities);
+ const utilityPoints=publishedUtilities??(utilityData.points as UtilityPoint[]);
  const places=useMemo(()=>catalogMapPoints(catalog),[catalog]);
  const tripPoints=useMemo(()=>itinerary?itineraryMapPoints(itinerary,catalog,day):[],[itinerary,catalog,day]);
  const points=useMemo(()=>mode==='places'?filterMapPoints(places,region,category,query):mode==='utilities'?filterMapPoints(utilityPoints,null,utilityCategory?utilityLabels[utilityCategory]:null,utilityQuery):tripPoints,[mode,places,region,category,query,tripPoints,utilityCategory,utilityQuery]);
