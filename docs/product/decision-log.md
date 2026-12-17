@@ -784,3 +784,7 @@ Quyết định chốt expected. Kết quả pilot và cấu hình triển khai 
 Theo yêu cầu M01, bổ sung đăng ký/đăng nhập, hồ sơ cá nhân, đồng bộ chuyến đi qua MySQL và chatbot tư vấn, hỗ trợ chỉnh lịch. D03/D04 vẫn mô tả MVP gốc. Phạm vi lần này là tài liệu. Các quy tắc chi tiết, bao gồm khôi phục mật khẩu, xử lý xung đột và quyền riêng tư, là đề xuất chờ duyệt. Chưa phê duyệt schema, migration, dịch vụ bên ngoài hoặc phát hành.
 
 Truy vết qua [PRD](./prd.md), [FR-034–037](./prd-functional-requirements.md#account-chat-fr), [hành trình](./story-map-and-value-flow.md), [US-030–036](./user-stories.md) và [AC-112–122](./acceptance-criteria.md).
+
+## Lựa chọn phương tiện trên form AI Planner
+
+Theo xác nhận của PO, form tạo lịch chỉ cho chọn Xe máy hoặc Ô tô và yêu cầu chọn trước khi gửi yêu cầu tạo lịch. Không tự điền phương tiện. Đi bộ vẫn dùng trong Bản đồ. Giữ khả năng đọc các chuyến cũ có lựa chọn khác hoặc thiếu phương tiện.

@@ -1,5 +1,6 @@
 import {applyTripCostPolicy,type TripCostPolicy} from './trip-cost-policy';
 import { minutes, statusFor, validateItinerary, type CatalogPoi, type Itinerary, type ValidationSummary } from '@ai-travel/domain';
+import { poiMatchesTripRegion } from './planner-shortlist';
 import type { PlannerMetadataMap } from './planner-context';
 /** Estimate only; null is unknown, never zero travel by default. */
 export function estimatedTransfer(from: CatalogPoi['coordinates'], to: CatalogPoi['coordinates'], transport?: string): number | null {
@@ -15,6 +16,13 @@ export function validatePlanner(itinerary: Itinerary, pois: readonly CatalogPoi[
     const summary = costPolicy?applyTripCostPolicy(base,itinerary,costPolicy,now):base;
     const all = itinerary.days.flatMap(d => d.activities);
     const seen = new Map<string, string>();
+    const byId = new Map(pois.map(poi => [poi.id, poi]));
+    for (const activity of all) {
+        const poi = byId.get(activity.poiId);
+        if (poi && !poiMatchesTripRegion(poi.region, itinerary.inputSnapshot.region)) {
+            summary.conflicts.push({ code: 'POI_OUTSIDE_TRIP_REGION', severity: 'hard', message: 'Địa điểm nằm ngoài khu vực đã chọn.', activityIds: [activity.id] });
+        }
+    }
     for (const activity of all) {
         const previous = seen.get(activity.poiId);
         if (previous)

@@ -3,13 +3,16 @@ import { test } from 'node:test';
 import { loadComponent, renderComponent } from './renderHost.mjs';
 const { HeritagePlannerScreen }=loadComponent('src/features/trip-input/HeritagePlannerScreen.tsx');
 const empty={region:'',startDate:'',numberOfDays:'',travelerCount:'',budgetAmount:'',budgetBasis:''};
-test('R2 Planner starts empty and blocks advance; choosing a photo retains the combined-region contract',()=>{
+test('R2 Planner starts empty and blocks advance; each destination stores its selected scope',()=>{
  let next;let calls=0;
  const {records}=renderComponent(HeritagePlannerScreen,{values:empty,todayAtDestination:'2026-12-07',onValuesChange:v=>next=v,onBudgetBasisChange(){},onBudgetAmountEdited(){},onGenerate(){calls++;}});
  assert.equal(records.find(r=>r.accessibilityLabel==='Tiếp tục').accessibilityState.disabled,true);
  assert.ok(records.filter(r=>r.host==='TextInput').every(r=>!r.value));
- records.find(r=>r.accessibilityLabel==='Chọn hành trình Đà Nẵng – Hội An từ Đà Nẵng').onPress();
- assert.equal(next.region,'Đà Nẵng – Hội An');
+
+ for (const [label, region] of [['Chọn Đà Nẵng','Đà Nẵng'],['Chọn Hội An','Hội An'],['Chọn Đà Nẵng và Hội An','Đà Nẵng – Hội An']]) {
+   records.find(r=>r.accessibilityLabel===label).onPress();
+   assert.equal(next.region,region);
+ }
  assert.equal(next.numberOfDays,'');assert.equal(next.travelerCount,'');assert.equal(next.budgetAmount,'');assert.equal(calls,0);
 });
 test('R2 destination card opens the actual ID without fabricating rating or a free price',()=>{

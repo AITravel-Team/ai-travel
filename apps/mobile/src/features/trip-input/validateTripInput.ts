@@ -140,7 +140,7 @@ export function validateTripInput(
   const budgetAmount = values.budgetAmount.trim();
 
   if (region.length === 0) fieldErrors.region = 'required';
-  else if (region.replace(/[–—]/g, '-').replace(/\s+/g, ' ') !== 'Đà Nẵng - Hội An')
+  else if (!['Đà Nẵng', 'Hội An', 'Đà Nẵng - Hội An'].includes(region.replace(/[–—]/g, '-').replace(/\s+/g, ' ')))
     fieldErrors.region = 'unsupported-region';
 
   let contextError: 'destination-date-unavailable' | undefined;

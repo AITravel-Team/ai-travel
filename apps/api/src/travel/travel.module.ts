@@ -15,7 +15,9 @@ import { ApiExceptionFilter } from './api-exception.filter';
     {
       provide: TravelService,
       useFactory: () => {
-        const repository = process.env.CATALOG_RELEASE_FILE
+        const repository = process.env.CATALOG_SOURCE === 'mysql'
+          ? new MysqlCatalogRepository(databasePool())
+          : process.env.CATALOG_RELEASE_FILE
           ? new FileCatalogRepository(process.env.CATALOG_RELEASE_FILE)
           : process.env.DATABASE_HOST
           ? new MysqlCatalogRepository(databasePool())
