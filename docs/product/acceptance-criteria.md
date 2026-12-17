@@ -14,6 +14,24 @@ amendment_record: PO-2026-12-07-01
 
 # Task05 — Acceptance Criteria
 
+## Tiêu chí mở rộng
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+| ID | Điều kiện và thao tác | Kết quả mong đợi |
+| --- | --- | --- |
+| AC-112 | Khách có lịch cục bộ đăng ký hợp lệ rồi gửi lại cùng định danh | Chỉ tạo một tài khoản. Lịch khách còn nguyên và chưa tải lên. |
+| AC-113 | Đăng nhập sai rồi thử với thông tin đúng | Lần sai không tạo phiên, lần đúng mở đúng hồ sơ. Khách vẫn có thể lập lịch. |
+| AC-114 | Đăng xuất hoặc hết phiên rồi mở lại ứng dụng | Phiên cũ không đọc được dữ liệu riêng. Không hiện lịch tài khoản cho khách hoặc tài khoản khác. |
+| AC-115 | Yêu cầu khôi phục, sau đó dùng mã hết hạn hoặc đã dùng | Phản hồi yêu cầu không tiết lộ tài khoản tồn tại. Chỉ mã hợp lệ dùng một lần mới cho đổi mật khẩu. |
+| AC-116 | Lưu hồ sơ rồi mở lại, đổi sở thích riêng cho một chuyến | Hồ sơ giữ giá trị đã lưu. Thay đổi riêng không sửa hồ sơ hay các lịch khác. |
+| AC-117 | Chọn một trong hai chuyến, đồng bộ lại sau mất mạng rồi mở máy thứ hai | Chỉ chuyến đã chọn xuất hiện một lần, đúng ngày, thứ tự và POI. Tài khoản khác bị từ chối kể cả khi biết ID. |
+| AC-118 | Hai thiết bị sửa cùng phiên bản khi offline rồi kết nối lại | Đọc được bản lưu offline. Khi xung đột, giữ cả hai phiên bản để chọn, không tự ghi đè. |
+| AC-119 | Xóa một chuyến đồng bộ sau xác nhận rồi kết nối lại máy có bản cũ | Bản cũ không tự khôi phục chuyến đã xóa. Tiếp tục chặn xóa chuyến đang mở theo AC-092. |
+| AC-120 | Hỏi giá hoặc giờ của POI có dữ liệu thiếu hoặc ước lượng | Trả lời đúng điểm, nêu rõ phần ước lượng hoặc chưa biết. Không tự gán miễn phí hoặc mở cả ngày. |
+| AC-121 | Yêu cầu đổi điểm bằng chat | Hiện khác biệt và dự toán mới. Chặn xác nhận khi còn xung đột cứng hoặc chưa xác định. Chỉ áp dụng sau kiểm tra và xác nhận hợp lệ. |
+| AC-122 | Hủy đề xuất, AI lỗi hoặc trả về ID ngoài catalog | Không sửa lịch đã lưu. Hiển thị lý do khi lỗi và cho thử lại. |
+
 ## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
 
 Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.

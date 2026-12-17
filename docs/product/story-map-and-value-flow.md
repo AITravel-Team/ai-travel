@@ -14,6 +14,16 @@ amendment_record: PO-2026-12-07-01
 
 # Task05 — User Story Map & Value Flow
 
+## Hành trình mở rộng
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+- **Tài khoản** — Cá nhân → đăng ký hoặc đăng nhập → cập nhật hồ sơ → đăng xuất. Có thể bỏ qua để dùng chế độ khách.
+- **Chuyến đi** — Lưu trên máy → chọn chuyến đồng bộ → mở trên máy khác → xử lý khác biệt nếu đã sửa ở cả hai máy.
+- **Trợ lý** — Chi tiết địa điểm hoặc Timeline → đặt câu hỏi → xem trả lời → nếu yêu cầu sửa lịch, xem khác biệt → kiểm tra → xác nhận hoặc bỏ thay đổi.
+
+Đề xuất làm tài khoản trước hồ sơ và đồng bộ. Hỏi đáp POI có thể phát triển riêng. Chỉnh lịch qua chat phụ thuộc luồng kiểm tra hiện tại.
+
 ## Hướng hiện hành — điều chỉnh theo người dùng 07/12/2026
 
 Áp dụng [PO-2026-12-07-01](decision-log.md#po-2026-12-07-01) cho các phần giao diện/ngân sách dưới đây. Quyết định mới thay phần mô tả cũ mâu thuẫn đúng phạm vi này; không biến toàn bộ tài liệu hoặc kết quả kiểm thử cũ thành đã nghiệm thu.

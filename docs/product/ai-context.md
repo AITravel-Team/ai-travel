@@ -5,6 +5,12 @@ updated: 2026-12-12
 
 # AI Travel — AI Context
 
+## Hướng mở rộng tài khoản và trợ lý
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+D03/D04 áp dụng cho MVP gốc. Khi làm FR-034–037, đọc [quyết định phạm vi](./decision-log.md#account-chat-scope). Giữ chế độ khách, không tự tải lịch lên máy chủ và không cho AI sửa trực tiếp lịch đã lưu.
+
 ## Map utilities — GeoJSON người dùng
 
 [FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../testing/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.

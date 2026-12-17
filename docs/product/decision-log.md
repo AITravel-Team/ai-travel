@@ -776,3 +776,11 @@ PO xác nhận AC-089 và AC-092 ngày 13/12/2026. Tên chuyến đi bỏ khoả
 - AC-109. Dự phòng 10 phút mỗi chặng, đủ đúng biên thì đạt, thiếu thì cảnh báo. Thiếu nguồn hoặc sai phương tiện thì chưa xác định. Giữ các chặn an toàn.
 
 Quyết định chốt expected. Kết quả pilot và cấu hình triển khai cần bằng chứng riêng.
+
+<a id="account-chat-scope"></a>
+
+## 2026-12-16 — Mở rộng tài liệu sau MVP
+
+Theo yêu cầu M01, bổ sung đăng ký/đăng nhập, hồ sơ cá nhân, đồng bộ chuyến đi qua MySQL và chatbot tư vấn, hỗ trợ chỉnh lịch. D03/D04 vẫn mô tả MVP gốc. Phạm vi lần này là tài liệu. Các quy tắc chi tiết, bao gồm khôi phục mật khẩu, xử lý xung đột và quyền riêng tư, là đề xuất chờ duyệt. Chưa phê duyệt schema, migration, dịch vụ bên ngoài hoặc phát hành.
+
+Truy vết qua [PRD](./prd.md), [FR-034–037](./prd-functional-requirements.md#account-chat-fr), [hành trình](./story-map-and-value-flow.md), [US-030–036](./user-stories.md) và [AC-112–122](./acceptance-criteria.md).
