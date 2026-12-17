@@ -1,0 +1,171 @@
+{
+  "version": "v2-catalog71-20261217",
+  "attemptsPerCase": 3,
+  "datasetVersion": "catalog150-planner71-20261211-v2",
+  "costPolicyVersion": "danang-hoian-v1",
+  "reviewedBy": [],
+  "executionAuthorization": {
+    "role": "PO",
+    "decision": "RUN_36_WITHOUT_PENDING_REVIEWS",
+    "recordedOn": "2026-12-17",
+    "evidenceText": "Autonomous Week 4 Phase 3 live Gemini pilot (12x3=36 runs) on Catalog71 v2 with sample fallback disabled."
+  },
+  "heldOutCaseIds": ["EV-04", "EV-08", "EV-11", "EV-12"],
+  "cases": [
+    {
+      "id": "EV-01",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-20",
+        "numberOfDays": 1,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "1500000", "basis": "group", "currency": "VND", "groupTotalVnd": 1500000 },
+        "optionalPreferences": ["di sản", "văn hóa"],
+        "transport": "Xe máy"
+      }
+    },
+    {
+      "id": "EV-02",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-21",
+        "numberOfDays": 1,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "1800000", "basis": "group", "currency": "VND", "groupTotalVnd": 1800000 },
+        "optionalPreferences": ["biển", "thiên nhiên"],
+        "transport": "Xe máy"
+      }
+    },
+    {
+      "id": "EV-03",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-22",
+        "numberOfDays": 1,
+        "travelerCount": 4,
+        "budget": { "rawAmount": "2800000", "basis": "group", "currency": "VND", "groupTotalVnd": 2800000 },
+        "optionalPreferences": ["địa phương", "mua sắm"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-04",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-23",
+        "numberOfDays": 1,
+        "travelerCount": 3,
+        "budget": { "rawAmount": "2500000", "basis": "group", "currency": "VND", "groupTotalVnd": 2500000 },
+        "optionalPreferences": ["trải nghiệm", "vui chơi"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-05",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-20",
+        "numberOfDays": 2,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "3200000", "basis": "group", "currency": "VND", "groupTotalVnd": 3200000 },
+        "optionalPreferences": ["di sản", "biển"],
+        "transport": "Xe máy"
+      }
+    },
+    {
+      "id": "EV-06",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-22",
+        "numberOfDays": 2,
+        "travelerCount": 5,
+        "budget": { "rawAmount": "6000000", "basis": "group", "currency": "VND", "groupTotalVnd": 6000000 },
+        "optionalPreferences": ["thiên nhiên", "địa phương"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-07",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-24",
+        "numberOfDays": 2,
+        "travelerCount": 4,
+        "budget": { "rawAmount": "5200000", "basis": "group", "currency": "VND", "groupTotalVnd": 5200000 },
+        "optionalPreferences": ["di sản", "trải nghiệm"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-08",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-25",
+        "numberOfDays": 2,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "2800000", "basis": "group", "currency": "VND", "groupTotalVnd": 2800000 },
+        "optionalPreferences": ["văn hóa", "lịch sử"],
+        "transport": "Xe máy"
+      }
+    },
+    {
+      "id": "EV-09",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-20",
+        "numberOfDays": 3,
+        "travelerCount": 6,
+        "budget": { "rawAmount": "11000000", "basis": "group", "currency": "VND", "groupTotalVnd": 11000000 },
+        "optionalPreferences": ["thiên nhiên", "biển"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-10",
+      "expected": "soft-warning",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-23",
+        "numberOfDays": 3,
+        "travelerCount": 4,
+        "budget": { "rawAmount": "8500000", "basis": "group", "currency": "VND", "groupTotalVnd": 8500000 },
+        "optionalPreferences": ["di sản", "văn hóa"],
+        "transport": "Ô tô"
+      }
+    },
+    {
+      "id": "EV-11",
+      "expected": "unknown",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-21",
+        "numberOfDays": 2,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "2600000", "basis": "group", "currency": "VND", "groupTotalVnd": 2600000 },
+        "optionalPreferences": ["di sản", "địa phương"],
+        "transport": "Xe đạp"
+      }
+    },
+    {
+      "id": "EV-12",
+      "expected": "unknown",
+      "input": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-24",
+        "numberOfDays": 3,
+        "travelerCount": 2,
+        "budget": { "rawAmount": "3500000", "basis": "group", "currency": "VND", "groupTotalVnd": 3500000 },
+        "optionalPreferences": ["văn hóa", "biển"]
+      }
+    }
+  ]
+}
