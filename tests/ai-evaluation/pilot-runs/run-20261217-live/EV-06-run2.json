@@ -1,0 +1,285 @@
+{
+  "lockHash": "c0b479d223aaa38587832ed62bd995a5022e31e8cb9f475c56a4dd47e99e0d7a",
+  "jobId": "EV-06-run2",
+  "caseId": "EV-06",
+  "round": 2,
+  "heldOut": false,
+  "expected": "soft-warning",
+  "recordedAt": "2026-12-17T07:46:27.696Z",
+  "elapsedMs": 7747,
+  "request": {
+    "requestId": "327b12c9-e10f-4744-9c01-210409506e4e",
+    "datasetVersion": "catalog150-planner71-20261211-v2",
+    "tripInput": {
+      "region": "Đà Nẵng – Hội An",
+      "startDate": "2026-12-22",
+      "numberOfDays": 2,
+      "travelerCount": 5,
+      "budget": {
+        "rawAmount": "6000000",
+        "basis": "group",
+        "currency": "VND",
+        "groupTotalVnd": 6000000
+      },
+      "optionalPreferences": [
+        "thiên nhiên",
+        "địa phương"
+      ],
+      "transport": "Ô tô"
+    }
+  },
+  "error": "AI_GENERATION_FAILED",
+  "telemetry": [
+    {
+      "tag": "[PlannerSelection]",
+      "value": {
+        "requestId": "327b12c9-e10f-4744-9c01-210409506e4e",
+        "catalogCount": 71,
+        "candidateCount": 69,
+        "candidateIds": [
+          "catalog150-001",
+          "catalog150-003",
+          "catalog150-004",
+          "catalog150-005",
+          "catalog150-006",
+          "catalog150-008",
+          "catalog150-009",
+          "catalog150-016",
+          "catalog150-017",
+          "catalog150-019",
+          "catalog150-021",
+          "catalog150-022",
+          "catalog150-023",
+          "catalog150-024",
+          "catalog150-025",
+          "catalog150-026",
+          "catalog150-027",
+          "catalog150-028",
+          "catalog150-030",
+          "catalog150-033",
+          "catalog150-034",
+          "catalog150-035",
+          "catalog150-036",
+          "catalog150-037",
+          "catalog150-038",
+          "catalog150-039",
+          "catalog150-040",
+          "catalog150-042",
+          "catalog150-057",
+          "catalog150-059",
+          "catalog150-060",
+          "catalog150-062",
+          "catalog150-066",
+          "catalog150-072",
+          "catalog150-075",
+          "catalog150-076",
+          "catalog150-077",
+          "catalog150-079",
+          "catalog150-080",
+          "catalog150-081",
+          "catalog150-083",
+          "catalog150-086",
+          "catalog150-087",
+          "catalog150-088",
+          "catalog150-089",
+          "catalog150-090",
+          "catalog150-091",
+          "catalog150-094",
+          "catalog150-095",
+          "catalog150-096",
+          "catalog150-097",
+          "catalog150-099",
+          "catalog150-101",
+          "catalog150-102",
+          "catalog150-103",
+          "catalog150-104",
+          "catalog150-105",
+          "catalog150-106",
+          "catalog150-107",
+          "catalog150-109",
+          "catalog150-111",
+          "catalog150-113",
+          "catalog150-117",
+          "catalog150-120",
+          "catalog150-130",
+          "catalog150-131",
+          "catalog150-134",
+          "catalog150-140",
+          "catalog150-144"
+        ]
+      }
+    },
+    {
+      "tag": "[PlannerTokens]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "candidateCount": 69,
+        "mode": "full",
+        "inputTokens": 19433,
+        "countMethod": "gemini_countTokens",
+        "inputBudget": 65536,
+        "reservedTokens": 24041
+      }
+    },
+    {
+      "tag": "[PlannerUsage]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 1859,
+        "usage": null
+      }
+    },
+    {
+      "tag": "[PlannerQuota]",
+      "value": {
+        "dailyRequestsUsed": 21,
+        "dailyRequestLimit": 100,
+        "dailyTokensCharged": 431201,
+        "dailyTokenLimit": 1000000,
+        "reservedTokens": 24041,
+        "chargedTokens": 24041,
+        "usageReconciled": false
+      }
+    },
+    {
+      "tag": "[PlannerRecovery]",
+      "value": {
+        "requestId": "327b12c9-e10f-4744-9c01-210409506e4e",
+        "provider": "gemini",
+        "attempt": 1,
+        "maxAttempts": 2,
+        "category": "PROVIDER_FAILURE",
+        "detail": "Gemini API returned HTTP 503",
+        "transient": true
+      }
+    },
+    {
+      "tag": "[PlannerSelection]",
+      "value": {
+        "requestId": "327b12c9-e10f-4744-9c01-210409506e4e",
+        "catalogCount": 71,
+        "candidateCount": 69,
+        "candidateIds": [
+          "catalog150-001",
+          "catalog150-003",
+          "catalog150-004",
+          "catalog150-005",
+          "catalog150-006",
+          "catalog150-008",
+          "catalog150-009",
+          "catalog150-016",
+          "catalog150-017",
+          "catalog150-019",
+          "catalog150-021",
+          "catalog150-022",
+          "catalog150-023",
+          "catalog150-024",
+          "catalog150-025",
+          "catalog150-026",
+          "catalog150-027",
+          "catalog150-028",
+          "catalog150-030",
+          "catalog150-033",
+          "catalog150-034",
+          "catalog150-035",
+          "catalog150-036",
+          "catalog150-037",
+          "catalog150-038",
+          "catalog150-039",
+          "catalog150-040",
+          "catalog150-042",
+          "catalog150-057",
+          "catalog150-059",
+          "catalog150-060",
+          "catalog150-062",
+          "catalog150-066",
+          "catalog150-072",
+          "catalog150-075",
+          "catalog150-076",
+          "catalog150-077",
+          "catalog150-079",
+          "catalog150-080",
+          "catalog150-081",
+          "catalog150-083",
+          "catalog150-086",
+          "catalog150-087",
+          "catalog150-088",
+          "catalog150-089",
+          "catalog150-090",
+          "catalog150-091",
+          "catalog150-094",
+          "catalog150-095",
+          "catalog150-096",
+          "catalog150-097",
+          "catalog150-099",
+          "catalog150-101",
+          "catalog150-102",
+          "catalog150-103",
+          "catalog150-104",
+          "catalog150-105",
+          "catalog150-106",
+          "catalog150-107",
+          "catalog150-109",
+          "catalog150-111",
+          "catalog150-113",
+          "catalog150-117",
+          "catalog150-120",
+          "catalog150-130",
+          "catalog150-131",
+          "catalog150-134",
+          "catalog150-140",
+          "catalog150-144"
+        ]
+      }
+    },
+    {
+      "tag": "[PlannerTokens]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "candidateCount": 69,
+        "mode": "full",
+        "inputTokens": 19563,
+        "countMethod": "gemini_countTokens",
+        "inputBudget": 65536,
+        "reservedTokens": 24171
+      }
+    },
+    {
+      "tag": "[PlannerUsage]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 4908,
+        "usage": null
+      }
+    },
+    {
+      "tag": "[PlannerQuota]",
+      "value": {
+        "dailyRequestsUsed": 22,
+        "dailyRequestLimit": 100,
+        "dailyTokensCharged": 455372,
+        "dailyTokenLimit": 1000000,
+        "reservedTokens": 24171,
+        "chargedTokens": 24171,
+        "usageReconciled": false
+      }
+    },
+    {
+      "tag": "[PlannerRecovery]",
+      "value": {
+        "requestId": "327b12c9-e10f-4744-9c01-210409506e4e",
+        "provider": "gemini",
+        "attempt": 2,
+        "maxAttempts": 2,
+        "category": "PROVIDER_FAILURE",
+        "detail": "Gemini API returned HTTP 503",
+        "transient": true
+      }
+    }
+  ],
+  "recordHash": "422214e1a56bc8f2c9e0c0161dcfe182f1f369896f226751cd03ed184fa0d3af"
+}

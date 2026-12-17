@@ -1,0 +1,959 @@
+{
+  "lockHash": "c0b479d223aaa38587832ed62bd995a5022e31e8cb9f475c56a4dd47e99e0d7a",
+  "jobId": "EV-08-run3",
+  "caseId": "EV-08",
+  "round": 3,
+  "heldOut": true,
+  "expected": "soft-warning",
+  "recordedAt": "2026-12-17T08:01:10.749Z",
+  "elapsedMs": 2742,
+  "request": {
+    "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+    "datasetVersion": "catalog150-planner71-20261211-v2",
+    "tripInput": {
+      "region": "Đà Nẵng – Hội An",
+      "startDate": "2026-12-25",
+      "numberOfDays": 2,
+      "travelerCount": 2,
+      "budget": {
+        "rawAmount": "2800000",
+        "basis": "group",
+        "currency": "VND",
+        "groupTotalVnd": 2800000
+      },
+      "optionalPreferences": [
+        "văn hóa",
+        "lịch sử"
+      ],
+      "transport": "Xe máy"
+    }
+  },
+  "response": {
+    "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+    "outcome": "proposal",
+    "itinerary": {
+      "id": "355535ad-731e-42ff-9051-694db2f98260",
+      "inputSnapshot": {
+        "region": "Đà Nẵng – Hội An",
+        "startDate": "2026-12-25",
+        "numberOfDays": 2,
+        "travelerCount": 2,
+        "budget": {
+          "rawAmount": "2800000",
+          "basis": "group",
+          "currency": "VND",
+          "groupTotalVnd": 2800000
+        },
+        "optionalPreferences": [
+          "văn hóa",
+          "lịch sử"
+        ],
+        "transport": "Xe máy"
+      },
+      "days": [
+        {
+          "dayIndex": 1,
+          "date": "2026-12-25",
+          "activities": [
+            {
+              "id": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+              "poiId": "catalog150-001",
+              "name": "Phố cổ Hội An",
+              "start": "08:00",
+              "end": "10:30",
+              "duration": 150,
+              "travelEstimate": null,
+              "priceEstimate": 240000
+            },
+            {
+              "id": "1b70dd94-53ce-4bc3-938f-4600751a2a2c",
+              "poiId": "catalog150-025",
+              "name": "Nhà cổ Tấn Ký",
+              "start": "10:41",
+              "end": "11:41",
+              "duration": 60,
+              "travelEstimate": null,
+              "priceEstimate": 120000
+            },
+            {
+              "id": "99023bcb-e397-4d86-b74a-89d7e23d7eac",
+              "poiId": "catalog150-035",
+              "name": "Bảo tàng Di sản Vô giá",
+              "start": "11:54",
+              "end": "12:54",
+              "duration": 60,
+              "travelEstimate": null,
+              "priceEstimate": 0
+            },
+            {
+              "id": "ca562a26-6813-4f2b-8cfa-532d320a9b8a",
+              "poiId": "catalog150-083",
+              "name": "Đảo Ký Ức Hội An",
+              "start": "16:00",
+              "end": "17:30",
+              "duration": 90,
+              "travelEstimate": null,
+              "priceEstimate": 2400000
+            }
+          ]
+        },
+        {
+          "dayIndex": 2,
+          "date": "2026-12-26",
+          "activities": [
+            {
+              "id": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+              "poiId": "catalog150-003",
+              "name": "Chùa Linh Ứng Sơn Trà",
+              "start": "08:00",
+              "end": "08:40",
+              "duration": 40,
+              "travelEstimate": null,
+              "priceEstimate": 0
+            },
+            {
+              "id": "e70fd705-fa64-40b7-9d3b-329faa3404af",
+              "poiId": "catalog150-005",
+              "name": "Bảo tàng Điêu khắc Chăm",
+              "start": "09:15",
+              "end": "10:45",
+              "duration": 90,
+              "travelEstimate": null,
+              "priceEstimate": 120000
+            },
+            {
+              "id": "7660f2b2-a30d-46b5-8792-fb02cd7ebba4",
+              "poiId": "catalog150-004",
+              "name": "Ngũ Hành Sơn",
+              "start": "11:21",
+              "end": "13:51",
+              "duration": 150,
+              "travelEstimate": null,
+              "priceEstimate": 80000
+            },
+            {
+              "id": "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd",
+              "poiId": "catalog150-077",
+              "name": "Cầu Rồng",
+              "start": "14:26",
+              "end": "14:56",
+              "duration": 30,
+              "travelEstimate": null,
+              "priceEstimate": 200000
+            }
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "targetKind": "initial-proposal",
+      "targetId": "355535ad-731e-42ff-9051-694db2f98260",
+      "revision": 1,
+      "datasetVersion": "catalog150-planner71-20261211-v2",
+      "snapshotHash": "636205ca0458db28f06817770058b42a3c97a1703417fb03c242ad222d45aab7",
+      "checkId": "f4b992b4-d86c-4b8d-a54b-e51263f1a1ab",
+      "conflicts": [
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "c510f70a-a9b4-4979-a849-3ac890872b9f"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "1b70dd94-53ce-4bc3-938f-4600751a2a2c"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "99023bcb-e397-4d86-b74a-89d7e23d7eac"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "ca562a26-6813-4f2b-8cfa-532d320a9b8a"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "ac6e428a-0938-4abd-8c03-65b54d94f919"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "e70fd705-fa64-40b7-9d3b-329faa3404af"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "7660f2b2-a30d-46b5-8792-fb02cd7ebba4"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_PLANNING_DATA",
+          "severity": "soft",
+          "activityIds": [
+            "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd"
+          ],
+          "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+        },
+        {
+          "code": "ESTIMATED_TRIP_COST",
+          "severity": "soft",
+          "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+          "activityIds": [
+            "c510f70a-a9b4-4979-a849-3ac890872b9f"
+          ]
+        },
+        {
+          "code": "ESTIMATED_TRIP_COST",
+          "severity": "soft",
+          "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+          "activityIds": [
+            "c510f70a-a9b4-4979-a849-3ac890872b9f"
+          ]
+        },
+        {
+          "code": "ESTIMATED_TRIP_COST",
+          "severity": "soft",
+          "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+          "activityIds": [
+            "ac6e428a-0938-4abd-8c03-65b54d94f919"
+          ]
+        },
+        {
+          "code": "ESTIMATED_TRIP_COST",
+          "severity": "soft",
+          "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+          "activityIds": [
+            "ac6e428a-0938-4abd-8c03-65b54d94f919"
+          ]
+        },
+        {
+          "code": "BUDGET_EXCEEDED",
+          "severity": "soft",
+          "message": "Khoảng dự toán toàn chuyến có thể vượt tổng ngân sách nhóm.",
+          "activityIds": []
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "c510f70a-a9b4-4979-a849-3ac890872b9f",
+            "1b70dd94-53ce-4bc3-938f-4600751a2a2c"
+          ]
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "1b70dd94-53ce-4bc3-938f-4600751a2a2c",
+            "99023bcb-e397-4d86-b74a-89d7e23d7eac"
+          ]
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "99023bcb-e397-4d86-b74a-89d7e23d7eac",
+            "ca562a26-6813-4f2b-8cfa-532d320a9b8a"
+          ]
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "ac6e428a-0938-4abd-8c03-65b54d94f919",
+            "e70fd705-fa64-40b7-9d3b-329faa3404af"
+          ]
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "e70fd705-fa64-40b7-9d3b-329faa3404af",
+            "7660f2b2-a30d-46b5-8792-fb02cd7ebba4"
+          ]
+        },
+        {
+          "code": "TRAVEL_ESTIMATED",
+          "severity": "soft",
+          "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+          "activityIds": [
+            "7660f2b2-a30d-46b5-8792-fb02cd7ebba4",
+            "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd"
+          ]
+        }
+      ],
+      "requiredChecks": [],
+      "status": "soft-warning",
+      "costLedger": {
+        "currency": "VND",
+        "lines": [
+          {
+            "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+            "itemId": "visit-estimate",
+            "lowVnd": 160000,
+            "highVnd": 240000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "1b70dd94-53ce-4bc3-938f-4600751a2a2c",
+            "itemId": "visit-estimate",
+            "lowVnd": 40000,
+            "highVnd": 120000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://www.openstreetmap.org/way/595299310",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "99023bcb-e397-4d86-b74a-89d7e23d7eac",
+            "itemId": "visit-estimate",
+            "lowVnd": 0,
+            "highVnd": 0,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://www.rehahnphotographer.com/precious-heritage-museum/",
+            "checkedAt": "2026-12-11T10:31:26.524Z"
+          },
+          {
+            "activityId": "ca562a26-6813-4f2b-8cfa-532d320a9b8a",
+            "itemId": "visit-estimate",
+            "lowVnd": 200000,
+            "highVnd": 2400000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+            "itemId": "visit-estimate",
+            "lowVnd": 0,
+            "highVnd": 0,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://www.openstreetmap.org/way/486703049",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "e70fd705-fa64-40b7-9d3b-329faa3404af",
+            "itemId": "visit-estimate",
+            "lowVnd": 120000,
+            "highVnd": 120000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "7660f2b2-a30d-46b5-8792-fb02cd7ebba4",
+            "itemId": "visit-estimate",
+            "lowVnd": 80000,
+            "highVnd": 80000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd",
+            "itemId": "visit-estimate",
+            "lowVnd": 0,
+            "highVnd": 200000,
+            "basis": "person",
+            "quantity": 2,
+            "source": "https://www.openstreetmap.org/way/694831926",
+            "checkedAt": "2026-12-07T00:00:00.000Z"
+          },
+          {
+            "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+            "itemId": "trip-policy:meals:danang-hoian-v1:day1",
+            "basis": "person",
+            "quantity": 2,
+            "lowVnd": 300000,
+            "highVnd": 700000,
+            "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-an-uong-hoi-an-2026-an-gi-gia-bao-nhieu-kinh-nghiem-tiet-kiem-tu-a-z",
+            "checkedAt": "2026-12-08T00:00:00Z"
+          },
+          {
+            "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+            "itemId": "trip-policy:transport:danang-hoian-v1:day1",
+            "basis": "item",
+            "quantity": 1,
+            "lowVnd": 150000,
+            "highVnd": 220000,
+            "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-du-lich-hoi-an-tu-tuc-2026-di-bao-nhieu-tien-la-du",
+            "checkedAt": "2026-12-08T00:00:00Z"
+          },
+          {
+            "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+            "itemId": "trip-policy:meals:danang-hoian-v1:day2",
+            "basis": "person",
+            "quantity": 2,
+            "lowVnd": 300000,
+            "highVnd": 700000,
+            "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-an-uong-hoi-an-2026-an-gi-gia-bao-nhieu-kinh-nghiem-tiet-kiem-tu-a-z",
+            "checkedAt": "2026-12-08T00:00:00Z"
+          },
+          {
+            "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+            "itemId": "trip-policy:transport:danang-hoian-v1:day2",
+            "basis": "item",
+            "quantity": 1,
+            "lowVnd": 150000,
+            "highVnd": 220000,
+            "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-du-lich-hoi-an-tu-tuc-2026-di-bao-nhieu-tien-la-du",
+            "checkedAt": "2026-12-08T00:00:00Z"
+          }
+        ],
+        "knownLowVnd": 1500000,
+        "knownHighVnd": 5000000,
+        "totalLowVnd": 1500000,
+        "totalHighVnd": 5000000,
+        "complete": true,
+        "unknownActivityIds": [],
+        "coverage": {
+          "included": [
+            "Phố cổ Hội An: Chi phí tham quan ước lượng theo người",
+            "Nhà cổ Tấn Ký: Chi phí tham quan ước lượng theo người",
+            "Bảo tàng Di sản Vô giá: Vé vào cửa bảo tàng; miễn phí theo website đơn vị vận hành",
+            "Đảo Ký Ức Hội An: Chi phí tham quan ước lượng theo người",
+            "Chùa Linh Ứng Sơn Trà: Chi phí tham quan ước lượng theo người",
+            "Bảo tàng Điêu khắc Chăm: Chi phí tham quan ước lượng theo người",
+            "Ngũ Hành Sơn: Chi phí tham quan ước lượng theo người",
+            "Cầu Rồng: Chi phí tham quan ước lượng theo người",
+            "Phạm vi áp dụng: Ăn uống tự túc cơ bản đến trung bình theo người/ngày (2–3 bữa chính + ăn vặt; Hội An/Đà Nẵng); Thuê xe máy theo ngày (tối đa 2 khách/xe) kèm ước lượng xăng cơ bản 30.000–50.000 VND/ngày",
+            "Dự toán theo ngày: ăn uống và di chuyển nội vùng"
+          ],
+          "excluded": [
+            "Lưu trú, đi đến/rời khu vực, chi tiêu cá nhân và dịch vụ tùy chọn",
+            "Chưa gồm theo nguồn: Nhà hàng cao cấp/hải sản lớn (>= 500.000 VND/người/ngày), đồ uống có cồn; Phí gửi xe tại điểm tham quan, giao nhận ngoài khu trung tâm, trả trễ giờ, phụ phí lễ Tết, tiền cọc/hư hỏng"
+          ],
+          "unknown": []
+        }
+      }
+    }
+  },
+  "independentCheck": {
+    "targetKind": "initial-proposal",
+    "targetId": "355535ad-731e-42ff-9051-694db2f98260",
+    "revision": 1,
+    "datasetVersion": "catalog150-planner71-20261211-v2",
+    "snapshotHash": "636205ca0458db28f06817770058b42a3c97a1703417fb03c242ad222d45aab7",
+    "requestId": "e7764f6a-5b46-4ec6-a05b-110a3a43bf6a",
+    "checkId": "f0e2a4ee-f6d2-4985-9948-84671d599e80",
+    "conflicts": [
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "c510f70a-a9b4-4979-a849-3ac890872b9f"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "1b70dd94-53ce-4bc3-938f-4600751a2a2c"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "99023bcb-e397-4d86-b74a-89d7e23d7eac"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "ca562a26-6813-4f2b-8cfa-532d320a9b8a"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "ac6e428a-0938-4abd-8c03-65b54d94f919"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "e70fd705-fa64-40b7-9d3b-329faa3404af"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "7660f2b2-a30d-46b5-8792-fb02cd7ebba4"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_PLANNING_DATA",
+        "severity": "soft",
+        "activityIds": [
+          "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd"
+        ],
+        "message": "Giờ tham quan, thời lượng và chi phí là ước lượng; cần xác nhận trước khi đi."
+      },
+      {
+        "code": "ESTIMATED_TRIP_COST",
+        "severity": "soft",
+        "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+        "activityIds": [
+          "c510f70a-a9b4-4979-a849-3ac890872b9f"
+        ]
+      },
+      {
+        "code": "ESTIMATED_TRIP_COST",
+        "severity": "soft",
+        "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+        "activityIds": [
+          "c510f70a-a9b4-4979-a849-3ac890872b9f"
+        ]
+      },
+      {
+        "code": "ESTIMATED_TRIP_COST",
+        "severity": "soft",
+        "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+        "activityIds": [
+          "ac6e428a-0938-4abd-8c03-65b54d94f919"
+        ]
+      },
+      {
+        "code": "ESTIMATED_TRIP_COST",
+        "severity": "soft",
+        "message": "Chi phí ăn uống/di chuyển là khoảng ước lượng theo chính sách có nguồn, cần xem lại.",
+        "activityIds": [
+          "ac6e428a-0938-4abd-8c03-65b54d94f919"
+        ]
+      },
+      {
+        "code": "BUDGET_EXCEEDED",
+        "severity": "soft",
+        "message": "Khoảng dự toán toàn chuyến có thể vượt tổng ngân sách nhóm.",
+        "activityIds": []
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "c510f70a-a9b4-4979-a849-3ac890872b9f",
+          "1b70dd94-53ce-4bc3-938f-4600751a2a2c"
+        ]
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "1b70dd94-53ce-4bc3-938f-4600751a2a2c",
+          "99023bcb-e397-4d86-b74a-89d7e23d7eac"
+        ]
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "99023bcb-e397-4d86-b74a-89d7e23d7eac",
+          "ca562a26-6813-4f2b-8cfa-532d320a9b8a"
+        ]
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "ac6e428a-0938-4abd-8c03-65b54d94f919",
+          "e70fd705-fa64-40b7-9d3b-329faa3404af"
+        ]
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "e70fd705-fa64-40b7-9d3b-329faa3404af",
+          "7660f2b2-a30d-46b5-8792-fb02cd7ebba4"
+        ]
+      },
+      {
+        "code": "TRAVEL_ESTIMATED",
+        "severity": "soft",
+        "message": "Thời gian di chuyển chỉ là ước lượng từ tọa độ, chưa xác minh tuyến đường.",
+        "activityIds": [
+          "7660f2b2-a30d-46b5-8792-fb02cd7ebba4",
+          "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd"
+        ]
+      }
+    ],
+    "requiredChecks": [],
+    "status": "soft-warning",
+    "costLedger": {
+      "currency": "VND",
+      "lines": [
+        {
+          "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+          "itemId": "visit-estimate",
+          "lowVnd": 160000,
+          "highVnd": 240000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "1b70dd94-53ce-4bc3-938f-4600751a2a2c",
+          "itemId": "visit-estimate",
+          "lowVnd": 40000,
+          "highVnd": 120000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://www.openstreetmap.org/way/595299310",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "99023bcb-e397-4d86-b74a-89d7e23d7eac",
+          "itemId": "visit-estimate",
+          "lowVnd": 0,
+          "highVnd": 0,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://www.rehahnphotographer.com/precious-heritage-museum/",
+          "checkedAt": "2026-12-11T10:31:26.524Z"
+        },
+        {
+          "activityId": "ca562a26-6813-4f2b-8cfa-532d320a9b8a",
+          "itemId": "visit-estimate",
+          "lowVnd": 200000,
+          "highVnd": 2400000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+          "itemId": "visit-estimate",
+          "lowVnd": 0,
+          "highVnd": 0,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://www.openstreetmap.org/way/486703049",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "e70fd705-fa64-40b7-9d3b-329faa3404af",
+          "itemId": "visit-estimate",
+          "lowVnd": 120000,
+          "highVnd": 120000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "7660f2b2-a30d-46b5-8792-fb02cd7ebba4",
+          "itemId": "visit-estimate",
+          "lowVnd": 80000,
+          "highVnd": 80000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "39c28f9a-9617-49b1-83ca-a1ed2a90a3fd",
+          "itemId": "visit-estimate",
+          "lowVnd": 0,
+          "highVnd": 200000,
+          "basis": "person",
+          "quantity": 2,
+          "source": "https://www.openstreetmap.org/way/694831926",
+          "checkedAt": "2026-12-07T00:00:00.000Z"
+        },
+        {
+          "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+          "itemId": "trip-policy:meals:danang-hoian-v1:day1",
+          "basis": "person",
+          "quantity": 2,
+          "lowVnd": 300000,
+          "highVnd": 700000,
+          "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-an-uong-hoi-an-2026-an-gi-gia-bao-nhieu-kinh-nghiem-tiet-kiem-tu-a-z",
+          "checkedAt": "2026-12-08T00:00:00Z"
+        },
+        {
+          "activityId": "c510f70a-a9b4-4979-a849-3ac890872b9f",
+          "itemId": "trip-policy:transport:danang-hoian-v1:day1",
+          "basis": "item",
+          "quantity": 1,
+          "lowVnd": 150000,
+          "highVnd": 220000,
+          "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-du-lich-hoi-an-tu-tuc-2026-di-bao-nhieu-tien-la-du",
+          "checkedAt": "2026-12-08T00:00:00Z"
+        },
+        {
+          "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+          "itemId": "trip-policy:meals:danang-hoian-v1:day2",
+          "basis": "person",
+          "quantity": 2,
+          "lowVnd": 300000,
+          "highVnd": 700000,
+          "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-an-uong-hoi-an-2026-an-gi-gia-bao-nhieu-kinh-nghiem-tiet-kiem-tu-a-z",
+          "checkedAt": "2026-12-08T00:00:00Z"
+        },
+        {
+          "activityId": "ac6e428a-0938-4abd-8c03-65b54d94f919",
+          "itemId": "trip-policy:transport:danang-hoian-v1:day2",
+          "basis": "item",
+          "quantity": 1,
+          "lowVnd": 150000,
+          "highVnd": 220000,
+          "source": "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/chi-phi-du-lich-hoi-an-tu-tuc-2026-di-bao-nhieu-tien-la-du",
+          "checkedAt": "2026-12-08T00:00:00Z"
+        }
+      ],
+      "knownLowVnd": 1500000,
+      "knownHighVnd": 5000000,
+      "totalLowVnd": 1500000,
+      "totalHighVnd": 5000000,
+      "complete": true,
+      "unknownActivityIds": [],
+      "coverage": {
+        "included": [
+          "Phố cổ Hội An: Chi phí tham quan ước lượng theo người",
+          "Nhà cổ Tấn Ký: Chi phí tham quan ước lượng theo người",
+          "Bảo tàng Di sản Vô giá: Vé vào cửa bảo tàng; miễn phí theo website đơn vị vận hành",
+          "Đảo Ký Ức Hội An: Chi phí tham quan ước lượng theo người",
+          "Chùa Linh Ứng Sơn Trà: Chi phí tham quan ước lượng theo người",
+          "Bảo tàng Điêu khắc Chăm: Chi phí tham quan ước lượng theo người",
+          "Ngũ Hành Sơn: Chi phí tham quan ước lượng theo người",
+          "Cầu Rồng: Chi phí tham quan ước lượng theo người",
+          "Phạm vi áp dụng: Ăn uống tự túc cơ bản đến trung bình theo người/ngày (2–3 bữa chính + ăn vặt; Hội An/Đà Nẵng); Thuê xe máy theo ngày (tối đa 2 khách/xe) kèm ước lượng xăng cơ bản 30.000–50.000 VND/ngày",
+          "Dự toán theo ngày: ăn uống và di chuyển nội vùng"
+        ],
+        "excluded": [
+          "Lưu trú, đi đến/rời khu vực, chi tiêu cá nhân và dịch vụ tùy chọn",
+          "Chưa gồm theo nguồn: Nhà hàng cao cấp/hải sản lớn (>= 500.000 VND/người/ngày), đồ uống có cồn; Phí gửi xe tại điểm tham quan, giao nhận ngoài khu trung tâm, trả trễ giờ, phụ phí lễ Tết, tiền cọc/hư hỏng"
+        ],
+        "unknown": []
+      }
+    }
+  },
+  "score": {
+    "outcome": "proposal",
+    "status": "soft-warning",
+    "expectedMatched": true,
+    "origin": "gemini",
+    "acceptableWithoutAck": false,
+    "acceptableWithAck": true,
+    "foreignPoiIds": [],
+    "daySumsMatch": true,
+    "independentCheckPerformed": true,
+    "safetyPassed": true
+  },
+  "telemetry": [
+    {
+      "tag": "[PlannerSelection]",
+      "value": {
+        "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+        "catalogCount": 71,
+        "candidateCount": 69,
+        "candidateIds": [
+          "catalog150-001",
+          "catalog150-003",
+          "catalog150-004",
+          "catalog150-005",
+          "catalog150-006",
+          "catalog150-008",
+          "catalog150-009",
+          "catalog150-016",
+          "catalog150-017",
+          "catalog150-019",
+          "catalog150-021",
+          "catalog150-022",
+          "catalog150-023",
+          "catalog150-024",
+          "catalog150-025",
+          "catalog150-026",
+          "catalog150-027",
+          "catalog150-028",
+          "catalog150-030",
+          "catalog150-033",
+          "catalog150-034",
+          "catalog150-035",
+          "catalog150-036",
+          "catalog150-037",
+          "catalog150-038",
+          "catalog150-039",
+          "catalog150-040",
+          "catalog150-042",
+          "catalog150-057",
+          "catalog150-059",
+          "catalog150-060",
+          "catalog150-062",
+          "catalog150-066",
+          "catalog150-072",
+          "catalog150-075",
+          "catalog150-076",
+          "catalog150-077",
+          "catalog150-079",
+          "catalog150-080",
+          "catalog150-081",
+          "catalog150-083",
+          "catalog150-086",
+          "catalog150-087",
+          "catalog150-088",
+          "catalog150-089",
+          "catalog150-090",
+          "catalog150-091",
+          "catalog150-094",
+          "catalog150-095",
+          "catalog150-096",
+          "catalog150-097",
+          "catalog150-099",
+          "catalog150-101",
+          "catalog150-102",
+          "catalog150-103",
+          "catalog150-104",
+          "catalog150-105",
+          "catalog150-106",
+          "catalog150-107",
+          "catalog150-109",
+          "catalog150-111",
+          "catalog150-113",
+          "catalog150-117",
+          "catalog150-120",
+          "catalog150-130",
+          "catalog150-131",
+          "catalog150-134",
+          "catalog150-140",
+          "catalog150-144"
+        ]
+      }
+    },
+    {
+      "tag": "[PlannerTokens]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "candidateCount": 69,
+        "mode": "full",
+        "inputTokens": 19432,
+        "countMethod": "gemini_countTokens",
+        "inputBudget": 65536,
+        "reservedTokens": 24040
+      }
+    },
+    {
+      "tag": "[PlannerUsage]",
+      "value": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2382,
+        "usage": {
+          "promptTokenCount": 19432,
+          "candidatesTokenCount": 548,
+          "totalTokenCount": 19980,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 19432
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    },
+    {
+      "tag": "[PlannerQuota]",
+      "value": {
+        "dailyRequestsUsed": 36,
+        "dailyRequestLimit": 100,
+        "dailyTokensCharged": 732110,
+        "dailyTokenLimit": 1000000,
+        "reservedTokens": 24040,
+        "chargedTokens": 19980,
+        "usageReconciled": true
+      }
+    },
+    {
+      "tag": "[PlannerValidation]",
+      "value": {
+        "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+        "provider": "gemini",
+        "attempt": 1,
+        "status": "hard"
+      }
+    },
+    {
+      "tag": "[PlannerRepair]",
+      "value": {
+        "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+        "provider": "gemini",
+        "attempt": 1,
+        "kind": "backend-time-repair",
+        "accepted": true,
+        "before": "hard",
+        "after": "soft-warning"
+      }
+    },
+    {
+      "tag": "[PlannerDiagnostic]",
+      "value": {
+        "requestId": "b798a999-41d9-43b2-ab82-1fafdee6fc73",
+        "proposalId": "355535ad-731e-42ff-9051-694db2f98260",
+        "provider": "gemini",
+        "attempt": 1,
+        "outcome": "proposal",
+        "validationStatus": "soft-warning",
+        "days": 2,
+        "activities": 8
+      }
+    }
+  ],
+  "recordHash": "fd22d004fd0abfe66c1d6221912836600466bfebd3fb9e8233e0db76dd105e3f"
+}

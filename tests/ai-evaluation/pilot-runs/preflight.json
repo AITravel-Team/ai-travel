@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-17T07:26:59.635Z",
+  "state": "READY_TO_LOCK_NOT_EXECUTED",
+  "reason": "",
+  "inputValid": true,
+  "heldOutValid": true,
+  "datasetMatches": true,
+  "cases": 12,
+  "jobs": 36,
+  "callsMade": 0,
+  "context": {
+    "codeCommit": "dab1460c46a407ae8e57f598aec9ab4348f20c25",
+    "sourceHash": "663b822791163ec4dff734295808a716da6101a8a953cf79f56f7b6fb43ba135",
+    "promptHash": "4ec2ee4e1b233dde4a2e0feba6a1cbc3301b9fa8112bfe8955ed3a133c23d6fb",
+    "model": "gemini-3.5-flash-lite",
+    "outputTokenCap": 4096,
+    "runtimeHash": "b6b56662b74c77257e832c5c8cce9e164efb8ba20b311dcb3126e614e53ef904",
+    "costPolicyVersion": "danang-hoian-v1"
+  },
+  "reviewedBy": [],
+  "heldOutCaseIds": [
+    "EV-04",
+    "EV-08",
+    "EV-11",
+    "EV-12"
+  ],
+  "note": "Preflight only; never inserts reviewer identities or changes expected."
+}
