@@ -10,8 +10,12 @@ async function main() {
     throw new Error(
       'Pass --apply only after backup/environment review. MySQL DDL is not transactional.',
     );
-  const sql = await readFile(resolve(process.cwd(), 'migrations/001_catalog.sql'), 'utf8');
-  const checksum = createHash('sha256').update(sql).digest('hex');
+  const version = process.argv.includes('--content') ? '002_content' : '001_catalog';
+  const sql = await readFile(resolve(process.cwd(), 'migrations/'+version+'.sql'), 'utf8');
+  const digest = (source: string) => createHash('sha256').update(source).digest('hex');
+  const lf = sql.replace(/\r\n/g, '\n');
+  const checksum = digest(lf);
+  const compatibleChecksums = new Set([checksum, digest(lf.replace(/\n/g, '\r\n'))]);
   const pool = databasePool();
   try {
     await assertLocalDatabase(pool);
@@ -34,10 +38,10 @@ async function main() {
     await connection.query(statements[0]!);
     const [applied] = await connection.execute<RowDataPacket[]>(
       'SELECT checksum FROM schema_migrations WHERE version=?',
-      ['001_catalog'],
+      [version],
     );
     if (applied.length) {
-      if (applied[0]!.checksum !== checksum) throw new Error('MIGRATION_CHECKSUM_MISMATCH');
+      if (!compatibleChecksums.has(applied[0]!.checksum)) throw new Error('MIGRATION_CHECKSUM_MISMATCH');
       console.log('Migration already applied; checksum matches.');
       return;
     }
@@ -61,9 +65,9 @@ async function main() {
     }
     await connection.execute(
       'INSERT INTO schema_migrations(version,checksum,applied_at) VALUES (?,?,UTC_TIMESTAMP(3))',
-      ['001_catalog', checksum],
+      [version, checksum],
     );
-    console.log('Applied 001_catalog. Published-release guards installed.');
+    console.log('Applied',version);
   } finally {
     if (locked) await connection.query("SELECT RELEASE_LOCK('ai_travel_migrations')");
     connection.release();
