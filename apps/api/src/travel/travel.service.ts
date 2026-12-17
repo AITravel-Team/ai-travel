@@ -5,12 +5,12 @@ import {dayBalanceFeedback} from './planner-quality';
 import {plannerContext,type PlannerMetadataMap} from './planner-context';
 import type { AiGenerateRequest } from '../ai/provider/adapter';
 import { samplePlan } from './sample-planner';
-import { eligiblePlannerPois } from './planner-shortlist';
+import { eligiblePlannerPois, preferenceTags } from './planner-shortlist';
 import { HttpException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import {
-  isViewableProposalValidation,
   mapCandidateDaysToDomain,
+  isViewableProposalValidation,
   validateItinerary,
   type Itinerary,
   type Target,
@@ -27,6 +27,7 @@ export function apiError(status: number, code: string, retryable = false): never
   throw error;
 }
 export type { ProposalResponse } from '@ai-travel/domain';
+const REQUEST_TTL_MS = 300_000;
 interface Entry {
   payloadHash: string;
   expires: number;
@@ -82,7 +83,7 @@ export class TravelService {
     this.active++;
     const entry: Entry = {
       payloadHash,
-      expires: this.now() + 300000,
+      expires: this.now() + REQUEST_TTL_MS,
       running: true,
       result: Promise.resolve(null as never),
     };
@@ -90,8 +91,15 @@ export class TravelService {
     this.requests.set(request.requestId, entry);
     entry.result = this.generateOnce(structuredClone(request)).finally(() => {
       entry.running = false;
-      entry.expires = this.now() + 300000;
+      entry.expires = this.now() + REQUEST_TTL_MS;
       this.active--;
+      // Evict even on idle servers. Never evict a newer use of the same key.
+      const key = request.requestId;
+      const cache = this.requests;
+      const timer = setTimeout(() => {
+        if (cache.get(key) === entry) cache.delete(key);
+      }, REQUEST_TTL_MS);
+      timer.unref();
     });
     return entry.result;
   }
@@ -104,6 +112,11 @@ export class TravelService {
     const stage = Math.floor(attempt / attemptsPerProvider);
     const providerAttempt = attempt % attemptsPerProvider;
     const provider = this.recovery.providerChain && stage > 0 ? this.recovery.secondary : this.adapter;
+    const tags = preferenceTags(input.optionalPreferences ?? []);
+    const preferred = new Set(selected.filter(p => p.tags.some(tag => tags.includes(tag))).map(p => p.id));
+    const ordered = preferred.size
+      ? [...selected].sort((a,b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)))
+      : selected;
     const makeRequest=():AiGenerateRequest=>({
       retryFeedback,
       input: {
@@ -117,9 +130,10 @@ export class TravelService {
         transport: input.transport,
         startAnchor: input.startAnchor,
       },
-      poiWhitelist: selected.map(p=>plannerContext(p,this.recovery.contextMetadata?.get(p.id),input)),
+      preferredPoiIds: [...preferred],
+      poiWhitelist: ordered.map(p=>plannerContext(p,this.recovery.contextMetadata?.get(p.id),input)),
     });
-    console.info('[PlannerSelection]',{requestId:request.requestId,catalogCount:release.pois.length,candidateCount:selected.length,candidateIds:selected.map(p=>p.id)});
+    console.info('[PlannerSelection]',{catalogCount:release.pois.length,candidateCount:selected.length});
     const sampleCandidate=sample?samplePlan(selected,input):null;
     const result=sample
       ? sampleCandidate?{kind:'CANDIDATE' as const,candidate:sampleCandidate}:{kind:'REFUSAL' as const,reason:'Chưa đủ dữ liệu để dựng lịch mẫu phù hợp. Thông tin chuyến đi được giữ lại.'}
@@ -127,7 +141,7 @@ export class TravelService {
 
     if (result.kind === 'ADAPTER_FAILURE') {
       const transient = result.errorCode !== 'PROVIDER_FAILURE' || /HTTP (500|502|503|504)|timed out|network error|GROQ_TIMEOUT|GROQ_NETWORK_ERROR|OUTPUT_TRUNCATED|EMPTY_OUTPUT/.test(result.message);
-      console.warn('[PlannerRecovery]', {requestId:request.requestId,provider:this.recovery.providerChain && stage>0?'groq':'gemini',attempt:providerAttempt+1,maxAttempts:attemptsPerProvider,category:result.errorCode,detail:result.message,transient});
+      console.warn('[PlannerRecovery]', {provider:this.recovery.providerChain && stage>0?'groq':'gemini',attempt:providerAttempt+1,maxAttempts:attemptsPerProvider,category:result.errorCode,transient});
       if (this.recovery.providerChain) {
         if (transient && providerAttempt + 1 < attemptsPerProvider)
           return this.generateOnce(request, attempt + 1, false, [result.errorCode, result.message]);
@@ -141,7 +155,7 @@ export class TravelService {
       apiError(503, 'AI_GENERATION_FAILED', true);
     }
     if (result.kind === 'REFUSAL') {
-      console.warn('[PlannerDiagnostic]', { requestId: request.requestId, provider: sample ? 'algorithm' : stage > 0 ? 'groq' : 'gemini', attempt: providerAttempt + 1, outcome: 'refusal' });
+      console.warn('[PlannerDiagnostic]', { provider: sample ? 'algorithm' : stage > 0 ? 'groq' : 'gemini', attempt: providerAttempt + 1, outcome: 'refusal' });
       return { requestId: request.requestId, outcome: 'refusal', reason: result.reason };
     }
     const proposalId = (sample ? 'fallback-sample-' : this.recovery.providerChain && stage > 0 ? 'groq-' : '') + randomUUID();
@@ -159,13 +173,13 @@ export class TravelService {
         duration: poi?.durationMinutes ?? null,
         travelEstimate: null,
         priceEstimate:
-          poi && poi.costItems.every((c) => c.basis === 'person')
+          poi && poi.costItems.length > 0 && poi.costItems.every((c) => c.basis === 'person')
             ? poi.costItems.reduce((n, c) => n + c.highVnd * input.travelerCount, 0)
             : null,
       };
     });
     if (!projectedDays.ok) {
-      console.warn('[PlannerProjection]', { requestId: request.requestId, code: projectedDays.code, message: projectedDays.message });
+      console.warn('[PlannerProjection]', { code: projectedDays.code });
     }
     let itinerary: Itinerary = {
       id: proposalId,
@@ -182,19 +196,18 @@ export class TravelService {
     let summary = validatePlanner(itinerary, release.pois, this.now(),this.recovery.contextMetadata,this.recovery.costPolicy);
     const outside=itinerary.days.flatMap(d=>d.activities).filter(a=>!selected.some(p=>p.id===a.poiId));
     if(outside.length){summary.conflicts.push({code:'CANDIDATE_NOT_ELIGIBLE',severity:'hard',message:'POI không nằm trong context đủ điều kiện đã gửi AI.',activityIds:outside.map(a=>a.id)});summary.status='hard';}
-    console.info('[PlannerValidation]',{requestId:request.requestId,provider:sample?'algorithm':stage>0?'groq':'gemini',attempt:providerAttempt+1,status:summary.status});
+    console.info('[PlannerValidation]',{provider:sample?'algorithm':stage>0?'groq':'gemini',attempt:providerAttempt+1,status:summary.status});
     if(!sample&&summary.status==='hard'){
       const repaired=repairVisitTimes(itinerary,release.pois,summary,this.now());
       if(repaired){
         const checked=validatePlanner(repaired,release.pois,this.now(),this.recovery.contextMetadata,this.recovery.costPolicy);
         const accepted=isViewableProposalValidation(checked);
-        console.info('[PlannerRepair]',{requestId:request.requestId,provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,kind:'backend-time-repair',accepted,before:summary.status,after:checked.status});
+        console.info('[PlannerRepair]',{provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,kind:'backend-time-repair',accepted,before:summary.status,after:checked.status});
         if(accepted){itinerary=repaired;summary=checked;target.snapshotHash=hash(itinerary);}
       }
     }
     if (!isViewableProposalValidation(summary)) {
       console.warn('[PlannerDiagnostic]', {
-        requestId: request.requestId, proposalId,
         provider: sample ? 'algorithm' : stage > 0 ? 'groq' : 'gemini',
         attempt: providerAttempt + 1, maxAttempts: attemptsPerProvider,
         outcome: 'blocked', validationStatus: summary.status,
@@ -207,7 +220,7 @@ export class TravelService {
             const windows=itinerary.days.flatMap(day=>day.activities.filter(a=>c.activityIds.includes(a.id)).slice(0,2).map(a=>{const p=release.pois.find(p=>p.id===a.poiId);const context=p?plannerContext(p,undefined,input):null;return `${a.poiId} ${day.date} allowed=${JSON.stringify(context?.visitWindows?.[day.date]??[])} min=${p?.durationMinutes??'unknown'}min`;}));
             return c.code+': '+affected.join(', ')+'; '+windows.join('; ');
           });
-        console.warn('[PlannerRecovery]',{requestId:request.requestId,provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,category:'VALIDATION_FAILED',checks:feedback});
+        console.warn('[PlannerRecovery]',{provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,category:'VALIDATION_FAILED',issueCount:feedback.length});
         if (this.recovery.providerChain) {
           if (providerAttempt + 1 < attemptsPerProvider) return this.generateOnce(request, attempt + 1, false, feedback);
           if (stage === 0) return this.generateOnce(request, attemptsPerProvider, false, feedback);
@@ -224,7 +237,7 @@ export class TravelService {
     }
     const qualityFeedback=!sample?dayBalanceFeedback(itinerary,release.pois):[];
     if(qualityFeedback.length){
-      console.warn('[PlannerRecovery]',{requestId:request.requestId,provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,category:'DAY_BALANCE_RETRY'});
+      console.warn('[PlannerRecovery]',{provider:stage>0?'groq':'gemini',attempt:providerAttempt+1,category:'DAY_BALANCE_RETRY'});
       if(this.recovery.providerChain){
         if(providerAttempt+1<attemptsPerProvider)return this.generateOnce(request,attempt+1,false,qualityFeedback);
         if(stage===0)return this.generateOnce(request,attemptsPerProvider,false,qualityFeedback);
@@ -237,11 +250,31 @@ export class TravelService {
       checkId: randomUUID(),
       ...summary,
     };
+    // Keep the first usable proposal if the optional improvement fails.
+    if (!sample && !this.recovery.providerChain && attempt < (this.recovery.maxRetries ?? 0)
+        && preferred.size && (summary.status === 'ready' || summary.status === 'soft-warning')) {
+      const fit = (trip: Itinerary) => {
+        const ids = new Set(trip.days.flatMap(day => day.activities.map(a => a.poiId)));
+        return [...ids].filter(id => preferred.has(id)).length / Math.max(1, ids.size);
+      };
+      const before = fit(itinerary);
+      if (before < 0.5) {
+        console.info('[PlannerPersonalization]', {attempt:attempt+1,category:'PREFERENCE_RETRY'});
+        const revised = await this.generateOnce(request, attempt+1, false, [
+          'Too few matches. Replace unrelated stops with preferredPoiIds while preserving all required constraints.'
+        ]).catch((e:unknown) => {
+          if (e instanceof HttpException) return null;
+          throw e;
+        });
+        if (revised?.outcome === 'proposal' && !revised.itinerary.id.startsWith('fallback-sample-')
+            && (revised.validation.status === 'ready' || (summary.status === 'soft-warning' && revised.validation.status === 'soft-warning'))
+            && revised.validation.datasetVersion === validation.datasetVersion
+            && fit(revised.itinerary) > before) return revised;
+      }
+    }
     console.info('[PlannerDiagnostic]', {
-      requestId: request.requestId, proposalId,
       provider: sample ? 'algorithm' : stage > 0 ? 'groq' : 'gemini',
       attempt: providerAttempt + 1, outcome: 'proposal', validationStatus: validation.status,
-      days: itinerary.days.length, activities: itinerary.days.reduce((n, d) => n + d.activities.length, 0),
     });
     return { requestId: request.requestId, outcome: 'proposal', itinerary, validation };
   }

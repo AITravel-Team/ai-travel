@@ -29,8 +29,10 @@ test('Gemini-only validation retry names the closed POI/date/window and can repl
 test('earliest-fit second pass repairs a schedule stranded by a late preferred first stop without changing POIs',()=>{
  const release=testRelease();release.pois[0]!.coordinates={lat:16,lng:108};
  const second=structuredClone(release.pois[0]!);second.id='early-close';second.hours!.exceptions[input.startDate]=[{start:480,end:660,endDayOffset:0}];release.pois.push(second);
- const itinerary={id:'repair-forward',inputSnapshot:input,days:[{dayIndex:1,date:input.startDate,activities:[{id:'a',poiId:'synthetic-01',name:'Synthetic',start:'16:00',end:'17:00',duration:30,travelEstimate:null,priceEstimate:0},{id:'b',poiId:second.id,name:'Synthetic',start:'18:30',end:'19:00',duration:30,travelEstimate:null,priceEstimate:0}]}]};
+ const itinerary={id:'repair-forward',inputSnapshot:{...input,transport:'Ô tô'},days:[{dayIndex:1,date:input.startDate,activities:[{id:'a',poiId:'synthetic-01',name:'Synthetic',start:'16:00',end:'17:00',duration:30,travelEstimate:null,priceEstimate:0},{id:'b',poiId:second.id,name:'Synthetic',start:'18:30',end:'19:00',duration:30,travelEstimate:null,priceEstimate:0}]}]};
  const before=JSON.stringify(release),summary=validatePlanner(itinerary,release.pois,now);assert.equal(summary.status,'hard');
+ const undecided={...itinerary,inputSnapshot:input};
+ assert.equal(repairVisitTimes(undecided,release.pois,validatePlanner(undecided,release.pois,now),now),null);
  const repaired=repairVisitTimes(itinerary,release.pois,summary,now)!;assert.ok(repaired);assert.equal(validatePlanner(repaired,release.pois,now).status,'soft-warning');
  assert.deepEqual(repaired.days[0]!.activities.map(a=>a.poiId),['synthetic-01','early-close']);assert.ok(repaired.days[0]!.activities[1]!.end!<='11:00');assert.equal(JSON.stringify(release),before);
 });

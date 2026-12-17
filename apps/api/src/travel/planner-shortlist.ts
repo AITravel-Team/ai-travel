@@ -5,6 +5,11 @@ const categoryHints:Record<string,string[]>={
  EXPERIENCE:['vui choi','trai nghiem'],LOCAL:['dia phuong','mua sam'],
 };
 const normalize=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+export function preferenceTags(values: readonly string[]) {
+  const words = values.map(value => ' '+normalize(value).replace(/[^a-z0-9]+/g,' ').trim()+' ');
+  return Object.keys(categoryHints).filter(tag =>
+    words.some(word => [tag.toLowerCase(),...categoryHints[tag]!].some(term => word.includes(' '+term+' '))));
+}
 const tie=(seed:string,id:string)=>parseInt(createHash('sha256').update(seed+'|'+id).digest('hex').slice(0,8),16)/0xffffffff;
 function minimumCost(p:CatalogPoi,people:number){
  let sum=0;

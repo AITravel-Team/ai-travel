@@ -52,6 +52,8 @@ function serializeWhitelistPoi(poi: WhitelistPoi): Record<string, unknown> {
 export function buildItineraryPrompt(request: AiGenerateRequest): BuiltItineraryPrompt {
   const { input, poiWhitelist } = request;
 
+  const preferred = new Set(request.preferredPoiIds);
+  const preferredPoiIds = poiWhitelist.filter(p => preferred.has(p.poiId)).map(p => sanitizeUntrustedText(p.poiId));
   const systemInstruction = [
     'You are an itinerary planner assistant for AI Travel.',
     'STRICT GROUNDING & SAFETY RULES:',
@@ -64,6 +66,10 @@ export function buildItineraryPrompt(request: AiGenerateRequest): BuiltItinerary
     'SCHEDULING: Every activity must last at least durationMinutes and fit the supplied window. visitWindows gives the applicable windows for each exact trip date; prefer these over inferring weekdays. An empty date window means closed. Never start before the supplied opening or end after closing. Leave reasonable gaps between visits; do not claim verified travel times. Prefer nearby visits in the same city on each day. Do not repeat a POI. ESTIMATED windows are suggested visiting times, not confirmed business hours; never describe them as verified.',
     'SUPPLEMENTAL BUDGET: When additionalCostEstimate is supplied, reserve that declared group range for food and local transport when selecting admission costs. Do not add these estimates as POI activities. Unknown is not zero. Backend recomputes the ledger.',
     'PARENT/CHILD: Never charge the same admission package twice. Relations alone do not establish included tickets. Missing operating status, relations, address or editorial verification remain unknown. Do not select both a parent and child whose admission entitlement is unknown.',
+    ...(preferredPoiIds.length ? [
+      'PERSONALIZATION: preferredPoiIds are eligible ID matches for the requested interests. Build each day around these first, grouping nearby stops. Aim for two out of three visits matching, at least half of all distinct stops if feasible. Use other POIs only to complement the theme. For local food prioritize markets and food traditions over unrelated crafts. For nature mix viewpoints, parks and beaches. Avoid repetitive stops. Never invent services.',
+      'Before returning JSON silently count unique matches and other stops. If others outnumber matches, replace unrelated stops with feasible preferred IDs. Preserve day balance, budget, timing, geography, variety and all safety rules. Preferences alone never justify refusal or dropping a day.',
+    ] : []),
     'DAY BALANCE: A full-day attraction can occupy one day. Otherwise combine several nearby compatible visits rather than spending an entire day on one short stop when suitable candidates fit. Choose the best subset; do not try to visit every candidate. Respect preferences and admission budget; do not invent meals, travel costs or opening hours. Same-city coordinates help group visits but are not verified route times.',
     '6. OUTPUT FORMAT: Return valid JSON only (no markdown fences, no commentary).',
     `   - Candidate schema: {"days":[{"${CANDIDATE_DAY_NUMBER_FIELD}":1,"activities":[{"poiId":"...","name":"...","start":"HH:mm","end":"HH:mm"}]}],"refusalReason":""}`,
@@ -74,6 +80,7 @@ export function buildItineraryPrompt(request: AiGenerateRequest): BuiltItinerary
   ].join('\n');
 
   const safeInputPayload = {
+    ...(preferredPoiIds.length ? {preferredPoiIds} : {}),
     region: sanitizeUntrustedText(input.region),
     startDate: input.startDate ?? null,
     tripDays: input.tripDays,

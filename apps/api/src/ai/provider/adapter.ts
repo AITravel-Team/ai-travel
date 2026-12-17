@@ -70,6 +70,7 @@ export interface AiGenerateRequest {
   /** Controlled validation codes from the previous attempt; no raw model text. */
   retryFeedback?: readonly string[];
   input: ValidatedTripInput;
+  preferredPoiIds?: readonly string[];
   poiWhitelist: readonly WhitelistPoi[];
   // TODO(M09): Bổ sung `requestId` / `idempotencyKey` sau khi M09 chốt request identity & chống late response
   // (nguồn: docs/product/decision-log.md PO-2026-11-20-02 L330; docs/product/acceptance-criteria.md AC-029, AC-033 L489-L562).
