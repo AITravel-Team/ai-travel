@@ -163,7 +163,7 @@ Không đóng các gate từ review hồ sơ. Snapshot thực tế giữ NOT STA
 
 Kiểm tra thực thi trong Task06: YAML/frontmatter/status blocks; internal links/anchors; stable namespaces/counts; coverage hai chiều; exact GWT duplicates; FR/AC behavior và Research/DS/source/vendor preservation; old decision prefix; git diff --check. Log chi tiết được giữ ngoài repository tại `local-worktree`, không tạo evidence runtime giả.
 
-Bằng chứng trước đây: [Frontend v2.1](../testing/w2-10/frontend-v21/README.md) báo 60 unit/integration, 13+9 web E2E và exports PASS tại baseline của báo cáo; heuristic FAIL, lint NOT CONFIGURED, strict-unused FAIL, native/a11y/offline-cold NOT RUN/BLOCKED được giữ nguyên. [M10 preparation QA](../testing/w2-10/issue-22/qa-report.md) có 40 case/99 variants NOT RUN tại snapshot21/11; không cộng với pilot12×3 hoặc coi QA cũ thành execution của 111AC mới. Task06 không chạy lại app/test/model/pilot.
+Bằng chứng trước đây: [Frontend v2.1](../../tests/qa/w2-10/frontend-v21/README.md) báo 60 unit/integration, 13+9 web E2E và exports PASS tại baseline của báo cáo; heuristic FAIL, lint NOT CONFIGURED, strict-unused FAIL, native/a11y/offline-cold NOT RUN/BLOCKED được giữ nguyên. [M10 preparation QA](../../tests/qa/w2-10/issue-22/qa-report.md) có 40 case/99 variants NOT RUN tại snapshot21/11; không cộng với pilot12×3 hoặc coi QA cũ thành execution của 111AC mới. Task06 không chạy lại app/test/model/pilot.
 
 ### Kết quả kiểm tra tài liệu đã thực thi
 

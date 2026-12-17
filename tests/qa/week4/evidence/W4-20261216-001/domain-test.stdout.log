@@ -1,0 +1,24 @@
+✔ AC-043: daily range comes from actual ledger, including evidenced zero, not equal budget allocation (1.571ms)
+✔ AC-044: a missing cost keeps that day unknown rather than zero or a fabricated full total (0.1713ms)
+✔ AC-045: unmapped charges or duplicate activity identities cannot be assigned twice (0.236ms)
+✔ AC-039/040/041: exact high/low boundaries retain within, over and risk classifications (8.3471ms)
+✔ recomputes ledger and ignores generated estimates (2.1746ms)
+✔ unknown cost cannot become zero or soft-ack bypass (0.231ms)
+✔ free requires current evidence; expired facts stay unknown (0.2412ms)
+✔ opening exact close, exception and overnight carry use local date (0.2149ms)
+✔ overlap, foreign POI and inconsistent dates cannot pass (0.25ms)
+✔ group price requires explicit capacity and safe integer quantities (0.1456ms)
+✔ ack exact check/target/hash required, Save is not acknowledgment (0.1994ms)
+✔ AC-065 opening endpoints, split sessions, date exceptions and overnight boundaries (0.6261ms)
+✔ AC-018/022 domain boundaries: year 0001..9999 without end overflow and safe-integer group VND (0.2342ms)
+✔ unknown is a required result, not Conflict severity (0.8707ms)
+✔ refusal has reason only, no invented itinerary/proposal identity (0.0892ms)
+✔ ready ledger rejects negatives, mismatched sums or unknown required result (1.5454ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.5155

@@ -1,0 +1,33 @@
+{
+  "id": "TC-W4-077-A37-01",
+  "ac": "AC-077",
+  "case": "TC-W4-077",
+  "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+  "title": "Manual save then saved trip UI",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Save confirmed mock itinerary",
+    "Wait for saved list"
+  ],
+  "expected": "Saved list and success feedback appear",
+  "limits": "Feedback/list only; write completion/record ID/schema not independently observed",
+  "startedAt": "2026-12-16T14:24:14.247680+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "Chuyến đi của bạn"
+    },
+    {
+      "visibleTextFound": "Đã lưu trên thiết bị"
+    },
+    {
+      "savedScreenVisible": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:24:16.388954+00:00"
+}

@@ -1,0 +1,399 @@
+[
+  {
+    "id": "TC-W4-013-A37-02",
+    "ac": "AC-013",
+    "case": "TC-W4-013",
+    "trace": "[AC-013](../../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+    "title": "Generate mock and open Timeline",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Submit valid form",
+      "Wait for Timeline",
+      "Read budget and mock disclosure"
+    ],
+    "expected": "Timeline mock opens with group total 900000 VND and mock disclosure",
+    "limits": "No claim of real AI or full feasibility",
+    "startedAt": "2026-12-16T14:22:41.679977+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: Dữ liệu mẫu",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "2026-12-19",
+        "actualAfterInput": "2026-12-19"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "Tổng ngân sách chuyến đi bằng VND, bắt buộc",
+        "requested": "900000",
+        "actualAfterInput": "900000"
+      },
+      {
+        "label": "Tạo lịch trình",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:23:22.261847+00:00"
+  },
+  {
+    "id": "TC-W4-056-A37-01",
+    "ac": "AC-056",
+    "case": "TC-W4-056",
+    "trace": "[AC-056](../../../product/acceptance-criteria.md#ac-056); FR-017 / US-014 / VI-2; Must.",
+    "title": "Edit two draft activities",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open editing",
+      "Rename two activities and change their start times"
+    ],
+    "expected": "Draft shows changed values and current-not-changed message; review enabled",
+    "limits": "UI draft values observed; current/poiId internal snapshot not supplied",
+    "startedAt": "2026-12-16T14:23:22.262811+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên hoạt động 1",
+        "requested": "QA API37 - Bien buoi sang",
+        "actualAfterInput": "QA API37 - Bien buoi sang"
+      },
+      {
+        "field": "Giờ bắt đầu hoạt động 1",
+        "requested": "09:15",
+        "actualAfterInput": "09:15"
+      },
+      {
+        "field": "Tên hoạt động 2",
+        "requested": "QA API37 - An trua",
+        "actualAfterInput": "QA API37 - An trua"
+      },
+      {
+        "field": "Giờ bắt đầu hoạt động 2",
+        "requested": "11:45",
+        "actualAfterInput": "11:45"
+      },
+      {
+        "visibleTextFound": "lịch trình hiện tại chưa thay đổi"
+      },
+      {
+        "label": "Kiểm tra & xem lại",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:23:49.247759+00:00"
+  },
+  {
+    "id": "TC-W4-060-A37-01",
+    "ac": "AC-060",
+    "case": "TC-W4-060",
+    "trace": "[AC-060](../../../product/acceptance-criteria.md#ac-060); FR-018 / US-015 / VI-2; Must.",
+    "title": "Review no-soft draft without auto apply",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Check two changes",
+      "Inspect diff and no-conflict state without Confirm"
+    ],
+    "expected": "Review presents both changes; explicit Confirm available",
+    "limits": "UI review only; current identity/revision not exposed",
+    "startedAt": "2026-12-16T14:23:49.248763+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "Không phát hiện xung đột"
+      },
+      {
+        "visibleTextFound": "QA API37 - Bien buoi sang"
+      },
+      {
+        "visibleTextFound": "QA API37 - An trua"
+      },
+      {
+        "label": "Xác nhận áp dụng tất cả",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:23:53.284427+00:00"
+  },
+  {
+    "id": "TC-W4-069-A37-01",
+    "ac": "AC-069",
+    "case": "TC-W4-069",
+    "trace": "[AC-069](../../../product/acceptance-criteria.md#ac-069); FR-019, FR-020 / US-016 / VI-2; Must.",
+    "title": "Confirm no-soft batch",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Confirm reviewed draft",
+      "Inspect Timeline for both names"
+    ],
+    "expected": "Both changes visible on Timeline; no extra soft acknowledgment required",
+    "limits": "No-soft UI apply; no observer for number of reducer invocations or auto-save writes",
+    "startedAt": "2026-12-16T14:23:53.285887+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "QA API37 - Bien buoi sang"
+      },
+      {
+        "visibleTextFound": "QA API37 - An trua"
+      },
+      {
+        "label": "Lưu lịch trình",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:23:54.864735+00:00"
+  },
+  {
+    "id": "TC-W4-063-A37-01",
+    "ac": "AC-063",
+    "case": "TC-W4-063",
+    "trace": "[AC-063](../../../product/acceptance-criteria.md#ac-063); FR-018 / US-015 / VI-2; Must.",
+    "title": "Invalid time range blocks native Confirm",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Set first start 12:00 while end remains 10:30",
+      "Check draft"
+    ],
+    "expected": "Hard conflict shown and Confirm disabled",
+    "limits": "UI guard only; not a call to the apply boundary",
+    "startedAt": "2026-12-16T14:23:54.865737+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Giờ bắt đầu hoạt động 1",
+        "requested": "12:00",
+        "actualAfterInput": "12:00"
+      },
+      {
+        "visibleTextFound": "Có xung đột thời gian"
+      },
+      {
+        "label": "Xác nhận áp dụng tất cả",
+        "enabled": false,
+        "expected": false
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:05.954531+00:00"
+  },
+  {
+    "id": "TC-W4-072-A37-01",
+    "ac": "AC-072",
+    "case": "TC-W4-072",
+    "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+    "title": "Keep draft from discard dialog",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open discard dialog from hard Review",
+      "Choose Continue editing",
+      "Return to draft"
+    ],
+    "expected": "Previously edited 12:00 remains in draft",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-16T14:24:05.954531+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "draftStartAfterKeepEditing": "12:00",
+        "expected": "12:00"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:11.343640+00:00"
+  },
+  {
+    "id": "TC-W4-071-A37-01",
+    "ac": "AC-071",
+    "case": "TC-W4-071",
+    "trace": "[AC-071](../../../product/acceptance-criteria.md#ac-071); FR-021 / US-017 / VI-2; Must.",
+    "title": "Discard keeps last confirmed Timeline",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Discard invalid draft and confirm discard",
+      "Inspect original confirmed time/name"
+    ],
+    "expected": "Confirmed 09:15/name retained; discarded 12:00 not shown",
+    "limits": "Timeline UI state only; no raw saved record snapshot",
+    "startedAt": "2026-12-16T14:24:11.343640+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "QA API37 - Bien buoi sang"
+      },
+      {
+        "visibleTextFound": "09:15"
+      },
+      {
+        "activity1StartBeforeName": "09:15",
+        "expected": "09:15",
+        "discarded": "12:00"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:14.246686+00:00"
+  },
+  {
+    "id": "TC-W4-077-A37-01",
+    "ac": "AC-077",
+    "case": "TC-W4-077",
+    "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+    "title": "Manual save then saved trip UI",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Save confirmed mock itinerary",
+      "Wait for saved list"
+    ],
+    "expected": "Saved list and success feedback appear",
+    "limits": "Feedback/list only; write completion/record ID/schema not independently observed",
+    "startedAt": "2026-12-16T14:24:14.247680+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "visibleTextFound": "Chuyến đi của bạn"
+      },
+      {
+        "visibleTextFound": "Đã lưu trên thiết bị"
+      },
+      {
+        "savedScreenVisible": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:16.388954+00:00"
+  },
+  {
+    "id": "TC-W4-079-A37-01",
+    "ac": "AC-079",
+    "case": "TC-W4-079",
+    "trace": "[AC-079](../../../product/acceptance-criteria.md#ac-079); FR-024 / US-019 / VI-1; Must.",
+    "title": "Reopen saved itinerary with confirmed edits",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open selected saved trip",
+      "Compare both names/start times"
+    ],
+    "expected": "Saved content reopens with both confirmed edits",
+    "limits": "Warm reopen within Expo Go, not offline cold-start; record identity not exposed",
+    "startedAt": "2026-12-16T14:24:16.390458+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "openAction": "Mở lịch trình 2026-12-19",
+        "matches": 1
+      },
+      {
+        "visibleTextFound": "QA API37 - Bien buoi sang"
+      },
+      {
+        "visibleTextFound": "QA API37 - An trua"
+      },
+      {
+        "visibleTextFound": "09:15"
+      },
+      {
+        "visibleTextFound": "11:45"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:18.080150+00:00"
+  },
+  {
+    "id": "TC-W4-077-A37-02",
+    "ac": "AC-077",
+    "case": "TC-W4-077",
+    "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+    "title": "Opened trip edit-save-reopen",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Edit opened trip",
+      "Confirm and save",
+      "Reopen and compare changed label"
+    ],
+    "expected": "Updated label persists through save/reopen",
+    "limits": "UI content persistence only; unchanged record ID/count requires raw storage snapshot",
+    "startedAt": "2026-12-16T14:24:18.081158+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên hoạt động 1",
+        "requested": "QA API37 - Update record",
+        "actualAfterInput": "QA API37 - Update record"
+      },
+      {
+        "visibleTextFound": "Chuyến đi của bạn"
+      },
+      {
+        "visibleTextFound": "Đã lưu trên thiết bị"
+      },
+      {
+        "savedScreenVisible": true
+      },
+      {
+        "openAction": "Mở lịch trình 2026-12-19",
+        "matches": 1
+      },
+      {
+        "visibleTextFound": "QA API37 - Update record"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:24:31.263603+00:00"
+  }
+]

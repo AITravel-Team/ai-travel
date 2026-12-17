@@ -68,14 +68,14 @@ Routing chỉ nhận tọa độ cần thiết cho ngày/chặng, thứ tự, pr
 | 4 | Nét đứt minh họa | Chọn provider hợp lệ, routing và các trạng thái lỗi |
 | 5 | Chưa chứng minh luồng từ map | Nối app/web, GPS guard, quay lại và kiểm thử platform |
 
-[AC-MAP-012–031](acceptance-criteria.md) là bộ nghiệm thu nâng cấp; chưa chạy. [Evidence bản nền](../../../testing/week4/map-experience/README.md) không chứng minh các mục mới. Lần restart Android gần nhất còn tải catalog, chưa xác nhận phục hồi; phải xử lý trước khi nghiệm thu ổn định.
+[AC-MAP-012–031](acceptance-criteria.md) là bộ nghiệm thu nâng cấp; chưa chạy. [Evidence bản nền](../../../../tests/qa/week4/map-experience/README.md) không chứng minh các mục mới. Lần restart Android gần nhất còn tải catalog, chưa xác nhận phục hồi; phải xử lý trước khi nghiệm thu ổn định.
 
 Thứ tự triển khai: sửa tải catalog Android → mục1–3 → mục5 → nghiên cứu/bật routing miễn phí hợp lệ cho mục4 → kiểm thử web390×844 và Android cho Explore/đề xuất/chuyến lưu, success/partial/error/offline, chữ lớn/TalkBack và quay lại. Chưa đủ điều kiện routing thì báo blocker riêng, tiếp tục các mục độc lập; không tự tuyên bố hoàn tất cả1–5.
 
 ## Tiến độ triển khai — USER-MAP-03
 
-Người dùng đã giao triển khai. [Báo cáo mới](../../../testing/week4/map-experience/upgrade-1-5/README.md) thay phần hiện trạng trước triển khai ở trên: source1–5 đã bổ sung; routing FOSSGIS car/foot chỉ dev opt-in, production tắt. Có unit/web live và Android smoke; chưa fullAC/native routing/iOS/TalkBack release acceptance. Các yêu cầu nghiệp vụ không được hạ để báo hoàn tất.
+Người dùng đã giao triển khai. [Báo cáo mới](../../../../tests/qa/week4/map-experience/upgrade-1-5/README.md) thay phần hiện trạng trước triển khai ở trên: source1–5 đã bổ sung; routing FOSSGIS car/foot chỉ dev opt-in, production tắt. Có unit/web live và Android smoke; chưa fullAC/native routing/iOS/TalkBack release acceptance. Các yêu cầu nghiệp vụ không được hạ để báo hoàn tất.
 
 ## Sửa và kiểm tra ba mục — 11/12/2026
 
-Chặng lỗi có tên điểm đi–đến, lý do và retry riêng giữ chặng tốt. [Evidence](../../../testing/week4/map-experience/final-three-checks/README.md):292tests/typecheckPASS, AndroidExpoGo tạo–Map–ngày 2–Detail/GoogleMaps–quay lại giữ trạng thái; walking live1,1km/14phút. Không cóAndroidthật (người dùng chỉ có iPhone), nên GPS vật lý/iPhone chưa kiểm chứng. Giữ các giới hạn release/provider.
+Chặng lỗi có tên điểm đi–đến, lý do và retry riêng giữ chặng tốt. [Evidence](../../../../tests/qa/week4/map-experience/final-three-checks/README.md):292tests/typecheckPASS, AndroidExpoGo tạo–Map–ngày 2–Detail/GoogleMaps–quay lại giữ trạng thái; walking live1,1km/14phút. Không cóAndroidthật (người dùng chỉ có iPhone), nên GPS vật lý/iPhone chưa kiểm chứng. Giữ các giới hạn release/provider.

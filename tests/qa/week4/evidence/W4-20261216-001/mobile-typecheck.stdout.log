@@ -1,0 +1,6 @@
+../..                                    | [WARN] Unsupported engine: wanted: {"node":">=24 <25"} (current: {"node":"v26.15.0","pnpm":"11.25.0"})
+src/app/destination.tsx(14,56): error TS2322: Type '"/map"' is not assignable to type '"/" | RelativePathString | ExternalPathString | "/credits" | "/destination" | "/explore" | "/help" | "/personal" | "/privacy" | "/saved-trips" | "/timeline" | "/trip-input" | "/_sitemap"'.
+src/app/explore.tsx(11,37): error TS2322: Type '"/map"' is not assignable to type '"/" | RelativePathString | ExternalPathString | "/credits" | "/destination" | "/explore" | "/help" | "/personal" | "/privacy" | "/saved-trips" | "/timeline" | "/trip-input" | "/_sitemap"'.
+src/app/timeline.tsx(17,39): error TS2322: Type '"/map"' is not assignable to type '"/" | RelativePathString | ExternalPathString | "/credits" | "/destination" | "/explore" | "/help" | "/personal" | "/privacy" | "/saved-trips" | "/timeline" | "/trip-input" | "/_sitemap"'.
+src/app/timeline.tsx(44,37): error TS2322: Type '"/map"' is not assignable to type '"/" | RelativePathString | ExternalPathString | "/credits" | "/destination" | "/explore" | "/help" | "/personal" | "/privacy" | "/saved-trips" | "/timeline" | "/trip-input" | "/_sitemap"'.
+[ELIFECYCLE] Command failed with exit code 2.

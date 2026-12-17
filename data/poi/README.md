@@ -124,5 +124,5 @@ and identifier mapping before validation or seed work.
 ## AC-001 review hiện tại
 
 Catalog71 v2, nguồn và trạng thái xác minh: [verification-20261211](verification-20261211/README.md).
-Review source/ảnh/giờ/giá theo [checklist](../../docs/testing/week4/ac-001-review/README.md);
+Review source/ảnh/giờ/giá theo [checklist](../../tests/qa/week4/ac-001-review/README.md);
 checklist vẫn chờ team/PO xác nhận, không tự coi là dữ liệu đã được nghiệm thu.

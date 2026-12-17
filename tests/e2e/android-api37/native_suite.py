@@ -25,6 +25,14 @@ CREATE = "Tạo lịch trình mẫu"
 GROUP = "Ngân sách Cả nhóm"
 PERSON = "Ngân sách Mỗi người"
 
+# DS3 three-step Planner observed on main 5e6e141 (W4-20261216-001). Legacy constants above
+# remain for reproducing executions on e627987; expected results of each case are unchanged.
+WIZARD = {
+    "region": "Chọn Đà Nẵng và Hội An", "next": "Tiếp tục", "back": "Quay lại",
+    "budget": "Tổng ngân sách chuyến đi bằng VND, bắt buộc", "create": "Tạo lịch trình",
+    "homeEntry": "Lên kế hoạch chuyến đi",
+}
+
 
 def write_json(file, value):
     Path(file).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -43,12 +51,20 @@ class Suite:
         return self.driver.page_source
 
     def scroll(self, direction):
-        containers = self.driver.find_elements(AppiumBy.XPATH, '//android.widget.ScrollView[@scrollable="true"]')
-        containers = [element for element in containers if element.is_displayed()]
-        if containers:
-            return self.driver.execute_script("mobile: scrollGesture", {
-                "elementId": containers[-1].id, "direction": direction, "percent": .8,
-            })
+        for attempt in range(3):
+            try:
+                containers = self.driver.find_elements(AppiumBy.XPATH, '//android.widget.ScrollView[@scrollable="true"]')
+                containers = [element for element in containers if element.is_displayed()]
+                if containers:
+                    return self.driver.execute_script("mobile: scrollGesture", {
+                        "elementId": containers[-1].id, "direction": direction, "percent": .8,
+                    })
+                break
+            except WebDriverException as error:
+                # W4-20261216-001: DS3 screens re-render their ScrollView; re-query instead of failing on a stale id.
+                if "do not exist in DOM" not in str(error) or attempt == 2:
+                    raise
+                time.sleep(.5)
         size = self.driver.get_window_size()
         return self.driver.execute_script("mobile: scrollGesture", {
             "left": int(size["width"] * .08), "top": int(size["height"] * .18),
@@ -123,6 +139,39 @@ class Suite:
         self.tap(PERSON)
         self.set_field("budget", "300000")
 
+    def wizard_step_one(self):
+        """Open the DS3 Planner at step 1 through Home, returning from a later step if one is open."""
+        if not self.driver.find_elements(AppiumBy.ACCESSIBILITY_ID, FIELDS["date"]):
+            self.tap("Trang chủ")
+            self.wait_label(WIZARD["homeEntry"])
+            self.tap(WIZARD["homeEntry"])
+            for _ in range(3):
+                if self.driver.find_elements(AppiumBy.ACCESSIBILITY_ID, FIELDS["date"]):
+                    break
+                if not self.driver.find_elements(AppiumBy.ACCESSIBILITY_ID, WIZARD["back"]):
+                    time.sleep(1)
+                    continue
+                self.tap(WIZARD["back"])
+        self.wait_label(FIELDS["date"])
+
+    def wizard_date(self, offset=1):
+        return (self.today + timedelta(days=offset)).isoformat()
+
+    def fill_wizard(self, group_budget="900000", date_offset=1):
+        """Same QA input as legacy fill(): 2 days, 3 people, 900000 VND group total; ISO date per the DS3 field."""
+        self.wizard_step_one()
+        region = self.find(WIZARD["region"])
+        if region.get_attribute("checked") != "true":
+            region.click()
+        iso_date = self.wizard_date(date_offset)
+        for field, value in [("date", iso_date), ("days", "2"), ("people", "3")]:
+            self.set_field(field, value)
+        self.tap(WIZARD["next"])
+        self.wait_label(WIZARD["budget"])
+        self.set_field(WIZARD["budget"], group_budget)
+        self.tap(WIZARD["next"])
+        self.wait_label(WIZARD["create"])
+
     def has_text(self, text):
         return self.driver.find_elements(AppiumBy.XPATH, f'//*[contains(@text, "{text}")]')
 
@@ -135,7 +184,7 @@ class Suite:
         raise AssertionError(f"Expected text missing from rendered UI: {text}")
 
     def add(self, ac, suffix, title, steps, expected, function, limits="UI assertions only; not full AC acceptance"):
-        source = (ROOT / "docs/testing/week4/test-cases/test-cases.md").read_text(encoding="utf-8")
+        source = (ROOT / "tests/qa/week4/test-cases/test-cases.md").read_text(encoding="utf-8")
         section = source.split(f"### TC-W4-{ac:03d} —", 1)[1].split("\n### TC-W4-", 1)[0]
         trace = re.search(r"\*\*Truy vết:\*\* (.+)", section).group(1)
         self.tasks.append({"id": f"TC-W4-{ac:03d}-A37-{suffix:02d}", "ac": f"AC-{ac:03d}",

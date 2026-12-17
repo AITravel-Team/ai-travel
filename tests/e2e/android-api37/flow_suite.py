@@ -4,7 +4,7 @@ import argparse
 from appium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from inspect_session import options, verify_project
-from native_suite import Suite, CREATE
+from native_suite import Suite, WIZARD
 
 
 def flow_tasks(s):
@@ -12,9 +12,10 @@ def flow_tasks(s):
     token = "QA API37 - Draft se bo"
 
     def success():
-        s.form()
-        s.assert_enabled(CREATE, True)
-        s.tap(CREATE)
+        # Since W4-20261216-001: DS3 three-step Planner on main; expected result unchanged.
+        s.fill_wizard(date_offset=s.date_offset)
+        s.assert_enabled(WIZARD["create"], True)
+        s.tap(WIZARD["create"])
         s.wait_label("Chỉnh sửa lịch trình")
         s.expect_text("Dữ liệu mẫu")
         s.expect_text("900.000")
@@ -82,16 +83,31 @@ def flow_tasks(s):
         s.wait_label("Chỉnh sửa lịch trình")
         s.expect_text(first_name)
         s.expect_text("09:15")
-        assert not s.has_text("12:00"), "Discarded invalid time still on Timeline"
-        s.observations.append({"discardedTimeVisible": False, "confirmedTimeVisible": "09:15"})
+        # W4-20261216-001: the main mock has activity 2 ending at 12:00, so a page-wide "12:00" search
+        # false-failed in native-flow-004. Check the start time rendered directly before activity 1's name.
+        texts = [e.text for e in s.driver.find_elements("xpath", "//android.widget.TextView") if e.text]
+        index = texts.index(first_name)
+        start = texts[index - 1] if index > 0 else None
+        s.observations.append({"activity1StartBeforeName": start, "expected": "09:15", "discarded": "12:00"})
+        assert start == "09:15", f"Activity 1 start after discard is {start}, expected confirmed 09:15 (discarded 12:00)"
     s.add(71, 1, "Discard keeps last confirmed Timeline", ["Discard invalid draft and confirm discard", "Inspect original confirmed time/name"],
           "Confirmed 09:15/name retained; discarded 12:00 not shown", discard,
           "Timeline UI state only; no raw saved record snapshot")
 
+    def open_action():
+        # One saved record per run date: storage is never cleared, so earlier QA runs may leave other trips.
+        label = f"Mở lịch trình {s.wizard_date(s.date_offset)}"
+        buttons = [b for b in s.driver.find_elements("accessibility id", label) if b.is_displayed()]
+        s.observations.append({"openAction": label, "matches": len(buttons)})
+        if len(buttons) != 1:
+            raise RuntimeError(f"Expected one explicit open action for {label}, found {len(buttons)}")
+        return buttons[0]
+
     def save():
         s.tap("Lưu lịch trình")
         WebDriverWait(s.driver, 15).until(lambda _: s.driver.find_elements("xpath", '//*[starts-with(@content-desc, "Mở lịch trình ")]'))
-        s.expect_text("Chuyến đi đã lưu")
+        # DS3 title on main 5e6e141 is "Chuyến đi của bạn" (legacy: "Chuyến đi đã lưu"); expected unchanged.
+        s.expect_text("Chuyến đi của bạn")
         s.expect_text("Đã lưu trên thiết bị")
         s.observations.append({"savedScreenVisible": True})
     s.add(77, 1, "Manual save then saved trip UI", ["Save confirmed mock itinerary", "Wait for saved list"],
@@ -99,10 +115,7 @@ def flow_tasks(s):
           "Feedback/list only; write completion/record ID/schema not independently observed")
 
     def reopen():
-        buttons = s.driver.find_elements("xpath", '//*[starts-with(@content-desc, "Mở lịch trình ")]')
-        if len(buttons) != 1:
-            raise RuntimeError("Expected one explicit open action")
-        buttons[0].click()
+        open_action().click()
         s.wait_label("Chỉnh sửa lịch trình")
         s.expect_text(first_name)
         s.expect_text(second_name)
@@ -120,8 +133,7 @@ def flow_tasks(s):
         s.tap("Xác nhận áp dụng tất cả")
         s.wait_label("Lưu lịch trình")
         save()
-        buttons = s.driver.find_elements("xpath", '//*[starts-with(@content-desc, "Mở lịch trình ")]')
-        buttons[0].click()
+        open_action().click()
         s.wait_label("Chỉnh sửa lịch trình")
         s.expect_text("QA API37 - Update record")
     s.add(77, 2, "Opened trip edit-save-reopen", ["Edit opened trip", "Confirm and save", "Reopen and compare changed label"],
@@ -134,11 +146,13 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--serial", default="emulator-5554")
+    parser.add_argument("--date-offset", type=int, default=1, help="Start date = today (UTC+07) + N days")
     args = parser.parse_args()
     driver = webdriver.Remote("http://127.0.0.1:4723", options=options(args.serial))
     try:
         verify_project(driver)
         suite = Suite(driver, args.evidence, args.run_name)
+        suite.date_offset = args.date_offset
         flow_tasks(suite)
         suite.run()
     finally:

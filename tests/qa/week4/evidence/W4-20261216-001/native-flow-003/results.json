@@ -1,0 +1,292 @@
+[
+  {
+    "id": "TC-W4-013-A37-02",
+    "ac": "AC-013",
+    "case": "TC-W4-013",
+    "trace": "[AC-013](../../../product/acceptance-criteria.md#ac-013); FR-005 / US-005 / VI-1; Must.",
+    "title": "Generate mock and open Timeline",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Submit valid form",
+      "Wait for Timeline",
+      "Read budget and mock disclosure"
+    ],
+    "expected": "Timeline mock opens with group total 900000 VND and mock disclosure",
+    "limits": "No claim of real AI or full feasibility",
+    "startedAt": "2026-12-16T14:13:02.811062+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: Dữ liệu mẫu",
+    "actual": [
+      {
+        "field": "date",
+        "requested": "2026-12-17",
+        "actualAfterInput": "2026-12-17"
+      },
+      {
+        "field": "days",
+        "requested": "2",
+        "actualAfterInput": "2"
+      },
+      {
+        "field": "people",
+        "requested": "3",
+        "actualAfterInput": "3"
+      },
+      {
+        "field": "Tổng ngân sách chuyến đi bằng VND, bắt buộc",
+        "requested": "900000",
+        "actualAfterInput": "900000"
+      },
+      {
+        "label": "Tạo lịch trình",
+        "enabled": true,
+        "expected": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:13:44.065630+00:00"
+  },
+  {
+    "id": "TC-W4-056-A37-01",
+    "ac": "AC-056",
+    "case": "TC-W4-056",
+    "trace": "[AC-056](../../../product/acceptance-criteria.md#ac-056); FR-017 / US-014 / VI-2; Must.",
+    "title": "Edit two draft activities",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open editing",
+      "Rename two activities and change their start times"
+    ],
+    "expected": "Draft shows changed values and current-not-changed message; review enabled",
+    "limits": "UI draft values observed; current/poiId internal snapshot not supplied",
+    "startedAt": "2026-12-16T14:13:44.065630+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Message: Cached elements 'By.xpath: //android.widget.ScrollView[@scrollable=\"true\"]' do not exist in DOM anymore; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception\nStacktrace:\nio.appium.uiautomator2.common.exceptions.StaleElementReferenceException: Cached elements 'By.xpath: //android.widget.ScrollView[@scrollable=\"true\"]' do not exist in DOM anymore\n\tat io.appium.uiautomator2.model.ElementsCache.restore(ElementsCache.java:82)\n\tat io.appium.uiautomator2.model.ElementsCache.get(ElementsCache.java:199)\n\tat io.appium.uiautomator2.handler.GetElementAttribute.safeHandle(GetElementAttribute.java:23)\n\tat io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)\n\tat io.appium.uiautomator2.server.AppiumServlet.handleRequest(AppiumServlet.java:269)\n\tat io.appium.uiautomator2.server.AppiumServlet.handleHttpRequest(AppiumServlet.java:263)\n\tat io.appium.uiautomator2.http.ServerHandler.channelRead(ServerHandler.java:77)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)\n\tat io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)\n\tat io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:434)\n\tat io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)\n\tat io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)\n\tat io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:249)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)\n\tat io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)\n\tat io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)\n\tat io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)\n\tat io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)\n\tat io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)\n\tat io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)\n\tat io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)\n\tat io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:283)\n\tat io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:211)\n\tat io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)\n\tat io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.lang.Thread.run(Thread.java:1572)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 27, in edit\n    s.set_field(\"Tên hoạt động 1\", first_name)\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 89, in set_field\n    element = self.find(FIELDS.get(field, field))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 77, in find\n    self.scroll(\"up\" if attempt == 0 else \"down\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 55, in scroll\n    containers = [element for element in containers if element.is_displayed()]\n                                                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\appium\\webdriver\\webelement.py\", line 90, in is_displayed\n    return self._execute(Command.IS_ELEMENT_DISPLAYED)['value']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\remote\\webelement.py\", line 532, in _execute\n    return self._parent.execute(command, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\appium\\webdriver\\webdriver.py\", line 447, in execute\n    return super().execute(driver_command, params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 569, in execute\n    self.error_handler.check_response(response)\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\appium\\webdriver\\errorhandler.py\", line 39, in check_response\n    super().check_response({'status': error, 'value': value})\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 234, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.StaleElementReferenceException: Message: Cached elements 'By.xpath: //android.widget.ScrollView[@scrollable=\"true\"]' do not exist in DOM anymore; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception\nStacktrace:\nio.appium.uiautomator2.common.exceptions.StaleElementReferenceException: Cached elements 'By.xpath: //android.widget.ScrollView[@scrollable=\"true\"]' do not exist in DOM anymore\n\tat io.appium.uiautomator2.model.ElementsCache.restore(ElementsCache.java:82)\n\tat io.appium.uiautomator2.model.ElementsCache.get(ElementsCache.java:199)\n\tat io.appium.uiautomator2.handler.GetElementAttribute.safeHandle(GetElementAttribute.java:23)\n\tat io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)\n\tat io.appium.uiautomator2.server.AppiumServlet.handleRequest(AppiumServlet.java:269)\n\tat io.appium.uiautomator2.server.AppiumServlet.handleHttpRequest(AppiumServlet.java:263)\n\tat io.appium.uiautomator2.http.ServerHandler.channelRead(ServerHandler.java:77)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)\n\tat io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)\n\tat io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:434)\n\tat io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)\n\tat io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)\n\tat io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:249)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)\n\tat io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)\n\tat io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)\n\tat io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)\n\tat io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)\n\tat io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)\n\tat io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)\n\tat io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)\n\tat io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)\n\tat io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:283)\n\tat io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:211)\n\tat io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)\n\tat io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.lang.Thread.run(Thread.java:1572)\n\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:13:45.401993+00:00"
+  },
+  {
+    "id": "TC-W4-060-A37-01",
+    "ac": "AC-060",
+    "case": "TC-W4-060",
+    "trace": "[AC-060](../../../product/acceptance-criteria.md#ac-060); FR-018 / US-015 / VI-2; Must.",
+    "title": "Review no-soft draft without auto apply",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Check two changes",
+      "Inspect diff and no-conflict state without Confirm"
+    ],
+    "expected": "Review presents both changes; explicit Confirm available",
+    "limits": "UI review only; current identity/revision not exposed",
+    "startedAt": "2026-12-16T14:13:45.402993+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Visible accessibility label not found: Xác nhận áp dụng tất cả",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 39, in review\n    WebDriverWait(s.driver, 15).until(lambda _: s.find(\"Xác nhận áp dụng tất cả\").is_enabled())\n  File \"C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\python\\Lib\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 112, in until\n    value = method(self._driver)\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 39, in <lambda>\n    WebDriverWait(s.driver, 15).until(lambda _: s.find(\"Xác nhận áp dụng tất cả\").is_enabled())\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 78, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Xác nhận áp dụng tất cả\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:14:00.567966+00:00"
+  },
+  {
+    "id": "TC-W4-069-A37-01",
+    "ac": "AC-069",
+    "case": "TC-W4-069",
+    "trace": "[AC-069](../../../product/acceptance-criteria.md#ac-069); FR-019, FR-020 / US-016 / VI-2; Must.",
+    "title": "Confirm no-soft batch",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Confirm reviewed draft",
+      "Inspect Timeline for both names"
+    ],
+    "expected": "Both changes visible on Timeline; no extra soft acknowledgment required",
+    "limits": "No-soft UI apply; no observer for number of reducer invocations or auto-save writes",
+    "startedAt": "2026-12-16T14:14:00.568973+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Visible accessibility label not found: Xác nhận áp dụng tất cả",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 49, in confirm\n    s.tap(\"Xác nhận áp dụng tất cả\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 81, in tap\n    element = self.find(label)\n              ^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 78, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Xác nhận áp dụng tất cả\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:14:17.092906+00:00"
+  },
+  {
+    "id": "TC-W4-063-A37-01",
+    "ac": "AC-063",
+    "case": "TC-W4-063",
+    "trace": "[AC-063](../../../product/acceptance-criteria.md#ac-063); FR-018 / US-015 / VI-2; Must.",
+    "title": "Invalid time range blocks native Confirm",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Set first start 12:00 while end remains 10:30",
+      "Check draft"
+    ],
+    "expected": "Hard conflict shown and Confirm disabled",
+    "limits": "UI guard only; not a call to the apply boundary",
+    "startedAt": "2026-12-16T14:14:17.093907+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Visible accessibility label not found: Chỉnh sửa lịch trình",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 59, in hard\n    s.tap(\"Chỉnh sửa lịch trình\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 81, in tap\n    element = self.find(label)\n              ^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 78, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Chỉnh sửa lịch trình\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:14:32.125936+00:00"
+  },
+  {
+    "id": "TC-W4-072-A37-01",
+    "ac": "AC-072",
+    "case": "TC-W4-072",
+    "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+    "title": "Keep draft from discard dialog",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open discard dialog from hard Review",
+      "Choose Continue editing",
+      "Return to draft"
+    ],
+    "expected": "Previously edited 12:00 remains in draft",
+    "limits": "UI assertions only; not full AC acceptance",
+    "startedAt": "2026-12-16T14:14:32.127445+00:00",
+    "status": "NOT RUN",
+    "failureKind": "automation-or-environment-error",
+    "error": "Visible accessibility label not found: Không áp dụng thay đổi",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 205, in run\n    task[\"function\"]()\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\flow_suite.py\", line 69, in keep\n    s.tap(\"Không áp dụng thay đổi\")\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 81, in tap\n    element = self.find(label)\n              ^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\cd3\\ai-travel\\tests\\e2e\\android-api37\\native_suite.py\", line 78, in find\n    raise RuntimeError(f\"Visible accessibility label not found: {label}\")\nRuntimeError: Visible accessibility label not found: Không áp dụng thay đổi\n",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:14:46.943564+00:00"
+  },
+  {
+    "id": "TC-W4-071-A37-01",
+    "ac": "AC-071",
+    "case": "TC-W4-071",
+    "trace": "[AC-071](../../../product/acceptance-criteria.md#ac-071); FR-021 / US-017 / VI-2; Must.",
+    "title": "Discard keeps last confirmed Timeline",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Discard invalid draft and confirm discard",
+      "Inspect original confirmed time/name"
+    ],
+    "expected": "Confirmed 09:15/name retained; discarded 12:00 not shown",
+    "limits": "Timeline UI state only; no raw saved record snapshot",
+    "startedAt": "2026-12-16T14:14:46.944569+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: QA API37 - Bien buoi sang",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:15:01.870419+00:00"
+  },
+  {
+    "id": "TC-W4-077-A37-01",
+    "ac": "AC-077",
+    "case": "TC-W4-077",
+    "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+    "title": "Manual save then saved trip UI",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Save confirmed mock itinerary",
+      "Wait for saved list"
+    ],
+    "expected": "Saved list and success feedback appear",
+    "limits": "Feedback/list only; write completion/record ID/schema not independently observed",
+    "startedAt": "2026-12-16T14:15:01.871425+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: Chuyến đi đã lưu",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:15:15.195864+00:00"
+  },
+  {
+    "id": "TC-W4-079-A37-01",
+    "ac": "AC-079",
+    "case": "TC-W4-079",
+    "trace": "[AC-079](../../../product/acceptance-criteria.md#ac-079); FR-024 / US-019 / VI-1; Must.",
+    "title": "Reopen saved itinerary with confirmed edits",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Open selected saved trip",
+      "Compare both names/start times"
+    ],
+    "expected": "Saved content reopens with both confirmed edits",
+    "limits": "Warm reopen within Expo Go, not offline cold-start; record identity not exposed",
+    "startedAt": "2026-12-16T14:15:15.196870+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: QA API37 - Bien buoi sang",
+    "actual": [],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:15:29.082722+00:00"
+  },
+  {
+    "id": "TC-W4-077-A37-02",
+    "ac": "AC-077",
+    "case": "TC-W4-077",
+    "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+    "title": "Opened trip edit-save-reopen",
+    "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+    "steps": [
+      "Edit opened trip",
+      "Confirm and save",
+      "Reopen and compare changed label"
+    ],
+    "expected": "Updated label persists through save/reopen",
+    "limits": "UI content persistence only; unchanged record ID/count requires raw storage snapshot",
+    "startedAt": "2026-12-16T14:15:29.083729+00:00",
+    "status": "FAIL",
+    "failureKind": "assertion-mismatch-needs-triage",
+    "error": "Expected text missing from rendered UI: Chuyến đi đã lưu",
+    "actual": [
+      {
+        "field": "Tên hoạt động 1",
+        "requested": "QA API37 - Update record",
+        "actualAfterInput": "QA API37 - Update record"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-16T14:15:55.691988+00:00"
+  }
+]

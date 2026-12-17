@@ -11,7 +11,7 @@ updated: 2026-12-01
 Người dùng chọn [Heritage Editorial Refinement R2](heritage-editorial-r2.md) để cập nhật giao diện ứng dụng. Đây là bản local chờ review; các mốc DS3 bên dưới giữ làm baseline lịch sử, không phải mô tả màu/font runtime mới. PRD/AC và nghiệp vụ không đổi.
 
 
-Snapshot 28/11/2026: main [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) đã có tài liệu [#29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [#30](https://github.com/AITravel-Team/ai-travel/pull/30). [Ma trận/evidence frontend](../testing/w2-10/frontend-v21/README.md) giữ kết quả theo baseline; native chưa nghiệm thu đầy đủ. Đây là snapshot có ngày, không trạng thái GitHub live.
+Snapshot 28/11/2026: main [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113) đã có tài liệu [#29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [#30](https://github.com/AITravel-Team/ai-travel/pull/30). [Ma trận/evidence frontend](../../tests/qa/w2-10/frontend-v21/README.md) giữ kết quả theo baseline; native chưa nghiệm thu đầy đủ. Đây là snapshot có ngày, không trạng thái GitHub live.
 
 
 ## Baseline chính thức — Design System và Prototype v3.0
@@ -43,7 +43,7 @@ Task07A snapshot30/11/2026: [PO-03](../product/decision-log.md#po-2026-11-30-03)
 | UI/data/state contract và visual | [Design System](design-system.md), Figma official ở trên; không suy nghiệp vụ/enum từ màu hoặc tên frame |
 | Dữ liệu/AI có căn cứ đến đâu? | [Data Feasibility](../research/data-feasibility.md), [AI Technology](../research/ai-technology.md), D05/D06 và Decision Queue; mock/ảnh không chứng minh POI verified |
 | BA dùng skill nào, requirements đã có chưa? | [Product README](../product/README.md), BA Toolset đã duyệt; PRD/Stories/AC chỉ soạn ở task được phép |
-| Developer/QA kiểm implementation và evidence ở đâu? | [Architecture](../architecture/README.md), [frontend report](../testing/w2-10/frontend-v21/README.md), source/commit/build và Issues/PR thực tế khi cần |
+| Developer/QA kiểm implementation và evidence ở đâu? | [Architecture](../architecture/README.md), [frontend report](../../tests/qa/w2-10/frontend-v21/README.md), source/commit/build và Issues/PR thực tế khi cần |
 
 ```text
 Research -> Persona/Pain -> User Need -> Feature -> Flow/Figma

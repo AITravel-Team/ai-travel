@@ -39,7 +39,7 @@ Mở map làm trình duyệt/WebView gửi yêu cầu mạng tới unpkg (Leafle
 
 Nguồn kỹ thuật: [Expo WebView](https://docs.expo.dev/versions/latest/sdk/webview/), [OSM Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/), [Leaflet](https://leafletjs.com/).
 
-Kiểm thử và trạng thái thực tế: [báo cáo map](../../../testing/week4/map-experience/README.md). Chưa coi implementation là release acceptance.
+Kiểm thử và trạng thái thực tế: [báo cáo map](../../../../tests/qa/week4/map-experience/README.md). Chưa coi implementation là release acceptance.
 
 ## Yêu cầu nâng cấp 1–5 — 11/12/2026
 
