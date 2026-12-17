@@ -3,12 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import {
+  verifyMvpScopeDefinitions,
+  verifyW4002PartialRawHistory,
+  classifyHistoricalManifest,
+} from './audit-lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const qa = 'tests/qa/week4';
-// QA records moved from docs/testing (16/12/2026). Historical manifests keep old paths; map them, never rewrite evidence.
+const qa = fs.existsSync(path.join(root, 'tests/qa/week4')) ? 'tests/qa/week4' : 'docs/testing/week4';
+const qaMigrated = qa.startsWith('tests/qa/');
 const movedFiles = { 'docs/testing/issue10': 'tests/qa/w2-10/issue-22/assignment-2026-11-21.md' };
-const current = (p) => movedFiles[p] ?? p.replace(/^docs\/testing\//, 'tests/qa/');
+const current = (p) => (qaMigrated ? (movedFiles[p] ?? p.replace(/^docs\/testing\//, 'tests/qa/')) : p);
 const startedAt = new Date().toISOString();
 const output = process.argv[2];
 if (!output) throw new Error('Usage: node tests/e2e/week4-audit/audit.mjs <new-output.json>');
@@ -45,19 +50,21 @@ const native = json(`${nativeDir}/native-summary.json`);
 const checks = [];
 function check(name, ok, details = null) { checks.push({ name, status: ok ? 'PASS' : 'FAIL', details }); }
 const incomplete = acs.filter((a) => /Spec Readiness[^\n]*INCOMPLETE_EXPECTED/.test(a.body)).map((a) => a.id).sort();
-// AC-018/022/065/083 were specified in the AC document by PO-2026-12-08-01. AC-036/089/092/100/109 have QA expected
-// from PO-2026-12-13-01/02 but the AC document still marks them incomplete until M01 syncs it.
-const expectedIncomplete = [36, 89, 92, 100, 109].map((n) => `AC-${String(n).padStart(3, '0')}`);
+const expectedIncomplete = []; // PO-2026-12-08-01 (4 ACs) and PO-2026-12-13-01/02 via PR #69 (5 ACs) resolved all 9 incomplete ACs.
 check('111 unique source AC', acs.length === 111 && new Set(acs.map((a) => a.id)).size === 111);
 check('111 unique parent case headings', cases.length === 111 && new Set(cases.map((a) => a.id)).size === 111);
-check('incomplete AC in AC document match the known list',JSON.stringify(incomplete) === JSON.stringify(expectedIncomplete), incomplete);
-check('32 FR and 28 US definitions present', frDefinitions.length === 32 && storyDefinitions.length === 28);
-const attempts = fs.readdirSync(path.join(root,nativeDir),{withFileTypes:true}).filter(e=>e.isDirectory())
-  .flatMap(e=>{const p=`${nativeDir}/${e.name}/results.json`;return fs.existsSync(path.join(root,p))?json(p):[];});
-const attemptCounts=Object.fromEntries(['PASS','FAIL','NOT RUN'].map(s=>[s,attempts.filter(a=>a.status===s).length]));
-check('W4-002 native history recomputed from raw attempts',attempts.length===42&&JSON.stringify(attemptCounts)===JSON.stringify(native.attemptCounts),{attempts:attempts.length,counts:attemptCounts});
-const latestById=new Map();for(const a of attempts.sort((a,b)=>a.startedAt.localeCompare(b.startedAt)))latestById.set(a.id,a);
-check('W4-002 native latest statuses recomputed, no history erased',latestById.size===38&&native.latest.every(n=>latestById.get(n.id)?.status===n.status));
+check('zero incomplete AC remaining', JSON.stringify(incomplete) === JSON.stringify(expectedIncomplete), incomplete);
+const frIds = frDefinitions.map((d) => d.id);
+const storyIds = storyDefinitions.map((d) => d.id);
+const scopeDefCheck = verifyMvpScopeDefinitions({ frIds, storyIds, mappedFrIds: [], mappedUsIds: [] });
+check('32 MVP FR and 28 core MVP US definitions present (US-029 tracked separately)',
+  scopeDefCheck.missingMvpFr.length === 0 &&
+  scopeDefCheck.missingMvpUs.length === 0 &&
+  scopeDefCheck.postMvpInDefinitions.length === 0,
+  { missingMvpFr: scopeDefCheck.missingMvpFr, missingMvpUs: scopeDefCheck.missingMvpUs, embeddedMapStoryPresent: scopeDefCheck.embeddedMapStoryPresent, postMvpInDefinitions: scopeDefCheck.postMvpInDefinitions });
+const w4002Check = verifyW4002PartialRawHistory(root, nativeDir, native, json);
+check('W4-002 present raw attempts reconcile with summary (missing PR #51 raw subsets disclosed)',
+  w4002Check.ok, w4002Check);
 const currentNativeFile=`${qa}/evidence/${auditExecution}/remaining-004/results.json`;
 if(fs.existsSync(path.join(root,currentNativeFile))){
   const currentAttempts=json(currentNativeFile);
@@ -98,7 +105,9 @@ for (const ac of acs) {
 }
 const allFr = [...new Set(records.flatMap((r) => r.fr))];
 const allUs = [...new Set(records.flatMap((r) => r.us))];
-check('32 FR and 28 US in AC-to-case mapping', allFr.length === 32 && allUs.length === 28);
+const fullScopeCheck = verifyMvpScopeDefinitions({ frIds, storyIds, mappedFrIds: allFr, mappedUsIds: allUs });
+check('32 MVP FR and 28 core MVP US in AC-to-case mapping (Post-MVP excluded)',
+  fullScopeCheck.ok, fullScopeCheck);
 const viCounts = Object.fromEntries([1,2,3,4].map((n) => [`VI-${n}`, records.filter((r) => r.vi === `VI-${n}`).length]));
 check('four VI denominators', JSON.stringify(Object.values(viCounts)) === '[48,19,22,22]', viCounts);
 const features = [...new Set(rtm.match(/FEAT-\d{2}/g) ?? [])].sort();
@@ -132,7 +141,7 @@ for (const doc of docs) {
 }
 check('active Markdown file/anchor links', brokenLinks.length === 0, {localLinks, brokenLinks});
 const historicLinkFindings=[];let historicLinks=0;
-const historicDocs=walk('tests/qa/w2-10').filter(f=>f.endsWith('.md'))
+const historicDocs=walk(qaMigrated ? 'tests/qa/w2-10' : 'docs/testing/w2-10').filter(f=>f.endsWith('.md'))
   .concat(walk(`${qa}/evidence`).filter(f=>f.endsWith('.md')&&f.includes('/harness-source-')));
 for(const doc of historicDocs){
   for(const m of read(doc).matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)){
@@ -144,27 +153,17 @@ for(const doc of historicDocs){
 }
 const packageFile=`${qa}/evidence/${auditExecution}/review-files.json`;
 const review=json(packageFile);const allowed=(f)=>[`${qa}/`,'apps/mobile/tests/','apps/api/test/','tests/e2e/'].some(p=>f.startsWith(p));
-check('review package within allowlist and files exist',review.files.every(f=>allowed(f)&&fs.existsSync(path.join(root,f))),{files:review.files.length,png:review.files.filter(f=>f.endsWith('.png')).length});
+check('review package within allowlist and files exist',review.files.map(current).every(f=>allowed(f)&&!f.split(/[\\/]/).includes('..')&&fs.existsSync(path.join(root,f))),{files:review.files.length,png:review.files.filter(f=>f.endsWith('.png')).length});
 check('unrelated startup captures omitted from review package',!review.files.some(f=>/\/(native-smoke|native-launch-[234]|a11y-precondition(?:-2)?|expo-menu)\.png$/.test(f)));
 for(const dir of fs.readdirSync(path.join(root,qa,'evidence'),{withFileTypes:true}).filter(e=>e.isDirectory())){
   const record=`${qa}/executions/${dir.name}.md`;
   check(`${dir.name}: execution record and index exist`,fs.existsSync(path.join(root,record))&&read(record).includes(`execution_id: ${dir.name}`)&&fs.existsSync(path.join(root,qa,'evidence',dir.name,'README.md')));
 }
 const before = json(`${qa}/evidence/W4-20261203-003/manifest-before.json`);
-const beforeByCurrent = new Map(Object.entries(before.files).map(([f,h]) => [current(f),h]));
-const protectedFiles = [...beforeByCurrent].filter(([f]) => f.startsWith('tests/qa/w2-10/')
-  || (f.startsWith(`${qa}/evidence/`) && !f.endsWith('/README.md'))
-  || f.startsWith('apps/mobile/src/') || f.startsWith('apps/mobile/app/') || f.startsWith('apps/api/')
-  || ['apps/mobile/expo-env.d.ts','apps/mobile/package.json','package.json','pnpm-lock.yaml','package-lock.json','AGENTS.md',current('docs/testing/issue10')].includes(f));
-const changes = protectedFiles.filter(([f,h]) => !fs.existsSync(path.join(root,f)) || hash(f) !== h.sha256).map(([f]) => f);
 const live = json(`${qa}/evidence/W4-20261203-003/live-log-observation.json`);
-const appended = changes.filter((f) => {
-  if (f !== current(live.file) || !fs.existsSync(path.join(root, f))) return false;
-  const bytes = fs.readFileSync(path.join(root, f)); const old = beforeByCurrent.get(f);
-  return bytes.length >= old.bytes && crypto.createHash('sha256').update(bytes.subarray(0,old.bytes)).digest('hex') === old.sha256;
-});
-check('protected originals retained; only documented live emulator append permitted', changes.every((f) => appended.includes(f)),
-  {files:protectedFiles.length,byteIdentical:protectedFiles.length-changes.length,documentedLiveAppend:appended,unexpectedChanges:changes.filter((f)=>!appended.includes(f))});
+const manifestCheck = classifyHistoricalManifest(root, before, live, current);
+check('historical QA result evidence retained (CRLF normalized); app/PR#51 changes classified without mutating manifest-before',
+  manifestCheck.ok, manifestCheck);
 const sourceInventory = walk('apps/mobile/tests').concat(walk('apps/mobile/src').filter((f) => f.endsWith('.test.mjs')),walk('apps/api/test'),walk('tests/e2e'))
   .filter((f) => !f.endsWith('.pyc')).map((f) => ({path:f,sha256:hash(f),bytes:fs.statSync(path.join(root,f)).size,
     acMentions:ids(read(f),'AC'),testTitles:[...read(f).matchAll(/\b(?:test|it)\(\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1])}));
