@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-16T14:45:59.367Z",
+  "finishedAt": "2026-12-16T14:46:03.711Z",
+  "cwd": "D:\\projects\\cd3\\ai-travel\\apps\\mobile",
+  "executable": "cmd.exe",
+  "args": [
+    "/d",
+    "/c",
+    "C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\bin\\pnpm.cmd",
+    "test:week4"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "mobile-test-week4.stdout.log",
+  "stderr": "mobile-test-week4.stderr.log"
+}

@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-16T13:34:36.813Z",
+  "finishedAt": "2026-12-16T13:34:41.020Z",
+  "cwd": "D:\\projects\\cd3\\ai-travel\\apps\\mobile",
+  "executable": "cmd.exe",
+  "args": [
+    "/d",
+    "/c",
+    "C:\\Users\\DINHPH~1\\AppData\\Local\\Temp\\ai-travel-qa-api37\\bin\\pnpm.cmd",
+    "typecheck"
+  ],
+  "exitCode": 2,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "mobile-typecheck.stdout.log",
+  "stderr": "mobile-typecheck.stderr.log"
+}

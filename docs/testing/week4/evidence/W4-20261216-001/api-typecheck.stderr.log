@@ -1,0 +1,2 @@
+$ pnpm --filter @ai-travel/domain build && tsc --noEmit -p tsconfig.json
+$ tsc -p tsconfig.json

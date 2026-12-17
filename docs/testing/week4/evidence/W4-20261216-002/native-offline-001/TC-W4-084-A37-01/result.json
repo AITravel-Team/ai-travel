@@ -1,0 +1,37 @@
+{
+  "id": "TC-W4-084-A37-01",
+  "ac": "AC-084",
+  "case": "TC-W4-084",
+  "trace": "[AC-084](../../../product/acceptance-criteria.md#ac-084); FR-024, FR-025 / US-020 / VI-1; Must.",
+  "title": "Existing QA saved content opens with Wi-Fi off and Metro reverse removed",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Select existing QA record",
+    "Disable Wi-Fi and remove dev-server reverse",
+    "Open local saved record",
+    "Restore original Wi-Fi and reverse in finally"
+  ],
+  "expected": "Existing QA content opens in already-loaded native runtime without Wi-Fi or dev-server tunnel",
+  "limits": "Warm native offline subset; not process restart/cold-start or independent schema/record-ID verification",
+  "startedAt": "2026-12-16T14:52:17.719208+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "QA API37"
+    },
+    {
+      "wifiOff": true,
+      "metroReverseRemoved": true,
+      "selectedOpenLabel": "Mở lịch trình 2026-12-20",
+      "existingQaContentVisible": true,
+      "processRestarted": false,
+      "schemaIndependentlyRead": false
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:52:21.503473+00:00"
+}

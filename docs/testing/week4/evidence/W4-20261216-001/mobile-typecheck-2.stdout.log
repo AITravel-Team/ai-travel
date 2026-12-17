@@ -1,0 +1,1 @@
+../..                                    | [WARN] Unsupported engine: wanted: {"node":">=24 <25"} (current: {"node":"v26.15.0","pnpm":"11.25.0"})

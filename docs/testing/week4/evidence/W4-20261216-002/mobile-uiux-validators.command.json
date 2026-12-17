@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-16T14:54:08.519Z",
+  "finishedAt": "2026-12-16T14:54:08.960Z",
+  "cwd": "D:\\projects\\cd3\\ai-travel",
+  "executable": "python",
+  "args": [
+    ".agents/skills/mobile-uiux-pro-max/quality-checks/validators/run_all.py",
+    "D:/projects/cd3/ai-travel/apps/mobile/src"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "spawnError": null,
+  "stdout": "mobile-uiux-validators.stdout.log",
+  "stderr": "mobile-uiux-validators.stderr.log"
+}

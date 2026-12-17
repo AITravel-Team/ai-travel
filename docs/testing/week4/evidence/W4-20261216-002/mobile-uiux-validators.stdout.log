@@ -1,0 +1,324 @@
+# Mobile UI/UX Readiness Report
+
+**Readiness score: 0/100**  — 39 error · 196 warning · 71 suggestion
+
+**Verdict:** BLOCKED — fix errors before ship
+
+## token_lint — 62 finding(s)
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DestinationHero.tsx:19 — Off-grid spacing value 130 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\ExploreScreen.tsx:21 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\ExploreScreen.tsx:21 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:20 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:20 — Off-grid spacing value 90 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:28 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:28 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDetailScreen.tsx:22 — Off-grid spacing value 18 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageHomeScreen.tsx:21 — Off-grid spacing value 198 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HomeScreen.tsx:26 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HomeScreen.tsx:27 — Off-grid spacing value 38 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\GenerationScreen.tsx:99 — Off-grid spacing value 174 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:191 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:193 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:193 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\utilityIconData.ts:1 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\saved-itinerary\SavedItineraryScreen.tsx:129 — Off-grid spacing value 110 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\TripInputScreen.tsx:91 — Off-grid spacing value 3 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\TripInputScreen.tsx:450 — Off-grid spacing value 47 — snap to the 4/8pt grid or use a spacing token.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#F7F5EF' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#183C3C' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#1E6262' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#174E4E' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#586562' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#7B8D84' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#CBD2CE' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#E8EDE6' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\heritage.ts:3 — Hardcoded color '#E0E5E1' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:6 — Hardcoded color '#174E4E' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:7 — Hardcoded color '#E8EDE6' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:9 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:10 — Hardcoded color '#586562' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:11 — Hardcoded color '#7B8D84' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:12 — Hardcoded color '#CBD2CE' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:13 — Hardcoded color '#E8EDE6' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:14 — Hardcoded color '#E0E5E1' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:15 — Hardcoded color '#586562' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:16 — Hardcoded color '#AD263D' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:17 — Hardcoded color '#FFF0F2' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:18 — Hardcoded color '#805300' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:19 — Hardcoded color '#FFF4D6' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:20 — Hardcoded color '#206947' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:21 — Hardcoded color '#E9F6EF' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:22 — Hardcoded color '#254D86' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:23 — Hardcoded color '#EDF3FC' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:24 — Hardcoded color '#67458B' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:25 — Hardcoded color '#F5EFFB' — reference a semantic color token instead.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:55 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:109 — Off-grid spacing value 2 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:110 — Off-grid spacing value 3 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:112 — Off-grid spacing value 6 — snap to the 4/8pt grid or use a spacing token.
+- `warning` SPC-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:115 — Off-grid spacing value 6 — snap to the 4/8pt grid or use a spacing token.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:221 — Hardcoded color '#F3FAFB' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:227 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:235 — Hardcoded color '#FFFFFF' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:237 — Hardcoded color '#F3FAFB' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:239 — Hardcoded color '#CDEDF3' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:241 — Hardcoded color '#086B7C' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:289 — Hardcoded color '#22D3EE' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:290 — Hardcoded color '#FFB703' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:291 — Hardcoded color '#FFF0CC' — reference a semantic color token instead.
+- `error` COL-TOK — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:292 — Hardcoded color '#7A4300' — reference a semantic color token instead.
+
+## contrast_check — PASS
+
+## target_size_lint — PASS
+
+## state_coverage — 239 finding(s)
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\_layout.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\_layout.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\_layout.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\_layout.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\credits.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\credits.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\credits.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\credits.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\destination.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\destination.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\destination.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\explore.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\explore.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\explore.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\help.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\help.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\help.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\help.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\index.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\index.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\index.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\map.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\map.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\map.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\personal.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\personal.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\personal.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\personal.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\privacy.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\privacy.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\privacy.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\privacy.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\saved-trips.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\saved-trips.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\saved-trips.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\timeline.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\timeline.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\timeline.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\timeline.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\trip-input.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\trip-input.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\app\trip-input.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\PlaceholderScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\AcknowledgmentRow.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\AcknowledgmentRow.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\AcknowledgmentRow.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\AcknowledgmentRow.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ActionButton.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ActionButton.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigation.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigationView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigationView.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigationView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BottomNavigationView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BudgetEvidence.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BudgetEvidence.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BudgetEvidence.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\BudgetEvidence.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ChoiceControl.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayHeader.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayHeader.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayHeader.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayHeader.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayTabs.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayTabs.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayTabs.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DayTabs.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DestinationHero.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DiffRow.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DiffRow.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DiffRow.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\DiffRow.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FeedbackBanner.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FocusRing.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FocusRing.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FocusRing.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\FocusRing.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageLayout.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageLayout.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageLayout.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageLayout.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageMedia.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageMedia.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageMedia.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageMedia.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritagePage.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritagePage.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritagePage.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritagePage.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageSearchBar.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageSearchBar.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageSearchBar.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\IconButton.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\IconButton.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\IconButton.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\IconButton.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\LoadingIndicator.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\ReviewConfirmationPanel.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\Screen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\Screen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\Screen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\Screen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextAction.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextAction.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextAction.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextAction.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextField.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TextField.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TimelineCard.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TravelMedia.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripCostSummary.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripCostSummary.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripCostSummary.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripCostSummary.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripDatePicker.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\TripDatePicker.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\__tests__\preview.entry.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\__tests__\preview.entry.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationArticle.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationArticle.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationArticle.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationArticle.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationDetailScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationDetailScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DestinationDetailScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryCatalog.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryFrame.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryFrame.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryFrame.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryFrame.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryMedia.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\DiscoveryMedia.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\discoveryStyles.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\discoveryStyles.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\discoveryStyles.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\exploreModel.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\exploreModel.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\exploreModel.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\exploreModel.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\ExploreScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\ExploreScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDestinationCard.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDetailScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDetailScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageDetailScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageExploreScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageExploreScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageExploreScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageHomeScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageHomeScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HeritageHomeScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HomeScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HomeScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\HomeScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\index.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\index.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\index.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\index.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\poiCoverImages.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\poiCoverImages.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\poiCoverImages.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\poiCoverImages.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\PremiumExploreScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\discovery\PremiumExploreScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\foundation\FoundationScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\GenerationScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\GenerationScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\ProposalReviewScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\ProposalReviewScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\ProposalReviewScreen.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\generation\ProposalReviewScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\index.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\index.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\index.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\index.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\ItineraryModule.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\itineraryViewModel.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\itineraryViewModel.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\itineraryViewModel.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\itineraryViewModel.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\reviewMessages.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\reviewMessages.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\reviewMessages.ts:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\reviewMessages.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC03_TimelineView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC04_DraftEditingView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'error' state detected. Design the error state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\itinerary\SC05_ReviewConfirmationView.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapCanvas.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapCanvas.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\routing.ts:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\routing.ts:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\routing.ts:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\saved-itinerary\SavedItineraryScreen.tsx:- — No 'empty' state detected. Design the empty state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\HeritagePlannerScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\HeritagePlannerScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+- `warning` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\TripInputScreen.tsx:- — No 'loading' state detected. Design the loading state (see rules/interaction/states.md).
+- `suggestion` STATE-COV — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\TripInputScreen.tsx:- — No 'offline' state detected. Design the offline state (see rules/interaction/states.md).
+
+## dynamic_type_check — 5 finding(s)
+- `warning` A11Y-DYN — D:\projects\cd3\ai-travel\apps\mobile\src\components\ui\HeritageSearchBar.tsx:7 — Fixed height=24 on a text line can clip scaled text. Let text-bearing containers size to content (Dynamic Type / font scale).
+- `warning` A11Y-DYN — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\mapDocument.ts:8 — Fixed height=100 on a text line can clip scaled text. Let text-bearing containers size to content (Dynamic Type / font scale).
+- `warning` A11Y-DYN — D:\projects\cd3\ai-travel\apps\mobile\src\features\map\MapScreen.tsx:193 — Fixed height=144 on a text line can clip scaled text. Let text-bearing containers size to content (Dynamic Type / font scale).
+- `warning` A11Y-DYN — D:\projects\cd3\ai-travel\apps\mobile\src\features\trip-input\TripInputScreen.tsx:91 — Fixed height=3 on a text line can clip scaled text. Let text-bearing containers size to content (Dynamic Type / font scale).
+- `warning` TYP-MIN — D:\projects\cd3\ai-travel\apps\mobile\src\theme\index.ts:51 — Font size 11 is below the 12pt legibility floor; use a scalable text style role.
+
+## rtl_check — PASS
+

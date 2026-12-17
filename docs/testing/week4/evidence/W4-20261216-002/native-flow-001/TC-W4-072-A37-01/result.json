@@ -1,0 +1,29 @@
+{
+  "id": "TC-W4-072-A37-01",
+  "ac": "AC-072",
+  "case": "TC-W4-072",
+  "trace": "[AC-072](../../../product/acceptance-criteria.md#ac-072); FR-021 / US-017 / VI-2; Must.",
+  "title": "Keep draft from discard dialog",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Open discard dialog from hard Review",
+    "Choose Continue editing",
+    "Return to draft"
+  ],
+  "expected": "Previously edited 12:00 remains in draft",
+  "limits": "UI assertions only; not full AC acceptance",
+  "startedAt": "2026-12-16T14:51:15.461370+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "draftStartAfterKeepEditing": "12:00",
+      "expected": "12:00"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:51:20.845698+00:00"
+}

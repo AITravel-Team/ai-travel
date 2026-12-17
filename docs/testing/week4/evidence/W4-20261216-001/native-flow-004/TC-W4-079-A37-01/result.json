@@ -1,0 +1,40 @@
+{
+  "id": "TC-W4-079-A37-01",
+  "ac": "AC-079",
+  "case": "TC-W4-079",
+  "trace": "[AC-079](../../../product/acceptance-criteria.md#ac-079); FR-024 / US-019 / VI-1; Must.",
+  "title": "Reopen saved itinerary with confirmed edits",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Open selected saved trip",
+    "Compare both names/start times"
+  ],
+  "expected": "Saved content reopens with both confirmed edits",
+  "limits": "Warm reopen within Expo Go, not offline cold-start; record identity not exposed",
+  "startedAt": "2026-12-16T14:19:48.018645+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "openAction": "Mở lịch trình 2026-12-18",
+      "matches": 1
+    },
+    {
+      "visibleTextFound": "QA API37 - Bien buoi sang"
+    },
+    {
+      "visibleTextFound": "QA API37 - An trua"
+    },
+    {
+      "visibleTextFound": "09:15"
+    },
+    {
+      "visibleTextFound": "11:45"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:19:49.602103+00:00"
+}

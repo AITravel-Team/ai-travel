@@ -1,0 +1,52 @@
+{
+  "id": "TC-W4-056-A37-01",
+  "ac": "AC-056",
+  "case": "TC-W4-056",
+  "trace": "[AC-056](../../../product/acceptance-criteria.md#ac-056); FR-017 / US-014 / VI-2; Must.",
+  "title": "Edit two draft activities",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Open editing",
+    "Rename two activities and change their start times"
+  ],
+  "expected": "Draft shows changed values and current-not-changed message; review enabled",
+  "limits": "UI draft values observed; current/poiId internal snapshot not supplied",
+  "startedAt": "2026-12-16T14:18:56.968236+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên hoạt động 1",
+      "requested": "QA API37 - Bien buoi sang",
+      "actualAfterInput": "QA API37 - Bien buoi sang"
+    },
+    {
+      "field": "Giờ bắt đầu hoạt động 1",
+      "requested": "09:15",
+      "actualAfterInput": "09:15"
+    },
+    {
+      "field": "Tên hoạt động 2",
+      "requested": "QA API37 - An trua",
+      "actualAfterInput": "QA API37 - An trua"
+    },
+    {
+      "field": "Giờ bắt đầu hoạt động 2",
+      "requested": "11:45",
+      "actualAfterInput": "11:45"
+    },
+    {
+      "visibleTextFound": "lịch trình hiện tại chưa thay đổi"
+    },
+    {
+      "label": "Kiểm tra & xem lại",
+      "enabled": true,
+      "expected": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:19:22.906476+00:00"
+}

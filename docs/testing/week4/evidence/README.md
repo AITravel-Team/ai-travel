@@ -2,6 +2,11 @@
 
 Để đọc kết luận và giới hạn, mở [QA Report](../reports/qa-report.md). Thư mục này lưu bằng chứng gốc; mỗi lượt có thư mục riêng theo execution ID.
 
+## Lượt 16/12/2026 trên main mới
+
+- [W4-20261216-001](W4-20261216-001/README.md): main `5e6e141`, Expo Go 58.0.7; storage subset PASS, TC-013-A37-02 FAIL. [Execution](../executions/W4-20261216-001.md).
+- W4-20261216-002: gate PR #64 theo [skill QA](../qa-skill/README.md); kết quả tái lập, red-green, validator UI. [Execution](../executions/W4-20261216-002.md).
+
 ## Android API 37 — W4-20261203-002
 
 **Lượt mới nhất:** [W4-20261203-005 — keyboard triage](W4-20261203-005/README.md), [execution](../executions/W4-20261203-005.md), ba lần retest target và [emulator state cuối](W4-20261203-005/emulator-state-final.json). W4-004 vẫn là nguồn 87 test Node/typecheck, 2 regression cross-module và native suite. 44 groups: 41 PASS/1 FAIL/2 NOT RUN; TalkBack NOT RUN; offline chỉ warm-open trong process đang chạy.

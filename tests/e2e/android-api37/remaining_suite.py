@@ -216,7 +216,8 @@ def tasks(s):
         actions = s.driver.find_elements('xpath', '//*[starts-with(@content-desc, "Mở lịch trình ")]')
         if not actions:
             raise RuntimeError('No existing QA saved record; no seed/injection authorized')
-        label = actions[0].get_attribute('content-desc')
+        # --open-label (W4-20261216-001) picks the QA record when several saved trips exist; storage is never cleared.
+        label = getattr(s, 'open_label', None) or actions[0].get_attribute('content-desc')
         # Runtime already loaded. Disable Wi-Fi and remove Metro reverse to avoid claiming
         # offline while the dev bundle is secretly reachable through the USB tunnel.
         wifi = adb('shell', 'settings', 'get', 'global', 'wifi_on')
@@ -243,6 +244,7 @@ def tasks(s):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--evidence', required=True)
     parser.add_argument('--run-name', required=True); parser.add_argument('--case', nargs='+')
+    parser.add_argument('--open-label', help='Exact "Mở lịch trình ..." accessibility label for TC-W4-084')
     args = parser.parse_args()
     driver = webdriver.Remote('http://127.0.0.1:4723', options=options('emulator-5554'))
     old_keyboard = adb('shell', 'settings', 'get', 'secure', 'show_ime_with_hard_keyboard')
@@ -250,7 +252,7 @@ if __name__ == '__main__':
         verify_project(driver)
         driver.update_settings({'waitForIdleTimeout': 0})
         adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '1')
-        suite = StableSuite(driver, args.evidence, args.run_name); tasks(suite)
+        suite = StableSuite(driver, args.evidence, args.run_name); suite.open_label = args.open_label; tasks(suite)
         if args.case:
             suite.tasks = [t for t in suite.tasks if t['id'] in args.case]
             if len(suite.tasks) != len(args.case): raise RuntimeError('Unknown/duplicate selected case')

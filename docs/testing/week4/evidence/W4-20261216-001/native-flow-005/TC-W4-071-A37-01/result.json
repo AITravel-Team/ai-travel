@@ -1,0 +1,35 @@
+{
+  "id": "TC-W4-071-A37-01",
+  "ac": "AC-071",
+  "case": "TC-W4-071",
+  "trace": "[AC-071](../../../product/acceptance-criteria.md#ac-071); FR-021 / US-017 / VI-2; Must.",
+  "title": "Discard keeps last confirmed Timeline",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Discard invalid draft and confirm discard",
+    "Inspect original confirmed time/name"
+  ],
+  "expected": "Confirmed 09:15/name retained; discarded 12:00 not shown",
+  "limits": "Timeline UI state only; no raw saved record snapshot",
+  "startedAt": "2026-12-16T14:24:11.343640+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "visibleTextFound": "QA API37 - Bien buoi sang"
+    },
+    {
+      "visibleTextFound": "09:15"
+    },
+    {
+      "activity1StartBeforeName": "09:15",
+      "expected": "09:15",
+      "discarded": "12:00"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:24:14.246686+00:00"
+}

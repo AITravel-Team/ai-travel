@@ -1,0 +1,46 @@
+{
+  "id": "TC-W4-077-A37-02",
+  "ac": "AC-077",
+  "case": "TC-W4-077",
+  "trace": "[AC-077](../../../product/acceptance-criteria.md#ac-077); FR-023 / US-019 / VI-1; Must.",
+  "title": "Opened trip edit-save-reopen",
+  "given": "AI Travel mock loaded in compatible Expo Go on API 37; QA sample input",
+  "steps": [
+    "Edit opened trip",
+    "Confirm and save",
+    "Reopen and compare changed label"
+  ],
+  "expected": "Updated label persists through save/reopen",
+  "limits": "UI content persistence only; unchanged record ID/count requires raw storage snapshot",
+  "startedAt": "2026-12-16T14:19:49.602103+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên hoạt động 1",
+      "requested": "QA API37 - Update record",
+      "actualAfterInput": "QA API37 - Update record"
+    },
+    {
+      "visibleTextFound": "Chuyến đi của bạn"
+    },
+    {
+      "visibleTextFound": "Đã lưu trên thiết bị"
+    },
+    {
+      "savedScreenVisible": true
+    },
+    {
+      "openAction": "Mở lịch trình 2026-12-18",
+      "matches": 1
+    },
+    {
+      "visibleTextFound": "QA API37 - Update record"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-16T14:20:04.950614+00:00"
+}

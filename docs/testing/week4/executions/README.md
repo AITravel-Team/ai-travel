@@ -4,6 +4,8 @@ Mỗi bản ghi dưới đây có baseline, môi trường, actual và liên k�
 
 | Execution | Nội dung |
 | --- | --- |
+| [W4-20261216-002](W4-20261216-002.md) | Gate PR #64 theo skill `ai-travel-mobile-qa`: 13 claim; automated exit 0; native 10 PASS/1 FAIL tái lập; red-green assertion discard PASS; validator UI FAIL 0/100 (heuristic). |
+| [W4-20261216-001](W4-20261216-001.md) | Main `5e6e141`, Planner DS3: 16/300/105 test PASS; storage TC-077/079 PASS, TC-084 warm PASS; TC-013-A37-02 FAIL (`QA-W4-OBS-04`); sửa harness cho DS3. |
 | [W4-20261203-005](W4-20261203-005.md) | Triage đúng một keyboard case: 2 retest FAIL ở harness/render, 1 NOT RUN do Appium/IME; không tạo PASS mới. |
 | [W4-20261203-004](W4-20261203-004.md) | 2 regression cross-module, 87 test Node, typecheck và Android API 37 retest; 44 variant groups latest 41 PASS/1 FAIL assertion/2 NOT RUN. |
 | [W4-20261203-003](W4-20261203-003.md) | Audit/tổ chức hồ sơ, 4 regression mới, 85 test Node và typecheck; không native rerun. |

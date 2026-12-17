@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-16T14:26:59.723072+00:00",
+  "sessionId": "6ae8a03f-6925-4c72-ada0-d82f33dc0ba7",
+  "capabilities": {
+    "platformName": "Android",
+    "automationName": "UiAutomator2",
+    "udid": "emulator-5554",
+    "noReset": true,
+    "fullReset": false,
+    "autoLaunch": false,
+    "appPackage": "host.exp.exponent",
+    "disableSuppressAccessibilityService": true,
+    "newCommandTimeout": 180,
+    "platform": "LINUX",
+    "webStorageEnabled": false,
+    "takesScreenshot": true,
+    "javascriptEnabled": true,
+    "databaseEnabled": false,
+    "networkConnectionEnabled": true,
+    "locationContextEnabled": false,
+    "warnings": {},
+    "desired": {
+      "platformName": "Android",
+      "automationName": "UiAutomator2",
+      "udid": "emulator-5554",
+      "noReset": true,
+      "fullReset": false,
+      "autoLaunch": false,
+      "appPackage": "host.exp.exponent",
+      "disableSuppressAccessibilityService": true,
+      "newCommandTimeout": 180
+    },
+    "deviceName": "emulator-5554",
+    "deviceUDID": "emulator-5554",
+    "appActivity": "host.exp.exponent/.experience.HomeActivity",
+    "pixelRatio": "2.625",
+    "statBarHeight": 63,
+    "viewportRect": {
+      "left": 0,
+      "top": 63,
+      "width": 1080,
+      "height": 2337
+    },
+    "deviceApiLevel": 37,
+    "platformVersion": "17",
+    "deviceManufacturer": "Google",
+    "deviceModel": "sdk_gphone64_x86_64",
+    "deviceScreenSize": "1080x2400",
+    "deviceScreenDensity": 420
+  },
+  "currentPackage": "host.exp.exponent",
+  "activity": ".experience.ExperienceActivity"
+}

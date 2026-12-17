@@ -19,6 +19,8 @@ Baseline app `e627987e8097c11d308a31900056ac43149cc629`, nhánh `M10-w2-10-issue
 | reports/ | [QA Report chính](reports/qa-report.md), [audit/GAP/source/history](reports/audit-report.md) |
 | handoff/ | [Nhận bàn giao](handoff/qa-handoff.md), [demo](handoff/demo-checklist.md), [PR để tự gửi](handoff/pr-handoff.md) |
 | templates/ | [Hướng dẫn dùng mẫu](templates/README.md), [execution template](templates/execution.md) |
+| qa-skill/ | [Skill QA ai-travel-mobile-qa: mô tả, cách dùng, áp dụng](qa-skill/README.md) (chờ M01 đồng ý) |
+| planning/ (brief) | [Bản lưu Issue #44 kèm chu kỳ QA, 05/12](planning/w4-10-issue-44-brief-2026-12-05.md); bản gốc là GitHub Issue #44 |
 
 Source automation: [Android/Appium](../../../tests/e2e/android-api37/README.md), [validator hồ sơ](../../../tests/e2e/week4-audit/README.md), regression trong `apps/mobile/tests/`. Snapshot harness dưới evidence là bằng chứng phiên đã chạy, không phải source chính thức cho lượt mới.
 

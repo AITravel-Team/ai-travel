@@ -1,0 +1,2 @@
+$ pnpm --filter @ai-travel/domain build && tsx --test "test/**/*.test.ts"
+$ tsc -p tsconfig.json
