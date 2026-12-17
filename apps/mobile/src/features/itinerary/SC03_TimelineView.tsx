@@ -1,3 +1,4 @@
+import { Badge } from '../../components/ui/V5Primitives';
 import type { ArchivedTripPresentation } from '../../services/storage/tripPresentationCore';
 import { itineraryOrigin } from './itineraryOrigin';
 import { useRef } from 'react';
@@ -68,7 +69,7 @@ export function SC03_TimelineView({
       subtitle={`${tripDateRange(itinerary)} · ${itinerary.inputSnapshot.numberOfDays} ngày · ${itinerary.inputSnapshot.travelerCount} người`}
       scrollRef={scroll}
       actions={
-        <View style={{flexDirection:'row',gap:12}}>
+        <View style={{flexDirection:'row',gap:t.spacing.md}}>
           <View style={{flex:1}}><ActionButton
             label="Chỉnh sửa"
             accessibilityLabel="Chỉnh sửa lịch trình"
@@ -95,7 +96,7 @@ export function SC03_TimelineView({
           : 'Chưa có kết quả kiểm tra kèm theo lịch này.'}
       </Text>
 
-      <Text style={{...type.caption,color:t.color.text.secondary}}>{itineraryOrigin(itinerary.id,Boolean(validation),archivedPresentation?.origin)}</Text>
+      <Badge label={itineraryOrigin(itinerary.id,Boolean(validation),archivedPresentation?.origin)}/>
       {onOpenMap&&<TextAction label="Xem lịch trình trên bản đồ" onPress={onOpenMap}/>}
       <TripCostSummary itinerary={itinerary} validation={validation} archivedLedger={archivedPresentation?.validation.costLedger}/>
       {archivedPresentation&&!validation&&<Text style={{...type.caption,color:t.color.text.secondary}}>Dự toán tại thời điểm lưu · Chưa kiểm tra lại dữ liệu hiện hành.</Text>}

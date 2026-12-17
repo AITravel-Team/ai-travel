@@ -4,7 +4,7 @@ import { useComponentTypography } from '../../components/ui/ComponentTypography'
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Itinerary, LocalRecord } from '../../contracts/types';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { PrototypeLayout } from '../../components/ui/PrototypeLayout';
 import { HeritageMedia } from '../../components/ui/HeritageMedia';
 import { useOfflineStatus } from '../../prototype/useOfflineStatus';
@@ -63,7 +63,7 @@ export function SavedItineraryScreen({
           ? 'Dữ liệu hiện có vẫn được giữ nguyên.'
           : empty
             ? 'Chưa có lịch trình được lưu trên thiết bị.'
-            : 'Lưu trên thiết bị · Mở lại không cần đăng nhập'
+            : current ? `${records.length} lịch trình trên thiết bị · Mở lại ngoại tuyến` : 'Lưu trên thiết bị · Mở lại không cần đăng nhập'
       }
       badge="Đà Nẵng – Hội An"
       actions={error?<><ActionButton label="Thử đọc lại" onPress={onRetryRead}/>{onNewTrip&&<ActionButton label="Tạo chuyến đi mới" variant="secondary" onPress={onNewTrip}/>}</>:status==='loading'?<ActionButton label="Đang đọc…" busy onPress={()=>{}}/>:undefined}
@@ -102,11 +102,12 @@ export function SavedItineraryScreen({
           )}
 
           {empty ? (
-            <FeedbackBanner
-              severity="info"
-              message="Bắt đầu từ một chuyến đi"
-              detail="Tạo lịch trình mẫu và lưu để mở lại sau."
-            />
+            <View style={{gap:v5.space.lg}}>
+              <HeritageMedia photo="oldTown" height={176}/>
+              <Text style={{...typography.body,color:v5.colors.secondary}}>
+                Chọn ngày đi, số người và ngân sách nhóm. Sau khi xem lịch trình, chọn lưu để đọc lại ngay cả khi mất mạng.
+              </Text>
+            </View>
           ) : (
             current && (
               <>
@@ -125,10 +126,10 @@ export function SavedItineraryScreen({
                     onSelect={setSelectedId}
                   />
                 )}
-                <View style={{flexDirection:'row',gap:16,borderBottomWidth:1,borderColor:t.color.border.subtle,paddingBottom:16}}>
-                  <View style={{width:96}}><HeritageMedia photo="oldTown" height={110}/></View>
-                  <View style={{flex:1,gap:8}}>
-                    <Text accessibilityRole="header" style={{...typography.section,fontSize:24,color:t.color.text.primary}}>{current.inputSnapshot.region}</Text>
+                <View style={{gap:v5.space.md,padding:v5.space.md,borderRadius:v5.radius.card,backgroundColor:v5.colors.surface}}>
+                  <HeritageMedia photo="oldTown" height={144}/>
+                  <View style={{gap:v5.space.sm}}>
+                    <Text accessibilityRole="header" style={{...typography.section,color:v5.colors.primary}}>{current.inputSnapshot.region}</Text>
                     <Text style={{...typography.caption,color:t.color.text.secondary}}>{tripDateRange(current)} · {current.days.length} ngày · {current.inputSnapshot.travelerCount} người</Text>
                     <Text style={{...typography.caption,color:t.color.text.secondary}}>{itineraryOrigin(current.id,false,originsById?.[current.id])}</Text>
                     <Text style={{...typography.caption,color:t.color.text.secondary}}>Ngân sách cả nhóm · {current.inputSnapshot.budget.groupTotalVnd.toLocaleString('vi-VN')} VND</Text>

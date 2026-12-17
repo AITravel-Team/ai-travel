@@ -1,3 +1,4 @@
+import { v5 } from '../../theme';
 import { View, Text } from 'react-native';
 import type { Activity, Draft } from '../../contracts/types';
 import { semanticTheme as t } from '../../theme';
@@ -34,9 +35,9 @@ export function SC04_DraftEditingView({
 
   return (
     <PrototypeLayout
-      title={'Điều chỉnh\ncho vừa ý bạn.'}
+      title="Chỉnh sửa bản nháp"
       onBack={onDiscard}
-      subtitle="Chỉnh tên và giờ; lịch trình hiện tại chưa thay đổi."
+      subtitle="Chỉnh tên và giờ. Lịch hiện tại chỉ đổi khi bạn xác nhận."
       actions={
         <>
           <ActionButton
@@ -82,12 +83,15 @@ export function SC04_DraftEditingView({
                   style={{
                     padding: t.spacing.lg,
                     gap: t.spacing.md,
-                    borderRadius: t.radius.media,
+                    borderRadius: v5.radius.card,
                     borderWidth: 1,
                     borderColor: t.color.border.subtle,
                     backgroundColor: t.color.surface.default,
                   }}
                 >
+                  <Text style={{...type.label,color:v5.colors.primary}}>
+                    {draft.pendingChanges.some(change=>change.targetId===a.id) ? 'Đã chỉnh sửa' : 'Hoạt động '+(i+1)}
+                  </Text>
                   <TextField
                     label={`Tên hoạt động ${i + 1}`}
                     accessibilityLabel={`Tên hoạt động ${i + 1}`}

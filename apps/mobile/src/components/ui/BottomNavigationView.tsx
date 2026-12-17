@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
-import { semanticTheme as t } from '../../theme';
+import { semanticTheme as t, v5 } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
 import { FocusRing } from './FocusRing';
 export const navigationItems = [
@@ -55,7 +55,7 @@ export function BottomNavigationView({
       style={{
         borderTopWidth: 1,
         borderColor: t.color.border.subtle,
-        backgroundColor: t.color.surface.canvas,
+        backgroundColor: t.color.surface.default,
       }}
     >
       <View
@@ -63,16 +63,19 @@ export function BottomNavigationView({
           flexDirection: 'row',
           flexWrap: largeText ? 'wrap' : 'nowrap',
           paddingHorizontal: t.spacing.sm,
-          paddingTop: t.spacing.md,
-          paddingBottom: t.spacing.lg,
+          paddingTop: v5.space.xs,
+          paddingBottom: v5.space.xs,
           gap: t.spacing.xs,
           width: '100%',
-          maxWidth: 600,
+          maxWidth: v5.layout.maxWidth,
           alignSelf: 'center',
         }}
       >
         {navigationItems.map((item) => {
           const selected = activeRoute === item.route;
+          const ai = item.route === '/trip-input';
+          const ink = disabled ? t.color.text.disabled : ai ? v5.colors.surface
+            : selected ? v5.colors.primary : v5.colors.secondary;
           return (
             <View key={item.route} style={{ flex: 1, minWidth: t.layout.controlMinHeight, ...(largeText ? {flexBasis:'30%'} : {}) }}>
               <FocusRing visible={focus === item.route && !disabled} />
@@ -94,28 +97,23 @@ export function BottomNavigationView({
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: t.radius.control,
-                  backgroundColor: pressed ? t.color.surface.selected : t.color.surface.canvas,
+                  backgroundColor: disabled ? v5.colors.muted : ai
+                    ? (pressed || selected ? v5.colors.brandInk : v5.colors.brand)
+                    : pressed || selected ? v5.colors.successSurface : v5.colors.surface,
                 })}
               >
                 <View
                   style={{
-                    paddingHorizontal: t.spacing.sm,
-                    paddingVertical: t.spacing.xs,
-                    borderRadius: t.radius.control - t.spacing.xs,
-                    backgroundColor: disabled
-                      ? t.color.surface.disabled
-                      : selected
-                        ? t.color.action.primary
-                        : t.color.surface.default,
+                    alignItems:'center',
                   }}
                 >
                   <Image
                     source={selected ? item.selectedIcon : item.icon}
                     accessible={false}
                     style={{
-                      width: 24,
-                      height: 24,
-                      tintColor: disabled ? t.color.text.disabled : undefined,
+                      width: v5.icon.nav,
+                      height: v5.icon.nav,
+                      tintColor: ink,
                     }}
                   />
                 </View>
@@ -124,11 +122,7 @@ export function BottomNavigationView({
                     ...type.navigation,
                     flexShrink: 1,
                     textAlign: 'center',
-                    color: disabled
-                      ? t.color.text.disabled
-                      : selected
-                        ? t.color.action.primary
-                        : t.color.text.secondary,
+                    color: ink,
                   }}
                 >
                   {item.label}

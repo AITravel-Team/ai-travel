@@ -1,3 +1,4 @@
+import { v5 } from '../../theme';
 import type { ArchivedTripPresentation } from '../../services/storage/tripPresentationCore';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
@@ -201,7 +202,7 @@ export function ItineraryModule({
         onRequestClose={() => setDiscard(false)}
       >
         <ScrollView
-          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.32)' }}
+          style={{ flex: 1, backgroundColor: v5.colors.overlay }}
           contentContainerStyle={{
             flexGrow: 1,
             justifyContent: 'center',
@@ -214,7 +215,7 @@ export function ItineraryModule({
               padding: t.spacing.xl,
               gap: t.spacing.md,
               backgroundColor: t.color.surface.default,
-              borderRadius: t.radius.readingSurface,
+              borderRadius: v5.radius.hero,
               borderWidth: 1,
               borderColor: t.color.border.subtle,
               width: '100%',
@@ -224,7 +225,7 @@ export function ItineraryModule({
           >
             <Text
               accessibilityRole="header"
-              style={{ ...type.section, color: t.color.text.primary }}
+              style={{ ...type.section, color: v5.colors.brand }}
             >
               Bỏ các thay đổi?
             </Text>

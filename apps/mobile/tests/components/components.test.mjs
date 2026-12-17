@@ -191,8 +191,8 @@ test('unknown and error feedback remain labeled, distinct from success; optional
     message: 'Chưa xác định',
   });
   assert.equal(unknown.records[0].style.borderStyle, 'dashed');
-  assert.equal(unknown.records[0].style.backgroundColor, '#F7F5EF');
-  assert.ok(unknown.records.some(r=>r.host==='Text'&&r.style.color==='#67458B'));
+  assert.equal(unknown.records[0].style.backgroundColor, '#F6EFE0');
+  assert.ok(unknown.records.some(r=>r.host==='Text'&&r.style.color==='#5A4218'));
   assert.match(unknown.html, /Chưa xác định/);
   const error = renderComponent(FeedbackBanner, {
     severity: 'error',
@@ -219,7 +219,7 @@ test('system font fallback requests no unregistered font; ready provider uses re
     (children) => React.createElement(ComponentFontProvider, { fonts }, children),
   );
   const text = after.records.find((r) => r.host === 'Text');
-  assert.equal(text.style.fontFamily, fonts.bodyBold);
+  assert.equal(text.style.fontFamily, fonts.bodySemiBold);
   assert.equal(text.style.fontWeight, '400');
 });
 

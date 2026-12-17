@@ -32,6 +32,14 @@ export function ProposalReviewScreen({
     blocked = validation.status !== 'ready' && validation.status !== 'soft-warning';
   const sample = itinerary.id.startsWith('fallback-sample-');
   const unknownTransport = validation.requiredChecks.some((c) => c.code === 'LOCAL_TRANSPORT_COST_UNKNOWN');
+  const unknownMeals = validation.requiredChecks.some(c => c.code === 'MEAL_COST_UNKNOWN');
+  const transport = itinerary.inputSnapshot.transport?.trim();
+  const costExplanation = [
+    unknownMeals && 'Chưa đủ dữ liệu chi phí ăn uống cho ngày đi.',
+    unknownTransport && (transport
+      ? `Đã chọn ${transport}. Chưa đủ dữ liệu giá di chuyển cho ngày đi và số người này.`
+      : 'Hãy chọn phương tiện trong biểu mẫu để kiểm tra dự toán.'),
+  ].filter(Boolean).join(' ');
   return (
     <PrototypeLayout
       title={sample ? 'Lịch trình dự phòng' : 'Lịch trình đề xuất'}
@@ -49,21 +57,19 @@ export function ProposalReviewScreen({
         </>
       }
     >
+      {soft && <FeedbackBanner severity="warning" message="Xem lại đề xuất trước khi nhận lịch"
+        detail="Nhận lịch để mở và chỉnh sửa. Chọn Lưu lịch trình sau đó để giữ trên thiết bị."/>}
       <TripCostSummary itinerary={itinerary} validation={validation}/>
       {onOpenMap&&<TextAction label="Xem lịch trình trên bản đồ" onPress={onOpenMap}/>}
       {blocked && (
         <FeedbackBanner
-          severity="unknown"
-          message={
-            unknownTransport
-              ? 'Chưa đủ dữ liệu phương tiện nội vùng để chốt dự toán toàn chuyến.'
-              : 'Một kiểm tra bắt buộc chưa đủ dữ liệu; không thể nhận hoặc lưu lịch.'
-          }
-          detail={
-            unknownTransport
-              ? 'Bạn vẫn xem được đề xuất lịch trình. Hãy quay lại biểu mẫu để chọn Xe máy hoặc Ô tô trước khi nhận lịch.'
-              : validation.costLedger.coverage.unknown.join(' ') || undefined
-          }
+          severity={validation.status==='hard'?'error':'unknown'}
+          message={validation.status === 'hard'
+            ? 'Có xung đột cần xử lý trước khi nhận lịch.'
+            : costExplanation
+              ? 'Chưa đủ dữ liệu để tính tổng chi phí chuyến đi.'
+              : 'Một kiểm tra bắt buộc chưa đủ dữ liệu; không thể nhận hoặc lưu lịch.'}
+          detail={costExplanation || validation.costLedger.coverage.unknown.join(' ') || undefined}
         />
       )}
       {itinerary.days.map((day) => (

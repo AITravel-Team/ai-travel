@@ -1,3 +1,4 @@
+import { v5 } from '../../theme';
 import {reviewConflictMessages} from '../../features/itinerary/reviewMessages';
 import { View, Text } from 'react-native';
 import type { Draft, MockCheck } from '../../contracts/types';
@@ -98,7 +99,7 @@ export function ReviewConfirmationPanel({
             const before = c.before as { name: string; start: string | null; end: string | null };
             const after = c.after as typeof before;
             return (
-              <View key={c.targetId} style={{ gap: t.spacing.lg }}>
+              <View key={c.targetId} style={{ gap:v5.space.md, backgroundColor:v5.colors.surface, padding:v5.space.md, borderRadius:v5.radius.card }}>
                 {before.name !== after.name && (
                   <DiffRow
                     title={`Hoạt động ${index + 1} · Tên`}

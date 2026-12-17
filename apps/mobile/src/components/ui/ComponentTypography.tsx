@@ -7,6 +7,9 @@ import { semanticTheme } from '../../theme';
 // M09 supplies registered faces only AFTER its font loader succeeds. No font loading here.
 export interface ComponentFonts {
   displaySemiBold: string;
+  numeric?: string;
+  numericSmall?: string;
+  bodyMedium?: string;
   bodyRegular: string;
   bodySemiBold: string;
   bodyBold: string;
@@ -25,7 +28,12 @@ export function useComponentTypography() {
       const { fontFamily: _family, fontFamilyFallback: _fallback, ...metrics } = token;
       const face = !fonts
         ? undefined
-        : ['display', 'title', 'section'].includes(role)
+        : role === 'numericSmall' ? fonts.numericSmall ?? fonts.bodyRegular
+        : role === 'numeric'
+          ? fonts.numeric ?? fonts.bodySemiBold
+          : token.fontWeight === '500'
+            ? fonts.bodyMedium ?? fonts.bodyRegular
+          : ['display', 'title', 'section'].includes(role)
           ? fonts.displaySemiBold
           : token.fontWeight === '700'
             ? fonts.bodyBold
