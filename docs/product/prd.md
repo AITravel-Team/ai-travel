@@ -16,6 +16,12 @@ amendment_record: PO-2026-12-07-01
 
 # PRD — AI Travel Balanced MVP (business specification approved)
 
+## Phạm vi mở rộng sau MVP
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+Người dùng có thể tạo tài khoản để quản lý hồ sơ và mang chuyến đi sang thiết bị khác. Trợ lý hội thoại giúp tìm hiểu điểm đến và đề xuất chỉnh lịch. Vẫn cho phép khám phá, lập và lưu lịch trên máy ở chế độ khách. Các mục Out bên dưới mô tả MVP ban đầu. Xem [yêu cầu mở rộng](./prd-functional-requirements.md#account-chat-fr).
+
 ## Expected Must đã chốt — 08/12/2026
 
 [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.

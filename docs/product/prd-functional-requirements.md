@@ -14,6 +14,21 @@ amendment_record: PO-2026-12-07-01
 
 # AI Travel PRD — Functional Requirements
 
+<a id="account-chat-fr"></a>
+
+## Yêu cầu mở rộng
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+| ID | Khả năng | Quy tắc đề xuất |
+| --- | --- | --- |
+| FR-034 | Đăng ký và xác thực | Đăng ký, đăng nhập, đăng xuất và khôi phục mật khẩu. Hết phiên vẫn dùng được chế độ khách. Không tự chuyển dữ liệu khách vào tài khoản. |
+| FR-035 | Hồ sơ cá nhân | Xem và sửa tên hiển thị, sở thích tùy chọn. Planner cho phép thay đổi lựa chọn từng chuyến. |
+| FR-036 | Đồng bộ chuyến đi | Sau khi người dùng bật đồng bộ, ứng dụng gửi chuyến đã lưu qua API đến MySQL theo chủ sở hữu. Chọn riêng các chuyến cục bộ muốn nhập. Giữ ID ổn định, kiểm tra phiên bản và cô lập dữ liệu từng tài khoản. |
+| FR-037 | Trợ lý AI | Hỏi đáp về POI trong catalog, đề xuất thay đổi lịch đang xem. Chỉ dùng ngữ cảnh cần thiết. Giữ nhãn ước lượng, báo thiếu dữ liệu. Mọi thay đổi đi qua draft, kiểm tra, xem lại và xác nhận. |
+
+Cần duyệt phương thức xác thực, thời hạn phiên, chính sách lưu/xóa bản máy chủ, lịch sử chat và dữ liệu gửi nhà cung cấp trước khi mở dịch vụ. Không ghi mật khẩu, mã phiên, bài chat hoặc lịch vào log. AC-100 tiếp tục áp dụng cho dữ liệu hiện tại.
+
 ## Expected Must đã chốt — 08/12/2026
 
 [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.

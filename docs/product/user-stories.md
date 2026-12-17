@@ -14,6 +14,20 @@ amendment_record: PO-2026-12-07-01
 
 # Task05 — User Stories
 
+## Câu chuyện người dùng mở rộng
+
+Đề xuất sau MVP, chờ duyệt chi tiết. [Phạm vi và trạng thái](./decision-log.md#account-chat-scope).
+
+| ID | Là người dùng, tôi muốn… | Yêu cầu | Nghiệm thu |
+| --- | --- | --- | --- |
+| US-030 | Đăng ký để có tài khoản riêng mà vẫn giữ lịch khách. | FR-034 | AC-112 |
+| US-031 | Đăng nhập và đăng xuất để dùng thiết bị chung an toàn. | FR-034 | AC-113–114 |
+| US-032 | Đặt lại mật khẩu khi quên để lấy lại quyền truy cập. | FR-034 | AC-115 |
+| US-033 | Cập nhật tên và sở thích để giảm nhập lại khi lập lịch. | FR-035 | AC-116 |
+| US-034 | Chọn chuyến để đồng bộ và tiếp tục trên thiết bị khác. | FR-036 | AC-117–119 |
+| US-035 | Hỏi trợ lý về điểm đang xem để quyết định có ghé thăm. | FR-037 | AC-120 |
+| US-036 | Nhờ trợ lý chỉnh lịch và xem trước tác động để tự quyết định. | FR-037 | AC-121–122 |
+
 ## Expected Must đã chốt — 08/12/2026
 
 [PO-2026-12-08-01](decision-log.md#po-2026-12-08-01) chốt AC018/022/065/083: ngày địa phương/hôm nay–tương lai/1–3ngày; tổng nhóm nguyên VND trong giới hạn biểu diễn chính xác; biên giờ inclusive/ngoại lệ ngày ưu tiên; đọc phục hồi bản hợp lệ, giữ dữ liệu lỗi và chặn ghi đè. [AC](acceptance-criteria.md) là nguồn Given/When/Then duy nhất. Mô tả pending cũ về bốn nhánh này là lịch sử; còn5AC incomplete conditional và các phần PD/gates ngoài phạm vi vẫn mở. Không suy release PASS.
