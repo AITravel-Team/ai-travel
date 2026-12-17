@@ -325,3 +325,33 @@ Timeout, retry, cancellation sau server work và exactly-once không được su
 - **BLOCKED:** Catalog public-release/rights and AC-001 dataset evidence; M10 pilot pending approved manifest/data/version/thresholds; native/browser/accessibility UAT and DS3-P01 remain NOT RUN.
 
 Contract remains **DRAFT — PENDING REVIEW**. This document does not mark Issue #37 complete, approve the Contract, or declare product/UAT/release acceptance.
+
+## 11. Cập nhật đồng bộ theo định hướng PO Phase 1.1 (`CONTRACT-01..03`) — Pending M03/M08/M09 Signoff
+
+> Mục này ghi nhận phần triển khai kỹ thuật và kiểm thử trên nhánh `fix/week4-contract-domain` theo định hướng đã được PO/M01 phê duyệt tại Phase 1.1; giữ nguyên trạng thái **PENDING M03/M08/M09 OWNER REVIEW** trước khi đóng Issue #37.
+
+### 11.1. `CONTRACT-01` — Ranh giới 2 tầng cho `FOREIGN_POI_ID`
+
+- **Adapter / Provider (`response-schema.ts`):** Giữ kiểm tra structured-output schema (`enum: request.poiWhitelist`) và hậu kiểm `parseProviderResponse`, phát `ADAPTER_FAILURE` với `errorCode: 'SCHEMA_MISMATCH'` và `message` bắt đầu bằng `FOREIGN_POI_ID:` khi model phát ID ngoài whitelist; đây là lỗi có thể retry hữu hạn (`TravelService` thực hiện tối đa `maxRetries: 1` ở single-provider mode hoặc bước retry hữu hạn của `providerChain`).
+- **Domain / API (`validateItinerary` + `TravelService`):** Giữ kiểm tra độc lập ngay cả khi Adapter bị bypass: `validateItinerary` phát `FOREIGN_POI_ID` (`severity: 'hard'`) cho POI ngoài catalog release; `TravelService` phát `CANDIDATE_NOT_ELIGIBLE` (`severity: 'hard'`) cho POI ngoài shortlist đủ điều kiện (`selected`). Cả hai đều chặn proposal thành `outcome: 'blocked'` và `canAccept() === false`.
+- **Public HTTP Compatibility:** Không thay đổi shape của `ProposalResponse` (`refusal | blocked | proposal`).
+
+### 11.2. `CONTRACT-02` — Canonical Envelope & `REFUSAL.reason`
+
+- **Provider Wire Envelope:** Tiếp tục giữ wire envelope `{ days, refusalReason }` trên đường gọi Gemini, và normalize thành `AiAdapterResult` (`CANDIDATE | REFUSAL | ADAPTER_FAILURE`) trước khi lên `TravelService`.
+- **Enforce `REFUSAL.reason` non-empty đồng nhất:** `apps/api/src/ai/structured-output/parse.ts` (`parseModelOutput` / `parseCandidateItinerary`) đã kiểm `!isNonEmptyString(parsed.reason)` → trả `ADAPTER_FAILURE / SCHEMA_MISMATCH` cho chuỗi rỗng, chuỗi chỉ chứa khoảng trắng, sai kiểu dữ liệu hoặc thiếu `reason`. `parseProviderResponse` tiếp tục từ chối `{ days: [], refusalReason: "" | "   " }` và envelope sai cấu trúc.
+- **Public HTTP Compatibility:** `ProposalResponse` với `outcome: 'refusal'` vẫn giữ `{ requestId, outcome: 'refusal', reason }`, không breaking.
+
+### 11.3. `CONTRACT-03` — Shared Domain `days[]` Mapping & Correlation Boundary
+
+- **`@ai-travel/domain` (`mapCandidateDaysToDomain`):** Tập trung toàn bộ quy tắc chiếu `days[]` dùng chung vào `packages/domain/src/candidate-mapping.ts`: kiểm tra `startDate` hợp lệ, `numberOfDays` trong `1..3`, `dayNumber` nguyên trong `1..tripDays`, không thiếu/trùng/thừa ngày, sắp xếp xác định theo `dayNumber` tăng dần, và tính `Day.date = addDays(startDate, dayNumber - 1)` theo lịch (kể cả biên tháng/năm/năm nhuận).
+- **Ranh giới Orchestration (`TravelService`):** `TravelService` gọi trực tiếp `mapCandidateDaysToDomain` thay cho logic inline cũ, đồng thời giữ orchestration (`randomUUID()`, làm giàu tên/duration/price từ catalog) tại tầng Service; không đưa HTTP, DB, UI hay network lifecycle vào `@ai-travel/domain`.
+- **Ranh giới Correlation & Legacy Mobile Helpers:** Giữ nguyên phân tách: API dùng `requestId + payloadHash` (RAM cache), Mobile dùng `TravelApi` (`requestId`/target) + `draftRevision`/`draftEpoch` + `AbortController`. Giữ nguyên `apps/mobile/src/features/itinerary/candidateMapping.ts`, `responseCorrelation.ts` (0 production callers) và `calendarDate.ts` (được `validation.ts` sử dụng) theo yêu cầu kiểm tra caller trước khi dọn.
+
+### 11.4. Review Signoff Matrix (`CONTRACT-01..03`)
+
+| Owner | Phạm vi cần review | Trạng thái ký duyệt |
+| --- | --- | --- |
+| **M03** | `packages/domain/src/candidate-mapping.ts` (`mapCandidateDaysToDomain`), giữ ranh giới thuần Domain & `FOREIGN_POI_ID` | **PENDING_REVIEW** |
+| **M08** | `parse.ts` (`REFUSAL.reason` non-empty), `response-schema.ts` wire envelope & retry semantics | **PENDING_REVIEW** |
+| **M09** | `TravelService` tích hợp `mapCandidateDaysToDomain`, `CANDIDATE_NOT_ELIGIBLE`, API correlation & HTTP compatibility | **PENDING_REVIEW** |

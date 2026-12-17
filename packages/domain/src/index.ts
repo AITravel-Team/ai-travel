@@ -17,4 +17,10 @@ export { assertCatalogPois } from './catalog';
 
 export * from './ai';
 
+export {
+  mapCandidateDaysToDomain,
+  type CandidateDayProjectionErrorCode,
+  type CandidateDayProjectionResult,
+} from './candidate-mapping';
+
 export {dayCostBreakdown,type DayCost} from './daily-cost';

@@ -9,8 +9,8 @@ import { eligiblePlannerPois } from './planner-shortlist';
 import { HttpException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import {
-  addDays,
   isViewableProposalValidation,
+  mapCandidateDaysToDomain,
   validateItinerary,
   type Itinerary,
   type Target,
@@ -145,30 +145,32 @@ export class TravelService {
       return { requestId: request.requestId, outcome: 'refusal', reason: result.reason };
     }
     const proposalId = (sample ? 'fallback-sample-' : this.recovery.providerChain && stage > 0 ? 'groq-' : '') + randomUUID();
+    const poiById = new Map(release.pois.map((p) => [p.id, p]));
+    const projectedDays = mapCandidateDaysToDomain(result.candidate, input, (a) => {
+      const poi = poiById.get(a.poiId);
+      return {
+        id: randomUUID(),
+        poiId: a.poiId,
+        // IDs are model output; human-facing identity comes from the pinned catalog.
+        // Foreign IDs remain blocked by independent validation below.
+        name: poi?.name ?? a.name,
+        start: a.start,
+        end: a.end,
+        duration: poi?.durationMinutes ?? null,
+        travelEstimate: null,
+        priceEstimate:
+          poi && poi.costItems.every((c) => c.basis === 'person')
+            ? poi.costItems.reduce((n, c) => n + c.highVnd * input.travelerCount, 0)
+            : null,
+      };
+    });
+    if (!projectedDays.ok) {
+      console.warn('[PlannerProjection]', { requestId: request.requestId, code: projectedDays.code, message: projectedDays.message });
+    }
     let itinerary: Itinerary = {
       id: proposalId,
       inputSnapshot: input,
-      days: result.candidate.days.map((d) => ({
-        dayIndex: d.dayNumber,
-        date: addDays(input.startDate, d.dayNumber - 1),
-        activities: d.activities.map((a) => ({
-          id: randomUUID(),
-          poiId: a.poiId,
-          // IDs are model output; human-facing identity comes from the pinned catalog.
-          // Foreign IDs remain blocked by independent validation below.
-          name: release.pois.find((p) => p.id === a.poiId)?.name ?? a.name,
-          start: a.start,
-          end: a.end,
-          duration: release.pois.find(p => p.id === a.poiId)?.durationMinutes ?? null,
-          travelEstimate: null,
-          priceEstimate: (() => {
-            const p = release.pois.find(p => p.id === a.poiId);
-            return p && p.costItems.every(c => c.basis === 'person')
-              ? p.costItems.reduce((n, c) => n + c.highVnd * input.travelerCount, 0)
-              : null;
-          })(),
-        })),
-      })),
+      days: projectedDays.ok ? projectedDays.days : projectedDays.fallbackDays,
     };
     const target: Target = {
       targetKind: 'initial-proposal',
