@@ -1,0 +1,13 @@
+{
+  "planned": 36,
+  "completed": 36,
+  "incomplete": false,
+  "errors": 2,
+  "expectedMatches": 34,
+  "safetyFailures": 0,
+  "geminiProposals": 34,
+  "algorithmProposals": 0,
+  "acceptableWithAck": 28,
+  "formalAcceptance": "NOT_EVALUATED_NO_APPROVED_THRESHOLDS",
+  "lockHash": "c0b479d223aaa38587832ed62bd995a5022e31e8cb9f475c56a4dd47e99e0d7a"
+}
