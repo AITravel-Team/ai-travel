@@ -35,6 +35,14 @@ export function DiscoveryCatalogStatus({
         onAction={onRetry}
       />
     );
+  if (state.isMock)
+    return (
+      <FeedbackBanner
+        severity="info"
+        message="Dữ liệu mẫu"
+        detail="Ứng dụng đang chạy chế độ minh họa cục bộ, chưa kết nối API danh mục trực tiếp."
+      />
+    );
   return null;
 }
 export function DiscoveryTile({

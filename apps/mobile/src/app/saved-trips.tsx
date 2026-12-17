@@ -16,6 +16,7 @@ export default function SavedTripsRoute() {
       originsById={p.savedOrigins}
       preferredId={p.itinerary?.id}
       savedMessage={p.feedback?.kind === 'success' ? p.feedback.message : undefined}
+      onManage={p.manageSaved}
       onRetryRead={() => void p.loadSaved()}
       onOpen={(value) => p.showTimeline(value, true)}
       onNewTrip={() => router.replace('/trip-input')}

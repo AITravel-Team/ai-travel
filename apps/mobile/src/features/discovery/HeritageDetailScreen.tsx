@@ -7,6 +7,7 @@ import { HeritagePage } from '../../components/ui/HeritagePage';
 import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { IconButton } from '../../components/ui/IconButton';
 import { ActionButton } from '../../components/ui/ActionButton';
+import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
 import { TextAction } from '../../components/ui/TextAction';
 import { Card, Badge, EmptyState } from '../../components/ui/V5Primitives';
 import { v5 } from '../../theme';
@@ -54,6 +55,7 @@ export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenP
       <Text style={{...type.body,color:c.text}}>{place.openingHoursText}</Text>
     </Card>
     <Text style={{...type.caption,color:c.secondary}}>{place.evidenceText}</Text>
+    {state.status==='ready'&&state.isMock&&<FeedbackBanner severity="info" message="Dữ liệu mẫu" detail="Nội dung và ước lượng đang dùng dữ liệu minh họa cục bộ, chưa kết nối API trực tiếp."/>}
     {story?.editorialStatus==='draft'&&<Text style={{...type.caption,color:c.secondary}}>Bài giới thiệu đang được biên tập, chưa xác minh đầy đủ.</Text>}
     <DestinationArticle key={place.id} story={story}/>
     {!story&&<>

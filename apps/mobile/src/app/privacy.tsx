@@ -13,7 +13,7 @@ export default function Privacy() {
       <Card>
       <SectionHeading
         title="Không cần đăng nhập"
-        subtitle="Lịch đã lưu nằm trên thiết bị. Xóa dữ liệu ứng dụng sẽ làm mất các bản lưu cục bộ. Không có đồng bộ tài khoản."
+        subtitle="Lịch đã lưu nằm trên thiết bị và được giữ cho đến khi bạn xóa chuyến đi hoặc xóa dữ liệu ứng dụng. Không có đồng bộ tài khoản."
       />
       <SectionHeading
         title="Chỉ lưu lịch đã xác nhận"
@@ -23,6 +23,10 @@ export default function Privacy() {
       <SectionHeading
         title="Khi sử dụng dịch vụ tạo lịch"
         subtitle="Trong chế độ kết nối API, nhu cầu chuyến đi, ngân sách và lựa chọn của bạn được gửi tới máy chủ và dịch vụ AI để tạo đề xuất. Không nhập tên, số điện thoại hoặc thông tin nhạy cảm vào sở thích."
+      />
+      <SectionHeading
+        title="Log kỹ thuật & chính sách bên thứ ba"
+        subtitle="Máy chủ chỉ ghi log kỹ thuật tối thiểu phục vụ chẩn đoán; không ghi API key hay thông tin nhạy cảm. Chính sách lưu giữ và xử lý của Google Gemini, OpenStreetMap, unpkg và FOSSGIS áp dụng riêng theo từng bên thứ ba (chi tiết retention vận hành đang chờ PD-02)."
       />
       <SectionHeading
         title="Giới hạn khi mất mạng"
