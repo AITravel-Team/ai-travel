@@ -74,6 +74,7 @@ export type SaveStatus = 'unsaved' | 'saving' | 'saved' | 'read-error' | 'write-
 export interface LocalRecord {
   schemaVersion: string;
   itinerary: Itinerary;
+  title?: string;
   savedAt: string;
   saveStatus: SaveStatus;
 }
