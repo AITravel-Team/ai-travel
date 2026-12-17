@@ -27,3 +27,24 @@ Các test tự động dùng fixture/mock, không coi là bằng chứng AI th�
 `GET /health`, `GET /v1/catalog`, `GET /v1/catalog/:poiId`, `POST /v1/itineraries/proposals`, `POST /v1/itineraries/checks`. Giữ version/hash, idempotency và guard hard/unknown; dữ liệu estimated không là verified. Gemini bounded retry rồi thuật toán khi được bật, không silent mock. Snapshot lưu local không tự đổi theo dữ liệu mới. File repository pin một release; version cũ không có trả409 để tránh gắn ngầm snapshot sang dữ liệu mới. Lịch đã lưu vẫn đọc local, nhưng kiểm lại version cũ cần xử lý version.
 
 Migration SQL và mysql2 adapter là source, không phải bằng chứng đã triển khai DB. Không chạy migration/publish trong PR review này. Các CLI readiness/prepare cần input review riêng, không biến dữ liệu thiếu thành operational data.
+
+## Nạp catalog, hướng dẫn và tiện ích vào MySQL local
+
+Tạo schema MySQL 8 tên `ai_travel_dev` hoặc một schema kiểm thử mới bắt đầu bằng `ai_travel_`. Điền host, cổng thực tế, tên schema và tài khoản migration/import vào `apps/api/.env`. Đặt `DATABASE_CONFIRMED_LOCAL=true` sau khi xác nhận đúng máy và schema. Với kết nối yêu cầu TLS, đặt `DATABASE_SSL_CA` trỏ tới CA của MySQL. Sao lưu trước nếu schema đã có dữ liệu.
+
+Từ `apps/api`, chạy theo thứ tự.
+
+```powershell
+$release = '../../data/poi/verification-20261211/releases/catalog150-planner71-20261211-v2/release.json'
+pnpm db:migrate --apply
+pnpm db:migrate --apply --content
+pnpm dataset:publish $release --publish
+pnpm dataset:content $release --apply
+pnpm dataset:content $release --verify
+```
+
+- `001_catalog.sql` tạo bảng catalog. `002_content.sql` tạo `poi_guides`, `map_utilities` và `release_context`.
+- Có thể chạy `pnpm dataset:content $release` để kiểm tra file nguồn, ID và SHA-256 ảnh trước khi ghi. Kết quả mong đợi là 71 hướng dẫn và 186 tiện ích.
+- `--verify` dùng giao dịch chỉ đọc để đối chiếu dữ liệu đã nạp với file nguồn và checksum. Chạy lại `--apply` với cùng bản phát hành chỉ xác nhận dữ liệu hiện có. Nếu nội dung đã đổi, importer yêu cầu bản phát hành khác.
+- Dùng tài khoản migration/import cho các lệnh ghi. Sau đó dùng tài khoản runtime chỉ có quyền đọc, và đặt `CATALOG_SOURCE=mysql` để API dùng catalog MySQL. Giữ `CATALOG_RELEASE_FILE` để nạp metadata phục vụ Planner.
+- Màn Explore và Map hiện tiếp tục dùng nội dung hướng dẫn, ảnh và tiện ích đóng gói trong mobile. Import nạp bản sao kiểm chứng được vào MySQL, chưa chuyển các màn này sang API nội dung. Metadata và quyền ảnh được giữ theo nguồn.
