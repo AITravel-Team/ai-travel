@@ -89,7 +89,19 @@ test('server keeps parent-child admission unknown and rejects duplicate visits; 
     const summary = validatePlanner(itinerary, [parent, child], now, metadata);
     assert.equal(summary.status, 'unknown');
     assert.ok(summary.requiredChecks.some(c => c.code === 'PARENT_CHILD_ADMISSION_UNKNOWN'));
-    assert.ok(summary.conflicts.some(c => c.code === 'TRAVEL_GAP_RISK'));
+    assert.ok(summary.conflicts.some(c => c.code === 'TRAVEL_MODE_UNKNOWN'));
+    const byCar = {...itinerary,inputSnapshot:{...input,transport:'Ô tô'}};
+    assert.ok(validatePlanner(byCar,[parent,child],now).conflicts.some(c=>c.code==='TRAVEL_GAP_RISK'));
+    for (const [start, risk] of [['10:09', true], ['10:10', false]] as const) {
+        const exact = structuredClone(byCar);
+        exact.days[0]!.activities[1]!.start = start;
+        const nearby: typeof parent = { ...child, coordinates: parent.coordinates };
+        assert.equal(validatePlanner(exact, [parent, nearby], now).conflicts.some(c => c.code === 'TRAVEL_GAP_RISK'), risk);
+    }
+    const {estimatedTransfer}=await import('../../src/travel/planner-validation');
+    assert.equal(estimatedTransfer(parent.coordinates,parent.coordinates,'Ô tô'),10);
+    assert.equal(estimatedTransfer(parent.coordinates,parent.coordinates,undefined),null);
+    assert.equal(estimatedTransfer(parent.coordinates,parent.coordinates,'unknown'),null);
     const target = { targetKind: 'initial-proposal' as const, targetId: 'proposal', revision: 1, datasetVersion: 'test', snapshotHash: 'hash' };
     assert.equal(canAccept(target, { ...target, ...summary, checkId: 'check' }, { ...target, checkId: 'check' }), false);
     const duplicate = structuredClone(itinerary);
