@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, Text } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 import { FocusRing } from './FocusRing';
 import { useComponentTypography } from './ComponentTypography';
+import { useHoverFeedback } from './useHoverFeedback';
 export function TextAction({
   label,
   onPress,
@@ -16,8 +17,10 @@ export function TextAction({
 }) {
   const type = useComponentTypography();
   const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const { lift, onHoverIn, onHoverOut } = useHoverFeedback();
   return (
-    <View>
+    <Animated.View style={{ position: 'relative', transform: [{ translateY: lift }] }}>
       <FocusRing visible={focused} />
       <Pressable
         accessibilityRole="button"
@@ -26,6 +29,14 @@ export function TextAction({
         onPress={onPress}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        onHoverIn={() => {
+          setHovered(true);
+          onHoverIn();
+        }}
+        onHoverOut={() => {
+          setHovered(false);
+          onHoverOut();
+        }}
         style={({ pressed }) => ({
           minHeight: t.layout.controlMinHeight,
           minWidth: t.layout.controlMinHeight,
@@ -34,7 +45,8 @@ export function TextAction({
           borderRadius: t.radius.control,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: pressed ? t.color.surface.selected : 'transparent',
+          backgroundColor:
+            pressed || hovered ? t.color.surface.selected : 'transparent',
         })}
       >
         <Text
@@ -48,6 +60,6 @@ export function TextAction({
           {label}
         </Text>
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }

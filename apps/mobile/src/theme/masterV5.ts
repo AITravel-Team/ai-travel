@@ -26,7 +26,7 @@ export const v5 = {
   radius: { sm:8, control:12, card:16, hero:20, full:9999 },
   icon: { small:16, inline:20, nav:24, large:32 },
   touch:48,
-  layout: { edges:['top','bottom'], maxWidth:600, webTop:24 },
+  layout: { edges:['top','bottom'], maxWidth:600, webMaxWidth:1280, destinationTileMaxWidth:320, destinationTileDetailsHeight:168, webTop:24, heroMediaHeight:198 },
   shadow: { shadowColor:colors.text, shadowOpacity:0.08, shadowOffset:{width:0,height:2}, shadowRadius:4, elevation:2 },
   motion: { state:120, enter:220, exit:150 },
 } as const;

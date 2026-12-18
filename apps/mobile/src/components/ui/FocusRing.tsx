@@ -1,9 +1,13 @@
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { semanticTheme as t } from '../../theme';
 
-// Absolute sibling, never inside the clipped media/control. No change to layout on focus.
+// Hide pointer-triggered focus rings on web while retaining keyboard-visible focus.
 export function FocusRing({ visible }: { visible: boolean }) {
-  if (!visible) return null;
+  const keyboardFocus =
+    Platform.OS !== 'web' ||
+    (typeof document !== 'undefined' &&
+      document.activeElement?.matches?.(':focus-visible') === true);
+  if (!visible || !keyboardFocus) return null;
   const gap = t.focus.button.gap;
   const width = t.focus.field.borderWidth;
   return (

@@ -9,16 +9,27 @@ export interface TextFieldProps extends TextInputProps {
   required?: boolean;
   errorText?: string;
   helperText?: string;
+  labelPlacement?: 'inside' | 'above';
 }
 export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldProps>(
-  function TextField({ label, required, errorText, helperText, style, ...props }, ref) {
+  function TextField(
+    { label, required, errorText, helperText, labelPlacement = 'inside', style, ...props },
+    ref,
+  ) {
     const type = useComponentTypography();
     const [focus, setFocus] = useState(false);
     const disabled = props.editable === false || props.readOnly === true;
     const borderWidth = t.focus.field.borderWidth;
+    const labelAbove = labelPlacement === 'above';
     // Reserve the focused border INSIDE the control, so half-width fields never clip or reflow.
     return (
       <View style={{ gap: t.spacing.xs, flexShrink: 1, minWidth: 0 }}>
+        {!!label && labelAbove && (
+          <Text style={{ ...type.label, color: t.color.text.primary }}>
+            {label}
+            {required ? ' *' : ''}
+          </Text>
+        )}
         <View
           style={{
             position: 'relative',
@@ -26,9 +37,10 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
             borderWidth: 1,
             borderColor: errorText ? t.color.feedback.error.foreground : v5.colors.outline,
             paddingHorizontal: t.spacing.lg,
-            paddingVertical: label ? v5.space.sm : 0,
-            gap: t.spacing.xs,
+            paddingVertical: label && !labelAbove ? v5.space.sm : 0,
+            gap: labelAbove ? 0 : t.spacing.xs,
             minHeight: t.layout.controlMinHeight,
+            justifyContent: labelAbove ? 'center' : undefined,
             backgroundColor: disabled ? t.color.surface.disabled : t.color.surface.default,
           }}
         >
@@ -47,7 +59,7 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
               }}
             />
           )}
-          {!!label && (
+          {!!label && !labelAbove && (
             <Text style={{ ...type.label, color: t.color.text.secondary }}>
               {label}
               {required ? ' *' : ''}

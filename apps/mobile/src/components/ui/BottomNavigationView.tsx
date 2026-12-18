@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { semanticTheme as t, v5 } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
-import { FocusRing } from './FocusRing';
+import { useHoverFeedback } from './useHoverFeedback';
 export const navigationItems = [
   {
     label: 'Trang chủ',
@@ -36,6 +36,112 @@ export const navigationItems = [
   },
 ] as const;
 export type NavigationRoute = (typeof navigationItems)[number]['route'];
+
+function NavigationTab({
+  item,
+  selected,
+  focused,
+  disabled,
+  largeText,
+  onSelect,
+  onFocus,
+  onBlur,
+}: {
+  item: (typeof navigationItems)[number];
+  selected: boolean;
+  focused: boolean;
+  disabled: boolean;
+  largeText: boolean;
+  onSelect: () => void;
+  onFocus: () => void;
+  onBlur: () => void;
+}) {
+  const type = useComponentTypography();
+  const { hoverProgress, lift, onHoverIn, onHoverOut } = useHoverFeedback();
+  const active = selected || focused;
+  const planner = item.route === '/trip-input';
+  const ink = disabled ? t.color.text.disabled
+    : active ? v5.colors.primary : v5.colors.secondary;
+
+  return (
+    <View style={{ flex: 1, minWidth: t.layout.controlMinHeight, ...(largeText ? {flexBasis:'30%'} : {}) }}>
+      <Animated.View style={{ transform: [{ translateY: lift }] }}>
+        <Pressable
+          accessibilityRole="tab"
+          accessibilityLabel={item.label}
+          accessibilityState={{ selected, disabled }}
+          aria-selected={selected}
+          disabled={disabled}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          onHoverIn={() => !disabled && onHoverIn()}
+          onHoverOut={onHoverOut}
+          onPress={() => {
+            if (!disabled && !selected) onSelect();
+          }}
+          style={({ pressed }) => ({
+            minHeight: t.layout.controlMinHeight,
+            paddingVertical: t.spacing.xs,
+            gap: t.spacing.xs,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: t.radius.control,
+            overflow: 'hidden',
+            backgroundColor: disabled ? v5.colors.muted
+              : pressed || active ? v5.colors.successSurface : v5.colors.surface,
+          })}
+        >
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              {
+                borderRadius: t.radius.control,
+                backgroundColor: v5.colors.successSurface,
+                opacity: hoverProgress.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, disabled ? 0 : 0.92],
+                }),
+              },
+            ]}
+          />
+          <View style={{ alignItems: 'center' }}>
+            <Image
+              source={selected ? item.selectedIcon : item.icon}
+              accessible={false}
+              style={{
+                width: v5.icon.nav,
+                height: v5.icon.nav,
+                tintColor: ink,
+              }}
+            />
+          </View>
+          <Text
+            style={{
+              ...type.navigation,
+              flexShrink: 1,
+              textAlign: 'center',
+              color: ink,
+            }}
+          >
+            {item.label}
+          </Text>
+          <View
+            style={{
+              width: v5.icon.nav,
+              height: v5.space.xs,
+              borderRadius: v5.radius.full,
+              backgroundColor: active
+                ? planner ? v5.colors.accent : v5.colors.primary
+                : 'transparent',
+            }}
+          />
+        </Pressable>
+      </Animated.View>
+    </View>
+  );
+}
+
 export function BottomNavigationView({
   activeRoute,
   onSelect,
@@ -45,8 +151,8 @@ export function BottomNavigationView({
   onSelect: (route: NavigationRoute) => void;
   disabled?: boolean;
 }) {
-  const type = useComponentTypography();
   const largeText = Math.round(useWindowDimensions().fontScale * 100) >= 130;
+  const maxWidth = Platform.OS === 'web' ? v5.layout.webMaxWidth : v5.layout.maxWidth;
   const [focus, setFocus] = useState('');
   return (
     <View
@@ -56,6 +162,9 @@ export function BottomNavigationView({
         borderTopWidth: 1,
         borderColor: t.color.border.subtle,
         backgroundColor: t.color.surface.default,
+        borderTopLeftRadius: t.radius.media,
+        borderTopRightRadius: t.radius.media,
+        overflow: 'hidden',
       }}
     >
       <View
@@ -67,70 +176,23 @@ export function BottomNavigationView({
           paddingBottom: v5.space.xs,
           gap: t.spacing.xs,
           width: '100%',
-          maxWidth: v5.layout.maxWidth,
+          maxWidth,
           alignSelf: 'center',
         }}
       >
-        {navigationItems.map((item) => {
-          const selected = activeRoute === item.route;
-          const ai = item.route === '/trip-input';
-          const ink = disabled ? t.color.text.disabled : ai ? v5.colors.surface
-            : selected ? v5.colors.primary : v5.colors.secondary;
-          return (
-            <View key={item.route} style={{ flex: 1, minWidth: t.layout.controlMinHeight, ...(largeText ? {flexBasis:'30%'} : {}) }}>
-              <FocusRing visible={focus === item.route && !disabled} />
-              <Pressable
-                accessibilityRole="tab"
-                accessibilityLabel={item.label}
-                accessibilityState={{ selected, disabled }}
-                aria-selected={selected}
-                disabled={disabled}
-                onFocus={() => setFocus(item.route)}
-                onBlur={() => setFocus('')}
-                onPress={() => {
-                  if (!disabled && !selected) onSelect(item.route);
-                }}
-                style={({ pressed }) => ({
-                  minHeight: t.layout.controlMinHeight,
-                  paddingVertical: t.spacing.xs,
-                  gap: t.spacing.xs,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: t.radius.control,
-                  backgroundColor: disabled ? v5.colors.muted : ai
-                    ? (pressed || selected ? v5.colors.brandInk : v5.colors.brand)
-                    : pressed || selected ? v5.colors.successSurface : v5.colors.surface,
-                })}
-              >
-                <View
-                  style={{
-                    alignItems:'center',
-                  }}
-                >
-                  <Image
-                    source={selected ? item.selectedIcon : item.icon}
-                    accessible={false}
-                    style={{
-                      width: v5.icon.nav,
-                      height: v5.icon.nav,
-                      tintColor: ink,
-                    }}
-                  />
-                </View>
-                <Text
-                  style={{
-                    ...type.navigation,
-                    flexShrink: 1,
-                    textAlign: 'center',
-                    color: ink,
-                  }}
-                >
-                  {item.label}
-                </Text>
-              </Pressable>
-            </View>
-          );
-        })}
+        {navigationItems.map((item) => (
+          <NavigationTab
+            key={item.route}
+            item={item}
+            selected={activeRoute === item.route}
+            focused={focus === item.route}
+            disabled={disabled}
+            largeText={largeText}
+            onSelect={() => onSelect(item.route)}
+            onFocus={() => setFocus(item.route)}
+            onBlur={() => setFocus('')}
+          />
+        ))}
       </View>
     </View>
   );

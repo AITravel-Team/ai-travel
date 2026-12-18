@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Animated, Image, Pressable, StyleSheet } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import { semanticTheme as t, v5 } from '../../theme';
 import { FocusRing } from './FocusRing';
+import { useHoverFeedback } from './useHoverFeedback';
 
 export function IconButton({
   label,
@@ -16,8 +17,9 @@ export function IconButton({
   disabled?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
+  const { hoverProgress, lift, onHoverIn, onHoverOut } = useHoverFeedback();
   return (
-    <View>
+    <Animated.View style={{ position: 'relative', transform: [{ translateY: lift }] }}>
       <FocusRing visible={focused && !disabled} />
       <Pressable
         accessibilityRole="button"
@@ -29,15 +31,31 @@ export function IconButton({
         }}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        onHoverIn={() => !disabled && onHoverIn()}
+        onHoverOut={onHoverOut}
         style={({ pressed }) => ({
           minWidth: t.layout.controlMinHeight,
           minHeight: t.layout.controlMinHeight,
           borderRadius: t.radius.control,
+          overflow: 'hidden',
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: pressed ? t.color.surface.selected : t.color.surface.default,
         })}
       >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              backgroundColor: v5.colors.successSurface,
+              opacity: hoverProgress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, disabled ? 0 : 0.72],
+              }),
+            },
+          ]}
+        />
         <Image
           source={source}
           accessible={false}
@@ -48,6 +66,6 @@ export function IconButton({
           }}
         />
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }

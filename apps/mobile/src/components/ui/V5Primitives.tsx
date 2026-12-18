@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useState } from 'react';
 import { semanticTheme as t, v5 } from '../../theme';
 import { useComponentTypography } from './ComponentTypography';
-import { FocusRing } from './FocusRing';
 import { IconButton } from './IconButton';
+import { FocusRing } from './FocusRing';
+import { useHoverFeedback } from './useHoverFeedback';
 
 export function Card({children, raised=false}: {children:ReactNode; raised?:boolean}) {
   return <View style={[{
@@ -18,22 +19,33 @@ export function Chip({label,selected,disabled=false,onPress}:{
 }) {
   const type=useComponentTypography();
   const [focus,setFocus]=useState(false);
-  return <View style={{maxWidth:'100%'}}>
+  const {hoverProgress,lift,onHoverIn,onHoverOut}=useHoverFeedback();
+  return <Animated.View style={{maxWidth:'100%',position:'relative',transform:[{translateY:lift}]}}>
     <FocusRing visible={focus&&!disabled}/>
-    <Pressable accessibilityRole="button" accessibilityLabel={label}
+    <Pressable accessibilityRole="button" accessibilityLabel={label} aria-pressed={selected}
       accessibilityState={{selected,disabled}} disabled={disabled}
       onFocus={()=>setFocus(true)} onBlur={()=>setFocus(false)}
+      onHoverIn={()=>{if(!disabled)onHoverIn();}}
+      onHoverOut={onHoverOut}
       onPress={()=>{if(!disabled) onPress();}}
       style={({pressed})=>({
         minHeight:v5.touch, minWidth:v5.touch, paddingHorizontal:v5.space.md,
         paddingVertical:v5.space.sm, justifyContent:'center', borderRadius:v5.radius.sm,
+        overflow:'hidden',
         backgroundColor:disabled?v5.colors.muted:selected?v5.colors.primary:
-          pressed?v5.colors.successSurface:v5.colors.low,
+          focus||pressed?v5.colors.successSurface:v5.colors.low,
       })}>
-      <Text style={{...type.label,textAlign:'center',color:disabled?v5.colors.secondary:
-        selected?v5.colors.surface:v5.colors.text}}>{label}</Text>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill,{
+        backgroundColor:selected?v5.colors.surface:v5.colors.successSurface,
+        opacity:hoverProgress.interpolate({inputRange:[0,1],outputRange:[0,selected?0.16:0.62]}),
+      }]}/>
+      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:v5.space.xs}}>
+        {selected&&<Text accessible={false} style={{...type.label,color:v5.colors.surface}}>✓</Text>}
+        <Text style={{...type.label,textAlign:'center',color:disabled?v5.colors.secondary:
+          selected?v5.colors.surface:focus?v5.colors.primary:v5.colors.text}}>{label}</Text>
+      </View>
     </Pressable>
-  </View>;
+  </Animated.View>;
 }
 
 export function Badge({label,tone='info'}:{
