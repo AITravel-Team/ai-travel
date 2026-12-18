@@ -13,6 +13,11 @@ export default function Destination() {
       onBack={() => from==='map'&&router.canGoBack()?router.back():router.replace('/explore')}
       onOpenMap={typeof id==='string'?()=>router.push({pathname:'/map',params:{mode:'places',poiId:id}}):undefined}
       onOpenPlanner={() => router.replace('/trip-input')}
+      onAskAssistant={
+        typeof id === 'string' && state.status === 'ready' && !state.isMock
+          ? () => router.push({ pathname: '/assistant', params: { poiId: id } })
+          : undefined
+      }
     />
   );
 }

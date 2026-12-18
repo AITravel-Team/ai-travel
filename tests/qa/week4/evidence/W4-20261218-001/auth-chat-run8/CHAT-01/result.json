@@ -1,0 +1,28 @@
+{
+  "id": "CHAT-01",
+  "ac": "AC-120",
+  "case": "CHAT-01",
+  "trace": "AC-120",
+  "title": "Guest sees login prompt, no chat",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Ensure guest",
+    "Open assistant"
+  ],
+  "expected": "Login prompt; no composer",
+  "limits": "UI assertions only",
+  "startedAt": "2026-12-18T05:45:59.849880+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "loginPrompt": true,
+      "chatInput": false
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T05:46:04.432418+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "AUTH-01",
+  "ac": "AC-112",
+  "case": "AUTH-01",
+  "trace": "AC-112",
+  "title": "Validation rejects short username and mismatched confirm",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Register screen",
+    "2-char username, valid pw, wrong confirm",
+    "Submit"
+  ],
+  "expected": "Vietnamese errors; stays on form",
+  "limits": "Client validation; cannot prove zero API call",
+  "startedAt": "2026-12-18T06:34:40.879408+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên tài khoản",
+      "sent": "ab",
+      "actual": "ab"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "field": "Nhập lại mật khẩu",
+      "sent": "different_1",
+      "actual": "•••••••••••"
+    },
+    {
+      "usernameErr": true,
+      "confirmErr": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:35:14.990597+00:00"
+}

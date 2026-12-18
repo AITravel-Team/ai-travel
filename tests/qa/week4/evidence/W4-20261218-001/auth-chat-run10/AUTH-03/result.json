@@ -1,0 +1,43 @@
+{
+  "id": "AUTH-03",
+  "ac": "AC-112",
+  "case": "AUTH-03",
+  "trace": "AC-112",
+  "title": "Re-register same username shows duplicate error",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Logout",
+    "Register same username"
+  ],
+  "expected": "Duplicate error; cannot create again",
+  "limits": "UI assertions only",
+  "startedAt": "2026-12-18T06:43:20.205300+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên tài khoản",
+      "sent": "qa_134225",
+      "actual": "qa_134225"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "field": "Nhập lại mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "duplicateError": true,
+      "screen": "<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2400\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\">\r\n    <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"false\" screen-reader-focusable=\"false\" drawing-order=\"3\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\" />\r\n    <android.widget.LinearLayout index=\"1\" package=\"host.exp.exponent\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"false\" screen-reader-focusable=\"false\" drawing-order=\"2\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\">\r\n      <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android."
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:43:39.545158+00:00"
+}

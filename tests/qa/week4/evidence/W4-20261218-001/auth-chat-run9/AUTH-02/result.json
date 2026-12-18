@@ -1,0 +1,39 @@
+{
+  "id": "AUTH-02",
+  "ac": "AC-112",
+  "case": "AUTH-02",
+  "trace": "AC-112",
+  "title": "Register valid credentials shows greeting",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Fill valid credentials",
+    "Submit"
+  ],
+  "expected": "Personal shows 'Xin chào, qa_133440'",
+  "limits": "UI assertions only",
+  "startedAt": "2026-12-18T06:35:14.991579+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên tài khoản",
+      "sent": "qa_133440",
+      "actual": "qa_133440"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "field": "Nhập lại mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:35:31.807563+00:00"
+}

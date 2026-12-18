@@ -1,0 +1,37 @@
+{
+  "id": "CHAT-04",
+  "ac": "AC-120",
+  "case": "CHAT-04",
+  "trace": "AC-120",
+  "title": "Network error then retry succeeds",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Remove adb reverse 3000",
+    "Send -> error",
+    "Restore",
+    "Retry -> response"
+  ],
+  "expected": "Error with retry; after restore retry works",
+  "limits": "Network via adb reverse toggle",
+  "startedAt": "2026-12-18T06:46:05.819738+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Câu hỏi của bạn",
+      "sent": "Chùa Linh Ứng mở lúc mấy giờ?",
+      "actual": "Chùa Linh Ứng mở lúc mấy giờ?"
+    },
+    {
+      "errorRetry": true
+    },
+    {
+      "retryResponse": "Theo dữ liệu ước lượng, Chùa Linh Ứng Sơn Trà mở cửa hằng ngày từ 08:00 đến 17:00."
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:46:20.024139+00:00"
+}

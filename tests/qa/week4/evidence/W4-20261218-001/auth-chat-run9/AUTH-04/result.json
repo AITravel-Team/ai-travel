@@ -1,0 +1,40 @@
+{
+  "id": "AUTH-04",
+  "ac": "AC-113",
+  "case": "AUTH-04",
+  "trace": "AC-113",
+  "title": "Login wrong then correct password",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Switch to login",
+    "Wrong pw -> error",
+    "Correct pw -> greeting"
+  ],
+  "expected": "Wrong stays on form; correct shows greeting",
+  "limits": "UI assertions only",
+  "startedAt": "2026-12-18T06:35:49.527566+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên tài khoản",
+      "sent": "qa_133440",
+      "actual": "qa_133440"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "wrong_pass_1",
+      "actual": "••••••••••••"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:36:10.430824+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "AUTH-05",
+  "ac": "AC-114",
+  "case": "AUTH-05",
+  "trace": "AC-114",
+  "title": "Session survives reload; logout clears it",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Reload -> still logged",
+    "Logout + reload -> guest"
+  ],
+  "expected": "Persistent session; cleared after logout",
+  "limits": "UI assertions only",
+  "startedAt": "2026-12-18T06:36:10.433826+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "stillLogged": true
+    },
+    {
+      "guestAfterLogout": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:37:04.781856+00:00"
+}
