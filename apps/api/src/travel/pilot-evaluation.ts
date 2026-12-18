@@ -62,33 +62,3 @@ export function summarizePilot(records:readonly {jobId:string;score?:ReturnType<
  };
  return {relevanceSummary,planned,completed:records.length,incomplete:records.length!==planned,errors:records.filter(r=>r.error).length,expectedMatches:records.filter(r=>r.score?.expectedMatched).length,safetyFailures:records.filter(r=>r.score&&!r.score.safetyPassed).length,geminiProposals:records.filter(r=>r.score?.origin==='gemini').length,algorithmProposals:records.filter(r=>r.score?.origin==='algorithm').length,acceptableWithAck:records.filter(r=>r.score?.acceptableWithAck).length,formalAcceptance:'NOT_EVALUATED_NO_APPROVED_THRESHOLDS' as const};
 }
-export interface PilotRescoredRecord {
- jobId:string;
- response?:unknown;
- independentCheck?:ValidationResult;
- error?:string;
- score?:ReturnType<typeof scorePilotResponse>;
-}
-export function rescorePilotRecords<T extends PilotRescoredRecord>(
- lockValue:unknown,
- records:readonly T[],
-): { lockHash:string; records: readonly (T & { score?: ReturnType<typeof scorePilotResponse> })[]; summary: ReturnType<typeof summarizePilot> }{
- const jobs=pilotJobs(lockValue);
- const lock=lockValue as PilotLock;
- const tags=new Map(lock.dataset.pois.map(p=>[p.id,p.tags] as const));
- const allowed=new Set(tags.keys());
- const rescored=records.map(record=>{
-  if(!record.response)return record;
-  const job=jobs.find(j=>j.id===record.jobId);
-  if(!job)throw Error('PILOT_JOB_NOT_FOUND:'+record.jobId);
-  return {
-   ...record,
-   score:scorePilotResponse(job,record.response,allowed,record.independentCheck,tags),
-  };
- });
- return {
-  lockHash:lock.lockHash,
-  records:rescored,
-  summary:summarizePilot(rescored,jobs.length),
- };
-}

@@ -30,16 +30,14 @@ Migration SQL và mysql2 adapter là source, không phải bằng chứng đã t
 
 ## Nạp catalog, hướng dẫn và tiện ích vào MySQL local
 
-Tạo schema MySQL 8 tên `ai_travel_dev` (hoặc một schema kiểm thử mới bắt đầu bằng `ai_travel_`, chuẩn `utf8mb4_unicode_ci`). Điền host, cổng thực tế, tên schema và tài khoản migration/import vào `apps/api/.env`. Đặt `DATABASE_CONFIRMED_LOCAL=true` sau khi xác nhận đúng máy và schema. Với kết nối yêu cầu TLS, đặt `DATABASE_SSL_CA` trỏ tới CA của MySQL. Sao lưu trước nếu schema đã có dữ liệu.
+Tạo schema MySQL 8 tên `ai_travel_dev` hoặc một schema kiểm thử mới bắt đầu bằng `ai_travel_`. Điền host, cổng thực tế, tên schema và tài khoản migration/import vào `apps/api/.env`. Đặt `DATABASE_CONFIRMED_LOCAL=true` sau khi xác nhận đúng máy và schema. Với kết nối yêu cầu TLS, đặt `DATABASE_SSL_CA` trỏ tới CA của MySQL. Sao lưu trước nếu schema đã có dữ liệu.
 
-- **Lưu ý MySQL 8 fresh install (binlog):** `001_catalog.sql` tạo các trigger chống sửa release `PUBLISHED`. Nếu chạy migration bằng tài khoản `ai_travel_importer` chỉ có quyền trên schema `ai_travel_*` (không có `SUPER`), cần DBA/root chạy trước `SET GLOBAL log_bin_trust_function_creators = 1;` để tránh lỗi `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER`.
-- Từ root chạy trước `pnpm install --frozen-lockfile` và `pnpm --filter @ai-travel/domain build`, sau đó tại `apps/api` chạy theo thứ tự:
+Từ `apps/api`, chạy theo thứ tự.
 
 ```powershell
 $release = '../../data/poi/verification-20261211/releases/catalog150-planner71-20261211-v2/release.json'
 pnpm db:migrate --apply
 pnpm db:migrate --apply --content
-pnpm db:smoke
 pnpm dataset:publish $release --publish
 pnpm dataset:content $release --apply
 pnpm dataset:content $release --verify

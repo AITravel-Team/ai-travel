@@ -23,7 +23,6 @@ async function main(){
  if(flags.includes('--resume')){const prior=JSON.parse(await readFile(journal,'utf8'));if(prior.lockHash!==lock.lockHash)throw Error('PILOT_RESUME_LOCK_MISMATCH');}
  else {if((await readdir(folder)).length)throw Error('PILOT_OUTPUT_MUST_BE_EMPTY');await writeFile(journal,JSON.stringify({lockHash:lock.lockHash,startedAt:new Date().toISOString(),state:'RUNNING'},null,2),{flag:'wx'});}
  const allowed=new Set(lock.dataset.pois.map(p=>p.id));
- const catalogTags=new Map(lock.dataset.pois.map(p=>[p.id,p.tags] as const));
  const records:any[]=[];const events:any[]=[];const info=console.info,warn=console.warn;
  const capture=(tag:unknown,...args:unknown[])=>{if(String(tag).startsWith('[Planner'))events.push(JSON.parse(JSON.stringify({tag,value:args[0]??null})));};
  console.info=capture;console.warn=capture;
@@ -46,7 +45,7 @@ async function main(){
      const {checkId,status,conflicts,requiredChecks,costLedger,...target}=response.validation;
      checked=await service.check({...target,requestId:randomUUID(),itinerary:response.itinerary});
     }
-    data={request,response,...(checked?{independentCheck:checked}:{}),score:scorePilotResponse(job,response,allowed,checked,catalogTags)};
+    data={request,response,...(checked?{independentCheck:checked}:{}),score:scorePilotResponse(job,response,allowed,checked)};
    }catch(e){data={request,error:e instanceof Error?e.message:'PILOT_CASE_FAILED'};}
    const body=JSON.parse(JSON.stringify({lockHash:lock.lockHash,jobId:job.id,caseId:job.caseId,round:job.round,heldOut:job.heldOut,expected:job.test.expected,recordedAt:new Date().toISOString(),elapsedMs:Date.now()-start,...data,telemetry:events.slice(eventStart)}));
    const row={...body,recordHash:hash(body)};await writeFile(file,JSON.stringify(row,null,2)+'\n',{flag:'wx'});records.push(row);
