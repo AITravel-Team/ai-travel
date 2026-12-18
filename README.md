@@ -2,6 +2,12 @@
 
 Ứng dụng hỗ trợ lập và chỉnh sửa lịch trình du lịch. Research, quyết định sản phẩm, thiết kế và requirements dùng chung một repository; không suy phạm vi cuối cùng chỉ từ code hoặc prototype.
 
+## Bản demo 18/12/2026 · adbdc97
+
+[Web Vercel](https://ai-travel-demo-alpha.vercel.app) · [Hồ sơ 36 mục](docs/reports/showcase/README.md) · [Hướng dẫn](docs/reports/showcase/GUIDE.md) · [Kiểm thử](docs/reports/showcase/TEST_REPORT.md)
+
+Expo Web gọi API NestJS trên Railway với MySQL và Gemini. Lịch đã lưu nằm trên thiết bị. Xem [sơ đồ](docs/reports/showcase/SYSTEM.md) và [triển khai](deploy/README.md). Các thông tin tháng 11 bên dưới chỉ mô tả phiên bản cũ.
+
 ## Trạng thái — snapshot 28/11/2026
 
 Main đã xác minh: [`3c89134`](https://github.com/AITravel-Team/ai-travel/commit/3c89134349eccdd9fada480517b1e215e6416113), gồm tài liệu [PR #29](https://github.com/AITravel-Team/ai-travel/pull/29) và frontend [PR #30](https://github.com/AITravel-Team/ai-travel/pull/30). Đây là snapshot nguồn, không là bảng trạng thái GitHub tự cập nhật.
