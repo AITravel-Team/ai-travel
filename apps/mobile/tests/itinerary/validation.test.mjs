@@ -43,59 +43,6 @@ test('validateDraft accepts strict HH:mm ranges when start is before end', () =>
   assert.equal(result.draftRevision, draft.revision);
 });
 
-test('AC-076: validateDraft blocks replacement POI missing required hours/cost with unknown and rejects foreign POI', () => {
-  const act = {
-    ...createActivity('one', '08:00', '09:30'),
-    poiId: 'poi-missing-data',
-    name: 'Điểm thiếu dữ liệu',
-  };
-  const draft = createDraft([act], {
-    pendingChanges: [
-      {
-        targetId: 'one',
-        before: { poiId: 'poi-old', name: 'Cũ', start: '08:00', end: '09:30' },
-        after: { poiId: 'poi-missing-data', name: 'Điểm thiếu dữ liệu', start: '08:00', end: '09:30' },
-      },
-    ],
-  });
-  const catalog = [
-    {
-      id: 'poi-missing-data',
-      name: 'Điểm thiếu dữ liệu',
-      region: 'Đà Nẵng',
-      tags: ['HERITAGE'],
-      coordinates: null,
-      openingHours: null,
-      visitDuration: null,
-      estimatedPrice: null,
-      evidence: { status: 'unknown' },
-      catalogSnapshot: {
-        durationMinutes: null,
-        durationEvidence: { status: 'unknown', source: '', checkedAt: '2026-12-01T00:00:00Z', validUntil: '2027-01-01T00:00:00Z' },
-        hours: null,
-        costItems: [],
-        costCoverage: { complete: false, included: [], excluded: [], unknown: ['all'], evidence: { status: 'unknown', source: '', checkedAt: '', validUntil: '' } },
-      },
-    },
-  ];
-  const unknownResult = validateDraft(draft, 1, catalog);
-  assert.equal(unknownResult.status, 'unknown');
-  assert.ok(unknownResult.consequences.some((c) => /thiếu dữ liệu bắt buộc/i.test(c)));
-
-  const foreignDraft = createDraft([{ ...act, poiId: 'outside-catalog' }], {
-    pendingChanges: [
-      {
-        targetId: 'one',
-        before: { poiId: 'poi-old', name: 'Cũ', start: '08:00', end: '09:30' },
-        after: { poiId: 'outside-catalog', name: 'Ngoài catalog', start: '08:00', end: '09:30' },
-      },
-    ],
-  });
-  const foreignResult = validateDraft(foreignDraft, 1, catalog);
-  assert.equal(foreignResult.status, 'conflict');
-  assert.ok(foreignResult.conflicts.some((c) => c.code === 'FOREIGN_POI_ID'));
-});
-
 test('validateDraft treats malformed, missing, and null times as hard invalid-time conflicts', () => {
   for (const [id, start, end] of [
     ['hour-padding', '9:00', '10:00'],
@@ -267,57 +214,4 @@ test('validateDraft accepts a complete multi-activity draft with nullable estima
   assert.deepEqual(result.conflicts, []);
   assert.equal(result.draftId, draft.id);
   assert.equal(result.draftRevision, draft.revision);
-});
-
-test('AC-076: validateDraft blocks replacement POI missing required hours/cost with unknown and rejects foreign POI', () => {
-  const act = {
-    ...createActivity('one', '08:00', '09:30'),
-    poiId: 'poi-missing-data',
-    name: 'Điểm thiếu dữ liệu',
-  };
-  const draft = createDraft([act], {
-    pendingChanges: [
-      {
-        targetId: 'one',
-        before: { poiId: 'poi-old', name: 'Cũ', start: '08:00', end: '09:30' },
-        after: { poiId: 'poi-missing-data', name: 'Điểm thiếu dữ liệu', start: '08:00', end: '09:30' },
-      },
-    ],
-  });
-  const catalog = [
-    {
-      id: 'poi-missing-data',
-      name: 'Điểm thiếu dữ liệu',
-      region: 'Đà Nẵng',
-      tags: ['HERITAGE'],
-      coordinates: null,
-      openingHours: null,
-      visitDuration: null,
-      estimatedPrice: null,
-      evidence: { status: 'unknown' },
-      catalogSnapshot: {
-        durationMinutes: null,
-        durationEvidence: { status: 'unknown', source: '', checkedAt: '2026-12-01T00:00:00Z', validUntil: '2027-01-01T00:00:00Z' },
-        hours: null,
-        costItems: [],
-        costCoverage: { complete: false, included: [], excluded: [], unknown: ['all'], evidence: { status: 'unknown', source: '', checkedAt: '', validUntil: '' } },
-      },
-    },
-  ];
-  const unknownResult = validateDraft(draft, 1, catalog);
-  assert.equal(unknownResult.status, 'unknown');
-  assert.ok(unknownResult.consequences.some((c) => /thiếu dữ liệu bắt buộc/i.test(c)));
-
-  const foreignDraft = createDraft([{ ...act, poiId: 'outside-catalog' }], {
-    pendingChanges: [
-      {
-        targetId: 'one',
-        before: { poiId: 'poi-old', name: 'Cũ', start: '08:00', end: '09:30' },
-        after: { poiId: 'outside-catalog', name: 'Ngoài catalog', start: '08:00', end: '09:30' },
-      },
-    ],
-  });
-  const foreignResult = validateDraft(foreignDraft, 1, catalog);
-  assert.equal(foreignResult.status, 'conflict');
-  assert.ok(foreignResult.conflicts.some((c) => c.code === 'FOREIGN_POI_ID'));
 });

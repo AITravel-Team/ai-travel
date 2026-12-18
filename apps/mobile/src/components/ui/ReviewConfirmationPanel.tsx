@@ -96,19 +96,11 @@ export function ReviewConfirmationPanel({
             .filter((a) => gate.blockingConflicts.some((c) => c.activityIds.includes(a.id)))
             .map((a) => <TimelineCard key={a.id} activity={a} dataLabel={checkResult?.serverValidation?'Giờ dự kiến · Bản nháp chưa áp dụng':undefined} />)
         : draft.pendingChanges.map((c, index) => {
-            const before = c.before as { poiId?: string; name: string; start: string | null; end: string | null };
+            const before = c.before as { name: string; start: string | null; end: string | null };
             const after = c.after as typeof before;
-            const poiChanged = Boolean(before.poiId && after.poiId && before.poiId !== after.poiId);
             return (
               <View key={c.targetId} style={{ gap:v5.space.md, backgroundColor:v5.colors.surface, padding:v5.space.md, borderRadius:v5.radius.card }}>
-                {poiChanged && (
-                  <DiffRow
-                    title={`Hoạt động ${index + 1} · Địa điểm (1:1)`}
-                    before={`${before.name} (${before.poiId})`}
-                    after={`${after.name} (${after.poiId})`}
-                  />
-                )}
-                {!poiChanged && before.name !== after.name && (
+                {before.name !== after.name && (
                   <DiffRow
                     title={`Hoạt động ${index + 1} · Tên`}
                     before={before.name}
@@ -125,20 +117,6 @@ export function ReviewConfirmationPanel({
               </View>
             );
           })}
-      {checkResult?.serverValidation?.costLedger && (
-        <View style={{ padding: v5.space.md, borderRadius: v5.radius.card, backgroundColor: v5.colors.surface, gap: v5.space.xs }}>
-          <Text style={{ ...type.label, color: v5.colors.secondary }}>Tác động dự toán sau thay đổi</Text>
-          <Text style={{ ...type.bodyStrong, color: v5.colors.primary }}>
-            {checkResult.serverValidation.costLedger.complete &&
-            checkResult.serverValidation.costLedger.totalLowVnd !== null &&
-            checkResult.serverValidation.costLedger.totalHighVnd !== null
-              ? `${checkResult.serverValidation.costLedger.totalLowVnd.toLocaleString('vi-VN')} – ${checkResult.serverValidation.costLedger.totalHighVnd.toLocaleString('vi-VN')} VND`
-              : checkResult.serverValidation.costLedger.knownHighVnd > 0
-                ? `Phần đã biết: ${checkResult.serverValidation.costLedger.knownLowVnd.toLocaleString('vi-VN')} – ${checkResult.serverValidation.costLedger.knownHighVnd.toLocaleString('vi-VN')} VND (còn mục chưa rõ giá)`
-                : 'Chưa đủ dữ liệu chi phí cho toàn bộ thay đổi'}
-          </Text>
-        </View>
-      )}
 
       {reviewConflictMessages(checkResult).map((c, i) => (
         <Text

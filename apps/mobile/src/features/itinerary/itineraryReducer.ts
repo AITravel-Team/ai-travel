@@ -24,17 +24,6 @@ export interface ItineraryReducerState {
 export type ItineraryReducerAction =
   | { type: 'START_EDITING'; draftId?: string }
   | { type: 'UPDATE_ACTIVITY'; dayIndex: number; activity: Activity }
-  | {
-      type: 'REPLACE_POI';
-      dayIndex: number;
-      activityId: string;
-      replacement: {
-        poiId: string;
-        name: string;
-        duration?: number | null;
-        priceEstimate?: number | null;
-      };
-    }
   | { type: 'SET_CHECK_RESULT'; checkResult: MockCheck }
   | { type: 'CONFIRM_BATCH' }
   | { type: 'DISCARD_DRAFT' }
@@ -144,8 +133,7 @@ export function itineraryReducer(
 
       // Kiểm tra xem dữ liệu mới có khác so với bản gốc ban đầu không
       const isDifferentFromOriginal = originalActivity
-        ? originalActivity.poiId !== activity.poiId ||
-          originalActivity.name !== activity.name ||
+        ? originalActivity.name !== activity.name ||
           originalActivity.start !== activity.start ||
           originalActivity.end !== activity.end
         : true;
@@ -159,13 +147,11 @@ export function itineraryReducer(
         updatedChanges.push({
           targetId: activity.id,
           before: {
-            poiId: originalActivity.poiId,
             name: originalActivity.name,
             start: originalActivity.start,
             end: originalActivity.end,
           },
           after: {
-            poiId: activity.poiId,
             name: activity.name,
             start: activity.start,
             end: activity.end,
@@ -186,96 +172,6 @@ export function itineraryReducer(
       return {
         ...state,
         draft: updatedDraft,
-        checkResult: null,
-        lastGateEvaluation: null,
-        error: null,
-      };
-    }
-
-    case 'REPLACE_POI': {
-      if (!state.draft) {
-        return state;
-      }
-
-      const targetPoiId = action.replacement.poiId.trim();
-      const targetName = action.replacement.name.trim();
-      if (!targetPoiId || !targetName) {
-        return state;
-      }
-
-      const draftDay = state.draft.proposedDays.find((d) => d.dayIndex === action.dayIndex);
-      const currentInDraft = draftDay?.activities.find((a) => a.id === action.activityId);
-      if (!currentInDraft) {
-        return state;
-      }
-
-      if (currentInDraft.poiId === targetPoiId && currentInDraft.name === targetName) {
-        return state;
-      }
-
-      const replacedActivity: Activity = {
-        ...currentInDraft,
-        poiId: targetPoiId,
-        name: targetName,
-        duration:
-          action.replacement.duration !== undefined
-            ? action.replacement.duration
-            : currentInDraft.duration,
-        priceEstimate:
-          action.replacement.priceEstimate !== undefined
-            ? action.replacement.priceEstimate
-            : currentInDraft.priceEstimate,
-      };
-
-      const originalDay = state.currentItinerary.days.find((d) => d.dayIndex === action.dayIndex);
-      const originalActivity = originalDay?.activities.find((a) => a.id === action.activityId);
-
-      // Strict 1:1 replacement: keep slot count and Activity.id identical (FR-022 / AC-074).
-      const updatedDays: Day[] = state.draft.proposedDays.map((d) => {
-        if (d.dayIndex !== action.dayIndex) return d;
-        return {
-          ...d,
-          activities: d.activities.map((a) => (a.id === action.activityId ? replacedActivity : a)),
-        };
-      });
-
-      const isDifferentFromOriginal = originalActivity
-        ? originalActivity.poiId !== replacedActivity.poiId ||
-          originalActivity.name !== replacedActivity.name ||
-          originalActivity.start !== replacedActivity.start ||
-          originalActivity.end !== replacedActivity.end
-        : true;
-
-      const updatedChanges: PendingChange[] = state.draft.pendingChanges.filter(
-        (c) => c.targetId !== action.activityId,
-      );
-
-      if (isDifferentFromOriginal && originalActivity) {
-        updatedChanges.push({
-          targetId: action.activityId,
-          before: {
-            poiId: originalActivity.poiId,
-            name: originalActivity.name,
-            start: originalActivity.start,
-            end: originalActivity.end,
-          },
-          after: {
-            poiId: replacedActivity.poiId,
-            name: replacedActivity.name,
-            start: replacedActivity.start,
-            end: replacedActivity.end,
-          },
-        });
-      }
-
-      return {
-        ...state,
-        draft: {
-          ...state.draft,
-          revision: state.draft.revision + 1,
-          proposedDays: updatedDays,
-          pendingChanges: updatedChanges,
-        },
         checkResult: null,
         lastGateEvaluation: null,
         error: null,

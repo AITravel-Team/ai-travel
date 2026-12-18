@@ -255,13 +255,7 @@ function usePrototypeState() {
               ? 'Thời gian hoạt động nằm ngoài giờ mở cửa.'
               : c.code === 'TIME_OVERLAP'
                 ? 'Các hoạt động bị chồng thời gian.'
-                : c.code === 'FOREIGN_POI_ID'
-                  ? 'Địa điểm thay thế không thuộc danh mục hợp lệ.'
-                  : c.code === 'DURATION_SHORT' || c.code === 'INSUFFICIENT_DURATION'
-                    ? 'Thời lượng tham quan ngắn hơn dữ liệu yêu cầu.'
-                    : c.code === 'TRAVEL_BUFFER_TOO_SHORT'
-                      ? 'Thời gian di chuyển và dự phòng 10 phút tới chặng tiếp theo chưa đủ.'
-                      : 'Cần kiểm tra lại dữ liệu hoặc thời gian của hoạt động.',
+                : 'Cần kiểm tra lại dữ liệu hoặc thời gian của hoạt động.',
       })),
       consequences: [
         ...validation.requiredChecks.map((c) =>

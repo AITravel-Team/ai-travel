@@ -5,12 +5,9 @@ import { ActionButton } from '../components/ui/ActionButton';
 import { PrototypeLayout } from '../components/ui/PrototypeLayout';
 import { validateDraft } from '../features/itinerary/validation';
 import { ProposalReviewScreen } from '../features/generation/ProposalReviewScreen';
-import { useDiscoveryCatalog } from '../prototype/useDiscoveryCatalog';
 export default function TimelineRoute() {
   const router = useRouter();
   const p = usePrototype();
-  const { state: catalogState } = useDiscoveryCatalog();
-  const catalog = catalogState.status === 'ready' ? catalogState.catalog : undefined;
   const { qaCheck } = useLocalSearchParams<{ qaCheck?: string }>();
   if (p.proposal)
     return (
@@ -45,7 +42,6 @@ export default function TimelineRoute() {
   return (
     <ItineraryModule
       archivedPresentation={p.archivedPresentation}
-      catalog={catalog}
       onOpenMap={() => router.push({pathname:'/map',params:{mode:'itinerary',source:'current'}})}
       validation={p.currentValidation}
       key={p.itinerary.id}
