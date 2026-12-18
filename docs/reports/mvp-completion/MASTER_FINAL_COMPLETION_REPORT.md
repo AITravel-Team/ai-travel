@@ -1,27 +1,29 @@
 ---
 artifact: master-final-completion-report
-title: "AI Travel — Master MVP Final Completion Report (b5d9301)"
+title: "AI Travel — Master MVP Final Completion Report (b819a70)"
 date: 2026-12-18
 initial_baseline: 29c5338
-final_baseline: b5d930119ec335a7a17a84a1937e275457509dd7
+final_baseline: b819a70734a78821e73a06c3669792c02636f47b
 verdict: DEMO_READY_COMPLETED_WITH_BLOCKERS
 ---
 
-# Master MVP Final Completion Report (`b5d9301`)
+# Master MVP Final Completion Report (`b819a70`)
 
 ## 1. Executive Summary
 
 - **Verdict:** **`DEMO_READY` / `COMPLETED_WITH_BLOCKERS`** (NOT `RELEASE_READY`).
-- **Integrated Baseline:** Fast-forwarded clean repository baseline on `origin/main` `29c5338` (`#64–#77` merged) into isolated branch `feat/mvp-final-completion` (`b68e8ed` + `b5d9301`, plus final reporting commit).
+- **Merged PRs on `main` (`b819a70`):**
+  - `PR #78` (`bcb360d`): Phase 1–4 MVP fixes (`b68e8ed`, `b5d9301`) & completion reports (`305c5d7`).
+  - `PR #79` (`4834b8f`): `FEAT-05 / FR-004` (`AC-010..012`) per-person price filter synced across Explore & Map.
+  - `PR #80` (`b819a70`): `FEAT-16 / FR-022` (`AC-074..076`) 1:1 POI replacement inside Draft Editor + `SC05` diff/costLedger impact.
 - **Technical Completion Achieved:**
   1. **MySQL 8.0.46 Fresh Install & Import (`P0 Phase 1`):** Verified from empty database on isolated port `3318` (`ER_BINLOG_CREATE_ROUTINE_NEED_SUPER` diagnosed & documented, rollback smoke `8/8`, `71` POIs + `186` utilities imported idempotently, `SELECT`-only runtime verified).
   2. **Gemini 12×3 Live Pilot & `AC-036` (`P0 Phase 2`):** Fixed missing `catalogTags` argument in `pilot-run.ts`, added read-only `pilot:rescore`, executed locked `36`-run live `gemini-3.5-flash-lite` pilot (`D:\ai-travel-wt\pilot-20261218-v2`) -> `36/36` completed, `0` errors, `0` safety failures, `AC-036 = 30/30` (`100%`, mean match ratio `92.98%`).
   3. **API Contract Fix (`P0 Phase 4`):** Fixed `ContentController` HTTP `404`/`503` error envelope (`apiError`) so `ApiExceptionFilter` preserves `'CONTENT_UNAVAILABLE'` instead of `'INTERNAL_ERROR'`.
   4. **Explore Preference Matching `FEAT-04` (`P1 Phase 6`):** Implemented deterministic catalog-tag matching (`AC-007`, `AC-008`, `AC-009`) on MASTER V5 Explore without fabricating defaults.
-  5. **UI / Ergonomics Fixes (`P1 Phase 5`):** Fixed `QA-APK-OBS-02` dark `<StatusBar style="dark" />` and `QA-APK-OBS-01` docked Planner Step 1 `"Tiếp tục"` CTA above fold.
-  6. **Full Phase 9 Regression + Standalone Release APK E2E (`P0 Phase 3` & `P9`):** `domain` `19/19`, `api` `116/116`, `mobile test:week4` `328/328`, `test:week2` `165/165`, `test:storage` `35/35`, `components` `114/114`, Web export `15` bundles, `audit.test.mjs` `4/4`, `audit.mjs` `729 PASS / 0 FAIL`, plus standalone Android Release APK (`688AF143...`) verified on `Pixel_8a_QA` across Explore, real Gemini `VI-1`, Hard-Conflict/Edit/Confirm `VI-2`, Rename/Active-Protection, True Offline Cold-Start, and Online Reconnect Recovery with `0` fatal crashes.
+  5. **P2 Could (`FEAT-05` & `FEAT-16`):** Both PO-approved `Could` features implemented, unit/component tested, merged (`PR #79`, `PR #80`), and verified on standalone Release APK `b819a70`.
+  6. **Full Regression + Standalone Release APK E2E (`b819a70`):** `domain` `19/19`, `api` `116/116`, `mobile test:week4` `333/333`, `test:week2` `168/168`, `test:storage` `35/35`, `components` `116/116`, `dataset:validate` PASS, `audit.test.mjs` `4/4`, plus standalone Android Release APK (`31DAAADD...CCE118E`) verified on `Pixel_8a_QA` across `FEAT-05` Explore+Map sync, real Gemini `VI-1`, `FEAT-16` 1:1 POI replace -> Diff -> Ack -> Confirm, Rename/Active-Protection, True Offline Cold-Start, and Online Reconnect Recovery with `0` fatal crashes.
 - **Explicit Scope Protection:**
-  - `P2 Could` (`FEAT-05` price filter, `FEAT-16` 1:1 POI replace) intentionally left `NOT_IMPLEMENTED` awaiting explicit PO opt-in after `G1–G6` sign-off.
   - `POST_MVP` (`FR-034..037`, `US-030..036`, `AC-112..122`, branch `feat/social-sign-in`) untouched and preserved safely in `stash@{0}` on `D:\ai-travel-main`.
 
 ## 2. Phase-by-Phase Execution Summary
@@ -35,19 +37,19 @@ verdict: DEMO_READY_COMPLETED_WITH_BLOCKERS
 | P0 Phase 4 — API Contract & Must | `IMPLEMENTED_PENDING_OWNER_SIGNOFF` (`#37` open for `M03/M08/M09`) | [`API_CONTRACT_REVIEW_REPORT.md`](API_CONTRACT_REVIEW_REPORT.md) |
 | P1 Phase 5 — Accessibility & Offline | Offline Cold-Start + `font_scale=2.0` + StatusBar + CTA PASS; human TalkBack `BLOCKED` | [`ACCESSIBILITY_OFFLINE_REPORT.md`](ACCESSIBILITY_OFFLINE_REPORT.md) |
 | P1 Phase 6 — Explore Preferences (`FEAT-04`) | `COMPLETE` (`AC-007..009` code + tests + APK PASS) | [`PRODUCT_FEATURE_GAP_AUDIT.md`](PRODUCT_FEATURE_GAP_AUDIT.md) |
-| P2 Phase 7 & 8 — `FEAT-05` & `FEAT-16` (`Could`) | `BLOCKED` (deferred pending PO opt-in after `G1–G6`) | [`PRODUCT_FEATURE_GAP_AUDIT.md`](PRODUCT_FEATURE_GAP_AUDIT.md) |
-| Phase 9 — Full Regression | `PASS` (`0` test or audit failures across all suites) | [`FULL_REGRESSION_REPORT.md`](FULL_REGRESSION_REPORT.md) |
+| P2 Phase 7 & 8 — `FEAT-05` & `FEAT-16` (`Could`) | `COMPLETE` (`PR #79`, `PR #80` + APK `b819a70` E2E PASS) | [`PRODUCT_FEATURE_GAP_AUDIT.md`](PRODUCT_FEATURE_GAP_AUDIT.md) |
+| Phase 9 — Full Regression | `PASS` (`0` test failures across all `b819a70` suites) | [`FULL_REGRESSION_REPORT.md`](FULL_REGRESSION_REPORT.md) |
 
-## 3. Product Completion Matrix Snapshot (`b5d9301`)
+## 3. Product Completion Matrix Snapshot (`b819a70`)
 
 Full line-by-line inventory resides in [`PRODUCT_FEATURE_GAP_AUDIT.md`](PRODUCT_FEATURE_GAP_AUDIT.md). Conservative `COMPLETE` rate counts only items with zero pending owner gates or hardware gaps:
 
 | Level | `COMPLETE` | Notable `PARTIAL` / Pending Gate Items | `NOT_IMPLEMENTED` | `FAILED` |
 | --- | --- | --- | --- | --- |
-| `FEAT` (`27` MVP) | `3/27 (11.1%)` (`0/12` Must, `2/10` Should, `1/5` Could) | Must/Should core runtime works; held `PARTIAL`/`BLOCKED` by `G1–G6` owner & real-device gates | `2` (`FEAT-05`, `FEAT-16` — `Could`) | **`0`** |
-| `FR` (`33` MVP incl. Map) | `4/33 (12.1%)` (`1/17` Must, `2/10` Should, `1/5` Could, `0/1` Map) | Core flows PASS unit/integration/emulator E2E | `2` (`FR-004`, `FR-022` — `Could`) | **`0`** |
-| `US` (`29` MVP incl. `US-029`) | `4/29 (13.8%)` (`1/13` Must, `2/10` Should, `1/5` Could, `0/1` Map) | Includes `US-003` (`FEAT-04`) now `COMPLETE` | `2` (`US-004`, `US-018` — `Could`) | **`0`** |
-| `AC` (`158` MVP incl. `47` Map) | `53/158 (33.5%)` (`26/67` Must, `11/30` Should, `3/14` Could, `13/47` Map) | `AC-036` moved `FAILED → PARTIAL` (`30/30` technical PASS, awaits threshold lock) | `6` (`AC-010..012`, `AC-074..076`) | **`0`** |
+| `FEAT` (`27` MVP) | `5/27 (18.5%)` (`0/12` Must, `2/10` Should, `3/5` Could) | Must/Should core runtime works; held `PARTIAL`/`BLOCKED` by `G1–G6` owner & real-device gates | **`0`** | **`0`** |
+| `FR` (`33` MVP incl. Map) | `6/33 (18.2%)` (`1/17` Must, `2/10` Should, `3/5` Could, `0/1` Map) | Core flows PASS unit/integration/emulator E2E | **`0`** | **`0`** |
+| `US` (`29` MVP incl. `US-029`) | `6/29 (20.7%)` (`1/13` Must, `2/10` Should, `3/5` Could, `0/1` Map) | Includes `US-003`, `US-004`, `US-018` now `COMPLETE` | **`0`** | **`0`** |
+| `AC` (`158` MVP incl. `47` Map) | `59/158 (37.3%)` (`26/67` Must, `11/30` Should, `9/14` Could, `13/47` Map) | `AC-036` (`30/30` technical PASS, awaits threshold lock) | **`0`** | **`0`** |
 
 ## 4. Release Gates Summary (`G1–G8`)
 
@@ -58,9 +60,9 @@ Full matrix in [`RELEASE_READINESS_REPORT.md`](RELEASE_READINESS_REPORT.md):
 
 ## 5. Required PO / Team Decisions
 
-1. **Merge PR `feat/mvp-final-completion`** (targeting `main`, containing `b68e8ed`, `b5d9301`, and these completion reports).
-2. **M08 / M10 / M01** ratify `G5` (`AC-036 = 30/30`) formal thresholds using locked bundle `D:\ai-travel-wt\pilot-20261218-v2`.
-3. **M03 / M08 / M09** sign off Issue `#37` Contract v0.4 §11 (Issue `#37` stays open until sign-off).
-4. **M02 / M01** review `Catalog71 v2` rights/licenses (`G1`) and `PD-02` retention policy (`G3` / `AC-100`).
-5. **M10 / M06** run physical Android/iPhone hardware + human audible TalkBack + (if desired) debuggable `b5d9301` `run-as` storage fault check (`G6`).
-6. **M01** decide whether to authorize `P2 Could` (`FEAT-05` / `FEAT-16`) now or postpone to Post-MVP (`G7`).
+Follow [`OWNER_AND_HARDWARE_CHECKLIST.md`](OWNER_AND_HARDWARE_CHECKLIST.md) to move from `DEMO_READY / COMPLETED_WITH_BLOCKERS` to `RELEASE_READY`:
+1. **M08 / M10 / M01** ratify `G5` (`AC-036 = 30/30`) formal thresholds using locked bundle `D:\ai-travel-wt\pilot-20261218-v2`.
+2. **M03 / M08 / M09** sign off Issue `#37` Contract v0.4 §11 (Issue `#37` stays open until sign-off).
+3. **M02 / M01** review `Catalog71 v2` rights/licenses (`G1`) and `PD-02` retention policy (`G3` / `AC-100`).
+4. **M10 / M06** execute physical Android/iPhone hardware + human audible TalkBack + real GPS/maps check (`G6`).
+5. **M01** keep `feat/social-sign-in` (`stash@{0}`) & Post-MVP (`FR-034..037`) out of MVP until `G1–G6` close.
