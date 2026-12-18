@@ -63,7 +63,12 @@ export function HeritagePlannerScreen({values:storedValues,onValuesChange,onBudg
   const relevant=step===1?['region','startDate','numberOfDays','travelerCount']:['budgetAmount'];
   const incomplete=relevant.filter(k=>Object.hasOwn(errors,k)).map(k=>fieldNames[k]);
   const blockedReason=validation.contextError?'Chưa xác định được ngày hiện tại tại điểm đến.':incomplete.length?'Cần hoàn thành: '+incomplete.join('; ')+'.':undefined;
-  return <HeritagePage scrollRef={scrollRef}>
+  return <HeritagePage scrollRef={scrollRef} actions={<View style={{gap:v5.space.xs}}>
+    {step===3&&!transportReady&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>Chọn Xe máy hoặc Ô tô để tạo lịch trình.</Text>}
+    {!stepReady&&blockedReason&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>{blockedReason}</Text>}
+    <ActionButton accessibilityHint={!stepReady?blockedReason:undefined} label={step===3?'Tạo lịch trình':'Tiếp tục'} disabled={!stepReady||isSubmitting} busy={isSubmitting} onPress={()=>{if(step<3)setStep(step+1);else if(validation.ready&&transportReady)onGenerate(validation.value);}}/>
+    {step>1&&<TextAction label="Quay lại" onPress={()=>setStep(step-1)}/>}
+  </View>}>
     <Text style={{...type.label,fontSize:13,color:t.color.text.primary}}>AI TRAVEL · Bước {step}/3</Text>
     <View accessible={false} style={{flexDirection:'row',gap:v5.space.xs}}>
       {[1,2,3].map(index=><View key={index} style={{height:v5.space.xs,flex:1,borderRadius:v5.radius.full,backgroundColor:index<=step?v5.colors.primary:v5.colors.divider}}/>)}
@@ -139,10 +144,6 @@ export function HeritagePlannerScreen({values:storedValues,onValuesChange,onBudg
       <Text style={{...type.body,color:t.color.text.primary}}>{values.region} · {values.startDate}{'\n'}{values.numberOfDays} ngày · {values.travelerCount} người · Ngân sách {total?.toLocaleString('vi-VN')} đ</Text></Card>
       <Text style={{...type.caption,color:t.color.text.secondary}}>Thông tin chuyến đi được gửi đến dịch vụ AI. Bạn sẽ xem lại trước khi nhận và lưu lịch.</Text>
     </>}
-    {step===3&&!transportReady&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>Chọn Xe máy hoặc Ô tô để tạo lịch trình.</Text>}
-    {!stepReady&&blockedReason&&<Text accessibilityLiveRegion="polite" style={{...type.caption,color:t.color.text.secondary}}>{blockedReason}</Text>}
-    <ActionButton accessibilityHint={!stepReady?blockedReason:undefined} label={step===3?'Tạo lịch trình':'Tiếp tục'} disabled={!stepReady||isSubmitting} busy={isSubmitting} onPress={()=>{if(step<3)setStep(step+1);else if(validation.ready&&transportReady)onGenerate(validation.value);}}/>
-    {step>1&&<TextAction label="Quay lại" onPress={()=>setStep(step-1)}/>}
   </HeritagePage>;
 }
 
