@@ -60,29 +60,21 @@ test('credential rules normalize username and reject invalid shapes', () => {
   assert.equal(parseCredentials({ username: 'valid_name', password: '12345678', extra: 1 }), null);
 });
 
-test('register, me, logout and login flow over HTTP (AC-112–114)', async () => {
+test('registration creates an account without a session; login, me and logout manage sessions (AC-112–114)', async () => {
   const repo = new InMemoryAccountRepository();
   const { app, post, me } = await start(new AuthService(repo, Date.now, 30));
   try {
     const created = await post('/register', { username: 'Traveler_01', password: 'secret-pass' });
     assert.equal(created.status, 201);
-    const body = (await created.json()) as { token: string; user: { username: string } };
+    const body = (await created.json()) as { token?: string; user: { username: string } };
     assert.equal(body.user.username, 'traveler_01');
-    assert.match(body.token, /^[A-Za-z0-9_-]{43}$/);
+    assert.equal(body.token, undefined);
+    assert.equal((await me()).status, 401);
 
     const duplicate = await post('/register', { username: 'traveler_01', password: 'other-pass' });
     assert.equal(duplicate.status, 409);
     assert.equal(((await duplicate.json()) as { error: { code: string } }).error.code, 'USERNAME_TAKEN');
     assert.equal(repo.userCount, 1);
-
-    assert.equal((await me(body.token)).status, 200);
-    assert.equal((await me()).status, 401);
-    assert.equal((await me('not-a-token')).status, 401);
-
-    assert.equal((await post('/logout', {}, body.token)).status, 204);
-    const after = await me(body.token);
-    assert.equal(after.status, 401);
-    assert.equal(((await after.json()) as { error: { code: string } }).error.code, 'SESSION_INVALID');
 
     const wrong = await post('/login', { username: 'traveler_01', password: 'wrong-pass' });
     assert.equal(wrong.status, 401);
@@ -93,7 +85,18 @@ test('register, me, logout and login flow over HTTP (AC-112–114)', async () =>
     const ok = await post('/login', { username: 'TRAVELER_01', password: 'secret-pass' });
     assert.equal(ok.status, 200);
     const session = (await ok.json()) as { token: string };
-    const profile = (await (await me(session.token)).json()) as { user: { username: string } };
+    assert.match(session.token, /^[A-Za-z0-9_-]{43}$/);
+    assert.equal((await me(session.token)).status, 200);
+    assert.equal((await me('not-a-token')).status, 401);
+
+    assert.equal((await post('/logout', {}, session.token)).status, 204);
+    const after = await me(session.token);
+    assert.equal(after.status, 401);
+    assert.equal(((await after.json()) as { error: { code: string } }).error.code, 'SESSION_INVALID');
+
+    const again = await post('/login', { username: 'traveler_01', password: 'secret-pass' });
+    const fresh = (await again.json()) as { token: string };
+    const profile = (await (await me(fresh.token)).json()) as { user: { username: string } };
     assert.equal(profile.user.username, 'traveler_01');
   } finally {
     await app.close();
@@ -120,7 +123,8 @@ test('repeated wrong passwords are rate limited and expired sessions are rejecte
   const service = new AuthService(repo, () => now, 1);
   const { app, post, me } = await start(service);
   try {
-    const { token } = (await (await post('/register', { username: 'limit_me', password: 'secret-pass' })).json()) as { token: string };
+    await post('/register', { username: 'limit_me', password: 'secret-pass' });
+    const { token } = (await (await post('/login', { username: 'limit_me', password: 'secret-pass' })).json()) as { token: string };
     for (let i = 0; i < 5; i++)
       assert.equal((await post('/login', { username: 'limit_me', password: 'bad-pass-' + i })).status, 401);
     const blocked = await post('/login', { username: 'limit_me', password: 'secret-pass' });
@@ -139,7 +143,8 @@ test('repeated wrong passwords are rate limited and expired sessions are rejecte
 test('storage stores only token digests and unavailable storage answers 503', async () => {
   const repo = new InMemoryAccountRepository();
   const service = new AuthService(repo, Date.now, 30);
-  const result = await service.register({ username: 'digest_only', password: 'secret-pass' });
+  await service.register({ username: 'digest_only', password: 'secret-pass' });
+  const result = await service.login({ username: 'digest_only', password: 'secret-pass' }, 'test');
   assert.ok(await repo.findSession(tokenDigest(result.token)));
   assert.equal(await repo.findSession(result.token), null);
 

@@ -6,7 +6,7 @@ export default function Register() {
   return (
     <AuthFormScreen
       mode="register"
-      onDone={() => router.replace('/personal')}
+      onDone={() => router.replace({ pathname: '/login', params: { registered: '1' } })}
       onBack={() => router.replace('/personal')}
       onSwitchMode={() => router.replace('/login')}
     />

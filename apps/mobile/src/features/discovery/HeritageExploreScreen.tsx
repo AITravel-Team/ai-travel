@@ -29,7 +29,13 @@ export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap
       </View>
       {onOpenMap&&<TextAction label="Bản đồ" accessibilityLabel="Xem trên bản đồ" onPress={onOpenMap}/>}
     </View>
-    <HeritageSearchBar value={value} onChange={v=>{setQuery(v);setLimit(8);search?.onQueryChange(v);}}/>
+    <HeritageSearchBar value={value} onChange={v=>{
+      setQuery(v);
+      // A new text query should not silently inherit an old category selection.
+      if (v.trim()) setCategory(null);
+      setLimit(8);
+      search?.onQueryChange(v);
+    }}/>
     <RegionPicker value={region} onChange={r=>{setRegion(r);setLimit(8);}}/>
     {categories.length>0&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:s.sm}}>
       <Chip label="Mọi danh mục" selected={!category} onPress={()=>{setCategory(null);setLimit(8);}}/>
