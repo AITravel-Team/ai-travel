@@ -1,0 +1,50 @@
+name: AI Travel CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, tests and builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Enable pnpm from packageManager
+        run: corepack enable pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck domain, API and mobile
+        run: |
+          pnpm --filter @ai-travel/domain typecheck
+          pnpm --filter @ai-travel/api typecheck
+          pnpm --filter @ai-travel/mobile typecheck
+      - name: Domain tests
+        run: pnpm --filter @ai-travel/domain test
+      - name: API tests
+        run: pnpm --filter @ai-travel/api test
+      - name: Mobile regression
+        run: pnpm --filter @ai-travel/mobile test:week4
+      - name: Build NestJS
+        run: pnpm --filter @ai-travel/api build
+      - name: Export Expo for Android, iOS and web
+        run: pnpm --filter @ai-travel/mobile build
