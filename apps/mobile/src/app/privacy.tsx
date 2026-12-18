@@ -10,7 +10,7 @@ const PRIVACY_SECTIONS = [
   {
     icon: '📱',
     title: 'Lưu trữ trên thiết bị',
-    body: 'Không cần đăng nhập để lập lịch. Lịch đã lưu nằm trên máy cho đến khi bạn xóa chuyến đi hoặc xóa dữ liệu ứng dụng. Chỉ lưu lịch đã xác nhận từ Timeline.',
+    body: 'Không cần đăng nhập để lập lịch. Lịch đã lưu nằm trên máy cho đến khi bạn xóa chuyến đi hoặc xóa dữ liệu ứng dụng. Chỉ lưu lịch đã xác nhận từ Timeline. Lịch không đồng bộ với tài khoản. Tên hiển thị, giới thiệu và đường dẫn ảnh đại diện được lưu riêng trên máy theo tài khoản hoặc chế độ khách.',
   },
   {
     icon: '✨',
@@ -20,12 +20,12 @@ const PRIVACY_SECTIONS = [
   {
     icon: '🗺️',
     title: 'Bản đồ, định vị & chỉ đường',
-    body: 'Nền bản đồ tải từ OpenStreetMap; thư viện bản đồ từ unpkg; tuyến đường qua FOSSGIS. Nút Vị trí của tôi chỉ xin quyền khi bạn bấm, lấy một lần và không theo dõi nền.',
+    body: 'Nền bản đồ tải từ OpenStreetMap; thư viện bản đồ từ unpkg; tuyến đường qua FOSSGIS. Khi bạn yêu cầu tuyến đường, tọa độ các điểm và phương tiện được gửi tới FOSSGIS và có thể xuất hiện trong nhật ký của họ. Chỉ đường chia sẻ tọa độ đích với ứng dụng bản đồ ngoài. Vị trí của tôi chỉ xin quyền khi bạn bấm, lấy một lần và giữ tạm trong phiên bản đồ. Ứng dụng không theo dõi nền, lưu vị trí vào chuyến hay tự gửi vị trí đến AI hoặc dịch vụ tính tuyến. Nhà cung cấp bản đồ có thể suy ra vùng đang xem từ các ô bản đồ được tải.',
   },
   {
     icon: '🔒',
     title: 'Log kỹ thuật & ngoại tuyến',
-    body: 'Máy chủ chỉ ghi log kỹ thuật tối thiểu phục vụ chẩn đoán, không ghi API key hay thông tin nhạy cảm. Khi mất mạng, bạn vẫn mở lại được lịch đã lưu trên máy.',
+    body: 'Ứng dụng giới hạn nhật ký kỹ thuật để chẩn đoán lỗi. Nhật ký hạ tầng và thời hạn lưu giữ vận hành còn chờ xác minh (PD-02). Google Gemini, OpenStreetMap, unpkg và FOSSGIS áp dụng chính sách xử lý và lưu giữ riêng. Tạo lịch và kiểm tra ràng buộc mới cần kết nối dịch vụ. Khi mất mạng, bạn vẫn mở lại được lịch đã lưu trên máy.',
   },
 ] as const;
 

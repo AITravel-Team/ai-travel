@@ -414,7 +414,7 @@ export function AuthFormScreen({
                 />
                 {onContinueGuest && (
                   <ActionButton
-                    label="Tiếp tục chế độ Khách (Offline)"
+                    label="Tiếp tục với tư cách khách"
                     variant="secondary"
                     disabled={busy}
                     onPress={onContinueGuest}

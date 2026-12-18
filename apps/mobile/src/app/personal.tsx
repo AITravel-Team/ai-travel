@@ -55,6 +55,14 @@ const UTILITY_ROWS = [
 ] as const;
 
 export default function Personal() {
+  const { state } = useAuth();
+  if (state.status === 'restoring') return <ActivityIndicator accessibilityLabel="Đang kiểm tra đăng nhập" />;
+  const profileKey = state.status === 'signedIn' ? 'user:' + state.username : 'guest';
+  // Changing owner discards the editor, drafts and pending UI updates together.
+  return <PersonalProfile key={profileKey} profileKey={profileKey} />;
+}
+
+function PersonalProfile({ profileKey }: { profileKey: string }) {
   const router = useRouter();
   const typography = useComponentTypography();
   const auth = useAuth();
@@ -62,7 +70,7 @@ export default function Personal() {
   const [signingOut, setSigningOut] = useState(false);
 
   const account = auth.state.status === 'signedIn' ? auth.state : null;
-  const profileKey = account ? `user:${account.username}` : 'guest';
+  const [profileReady, setProfileReady] = useState(false);
 
   const [prefs, setPrefs] = useState<LocalProfilePrefs>({
     displayName: '',
@@ -80,7 +88,10 @@ export default function Personal() {
   useEffect(() => {
     let active = true;
     void loadProfilePrefs(profileKey).then((loaded) => {
-      if (active) setPrefs(loaded);
+      if (active) {
+        setPrefs(loaded);
+        setProfileReady(true);
+      }
     });
     return () => {
       active = false;
@@ -135,6 +146,8 @@ export default function Personal() {
       setPrefs(next);
       setEditing(false);
       setProfileNotice('Đã cập nhật ảnh đại diện và tên hiển thị trên thiết bị.');
+    } catch {
+      setPickerError('Chưa lưu được hồ sơ. Vui lòng thử lại.');
     } finally {
       setSavingProfile(false);
     }
@@ -175,7 +188,8 @@ export default function Personal() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Đổi ảnh đại diện và sửa tên"
-              onPress={openEditor}
+              disabled={!profileReady}
+                onPress={openEditor}
               style={{
                 width: 68,
                 alignItems: 'center',
