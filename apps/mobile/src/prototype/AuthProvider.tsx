@@ -73,8 +73,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     const token = state.status === 'signedIn' ? state.token : null;
     await clearSession();
-    // Local sign-out always succeeds; server revocation is best effort when offline.
-    if (token && authApi) await authApi.logout(token).catch(() => undefined);
+    // Local sign-out always succeeds; server revocation is best effort and not awaited,
+    // so the UI can leave the signed-in screens immediately even on a slow network.
+    if (token && authApi) void authApi.logout(token).catch(() => undefined);
   }, [state, clearSession]);
 
   const value = useMemo<AuthContextValue>(

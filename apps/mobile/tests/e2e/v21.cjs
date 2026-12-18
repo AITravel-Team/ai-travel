@@ -52,10 +52,10 @@ const assert = require('node:assert/strict');
     await tab('Khám phá').click(); await shot('explore');
     await button('Khám phá Hội An').click(); await shot('detail-town');
     await tab('Cá nhân').click(); await shot('personal');
-    for (const [name, heading, key] of [['Trợ giúp', 'Một lịch trình, ba bước rõ ràng.', 'help'], ['Dữ liệu của tôi', 'Dữ liệu trên thiết bị của bạn.', 'privacy'], ['Về AI Travel', 'Về AI Travel', 'credits']]) {
+    for (const [name, heading, key] of [['Trợ giúp', 'Một lịch trình, ba bước rõ ràng.', 'help'], ['Về AI Travel', 'Về AI Travel', 'credits']]) {
       await button(name).click(); await page.getByRole('heading', { name: heading, exact: true }).waitFor(); await shot(key); await button('Quay lại').click();
     }
-    results.push('All five tabs, destination details and guest Help/Privacy/Credits navigate with explicit Back');
+    results.push('All five tabs, destination details and guest Help/Credits navigate with explicit Back');
     await tab('AI Planner').click(); await button('Tạo lịch trình mẫu').click();
     await button('Chỉnh sửa lịch trình').waitFor();
     await shot('timeline');

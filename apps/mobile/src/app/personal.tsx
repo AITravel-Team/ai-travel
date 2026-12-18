@@ -29,18 +29,6 @@ import { semanticTheme as t, v5 } from '../theme';
 
 const UTILITY_ROWS = [
   {
-    icon: '🗂️',
-    title: 'Chuyến đi đã lưu',
-    sub: 'Xem lại lịch trình đã lưu trên thiết bị',
-    route: '/saved-trips' as const,
-  },
-  {
-    icon: '🛡️',
-    title: 'Dữ liệu của tôi',
-    sub: 'Hiểu cách lưu lịch trình & quyền riêng tư',
-    route: '/privacy' as const,
-  },
-  {
     icon: '📖',
     title: 'Trợ giúp & Hướng dẫn',
     sub: 'Cách lập lịch, chỉnh sửa và lưu offline',
@@ -381,7 +369,11 @@ function PersonalProfile({ profileKey }: { profileKey: string }) {
               busy={signingOut}
               onPress={() => {
                 setSigningOut(true);
-                void auth.logout().finally(() => setSigningOut(false));
+                // Signed out → back to the same sign-in gate as a fresh launch (no tab bar).
+                void auth.logout().finally(() => {
+                  setSigningOut(false);
+                  router.replace('/');
+                });
               }}
             />
           </View>

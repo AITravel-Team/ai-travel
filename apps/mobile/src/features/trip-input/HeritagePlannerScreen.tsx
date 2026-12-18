@@ -36,133 +36,48 @@ import { heritage as h } from '../../theme/heritage';
 const COMBINED_REGION = 'Đà Nẵng – Hội An';
 const REGION_PHOTO_HEIGHT = 120;
 
-function Stepper({
+/** Typed number only: no quick-pick chips or −/+ buttons. Non-digits are dropped as typed. */
+function NumberInputRow({
   label,
-  quickValues,
+  placeholder,
   value,
   onChange,
-  max,
   errorText,
 }: {
   label: string;
-  quickValues: readonly number[];
+  placeholder: string;
   value: string;
   onChange: (v: string) => void;
-  max: number;
   errorText?: string;
 }) {
   const type = useComponentTypography();
   const { fontScale } = useWindowDimensions();
-  const n = Number(value);
 
   return (
-    <View style={{ gap: t.spacing.sm }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: t.spacing.sm }}>
-        <Text style={{ ...type.bodyStrong, flex: 1, color: t.color.text.primary }}>{label}</Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={'Giảm ' + label.toLowerCase()}
-          accessibilityState={{ disabled: !value || n <= 1 }}
-          disabled={!value || n <= 1}
-          onPress={() => onChange(String(n - 1))}
-          style={{
-            minWidth: 48,
-            minHeight: 48,
-            borderRadius: t.radius.control,
-            backgroundColor: t.color.surface.canvas,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text
-            style={{
-              ...type.bodyStrong,
-              color: !value || n <= 1 ? t.color.text.disabled : t.color.action.primary,
-            }}
-          >
-            −
-          </Text>
-        </Pressable>
-        <TextInput
-          accessibilityLabel={label + ', bắt buộc' + (errorText ? '. Lỗi: ' + errorText : '')}
-          aria-required
-          aria-invalid={!!errorText}
-          value={value}
-          onChangeText={onChange}
-          keyboardType="number-pad"
-          placeholder={label === 'Số ngày' ? '1–3' : '1–10'}
-          placeholderTextColor={t.color.text.secondary}
-          style={{
-            ...type.bodyStrong,
-            width: t.layout.controlMinHeight * Math.max(1, fontScale),
-            textAlign: 'center',
-            minHeight: 48,
-            borderRadius: t.radius.control,
-            borderWidth: 1,
-            borderColor: errorText ? t.color.feedback.error.foreground : t.color.border.subtle,
-            color: t.color.text.primary,
-          }}
-        />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={'Tăng ' + label.toLowerCase()}
-          accessibilityState={{ disabled: n >= max }}
-          disabled={n >= max}
-          onPress={() => onChange(String(value ? Math.min(n + 1, max) : 1))}
-          style={{
-            minWidth: 48,
-            minHeight: 48,
-            borderRadius: t.radius.control,
-            backgroundColor: t.color.surface.canvas,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text
-            style={{
-              ...type.bodyStrong,
-              color: n >= max ? t.color.text.disabled : t.color.action.primary,
-            }}
-          >
-            +
-          </Text>
-        </Pressable>
-      </View>
-
-      {/* Quick number chips */}
-      <View style={{ flexDirection: 'row', gap: t.spacing.xs, flexWrap: 'wrap' }}>
-        {quickValues.map((q) => {
-          const active = value === String(q);
-          return (
-            <Pressable
-              key={q}
-              accessibilityRole="button"
-              accessibilityLabel={`Chọn ${q} ${label === 'Số ngày' ? 'ngày' : 'người'}`}
-              onPress={() => onChange(String(q))}
-              style={{
-                minWidth: 48,
-                minHeight: t.layout.controlMinHeight,
-                paddingHorizontal: t.spacing.md,
-                borderRadius: t.radius.control,
-                borderWidth: 1,
-                borderColor: active ? t.color.action.primary : t.color.border.subtle,
-                backgroundColor: active ? t.color.surface.selected : t.color.surface.canvas,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text
-                style={{
-                  ...type.label,
-                  color: active ? t.color.action.primary : t.color.text.primary,
-                }}
-              >
-                {q} {label === 'Số ngày' ? 'ngày' : 'người'}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+    <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: t.spacing.sm }}>
+      <Text style={{ ...type.bodyStrong, flex: 1, color: t.color.text.primary }}>{label}</Text>
+      <TextInput
+        accessibilityLabel={label + ', bắt buộc' + (errorText ? '. Lỗi: ' + errorText : '')}
+        aria-required
+        aria-invalid={!!errorText}
+        value={value}
+        onChangeText={(text) => onChange(text.replace(/\D/g, '').slice(0, 2))}
+        keyboardType="number-pad"
+        inputMode="numeric"
+        maxLength={2}
+        placeholder={placeholder}
+        placeholderTextColor={t.color.text.secondary}
+        style={{
+          ...type.bodyStrong,
+          width: t.layout.controlMinHeight * 2 * Math.max(1, fontScale),
+          textAlign: 'center',
+          minHeight: 48,
+          borderRadius: t.radius.control,
+          borderWidth: 1,
+          borderColor: errorText ? t.color.feedback.error.foreground : t.color.border.subtle,
+          color: t.color.text.primary,
+        }}
+      />
     </View>
   );
 }
@@ -484,12 +399,11 @@ export function HeritagePlannerScreen({
           {/* 3. Days & Travelers */}
           <Card>
             <View style={{ gap: t.spacing.md }}>
-              <Stepper
+              <NumberInputRow
                 label="Số ngày"
-                quickValues={[1, 2, 3]}
+                placeholder="1–3"
                 value={values.numberOfDays}
                 onChange={(v) => update('numberOfDays', v)}
-                max={3}
                 errorText={
                   values.numberOfDays && errors.numberOfDays
                     ? 'Số ngày phải là số nguyên từ 1 đến 3.'
@@ -497,12 +411,11 @@ export function HeritagePlannerScreen({
                 }
               />
               <View style={{ height: 1, backgroundColor: t.color.border.subtle }} />
-              <Stepper
+              <NumberInputRow
                 label="Số người"
-                quickValues={[1, 2, 4, 6, 10]}
+                placeholder="1–10"
                 value={values.travelerCount}
                 onChange={(v) => update('travelerCount', v)}
-                max={10}
                 errorText={
                   values.travelerCount && errors.travelerCount
                     ? 'Số người phải là số nguyên từ 1 đến 10.'

@@ -13,7 +13,13 @@ test('AC-017: initially empty Planner names missing requirements without red err
 test('AC-017: invalid day/people errors are attached to the field accessible name and not only color',()=>{
  const r=renderComponent(HeritagePlannerScreen,{...base,values:{...empty,numberOfDays:'4',travelerCount:'0'}});
  for(const name of ['Số ngày','Số người']){const input=r.records.find(x=>x.host==='TextInput'&&x.accessibilityLabel?.startsWith(name+', bắt buộc'));assert.equal(input['aria-invalid'],true);assert.match(input.accessibilityLabel,/Lỗi:/);}
- const minus=r.records.find(x=>x.accessibilityLabel==='Giảm số người');assert.equal(minus.accessibilityState.disabled,true);
+});
+test('days and travelers are typed numbers only: no quick-pick chips or −/+ buttons, non-digits dropped',()=>{
+ const changes=[];const r=renderComponent(HeritagePlannerScreen,{...base,onValuesChange:v=>changes.push(v)});
+ assert.ok(!r.records.some(x=>/^(Chọn \d+ (ngày|người)|Tăng số|Giảm số)/.test(x.accessibilityLabel??'')));
+ const days=r.records.find(x=>x.host==='TextInput'&&x.accessibilityLabel?.startsWith('Số ngày, bắt buộc'));
+ assert.equal(days.keyboardType,'number-pad');assert.equal(days.maxLength,2);
+ days.onChangeText('2 ngày');assert.equal(changes.at(-1)?.numberOfDays,'2');
 });
 test('AC-017: TextField error remains in accessible name even when hints are not announced',()=>{
  const {TextField}=loadComponent('src/components/ui/TextField.tsx');const r=renderComponent(TextField,{label:'Ngân sách',required:true,errorText:'Nhập số nguyên dương',value:'0'});
