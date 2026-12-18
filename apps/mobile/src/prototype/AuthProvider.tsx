@@ -28,12 +28,15 @@ interface AuthContextValue {
   logout(): Promise<void>;
   /** Called when an authenticated request reports SESSION_INVALID. */
   sessionExpired(): Promise<void>;
+  guestEntered: boolean;
+  enterGuestMode(): void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>(authApi ? { status: 'restoring' } : { status: 'guest' });
+  const [guestEntered, setGuestEntered] = useState(false);
 
   useEffect(() => {
     if (!authApi) return;
@@ -59,7 +62,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const clearSession = useCallback(async () => {
     await tokenStore.clear().catch(() => undefined);
+    setGuestEntered(false);
     setState({ status: 'guest' });
+  }, []);
+
+  const enterGuestMode = useCallback(() => {
+    setGuestEntered(true);
   }, []);
 
   const logout = useCallback(async () => {
@@ -78,8 +86,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register: (u, p) => signIn('register', u, p),
       logout,
       sessionExpired: clearSession,
+      guestEntered,
+      enterGuestMode,
     }),
-    [state, signIn, logout, clearSession],
+    [state, signIn, logout, clearSession, guestEntered, enterGuestMode],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

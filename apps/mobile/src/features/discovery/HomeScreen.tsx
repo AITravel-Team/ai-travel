@@ -11,7 +11,7 @@ import {presentDiscoveryCatalog} from './discoveryPresentation';
 import {heritagePlaces} from './exploreModel';
 import {useDiscoveryStyles} from './discoveryStyles';
 import type {DiscoveryCatalogState,DiscoveryCallbacks} from './discoveryState';
-export interface HomeScreenProps extends DiscoveryCallbacks {state:DiscoveryCatalogState;onRetry:()=>void;onOpenExplore:()=>void;navigation?:ReactNode}
+export interface HomeScreenProps extends DiscoveryCallbacks {state:DiscoveryCatalogState;onRetry:()=>void;onOpenExplore:()=>void;onOpenAssistant?:()=>void;navigation?:ReactNode}
 export function HomeScreen({state,onRetry,onOpenDestination,onOpenPlanner,onOpenExplore,navigation}:HomeScreenProps){const s=useDiscoveryStyles();const[index,setIndex]=useState(0);const[nearbyTab,setNearbyTab]=useState('Tất cả');const places=state.status==='ready'?presentDiscoveryCatalog(state.catalog):[];const photos=places.filter(p=>p.photoKey||p.content?.photo);const hero=photos[index%Math.max(photos.length,1)];const heritage=heritagePlaces(photos);
 const heading=(a:string,b:string)=><Text accessibilityRole="header" style={s.section}>{a}<Text style={{color:t.color.action.primary}}>{b}</Text></Text>;
 return <DiscoveryFrame navigation={navigation}><View style={{padding:t.spacing.lg,gap:t.spacing['2xl']}}>
