@@ -11,11 +11,11 @@ export interface HeritageLayoutProps {
 }
 export function HeritageLayout({title,subtitle,children,actions,scrollRef,onBack,hideNavigation=false}:HeritageLayoutProps){
   return <SafeAreaView edges={v5.layout.edges} style={{flex:1,backgroundColor:t.color.surface.canvas}}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}>
-    <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef} keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:t.spacing.screenInset,paddingTop:Platform.OS==='web'?v5.layout.webTop:t.spacing.lg,paddingBottom:t.spacing.lg,gap:t.spacing.lg,width:'100%',maxWidth:v5.layout.maxWidth,alignSelf:'center'}}>
+    <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef} keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:t.spacing.screenInset,paddingTop:Platform.OS==='web'?v5.layout.webTop:t.spacing.lg,paddingBottom:t.spacing.lg,gap:t.spacing.lg,width:'100%',maxWidth:Platform.OS==='web'?v5.layout.webMaxWidth:v5.layout.maxWidth,alignSelf:'center'}}>
       <AppHeader title={title} subtitle={subtitle} onBack={onBack}/>
       {children}
     </ScrollView>
-    {!!actions&&<View style={{paddingHorizontal:t.spacing.screenInset,paddingTop:t.spacing.sm,paddingBottom:t.spacing.md,gap:t.spacing.md,width:'100%',maxWidth:v5.layout.maxWidth,alignSelf:'center',backgroundColor:t.color.surface.canvas}}>{actions}</View>}
+    {!!actions&&<View style={{paddingHorizontal:t.spacing.screenInset,paddingTop:t.spacing.sm,paddingBottom:t.spacing.md,gap:t.spacing.md,width:'100%',maxWidth:Platform.OS==='web'?v5.layout.webMaxWidth:v5.layout.maxWidth,alignSelf:'center',backgroundColor:t.color.surface.canvas}}>{actions}</View>}
     {!hideNavigation&&<BottomNavigation/>}
   </KeyboardAvoidingView></SafeAreaView>;
 }

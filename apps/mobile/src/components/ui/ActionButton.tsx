@@ -1,8 +1,16 @@
-import { useRef, useState } from 'react';
-import { Pressable, Text, ActivityIndicator, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Pressable,
+  Text,
+  ActivityIndicator,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { semanticTheme as t, v5 } from '../../theme';
 import { FocusRing } from './FocusRing';
 import { useComponentTypography } from './ComponentTypography';
+import { useHoverFeedback } from './useHoverFeedback';
 export interface ActionButtonProps {
   label: string;
   busy?: boolean;
@@ -26,6 +34,7 @@ export function ActionButton({
   const type = useComponentTypography();
   const [focused, setFocused] = useState(false);
   const activation = useRef(false);
+  const { hoverProgress, lift, onHoverIn, onHoverOut } = useHoverFeedback();
   const blocked = busy || disabled;
   const inactive = disabled && !busy;
   const inverse = variant === 'ai' || variant === 'primary' || variant === 'danger';
@@ -34,8 +43,21 @@ export function ActionButton({
     : inverse
       ? t.color.surface.default
       : t.color.action.primary;
+  useEffect(() => {
+    if (blocked) {
+      hoverProgress.stopAnimation();
+      hoverProgress.setValue(0);
+    }
+  }, [blocked, hoverProgress]);
+
   return (
-    <View style={{ position: 'relative', isolation: 'isolate' }}>
+    <Animated.View
+      style={{
+        position: 'relative',
+        isolation: 'isolate',
+        transform: [{ translateY: lift }],
+      }}
+    >
       <FocusRing visible={focused && !blocked} />
       <Pressable
         accessibilityRole="button"
@@ -47,6 +69,8 @@ export function ActionButton({
         disabled={blocked}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        onHoverIn={() => !blocked && onHoverIn()}
+        onHoverOut={onHoverOut}
         onPress={() => {
           if (blocked || activation.current) return;
           activation.current = true;
@@ -85,11 +109,25 @@ export function ActionButton({
                   : t.color.surface.default,
         })}
       >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              borderRadius: t.radius.control,
+              backgroundColor: inverse ? t.color.surface.default : t.color.action.primary,
+              opacity: hoverProgress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, inactive ? 0 : 0.24],
+              }),
+            },
+          ]}
+        />
         <Text style={{ ...type.action, color: foreground, flexShrink: 1, textAlign: 'center' }}>
           {label}
         </Text>
         {busy && <ActivityIndicator accessible={false} color={foreground} />}
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }
