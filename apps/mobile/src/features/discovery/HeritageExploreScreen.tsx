@@ -5,81 +5,45 @@ import { HeritagePage } from '../../components/ui/HeritagePage';
 import { useComponentTypography } from '../../components/ui/ComponentTypography';
 import { TextAction } from '../../components/ui/TextAction';
 import { HeritageSearchBar } from '../../components/ui/HeritageSearchBar';
-import { FeedbackBanner } from '../../components/ui/FeedbackBanner';
 import { Chip, EmptyState } from '../../components/ui/V5Primitives';
 import { v5 } from '../../theme';
 import { presentDiscoveryCatalog } from './discoveryPresentation';
-import {
-  EXPLORE_PREFERENCE_OPTIONS,
-  exploreCategory,
-  filterExplorePlaces,
-  recommendExplorePlaces,
-} from './exploreModel';
+import { filterExplorePlaces, exploreCategory } from './exploreModel';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { HeritageDestinationGrid, RegionPicker } from './HeritageDestinationCard';
-export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap,navigation,search,initialPreferences,preferenceOptions}:ExploreScreenProps){
-  const type=useComponentTypography();const [query,setQuery]=useState('');const [region,setRegion]=useState<string|null>(null);const [category,setCategory]=useState<string|null>(null);const [preferences,setPreferences]=useState<string[]>(()=>(initialPreferences?[...initialPreferences]:[]));const [limit,setLimit]=useState(8);
+export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap,navigation,search}:ExploreScreenProps){
+  const type=useComponentTypography();const [query,setQuery]=useState('');const [region,setRegion]=useState<string|null>(null);const [category,setCategory]=useState<string|null>(null);const [limit,setLimit]=useState(8);
   const places=state.status==='ready'?presentDiscoveryCatalog(state.catalog):[];
-  const options=preferenceOptions??EXPLORE_PREFERENCE_OPTIONS;
   const value=search?.query??query;const filtered=filterExplorePlaces(places,value,region,category);
-  const recommendation=recommendExplorePlaces(filtered,preferences,options);
-  const hasPrefs=recommendation.selectedTags.length>0;
   const results=Boolean(value.trim()||region||category);
   const {colors:c,space:s}=v5;
   const categories=[...new Set(places.map(exploreCategory))].sort();
   const clear=()=>{
-    setQuery('');search?.onQueryChange('');setRegion(null);setCategory(null);setPreferences([]);setLimit(8);
-  };
-  const togglePref=(tag:string)=>{
-    setPreferences(curr=>curr.includes(tag)?curr.filter(x=>x!==tag):[...curr,tag]);
-    setLimit(8);
+    setQuery('');search?.onQueryChange('');setRegion(null);setCategory(null);setLimit(8);
   };
   return <HeritagePage navigation={navigation}>
     <View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
       <View style={{flex:1,gap:s.xs}}>
         <Text accessibilityRole="header" style={{...type.title,color:c.primary}}>Khám phá</Text>
-        <Text style={{...type.caption,color:c.secondary}}>{hasPrefs?'Gợi ý theo sở thích bạn đã chọn':results?'Kết quả lọc điểm đến':'Danh mục điểm đến Đà Nẵng & Hội An'}</Text>
+        <Text style={{...type.caption,color:c.secondary}}>{results?'Kết quả lọc điểm đến':'Danh mục điểm đến Đà Nẵng & Hội An'}</Text>
       </View>
       {onOpenMap&&<TextAction label="Bản đồ" accessibilityLabel="Xem trên bản đồ" onPress={onOpenMap}/>}
     </View>
     <HeritageSearchBar value={value} onChange={v=>{setQuery(v);setLimit(8);search?.onQueryChange(v);}}/>
     <RegionPicker value={region} onChange={r=>{setRegion(r);setLimit(8);}}/>
-    {places.length>0&&<View style={{gap:s.xs}}>
-      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:s.sm}}>
-        <Text accessibilityRole="header" style={{...type.label,color:c.secondary}}>Gợi ý theo sở thích · tùy chọn</Text>
-        {hasPrefs&&<TextAction label="Bỏ sở thích" onPress={()=>{setPreferences([]);setLimit(8);}}/>}
-      </View>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:s.sm}}>
-        {options.map(item=><Chip key={item.tag} label={item.label} selected={preferences.includes(item.tag)}
-          onPress={()=>togglePref(item.tag)}/>)}
-      </View>
-    </View>}
     {categories.length>0&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:s.sm}}>
       <Chip label="Mọi danh mục" selected={!category} onPress={()=>{setCategory(null);setLimit(8);}}/>
       {categories.map(item=><Chip key={item} label={item} selected={category===item}
         onPress={()=>{setCategory(category===item?null:item);setLimit(8);}}/>)}
     </View>}
     <DiscoveryCatalogStatus state={state} onRetry={onRetry}/>
-    {(!!value||region!==null||category!==null||hasPrefs)&&<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
+    {(!!value||region!==null||category!==null)&&<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
       <Text accessibilityLiveRegion="polite" style={{...type.bodyStrong,flex:1,color:c.primary}}>
-        {places.length>0?(hasPrefs?recommendation.items.length:filtered.length)+' địa điểm phù hợp':''}
+        {places.length>0?filtered.length+' địa điểm phù hợp':''}
       </Text>
       <TextAction label="Xóa bộ lọc" onPress={clear}/>
     </View>}
-    {places.length>0&&(hasPrefs?<>
-      <Text accessibilityRole="header" style={{...type.section,color:c.primary}}>Địa điểm phù hợp với sở thích</Text>
-      {recommendation.insufficientCoverage&&recommendation.coverageNotice&&<FeedbackBanner
-        severity="info"
-        message={recommendation.coverageNotice}
-        actionLabel="Bỏ sở thích"
-        onAction={()=>{setPreferences([]);setLimit(8);}}
-      />}
-      {recommendation.items.length>0?<>
-        <HeritageDestinationGrid items={recommendation.items.slice(0,limit)} reasonsById={recommendation.reasonsById} onOpen={onOpenDestination}/>
-        {recommendation.items.length>limit&&<TextAction label="Xem thêm địa điểm" onPress={()=>setLimit(limit+8)}/>}
-      </>:!recommendation.coverageNotice&&<EmptyState title="Chưa có địa điểm phù hợp" detail="Thử đổi hoặc bỏ thẻ sở thích."/>}
-      <Text style={{...type.caption,color:c.secondary}}>Gợi ý đối chiếu từ thẻ danh mục hiện có, không tạo địa điểm ngoài nguồn.</Text>
-    </>:results?<>
+    {places.length>0&&(results?<>
       {!filtered.length?<EmptyState title="Chưa có địa điểm phù hợp" detail="Thử từ khóa khác hoặc xóa bộ lọc."/>:<>
         <HeritageDestinationGrid items={filtered.slice(0,limit)} onOpen={onOpenDestination}/>
         {filtered.length>limit&&<TextAction label="Xem thêm địa điểm" onPress={()=>setLimit(limit+8)}/>}
