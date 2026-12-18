@@ -1,5 +1,6 @@
 import { v5 } from '../../theme';
 import type { ArchivedTripPresentation } from '../../services/storage/tripPresentationCore';
+import type { DiscoveryPoi } from '../discovery/discoveryContent';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, View, Text, Platform, ScrollView } from 'react-native';
 import type { Itinerary, Draft, MockCheck } from '../../contracts/types';
@@ -25,6 +26,7 @@ export interface ItineraryModuleProps {
   onOpenMap?: () => void;
   state: ItineraryReducerState;
   dispatch: (action: ItineraryReducerAction) => void;
+  catalog?: readonly DiscoveryPoi[];
   checkDraft?: (draft: Draft, expectedDayCount: number) => MockCheck | Promise<MockCheck>;
 }
 
@@ -39,6 +41,7 @@ export function ItineraryModule({
   checkDraft,
   validation,
   archivedPresentation,
+  catalog,
 }: ItineraryModuleProps) {
   usePreventRemove(!!state.draft, () => {
     if (stateRef.current.draft) setDiscard(true);
@@ -53,7 +56,7 @@ export function ItineraryModule({
   const checkEpoch = useRef(0);
   const stateRef = useRef(state);
   stateRef.current = state;
-  const runCheck = checkDraft ?? validateDraft;
+  const runCheck = checkDraft ?? ((d: Draft, expectedDayCount: number) => validateDraft(d, expectedDayCount, catalog));
   useEffect(
     () => () => {
       checkEpoch.current++;
@@ -148,8 +151,13 @@ export function ItineraryModule({
           draft={state.draft}
           selectedDayIndex={day}
           onSelectDay={setDay}
+          catalog={catalog}
+          travelerCount={state.currentItinerary.inputSnapshot.travelerCount}
           onUpdateActivity={(dayIndex, activity) =>
             dispatch({ type: 'UPDATE_ACTIVITY', dayIndex, activity })
+          }
+          onReplacePoi={(dayIndex, activityId, replacement) =>
+            dispatch({ type: 'REPLACE_POI', dayIndex, activityId, replacement })
           }
           onNavigateToReview={review}
           onDiscard={() => setDiscard(true)}
