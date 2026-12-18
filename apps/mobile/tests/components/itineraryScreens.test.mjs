@@ -367,3 +367,114 @@ test('SC-05: checking, error and hard conflict block confirm while preserving ed
   assert.equal(backCalls, 1);
   assert.equal(rejectCalls, 1);
 });
+
+test('AC-074 & AC-076: SC04 renders replacement action & SC05 displays 1:1 POI diff and costLedger impact', () => {
+  setNavigationEnvironment('/timeline', {});
+  const ev = { status: 'estimated', source: 'S1', checkedAt: '2026-12-01T00:00:00Z', validUntil: '2027-01-01T00:00:00Z' };
+  const catalog = [
+    {
+      id: 'poi-1',
+      name: 'Bãi biển Mỹ Khê',
+      region: 'Đà Nẵng',
+      tags: ['NATURE'],
+      coordinates: null,
+      openingHours: null,
+      visitDuration: 90,
+      estimatedPrice: null,
+      evidence: ev,
+      catalogSnapshot: {
+        durationMinutes: 90,
+        durationEvidence: ev,
+        hours: { timezone: 'Asia/Ho_Chi_Minh', weekly: { '1': [{ start: 360, end: 1320, endDayOffset: 0 }] }, exceptions: {}, evidence: ev },
+        costItems: [{ id: 'c0', lowVnd: 0, highVnd: 0, basis: 'person', evidence: ev }],
+        costCoverage: { complete: true, included: ['Tham quan'], excluded: [], unknown: [], evidence: ev },
+      },
+    },
+    {
+      id: 'poi-2',
+      name: 'Bảo tàng Chăm',
+      region: 'Đà Nẵng',
+      tags: ['HERITAGE'],
+      coordinates: null,
+      openingHours: null,
+      visitDuration: 60,
+      estimatedPrice: null,
+      evidence: ev,
+      catalogSnapshot: {
+        durationMinutes: 60,
+        durationEvidence: ev,
+        hours: { timezone: 'Asia/Ho_Chi_Minh', weekly: { '1': [{ start: 420, end: 1050, endDayOffset: 0 }] }, exceptions: {}, evidence: ev },
+        costItems: [{ id: 'c1', lowVnd: 60000, highVnd: 60000, basis: 'person', evidence: ev }],
+        costCoverage: { complete: true, included: ['Vé vào cổng'], excluded: [], unknown: [], evidence: ev },
+      },
+    },
+  ];
+  const sc04 = renderComponent(SC04_DraftEditingView, {
+    draft: sampleDraft(),
+    catalog,
+    travelerCount: 2,
+    onUpdateActivity: () => {},
+    onReplacePoi: () => {},
+    onNavigateToReview: () => {},
+    onDiscard: () => {},
+  });
+  assert.ok(buttons(sc04).some((b) => b.accessibilityLabel?.includes('Đổi địa điểm cho hoạt động 1')));
+
+  const replaceDraft = sampleDraft({
+    proposedDays: [
+      {
+        dayIndex: 1,
+        date: '2026-12-10',
+        activities: [sampleActivity({ id: 'act-1', poiId: 'poi-2', name: 'Bảo tàng Chăm' })],
+      },
+      sampleItinerary().days[1],
+    ],
+    pendingChanges: [
+      {
+        targetId: 'act-1',
+        before: { poiId: 'poi-1', name: 'Bãi biển Mỹ Khê', start: '08:00', end: '10:00' },
+        after: { poiId: 'poi-2', name: 'Bảo tàng Chăm', start: '08:00', end: '10:00' },
+      },
+    ],
+  });
+  const sc05 = renderComponent(SC05_ReviewConfirmationView, {
+    draft: replaceDraft,
+    checkResult: {
+      draftId: replaceDraft.id,
+      draftRevision: replaceDraft.revision,
+      status: 'ready',
+      conflicts: [],
+      consequences: [],
+      serverValidation: {
+        checkId: 'chk-r',
+        targetKind: 'draft',
+        targetId: replaceDraft.id,
+        revision: replaceDraft.revision,
+        baseItineraryId: replaceDraft.baseItineraryId,
+        datasetVersion: 'catalog150-planner71-20261211-v2',
+        snapshotHash: 'x',
+        status: 'ready',
+        conflicts: [],
+        requiredChecks: [],
+        costLedger: {
+          currency: 'VND',
+          lines: [],
+          knownLowVnd: 120000,
+          knownHighVnd: 120000,
+          totalLowVnd: 120000,
+          totalHighVnd: 120000,
+          complete: true,
+          unknownActivityIds: [],
+          coverage: { included: ['admission'], excluded: [], unknown: [] },
+        },
+      },
+    },
+    onConfirmBatch: () => {},
+    onBackToEdit: () => {},
+    onReject: () => {},
+  });
+  assert.match(sc05.html, /Địa điểm \(1:1\)/);
+  assert.match(sc05.html, /Bãi biển Mỹ Khê \(poi-1\)/);
+  assert.match(sc05.html, /Bảo tàng Chăm \(poi-2\)/);
+  assert.match(sc05.html, /120\.000 – 120\.000 VND/);
+});

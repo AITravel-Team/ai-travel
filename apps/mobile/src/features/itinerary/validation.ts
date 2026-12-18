@@ -1,4 +1,4 @@
-import type { Activity, Conflict, Draft, MockCheck } from '../../contracts/types.ts';
+import type { Activity, Conflict, Draft, MockCheck, Poi } from '../../contracts/types.ts';
 import { isValidCalendarDate } from './calendarDate.ts';
 
 /**
@@ -31,9 +31,14 @@ function parseTimeToMinutes(timeStr: string | null): number {
  * - Soft taxonomy/heuristics chưa duyệt giữ BLOCKED riêng, không tự ý thêm rule.
  * - Kết quả luôn được đóng dấu draftId và draftRevision của bản nháp được kiểm tra.
  */
-export function validateDraft(draft: Draft, expectedDayCount: number): MockCheck {
+export function validateDraft(
+  draft: Draft,
+  expectedDayCount: number,
+  catalog?: readonly Poi[],
+): MockCheck {
   const conflicts: Conflict[] = [];
   const consequences: string[] = [];
+  let hasUnknownRequired = false;
   const validExpectedDayCount =
     Number.isInteger(expectedDayCount) && expectedDayCount >= 1 && expectedDayCount <= 3;
 
@@ -105,6 +110,53 @@ export function validateDraft(draft: Draft, expectedDayCount: number): MockCheck
       const startMin = parseTimeToMinutes(act.start);
       const endMin = parseTimeToMinutes(act.end);
 
+      if (!act.poiId || !act.poiId.trim()) {
+        conflicts.push({
+          code: 'HARD_MISSING_POI_ID',
+          severity: 'hard',
+          message: `Hoạt động "${act.name}" thiếu mã địa điểm hợp lệ trong catalog.`,
+          activityIds: [act.id],
+        });
+      }
+
+      if (catalog && draft.pendingChanges?.some((c) => {
+        const b = c.before as { poiId?: string } | undefined;
+        const a = c.after as { poiId?: string } | undefined;
+        return c.targetId === act.id && b?.poiId && a?.poiId && b.poiId !== a.poiId;
+      })) {
+        const poi = catalog.find((p) => p.id === act.poiId);
+        if (!poi) {
+          conflicts.push({
+            code: 'FOREIGN_POI_ID',
+            severity: 'hard',
+            message: `Địa điểm thay thế "${act.name}" (${act.poiId}) không có trong danh mục.`,
+            activityIds: [act.id],
+          });
+        } else {
+          const snap = poi.catalogSnapshot;
+          if (
+            !snap ||
+            !snap.hours ||
+            !snap.costItems.length ||
+            snap.durationMinutes === null ||
+            !Number.isSafeInteger(snap.durationMinutes) ||
+            snap.durationMinutes <= 0
+          ) {
+            hasUnknownRequired = true;
+            consequences.push(
+              `Địa điểm thay thế "${poi.name}" thiếu dữ liệu bắt buộc về giờ mở cửa, giá tham khảo hoặc thời lượng; không thể xác nhận.`,
+            );
+          } else if (!Number.isNaN(startMin) && !Number.isNaN(endMin) && endMin - startMin < snap.durationMinutes) {
+            conflicts.push({
+              code: 'DURATION_SHORT',
+              severity: 'hard',
+              message: `Thời lượng dành cho "${poi.name}" (${endMin - startMin} phút) ngắn hơn thời lượng tối thiểu (${snap.durationMinutes} phút).`,
+              activityIds: [act.id],
+            });
+          }
+        }
+      }
+
       if (Number.isNaN(startMin) || Number.isNaN(endMin)) {
         conflicts.push({
           code: 'HARD_INVALID_TIME_RANGE',
@@ -153,8 +205,8 @@ export function validateDraft(draft: Draft, expectedDayCount: number): MockCheck
 
   // 2. Tạo danh sách hệ quả (Consequences) từ pendingChanges
   for (const change of draft.pendingChanges || []) {
-    const beforeObj = change.before as { name?: string; start?: string; end?: string } | undefined;
-    const afterObj = change.after as { name?: string; start?: string; end?: string } | undefined;
+    const beforeObj = change.before as { poiId?: string; name?: string; start?: string; end?: string } | undefined;
+    const afterObj = change.after as { poiId?: string; name?: string; start?: string; end?: string } | undefined;
 
     const oldDesc = beforeObj
       ? `"${beforeObj.name || 'Hoạt động'}" (${beforeObj.start || '?'}-${beforeObj.end || '?'})`
@@ -163,12 +215,16 @@ export function validateDraft(draft: Draft, expectedDayCount: number): MockCheck
       ? `"${afterObj.name || 'Hoạt động'}" (${afterObj.start || '?'}-${afterObj.end || '?'})`
       : 'Không xác định';
 
-    consequences.push(`Thay đổi: ${oldDesc} → ${newDesc}`);
+    if (beforeObj?.poiId && afterObj?.poiId && beforeObj.poiId !== afterObj.poiId) {
+      consequences.push(`Thay địa điểm (${beforeObj.poiId} → ${afterObj.poiId}): ${oldDesc} → ${newDesc}`);
+    } else {
+      consequences.push(`Thay đổi: ${oldDesc} → ${newDesc}`);
+    }
   }
 
   // 3. Quyết định trạng thái kiểm tra (MockCheckStatus)
   const hasHardConflict = conflicts.some((c) => c.severity === 'hard');
-  const status = hasHardConflict ? 'conflict' : 'ready';
+  const status = hasHardConflict ? 'conflict' : hasUnknownRequired ? 'unknown' : 'ready';
 
   return {
     draftId: draft.id,

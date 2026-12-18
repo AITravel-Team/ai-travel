@@ -49,6 +49,8 @@ const native = Object.fromEntries(
   ]),
 );
 native.Platform = { OS: 'web' };
+native.Modal = ({ visible, children, ...rest }) =>
+  visible ? host('Modal', 'div')({ ...rest, children }) : null;
 let keyboardEnvironment={visible:false,top:undefined,bounds:{},measured:[]};
 native.Keyboard={isVisible:()=>keyboardEnvironment.visible,metrics:()=>keyboardEnvironment.top===undefined?undefined:{screenY:keyboardEnvironment.top},addListener:()=>({remove(){}})};
 native.TextInput.State={currentlyFocusedInput:()=>null};
