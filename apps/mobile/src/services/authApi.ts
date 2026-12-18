@@ -57,13 +57,15 @@ export class AuthApi {
     this.base = normalizeBaseUrl(base) + '/v1/auth';
     this.fetcher = fetcher;
   }
-  async register(username: string, password: string, signal?: AbortSignal): Promise<AuthSession> {
+  async register(username: string, password: string, signal?: AbortSignal): Promise<void> {
     const value = await requestJson(this.fetcher, this.base + '/register', {
       method: 'POST',
       body: { username: normalizeUsername(username), password },
       signal,
     });
-    return sessionShape(value);
+    const v = value as { user?: { username?: unknown } } | null;
+    if (!v || typeof v.user?.username !== 'string' || v.user.username !== normalizeUsername(username))
+      throw new ApiRequestError('RESPONSE_INVALID');
   }
   async login(username: string, password: string, signal?: AbortSignal): Promise<AuthSession> {
     const value = await requestJson(this.fetcher, this.base + '/login', {

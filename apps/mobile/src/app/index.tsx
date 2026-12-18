@@ -13,6 +13,7 @@ export default function Home() {
   const auth = useAuth();
   const type = useComponentTypography();
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [registered, setRegistered] = useState(false);
   const { state, reload } = useDiscoveryCatalog();
 
   if (auth.state.status === 'restoring') {
@@ -38,9 +39,18 @@ export default function Home() {
       <AuthFormScreen
         mode={authMode}
         hideNavigation
-        onDone={() => {}}
-        onSwitchMode={() => setAuthMode((m) => (m === 'login' ? 'register' : 'login'))}
+        onDone={() => {
+          if (authMode === 'register') {
+            setRegistered(true);
+            setAuthMode('login');
+          }
+        }}
+        onSwitchMode={() => {
+          setRegistered(false);
+          setAuthMode((m) => (m === 'login' ? 'register' : 'login'));
+        }}
         onContinueGuest={auth.enterGuestMode}
+        successMessage={authMode === 'login' && registered ? 'Tạo tài khoản thành công. Hãy đăng nhập để tiếp tục.' : undefined}
       />
     );
   }

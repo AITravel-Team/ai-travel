@@ -49,16 +49,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signIn = useCallback(
-    async (mode: 'login' | 'register', username: string, password: string) => {
+  const login = useCallback(
+    async (username: string, password: string) => {
       if (!authApi) throw new ApiRequestError('API_NOT_CONFIGURED');
-      const session = await authApi[mode](username, password);
+      const session = await authApi.login(username, password);
       // Only the account session is stored. Guest trips on this device are never uploaded (AC-112).
       await tokenStore.write(encodeStoredSession(session.token, session.username)).catch(() => undefined);
       setState({ status: 'signedIn', username: session.username, token: session.token, verified: true });
     },
     [],
   );
+
+  const register = useCallback(async (username: string, password: string) => {
+    if (!authApi) throw new ApiRequestError('API_NOT_CONFIGURED');
+    // Creating an account must not establish or persist an authenticated session.
+    await authApi.register(username, password);
+  }, []);
 
   const clearSession = useCallback(async () => {
     await tokenStore.clear().catch(() => undefined);
@@ -82,14 +88,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       state,
       apiConfigured: !!authApi,
       chatApi,
-      login: (u, p) => signIn('login', u, p),
-      register: (u, p) => signIn('register', u, p),
+      login,
+      register,
       logout,
       sessionExpired: clearSession,
       guestEntered,
       enterGuestMode,
     }),
-    [state, signIn, logout, clearSession, guestEntered, enterGuestMode],
+    [state, login, register, logout, clearSession, guestEntered, enterGuestMode],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

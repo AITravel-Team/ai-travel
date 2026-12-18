@@ -36,6 +36,7 @@ export interface AuthFormScreenProps {
   onSwitchMode: () => void;
   onContinueGuest?: () => void;
   hideNavigation?: boolean;
+  successMessage?: string;
 }
 
 const FEATURED_DESTINATIONS = [
@@ -51,6 +52,7 @@ export function AuthFormScreen({
   onSwitchMode,
   onContinueGuest,
   hideNavigation = false,
+  successMessage,
 }: AuthFormScreenProps) {
   const auth = useAuth();
   const type = useComponentTypography();
@@ -222,6 +224,7 @@ export function AuthFormScreen({
                 elevation: 4,
               }}
             >
+              {successMessage && <FeedbackBanner severity="success" message={successMessage} />}
               {/* Segmented Mode Switcher */}
               <View
                 style={{

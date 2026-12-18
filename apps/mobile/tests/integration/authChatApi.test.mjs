@@ -34,10 +34,10 @@ test('client credential rules mirror the API and explain each field in Vietnames
   assert.equal(validateCredentials('valid_name', '12345678').confirm, undefined);
 });
 
-test('register normalizes username, returns the session and maps API errors', async () => {
-  const ok = recorder(() => json({ token: TOKEN, user: { username: 'minh.tran' } }, 201));
+test('register normalizes username, creates only an account and maps API errors', async () => {
+  const ok = recorder(() => json({ user: { username: 'minh.tran' } }, 201));
   const api = new AuthApi('http://localhost:3000/', ok.fetcher);
-  assert.deepEqual(await api.register(' Minh.Tran ', 'secret-pass'), { token: TOKEN, username: 'minh.tran' });
+  assert.equal(await api.register(' Minh.Tran ', 'secret-pass'), undefined);
   assert.equal(ok.calls[0].url, 'http://localhost:3000/v1/auth/register');
   assert.deepEqual(ok.calls[0].body, { username: 'minh.tran', password: 'secret-pass' });
 

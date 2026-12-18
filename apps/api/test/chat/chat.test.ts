@@ -50,7 +50,8 @@ function fakeGemini(answer: unknown, status = 200) {
 async function start(chat: ChatService) {
   const repo = new InMemoryAccountRepository();
   const auth = new AuthService(repo, Date.now, 30);
-  const { token } = await auth.register({ username: 'chat_user', password: 'secret-pass' });
+  await auth.register({ username: 'chat_user', password: 'secret-pass' });
+  const { token } = await auth.login({ username: 'chat_user', password: 'secret-pass' }, 'chat-test');
   class Root {}
   Module({
     controllers: [ChatController],

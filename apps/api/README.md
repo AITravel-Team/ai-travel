@@ -57,7 +57,7 @@ Phạm vi theo [USER-2026-12-18-AUTH-CHAT](../../docs/product/decision-log.md#us
 
 | Route | Mô tả |
 | --- | --- |
-| `POST /v1/auth/register` | Body `{username, password}`. Trả `201 {token, user:{username}}`; tên trùng trả `409 USERNAME_TAKEN`. |
+| `POST /v1/auth/register` | Body `{username, password}`. Trả `201 {user:{username}}` và chỉ tạo tài khoản; người dùng cần đăng nhập riêng để tạo phiên. Tên trùng trả `409 USERNAME_TAKEN`. |
 | `POST /v1/auth/login` | Cùng body. Sai thông tin trả `401 INVALID_CREDENTIALS`; sai 5 lần/15 phút theo tên + IP trả `429 AUTH_RATE_LIMIT`. |
 | `POST /v1/auth/logout` | Header `Authorization: Bearer <token>`. Thu hồi phiên, trả `204`. |
 | `GET /v1/auth/me` | Trả `{user:{username}}`; phiên sai/hết hạn/đã thu hồi trả `401 SESSION_INVALID`. |

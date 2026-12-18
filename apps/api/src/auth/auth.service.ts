@@ -22,6 +22,9 @@ export interface AuthResult {
   token: string;
   user: { username: string };
 }
+export interface RegistrationResult {
+  user: { username: string };
+}
 export interface AuthenticatedUser {
   userId: string;
   username: string;
@@ -67,7 +70,7 @@ export class AuthService {
     return { token, user: { username } };
   }
 
-  async register(credentials: Credentials): Promise<AuthResult> {
+  async register(credentials: Credentials): Promise<RegistrationResult> {
     const repo = this.repo();
     const userId = randomUUID();
     const passwordHash = await hashPassword(credentials.password);
@@ -77,7 +80,7 @@ export class AuthService {
       if (error instanceof DuplicateUsernameError) apiError(409, 'USERNAME_TAKEN');
       throw error;
     }
-    return this.issue(userId, credentials.username);
+    return { user: { username: credentials.username } };
   }
 
   private recentFailures(key: string): number[] {
