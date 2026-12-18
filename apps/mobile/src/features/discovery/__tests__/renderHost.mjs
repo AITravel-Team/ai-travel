@@ -47,6 +47,34 @@ const native = Object.fromEntries(
     host(n, n === 'Text' ? 'span' : n === 'TextInput' ? 'input' : n === 'Image' ? 'img' : 'div'),
   ]),
 );
+class AnimatedValue {
+  constructor(value) {
+    this.value = value;
+  }
+  interpolate({ outputRange }) {
+    return outputRange[0];
+  }
+  setValue(value) {
+    this.value = value;
+  }
+  stopAnimation() {}
+}
+native.Animated = {
+  Value: AnimatedValue,
+  View: native.View,
+  timing: (value, config) => ({
+    start: (callback) => {
+      value.setValue(config.toValue);
+      callback?.({ finished: true });
+    },
+    stop: () => {},
+  }),
+};
+native.Easing = { cubic: (value) => value, out: (easing) => easing };
+native.AccessibilityInfo = {
+  addEventListener: () => ({ remove: () => {} }),
+  isReduceMotionEnabled: () => Promise.resolve(false),
+};
 native.Platform = { OS: 'web' };
 native.StyleSheet = { create: (x) => x };
 export function loadComponent(relative) {
