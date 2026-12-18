@@ -1,5 +1,11 @@
 import { isRecord, type CatalogPoi } from '@ai-travel/domain';
-import { buildChatSystemInstruction, type ChatTurn } from '../ai/prompts/chat.prompt';
+import {
+  buildCatalogBlock,
+  buildChatSystemInstruction,
+  type ChatTurn,
+  type PoiEditorial,
+} from '../ai/prompts/chat.prompt';
+import { matchEditorial } from './poi-editorial';
 import { GeminiChatProvider, type ChatProvider } from '../ai/provider/gemini-chat.provider';
 import { apiError } from '../travel/travel.service';
 
@@ -97,12 +103,49 @@ export class ChatService {
   private readonly inFlight = new Set<string>();
   private readonly perUser = new Map<string, number>();
   private calls: number[] = [];
+  /** Catalog block rendered once per release and reused for every question. */
+  private knowledge?: {
+    releaseId: string;
+    pois: CatalogPoi[];
+    catalogBlock: string;
+    editorial: ReadonlyMap<string, PoiEditorial>;
+  };
   constructor(
     private readonly catalog: CatalogSource,
     private readonly provider: ChatProvider | null,
     private readonly limits: ChatLimits = chatLimits(),
     private readonly now: () => number = Date.now,
+    private readonly editorial: ReadonlyMap<string, PoiEditorial & { name?: string }> = new Map(),
   ) {}
+
+  /** Preloads POI facts + editorial content into the reusable prompt block. */
+  private async preloaded() {
+    const release = await this.catalog.catalog();
+    if (this.knowledge?.releaseId === release.releaseId) return this.knowledge;
+    const editorial = matchEditorial(this.editorial, release.pois);
+    this.knowledge = {
+      releaseId: release.releaseId,
+      pois: release.pois,
+      catalogBlock: buildCatalogBlock(release.pois, editorial),
+      editorial,
+    };
+    return this.knowledge;
+  }
+
+  /** Called at startup so the first question does not pay the preload cost. Never throws. */
+  async warm(): Promise<void> {
+    if (!this.provider) return;
+    try {
+      const k = await this.preloaded();
+      console.info('[ChatKnowledge] preloaded', {
+        releaseId: k.releaseId,
+        pois: k.pois.length,
+        withEditorial: k.editorial.size,
+      });
+    } catch {
+      console.warn('[ChatKnowledge] catalog unavailable at startup; will retry on first question');
+    }
+  }
 
   private reserve(userId: string): void {
     const time = this.now();
@@ -125,12 +168,15 @@ export class ChatService {
     if (this.inFlight.has(userId)) apiError(409, 'REQUEST_IN_PROGRESS', true);
     this.inFlight.add(userId);
     try {
-      const release = await this.catalog.catalog();
+      const release = await this.preloaded();
       const focus = request.poiId ? release.pois.find((p) => p.id === request.poiId) ?? null : null;
       if (request.poiId && !focus) apiError(404, 'POI_NOT_FOUND');
       this.reserve(userId);
       const result = await this.provider.answer({
-        systemInstruction: buildChatSystemInstruction(release.pois, focus),
+        systemInstruction: buildChatSystemInstruction(release.pois, focus, {
+          catalogBlock: release.catalogBlock,
+          editorial: release.editorial,
+        }),
         turns: request.messages,
       });
       console.info('[ChatUsage]', {

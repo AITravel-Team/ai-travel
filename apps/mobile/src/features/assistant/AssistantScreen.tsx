@@ -143,7 +143,7 @@ function AssistantConversation({ poiId, poiName, onBack, onLogin }: AssistantScr
         placeholder={
           subject
             ? `Ví dụ: ${subject} mở cửa lúc mấy giờ?`
-            : 'Nhập câu hỏi về Đà Nẵng – Hội An...'
+            : 'Nhập câu hỏi về du lịch...'
         }
         multiline
         maxLength={CHAT_MAX_CHARS}
@@ -167,7 +167,7 @@ function AssistantConversation({ poiId, poiName, onBack, onLogin }: AssistantScr
   return (
     <PrototypeLayout
       title="Trợ lý AI"
-      subtitle={subject ? `Chủ đề: ${subject}` : 'Hỏi đáp thông minh · Đà Nẵng – Hội An'}
+      subtitle={subject ? `Chủ đề: ${subject}` : 'Hỏi đáp thông minh về du lịch'}
       onBack={onBack}
       scrollRef={scrollRef}
       actions={composer || undefined}
@@ -341,8 +341,8 @@ function AssistantConversation({ poiId, poiName, onBack, onLogin }: AssistantScr
           )}
 
           <Text style={{ ...type.caption, color: t.color.text.secondary }}>
-            Câu trả lời do AI tạo từ dữ liệu địa điểm của ứng dụng, có thể chưa chính xác. Hãy kiểm
-            tra lại giá và giờ mở cửa trước khi đi. Cuộc trò chuyện không được lưu.
+            Câu trả lời do AI tạo, có thể chưa chính xác hoặc đã cũ. Hãy kiểm tra lại giá và giờ
+            mở cửa trước khi đi. Cuộc trò chuyện không được lưu.
           </Text>
         </>
       )}
