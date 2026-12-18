@@ -1,0 +1,1 @@
+participant_id,session_id,date,commit,device_browser,task_id,status,assisted,elapsed_seconds,wait_seconds,source,ease_1_to_5,feedback_anonymous,defect_id,evidence_ref

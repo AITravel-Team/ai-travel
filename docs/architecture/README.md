@@ -1,9 +1,13 @@
 ---
 status: draft
-updated: 2026-11-28
+updated: 2026-12-18
 ---
 
 # Architecture documentation
+
+## Kiến trúc demo 18/12/2026
+
+[Sơ đồ hệ thống, ERD và API tại adbdc97](../reports/showcase/SYSTEM.md) · [Vận hành](../../deploy/README.md). Phần tháng 11 bên dưới là tài liệu lịch sử.
 
 ## Snapshot hiện trạng — 28/11/2026
 

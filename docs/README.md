@@ -1,11 +1,13 @@
 ---
 status: draft
-updated: 2026-11-18
+updated: 2026-12-18
 ---
 
 # Mục lục tài liệu AI Travel
 
-Đọc [AI Context](product/ai-context.md) trước mỗi tác vụ; sau đó kiểm tra [Decision Log](product/decision-log.md) và tài liệu liên quan. Ưu tiên khi mâu thuẫn: decision-log > prd > user-stories > research. Hiện chưa có PRD hay user stories được tạo trong docs/.
+[Hồ sơ sáu tuần và 36 mục bàn giao](reports/showcase/README.md) · [Bản trình bày](reports/showcase/PRESENTATION.md)
+
+Đọc [AI Context](product/ai-context.md) trước mỗi tác vụ; sau đó kiểm tra [Decision Log](product/decision-log.md) và tài liệu liên quan. Ưu tiên khi mâu thuẫn: decision-log > prd > user-stories > research. Xem [PRD](product/prd.md) và [User Stories](product/user-stories.md).
 
 **Cách đọc status:** draft/proposed/approved/reference phản ánh frontmatter hiện tại, không phải kết quả audit. reference là tài liệu tham chiếu; nội dung đề xuất không phải yêu cầu đã duyệt và khi mâu thuẫn ưu tiên decision-log.md. Biên bản chuyển đổi không áp dụng status sản phẩm. Quyết định approved trong một file draft chỉ có hiệu lực trong đúng phạm vi mục đó. Research là bằng chứng/giả thuyết/đề xuất, không tự cấp quyền triển khai. Không sửa metadata research để lập mục lục này.
 
