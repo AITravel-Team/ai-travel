@@ -3,16 +3,6 @@ import type { DiscoveryPoi, DiscoveryContent } from './discoveryContent';
 
 // Issue #35 / FR-001 / AC-001..002. Local presentation only, not a Catalog API
 // contract or a validator for dataset release. Legacy prices retain unknown units.
-export type DiscoveryPriceCategory = 'known-zero' | 'estimated-zero' | 'paid' | 'unknown';
-
-export interface DiscoveryPriceInfo {
-  readonly category: DiscoveryPriceCategory;
-  readonly basis: 'person' | 'group' | 'unknown';
-  readonly lowVnd: number | null;
-  readonly highVnd: number | null;
-  readonly verified: boolean;
-}
-
 export interface DiscoveryPlace {
   readonly content?: DiscoveryContent;
   readonly id: string;
@@ -24,7 +14,6 @@ export interface DiscoveryPlace {
   readonly openingHoursText: string;
   readonly visitDurationText: string;
   readonly priceText: string;
-  readonly priceInfo?: DiscoveryPriceInfo;
   readonly photoKey: 'hoi-an' | 'my-khe' | 'cau-rong' | null;
   readonly imageFallbackLabel: string;
 }
@@ -32,44 +21,6 @@ export interface DiscoveryPlace {
 // Display estimates without promoting them to verified scheduling evidence.
 function displayable(e:Evidence|null):e is Evidence{return !!e&&( isEvidenceCurrent(e,Date.now())||(e.status==='estimated'&&Boolean(e.source?.trim())&&Number.isFinite(Date.parse(e.checkedAt))&&Date.parse(e.validUntil)>Date.now()));}
 function evidenceLabel(e:Evidence|null){return e?.status==='estimated'?'ước tính':'theo nguồn';}
-
-/** AC-010..012: Classify price using explicit verified/estimated range and single consistent unit only. Never treat unknown or unitless values as 0 VND. */
-export function classifyDiscoveryPrice(poi: Readonly<DiscoveryPoi>): DiscoveryPriceInfo {
-  const snapshot = poi.catalogSnapshot;
-  if (!snapshot || !snapshot.costItems.length || !snapshot.costItems.every((c) => displayable(c.evidence))) {
-    return { category: 'unknown', basis: 'unknown', lowVnd: null, highVnd: null, verified: false };
-  }
-  const bases = [...new Set(snapshot.costItems.map((c) => c.basis))];
-  if (bases.length !== 1 || (bases[0] !== 'person' && bases[0] !== 'group')) {
-    return { category: 'unknown', basis: 'unknown', lowVnd: null, highVnd: null, verified: false };
-  }
-  let lowVnd = 0;
-  let highVnd = 0;
-  for (const item of snapshot.costItems) {
-    if (
-      !Number.isSafeInteger(item.lowVnd) ||
-      !Number.isSafeInteger(item.highVnd) ||
-      item.lowVnd < 0 ||
-      item.highVnd < item.lowVnd
-    ) {
-      return { category: 'unknown', basis: 'unknown', lowVnd: null, highVnd: null, verified: false };
-    }
-    lowVnd += item.lowVnd;
-    highVnd += item.highVnd;
-  }
-  const basis = bases[0];
-  const verified = snapshot.costItems.every((c) => c.evidence.status === 'verified');
-  if (lowVnd === 0 && highVnd === 0) {
-    return {
-      category: verified ? 'known-zero' : 'estimated-zero',
-      basis,
-      lowVnd: 0,
-      highVnd: 0,
-      verified,
-    };
-  }
-  return { category: 'paid', basis, lowVnd, highVnd, verified };
-}
 export function presentDiscoveryPlace(poi: Readonly<DiscoveryPoi>): DiscoveryPlace {
   const source = poi.evidence.source?.trim();
   const hours = poi.openingHours?.trim();
@@ -132,7 +83,6 @@ export function presentDiscoveryPlace(poi: Readonly<DiscoveryPoi>): DiscoveryPla
     openingHoursText,
     visitDurationText,
     priceText,
-    priceInfo: classifyDiscoveryPrice(poi),
     // Reuse only destinations with exact, credited local assets.
     // An absent/failed image must use a placeholder, not another POI's photograph.
     photoKey: poi.id === 'hoi-an' || poi.id === 'POI-03' ? 'hoi-an'
