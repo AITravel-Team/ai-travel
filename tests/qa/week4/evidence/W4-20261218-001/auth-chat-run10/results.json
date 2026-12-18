@@ -1,0 +1,383 @@
+[
+  {
+    "id": "AUTH-01",
+    "ac": "AC-112",
+    "case": "AUTH-01",
+    "trace": "AC-112",
+    "title": "Validation rejects short username and mismatched confirm",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Register screen",
+      "2-char username, valid pw, wrong confirm",
+      "Submit"
+    ],
+    "expected": "Vietnamese errors; stays on form",
+    "limits": "Client validation; cannot prove zero API call",
+    "startedAt": "2026-12-18T06:42:25.884862+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên tài khoản",
+        "sent": "ab",
+        "actual": "ab"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "field": "Nhập lại mật khẩu",
+        "sent": "different_1",
+        "actual": "•••••••••••"
+      },
+      {
+        "usernameErr": true,
+        "confirmErr": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:43:03.392035+00:00"
+  },
+  {
+    "id": "AUTH-02",
+    "ac": "AC-112",
+    "case": "AUTH-02",
+    "trace": "AC-112",
+    "title": "Register valid credentials shows greeting",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Fill valid credentials",
+      "Submit"
+    ],
+    "expected": "Personal shows 'Xin chào, qa_134225'",
+    "limits": "UI assertions only",
+    "startedAt": "2026-12-18T06:43:03.392035+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên tài khoản",
+        "sent": "qa_134225",
+        "actual": "qa_134225"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "field": "Nhập lại mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:43:20.205300+00:00"
+  },
+  {
+    "id": "AUTH-03",
+    "ac": "AC-112",
+    "case": "AUTH-03",
+    "trace": "AC-112",
+    "title": "Re-register same username shows duplicate error",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Logout",
+      "Register same username"
+    ],
+    "expected": "Duplicate error; cannot create again",
+    "limits": "UI assertions only",
+    "startedAt": "2026-12-18T06:43:20.205300+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên tài khoản",
+        "sent": "qa_134225",
+        "actual": "qa_134225"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "field": "Nhập lại mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "duplicateError": true,
+        "screen": "<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2400\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"true\" screen-reader-focusable=\"false\" drawing-order=\"0\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\">\r\n    <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android.widget.FrameLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"false\" screen-reader-focusable=\"false\" drawing-order=\"3\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\" />\r\n    <android.widget.LinearLayout index=\"1\" package=\"host.exp.exponent\" class=\"android.widget.LinearLayout\" text=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" long-clickable=\"false\" password=\"false\" scrollable=\"false\" selected=\"false\" bounds=\"[0,0][1080,2400]\" displayed=\"true\" a11y-important=\"false\" screen-reader-focusable=\"false\" drawing-order=\"2\" showing-hint=\"false\" text-entry-key=\"false\" dismissable=\"false\" a11y-focused=\"false\" heading=\"false\" live-region=\"0\" context-clickable=\"false\" content-invalid=\"false\" window-id=\"309\">\r\n      <android.widget.FrameLayout index=\"0\" package=\"host.exp.exponent\" class=\"android."
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:43:39.545158+00:00"
+  },
+  {
+    "id": "AUTH-04",
+    "ac": "AC-113",
+    "case": "AUTH-04",
+    "trace": "AC-113",
+    "title": "Login wrong then correct password",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Switch to login",
+      "Wrong pw -> error",
+      "Correct pw -> greeting"
+    ],
+    "expected": "Wrong stays on form; correct shows greeting",
+    "limits": "UI assertions only",
+    "startedAt": "2026-12-18T06:43:39.547671+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên tài khoản",
+        "sent": "qa_134225",
+        "actual": "qa_134225"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "wrong_pass_1",
+        "actual": "••••••••••••"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:43:58.046021+00:00"
+  },
+  {
+    "id": "AUTH-05",
+    "ac": "AC-114",
+    "case": "AUTH-05",
+    "trace": "AC-114",
+    "title": "Session survives reload; logout clears it",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Reload -> still logged",
+      "Logout + reload -> guest"
+    ],
+    "expected": "Persistent session; cleared after logout",
+    "limits": "UI assertions only",
+    "startedAt": "2026-12-18T06:43:58.047532+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "stillLogged": true
+      },
+      {
+        "guestAfterLogout": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:44:52.603105+00:00"
+  },
+  {
+    "id": "AUTH-06",
+    "ac": "AC-112",
+    "case": "AUTH-06",
+    "trace": "AC-112",
+    "title": "Saved itineraries unchanged by login",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Count saved as guest",
+      "Login",
+      "Count again"
+    ],
+    "expected": "Same count",
+    "limits": "UI count only; storage writes not observed",
+    "startedAt": "2026-12-18T06:44:52.603105+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "savedBefore": 2
+      },
+      {
+        "field": "Tên tài khoản",
+        "sent": "qa_134225",
+        "actual": "qa_134225"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "savedAfter": 2
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:45:09.484079+00:00"
+  },
+  {
+    "id": "CHAT-01",
+    "ac": "AC-120",
+    "case": "CHAT-01",
+    "trace": "AC-120",
+    "title": "Guest sees login prompt, no chat",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Ensure guest",
+      "Open assistant"
+    ],
+    "expected": "Login prompt; no composer",
+    "limits": "UI assertions only",
+    "startedAt": "2026-12-18T06:45:09.485080+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "loginPrompt": true,
+        "chatInput": false
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:45:14.080546+00:00"
+  },
+  {
+    "id": "CHAT-02",
+    "ac": "AC-120",
+    "case": "CHAT-02",
+    "trace": "AC-120",
+    "title": "POI assistant: hours and price",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Login",
+      "Khám phá -> detail -> Hỏi trợ lý",
+      "Ask hours/price"
+    ],
+    "expected": "Vietnamese AI response with disclaimer",
+    "limits": "AI content assessed manually from recorded text",
+    "startedAt": "2026-12-18T06:45:14.082546+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Tên tài khoản",
+        "sent": "qa_134225",
+        "actual": "qa_134225"
+      },
+      {
+        "field": "Mật khẩu",
+        "sent": "Qa_test_88",
+        "actual": "••••••••••"
+      },
+      {
+        "tappedCard": "Khám phá Phố cổ Hội An"
+      },
+      {
+        "field": "Câu hỏi của bạn",
+        "sent": "Giờ mở cửa và giá vé bao nhiêu?",
+        "actual": "Giờ mở cửa và giá vé bao nhiêu?"
+      },
+      {
+        "aiResponse": "Phố cổ Hội An mở cửa hằng ngày từ 08:00 đến 17:00 (ước lượng). Chi phí tham quan ước lượng từ 80.000 VND đến 120.000 VND mỗi người (ước lượng).",
+        "aiDisclaimer": true
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:45:45.985218+00:00"
+  },
+  {
+    "id": "CHAT-03",
+    "ac": "AC-120",
+    "case": "CHAT-03",
+    "trace": "AC-120",
+    "title": "Off-scope question -> refusal or redirect",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "General assistant",
+      "Ask Hanoi weather"
+    ],
+    "expected": "AI refuses or redirects to catalog",
+    "limits": "AI content assessed manually; wording varies",
+    "startedAt": "2026-12-18T06:45:45.986223+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Câu hỏi của bạn",
+        "sent": "Thời tiết Hà Nội hôm nay thế nào?",
+        "actual": "Thời tiết Hà Nội hôm nay thế nào?"
+      },
+      {
+        "offScopeResponse": "Xin lỗi, tôi chỉ hỗ trợ tư vấn du lịch cho các địa điểm tại Đà Nẵng và Hội An. Vui lòng hỏi về các địa điểm trong khu vực này."
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:46:05.818740+00:00"
+  },
+  {
+    "id": "CHAT-04",
+    "ac": "AC-120",
+    "case": "CHAT-04",
+    "trace": "AC-120",
+    "title": "Network error then retry succeeds",
+    "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+    "steps": [
+      "Remove adb reverse 3000",
+      "Send -> error",
+      "Restore",
+      "Retry -> response"
+    ],
+    "expected": "Error with retry; after restore retry works",
+    "limits": "Network via adb reverse toggle",
+    "startedAt": "2026-12-18T06:46:05.819738+00:00",
+    "status": "PASS",
+    "actual": [
+      {
+        "field": "Câu hỏi của bạn",
+        "sent": "Chùa Linh Ứng mở lúc mấy giờ?",
+        "actual": "Chùa Linh Ứng mở lúc mấy giờ?"
+      },
+      {
+        "errorRetry": true
+      },
+      {
+        "retryResponse": "Theo dữ liệu ước lượng, Chùa Linh Ứng Sơn Trà mở cửa hằng ngày từ 08:00 đến 17:00."
+      }
+    ],
+    "evidence": [
+      "before.xml",
+      "after.xml",
+      "after.png"
+    ],
+    "finishedAt": "2026-12-18T06:46:20.024139+00:00"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "id": "CHAT-03",
+  "ac": "AC-120",
+  "case": "CHAT-03",
+  "trace": "AC-120",
+  "title": "Off-scope question -> refusal or redirect",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "General assistant",
+    "Ask Hanoi weather"
+  ],
+  "expected": "AI refuses or redirects to catalog",
+  "limits": "AI content assessed manually; wording varies",
+  "startedAt": "2026-12-18T06:45:45.986223+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Câu hỏi của bạn",
+      "sent": "Thời tiết Hà Nội hôm nay thế nào?",
+      "actual": "Thời tiết Hà Nội hôm nay thế nào?"
+    },
+    {
+      "offScopeResponse": "Xin lỗi, tôi chỉ hỗ trợ tư vấn du lịch cho các địa điểm tại Đà Nẵng và Hội An. Vui lòng hỏi về các địa điểm trong khu vực này."
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:46:05.818740+00:00"
+}

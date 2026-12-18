@@ -27,5 +27,6 @@ import { ApiExceptionFilter } from './api-exception.filter';
       },
     },
   ],
+  exports: [TravelService],
 })
 export class TravelModule {}

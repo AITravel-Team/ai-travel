@@ -11,6 +11,8 @@ updated: 2026-12-12
 
 D03/D04 áp dụng cho MVP gốc. Khi làm FR-034–037, đọc [quyết định phạm vi](./decision-log.md#account-chat-scope). Giữ chế độ khách, không tự tải lịch lên máy chủ và không cho AI sửa trực tiếp lịch đã lưu.
 
+Triển khai local hiện hành: [USER-2026-12-18-AUTH-CHAT](./decision-log.md#user-2026-12-18-auth-chat) — đăng ký/đăng nhập cơ bản và trợ lý hỏi đáp POI (Gemini free tier), bắt buộc đăng nhập, không lưu chat trên máy chủ.
+
 ## Map utilities — GeoJSON người dùng
 
 [FR-033.7](initiatives/embedded-map/utilities.md):189 điểm nguồn,186 hiển thị(49ytế/21 công an/116 nhà thuốc),3review. Map only/không Planner,unverified/ODbL,56thiếu tên,55center. [Evidence](../../tests/qa/week4/map-experience/utilities/README.md):299tests/typecheckPASS,webfilter/card/directions;chưa native/release.

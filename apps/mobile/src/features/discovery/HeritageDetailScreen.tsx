@@ -23,7 +23,7 @@ function readPublishedStory(value: unknown): DestinationStory | undefined {
     && Array.isArray(story.destinationStory) && Array.isArray(story.editorialSources))
     return story as DestinationStory;
 }
-export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,onOpenMap,navigation}:DestinationDetailScreenProps){
+export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenPlanner,onOpenMap,onAskAssistant,navigation}:DestinationDetailScreenProps){
   const type=useComponentTypography();
   const place=state.status==='ready'?selectDiscoveryPlace(state.catalog,destinationId):undefined;
   const publishedStory=usePublishedContent(place && state.status==='ready' && !state.isMock ? 'stories/'+encodeURIComponent(place.id) : null, readPublishedStory);
@@ -65,6 +65,7 @@ export function HeritageDetailScreen({state,destinationId,onRetry,onBack,onOpenP
       <Text style={{...type.body,color:c.text}}>{place.openingHoursText}</Text>
     </Card>
     <Text style={{...type.caption,color:c.secondary}}>{place.evidenceText}</Text>
+    {onAskAssistant&&<ActionButton variant="outline" label="Hỏi trợ lý về điểm này" accessibilityHint="Mở trợ lý AI để hỏi về giá, giờ mở cửa và trải nghiệm tại địa điểm này" onPress={onAskAssistant}/>}
     {state.status==='ready'&&state.isMock&&<FeedbackBanner severity="info" message="Dữ liệu mẫu" detail="Nội dung và ước lượng đang dùng dữ liệu minh họa cục bộ, chưa kết nối API trực tiếp."/>}
     {story?.editorialStatus==='draft'&&<Text style={{...type.caption,color:c.secondary}}>Bài giới thiệu đang được biên tập, chưa xác minh đầy đủ.</Text>}
     <DestinationArticle key={place.id} story={story}/>

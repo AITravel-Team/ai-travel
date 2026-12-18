@@ -48,3 +48,29 @@ pnpm dataset:content $release --verify
 - `--verify` dùng giao dịch chỉ đọc để đối chiếu dữ liệu đã nạp với file nguồn và checksum. Chạy lại `--apply` với cùng bản phát hành chỉ xác nhận dữ liệu hiện có. Nếu nội dung đã đổi, importer yêu cầu bản phát hành khác.
 - Dùng tài khoản migration/import cho các lệnh ghi. Sau đó dùng tài khoản runtime chỉ có quyền đọc, và đặt `CATALOG_SOURCE=mysql` để API dùng catalog MySQL. Giữ `CATALOG_RELEASE_FILE` để nạp metadata phục vụ Planner.
 - Khi CATALOG_SOURCE=mysql, POI Detail đọc bài giới thiệu qua GET /v1/content/stories/:id và lớp Tiện ích đọc qua GET /v1/content/utilities. Hai API chỉ đọc bản catalog MySQL đang phát hành. App giữ dữ liệu đóng gói khi mất mạng hoặc nội dung chưa được nạp. Ảnh bìa vẫn đóng gói trong mobile. Để đổi nội dung đã phát hành, chuẩn bị một release mới thay vì ghi đè bản đã import.
+
+## Tài khoản và trợ lý hỏi đáp POI
+
+Phạm vi theo [USER-2026-12-18-AUTH-CHAT](../../docs/product/decision-log.md#user-2026-12-18-auth-chat): đăng ký, đăng nhập và đăng xuất bằng tên tài khoản + mật khẩu; trợ lý hỏi đáp về POI trong catalog bằng Gemini free tier. Chưa có khôi phục mật khẩu, hồ sơ, đồng bộ chuyến hay sửa lịch bằng chat.
+
+**Endpoint**
+
+| Route | Mô tả |
+| --- | --- |
+| `POST /v1/auth/register` | Body `{username, password}`. Trả `201 {token, user:{username}}`; tên trùng trả `409 USERNAME_TAKEN`. |
+| `POST /v1/auth/login` | Cùng body. Sai thông tin trả `401 INVALID_CREDENTIALS`; sai 5 lần/15 phút theo tên + IP trả `429 AUTH_RATE_LIMIT`. |
+| `POST /v1/auth/logout` | Header `Authorization: Bearer <token>`. Thu hồi phiên, trả `204`. |
+| `GET /v1/auth/me` | Trả `{user:{username}}`; phiên sai/hết hạn/đã thu hồi trả `401 SESSION_INVALID`. |
+| `POST /v1/chat/messages` | Cần Bearer token. Body `{requestId, poiId?, messages:[{role:'user'\|'model', text}]}` (≤10 lượt, ≤1000 ký tự/lượt, lượt đầu và cuối là `user`). Trả `{requestId, answer, referencedPoiIds, dataGaps, datasetVersion}`. |
+
+Quy tắc: tên tài khoản 3–32 ký tự `a-z0-9_.` (tự chuyển chữ thường), mật khẩu 8–72 ký tự, băm bằng scrypt. Token là chuỗi ngẫu nhiên 32 byte; DB chỉ lưu SHA-256 của token. Phiên mặc định 30 ngày (`AUTH_SESSION_DAYS`). Không log mật khẩu, token, nội dung chat. Máy chủ không lưu lịch sử chat và không gửi tên tài khoản sang Gemini.
+
+**Chuẩn bị DB:** chạy `pnpm db:migrate --apply --accounts` (tạo `users`, `auth_sessions`). Tài khoản runtime cần quyền `SELECT, INSERT, UPDATE` trên hai bảng này. Không có `DATABASE_HOST` thì mọi route auth trả `503 AUTH_UNAVAILABLE`. Khi chưa có DB, có thể đặt `AUTH_STORAGE=memory` để thử local: tài khoản nằm trong bộ nhớ tiến trình và mất khi khởi động lại API; không dùng cho môi trường thật.
+
+**Bật trợ lý với key Gemini miễn phí**
+
+1. Tạo API key tại Google AI Studio (aistudio.google.com → Get API key) bằng tài khoản Google ở chế độ Free tier.
+2. Trong `apps/api/.env` (không commit): `AI_ENABLED=true`, `AI_ACCOUNT_VERIFIED=true`, `AI_FREE_TIER_CONFIRMED=true`, `AI_PROVIDER=gemini`, `AI_API_KEY=<key>`, `AI_MODEL=<model free tier>`; tùy chọn `CHAT_MODEL` để dùng model khác cho chat.
+3. Giới hạn trong bộ nhớ tiến trình (reset khi khởi động lại): `CHAT_DAILY_LIMIT_PER_USER` (mặc định 30), `CHAT_REQUESTS_PER_MINUTE` (10), `CHAT_DAILY_REQUEST_LIMIT` (200). Vượt giới hạn hoặc Gemini trả 429 thì API trả `429 AI_QUOTA_LIMIT`. Chat và Planner dùng chung quota của cùng một key ở phía Google; cần đặt giới hạn thấp hơn quota thực tế của tài khoản.
+
+Thiếu một trong các cờ trên thì chat trả `503 AI_DISABLED_OR_UNCONFIGURED`. Gemini lỗi hoặc trả JSON sai thì trả `502 AI_CHAT_FAILED`, không trả câu trả lời mock.

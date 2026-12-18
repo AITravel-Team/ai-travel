@@ -1,0 +1,41 @@
+{
+  "id": "AUTH-06",
+  "ac": "AC-112",
+  "case": "AUTH-06",
+  "trace": "AC-112",
+  "title": "Saved itineraries unchanged by login",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Count saved as guest",
+    "Login",
+    "Count again"
+  ],
+  "expected": "Same count",
+  "limits": "UI count only; storage writes not observed",
+  "startedAt": "2026-12-18T06:37:04.782851+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "savedBefore": 2
+    },
+    {
+      "field": "Tên tài khoản",
+      "sent": "qa_133440",
+      "actual": "qa_133440"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "savedAfter": 2
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:37:21.881770+00:00"
+}

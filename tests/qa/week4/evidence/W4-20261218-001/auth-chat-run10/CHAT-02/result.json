@@ -1,0 +1,47 @@
+{
+  "id": "CHAT-02",
+  "ac": "AC-120",
+  "case": "CHAT-02",
+  "trace": "AC-120",
+  "title": "POI assistant: hours and price",
+  "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+  "steps": [
+    "Login",
+    "Khám phá -> detail -> Hỏi trợ lý",
+    "Ask hours/price"
+  ],
+  "expected": "Vietnamese AI response with disclaimer",
+  "limits": "AI content assessed manually from recorded text",
+  "startedAt": "2026-12-18T06:45:14.082546+00:00",
+  "status": "PASS",
+  "actual": [
+    {
+      "field": "Tên tài khoản",
+      "sent": "qa_134225",
+      "actual": "qa_134225"
+    },
+    {
+      "field": "Mật khẩu",
+      "sent": "Qa_test_88",
+      "actual": "••••••••••"
+    },
+    {
+      "tappedCard": "Khám phá Phố cổ Hội An"
+    },
+    {
+      "field": "Câu hỏi của bạn",
+      "sent": "Giờ mở cửa và giá vé bao nhiêu?",
+      "actual": "Giờ mở cửa và giá vé bao nhiêu?"
+    },
+    {
+      "aiResponse": "Phố cổ Hội An mở cửa hằng ngày từ 08:00 đến 17:00 (ước lượng). Chi phí tham quan ước lượng từ 80.000 VND đến 120.000 VND mỗi người (ước lượng).",
+      "aiDisclaimer": true
+    }
+  ],
+  "evidence": [
+    "before.xml",
+    "after.xml",
+    "after.png"
+  ],
+  "finishedAt": "2026-12-18T06:45:45.985218+00:00"
+}

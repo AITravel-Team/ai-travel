@@ -10,7 +10,11 @@ async function main() {
     throw new Error(
       'Pass --apply only after backup/environment review. MySQL DDL is not transactional.',
     );
-  const version = process.argv.includes('--content') ? '002_content' : '001_catalog';
+  const version = process.argv.includes('--accounts')
+    ? '003_accounts'
+    : process.argv.includes('--content')
+      ? '002_content'
+      : '001_catalog';
   const sql = await readFile(resolve(process.cwd(), 'migrations/'+version+'.sql'), 'utf8');
   const digest = (source: string) => createHash('sha256').update(source).digest('hex');
   const lf = sql.replace(/\r\n/g, '\n');

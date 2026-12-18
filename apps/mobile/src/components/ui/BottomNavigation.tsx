@@ -15,7 +15,7 @@ export function BottomNavigation({activeRoute}:{activeRoute?:'/explore'|'/trip-i
         : '/trip-input'
       : path === '/map' ? (mapParams.mode==='itinerary'?'/trip-input':'/explore') : path === '/destination'
         ? '/explore'
-        : ['/help', '/privacy', '/credits'].includes(path)
+        : ['/help', '/privacy', '/credits', '/login', '/register', '/assistant'].includes(path)
           ? '/personal'
           : path;
   if (

@@ -788,3 +788,19 @@ Truy vết qua [PRD](./prd.md), [FR-034–037](./prd-functional-requirements.md#
 ## Lựa chọn phương tiện trên form AI Planner
 
 Theo xác nhận của PO, form tạo lịch chỉ cho chọn Xe máy hoặc Ô tô và yêu cầu chọn trước khi gửi yêu cầu tạo lịch. Không tự điền phương tiện. Đi bộ vẫn dùng trong Bản đồ. Giữ khả năng đọc các chuyến cũ có lựa chọn khác hoặc thiếu phương tiện.
+
+<a id="user-2026-12-18-auth-chat"></a>
+
+## USER-2026-12-18-AUTH-CHAT — Đăng ký/đăng nhập cơ bản và trợ lý hỏi đáp POI
+
+Người dùng giao lập kế hoạch rồi triển khai "đăng ký, đăng nhập tài khoản mật khẩu cơ bản" và "chatbot bằng API free của Google". Cho phép code/tests/docs local trên nhánh feature, không push/merge, không phát hành.
+
+- FR-034 rút gọn (US-030–031, AC-112–114): đăng ký, đăng nhập, đăng xuất bằng tên tài khoản và mật khẩu. Hết phiên quay về chế độ khách. Không tự tải lịch khách lên máy chủ.
+- FR-037 chỉ phần hỏi đáp POI trong catalog (US-035, AC-120). Bắt buộc đăng nhập để giới hạn lượt dùng theo tài khoản. Máy chủ không lưu lịch sử chat; không gửi tên tài khoản hoặc mã người dùng sang nhà cung cấp AI.
+- Cho phép migration local `003_accounts` (bảng tài khoản, phiên) và gọi Gemini Developer API free tier qua cấu hình env có sẵn. Key chỉ đặt trong `.env`, không commit.
+- Đề xuất của task, chờ PO duyệt: phiên 30 ngày, mật khẩu 8–72 ký tự, tên tài khoản 3–32 ký tự `a-z0-9_.`, khóa tạm sau 5 lần đăng nhập sai trong 15 phút, chat 30 lượt/ngày/tài khoản.
+- Vẫn mở: khôi phục mật khẩu (US-032/AC-115), FR-035 hồ sơ, FR-036 đồng bộ, US-036/AC-121–122 chỉnh lịch bằng chat, chính sách lưu/xóa dữ liệu tài khoản và triển khai. Không suy nghiệm thu thiết bị hoặc release.
+- 18/12: người dùng cho phép commit, push nhánh `feat/auth-chat-gemini` và tạo PR sau khi QA đạt. Không được merge.
+  - QA dùng execution [W4-20261218-001](../../tests/qa/week4/executions/W4-20261218-001.md), chạy trên Android API 37 với tài khoản lưu trong bộ nhớ tiến trình.
+  - Kết quả: 10/10 case PASS.
+  - MySQL thật, iOS và thiết bị thật vẫn NOT RUN.

@@ -18,6 +18,8 @@ export interface DestinationDetailScreenProps {
   onBack: () => void;
   onOpenPlanner: () => void;
   onOpenMap?: () => void;
+  /** Opens the POI assistant (USER-2026-12-18-AUTH-CHAT); hidden when absent. */
+  onAskAssistant?: () => void;
   navigation?: ReactNode;
 }
 export function DestinationDetailScreen({ state, destinationId, onRetry, onBack, onOpenPlanner, navigation }: DestinationDetailScreenProps) {

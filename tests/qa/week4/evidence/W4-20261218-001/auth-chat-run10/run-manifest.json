@@ -1,0 +1,226 @@
+{
+  "createdAt": "2026-12-18T06:42:25.854092+00:00",
+  "timezone": "Asia/Bangkok",
+  "destinationToday": "2026-12-18",
+  "inputDate": "19/12/2026",
+  "sample": {
+    "days": 2,
+    "people": 3,
+    "budgetPerPersonVnd": 300000,
+    "groupTotalVnd": 900000
+  },
+  "fixture": "Existing synthetic FX-01 / qaScenario hooks; not M02 release data",
+  "capabilities": {
+    "platformName": "Android",
+    "automationName": "UiAutomator2",
+    "udid": "emulator-5554",
+    "noReset": true,
+    "fullReset": false,
+    "autoLaunch": false,
+    "appPackage": "host.exp.exponent",
+    "disableSuppressAccessibilityService": true,
+    "newCommandTimeout": 180,
+    "platform": "LINUX",
+    "webStorageEnabled": false,
+    "takesScreenshot": true,
+    "javascriptEnabled": true,
+    "databaseEnabled": false,
+    "networkConnectionEnabled": true,
+    "locationContextEnabled": false,
+    "warnings": {},
+    "desired": {
+      "platformName": "Android",
+      "automationName": "UiAutomator2",
+      "udid": "emulator-5554",
+      "noReset": true,
+      "fullReset": false,
+      "autoLaunch": false,
+      "appPackage": "host.exp.exponent",
+      "disableSuppressAccessibilityService": true,
+      "newCommandTimeout": 180
+    },
+    "deviceName": "emulator-5554",
+    "deviceUDID": "emulator-5554",
+    "appActivity": "host.exp.exponent/.experience.HomeActivity",
+    "pixelRatio": "2.625",
+    "statBarHeight": 63,
+    "viewportRect": {
+      "left": 0,
+      "top": 63,
+      "width": 1080,
+      "height": 2337
+    },
+    "deviceApiLevel": 37,
+    "platformVersion": "17",
+    "deviceManufacturer": "Google",
+    "deviceModel": "sdk_gphone64_x86_64",
+    "deviceScreenSize": "1080x2400",
+    "deviceScreenDensity": 420
+  },
+  "commit": "29c53387bc68de6605cd0a1fd6de18b39313ea9e",
+  "baselineManifest": "../baseline-manifest.json",
+  "harnessHashes": {
+    "tests\\e2e\\android-api37\\accessibility_suite.py": "1a0fbae47bf889afd5b58f0454bee16434a402810e6f519303307f68eb829eb8",
+    "tests\\e2e\\android-api37\\auth_chat_suite.py": "c8a9ccde8094f739728e01df321fa158c9bf47e9f800a753e3a21e0d73f24ff7",
+    "tests\\e2e\\android-api37\\command-log.mjs": "132213d7d6255505d623a160238a78dc2d52bc2d9f3eeb7ec44eb768e3b79cea",
+    "tests\\e2e\\android-api37\\flow_suite.py": "b12aad7974ff19beea98dea873f2fa2d44ef7ed2370754b49ae19b757ab05601",
+    "tests\\e2e\\android-api37\\gate_suite.py": "1982225df089486341c54f8053c19dd9879f4990622b76414f22ec30e9a58615",
+    "tests\\e2e\\android-api37\\inspect_session.py": "575691dda77ce1d5320f162545310f123152abffe58923f80b75c7598f0de6a4",
+    "tests\\e2e\\android-api37\\native_suite.py": "a25d6db1574e8b5361904d5a8c82f121b42ad1ef07814fd74c9caefec479a4b0",
+    "tests\\e2e\\android-api37\\recovery_suite.py": "6fb69395945b5298738da7fec26f9c744e5881eaa0cdb4a24d05cd3e8aecd826",
+    "tests\\e2e\\android-api37\\remaining_suite.py": "732f4438f547e3a8ec0865166b809521637240cef82ac6f55515d2891cc637b6",
+    "tests\\e2e\\android-api37\\run.ps1": "e5d3b3a7e0795a50b997ad6aa8a1d5cbd2cd44660f16a6d017220d122ce1cb69",
+    "tests\\e2e\\android-api37\\storage_db.py": "e04171028010486b7ffa62734ed54d3f44ea180e198d04a04666134e546ba23a",
+    "tests\\e2e\\android-api37\\summarize.mjs": "686ea076f2b90f1e457dd9cbcc15e3cd03448275f9516f197606a6c35c956c62",
+    "tests\\e2e\\android-api37\\talkback_probe.py": "2a5ba5aa8ed6ecc17ce25b65186441e991a71045544cc90ca60fe3da0fdc8dc3",
+    "tests\\e2e\\android-api37\\toolchain.json": "51c9f3f2a9beefe4a8c956557287da83c68d9c1201b41b2fa206f57596ad3a04"
+  },
+  "tasks": [
+    {
+      "id": "AUTH-01",
+      "ac": "AC-112",
+      "case": "AUTH-01",
+      "trace": "AC-112",
+      "title": "Validation rejects short username and mismatched confirm",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Register screen",
+        "2-char username, valid pw, wrong confirm",
+        "Submit"
+      ],
+      "expected": "Vietnamese errors; stays on form",
+      "limits": "Client validation; cannot prove zero API call"
+    },
+    {
+      "id": "AUTH-02",
+      "ac": "AC-112",
+      "case": "AUTH-02",
+      "trace": "AC-112",
+      "title": "Register valid credentials shows greeting",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Fill valid credentials",
+        "Submit"
+      ],
+      "expected": "Personal shows 'Xin chào, qa_134225'",
+      "limits": "UI assertions only"
+    },
+    {
+      "id": "AUTH-03",
+      "ac": "AC-112",
+      "case": "AUTH-03",
+      "trace": "AC-112",
+      "title": "Re-register same username shows duplicate error",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Logout",
+        "Register same username"
+      ],
+      "expected": "Duplicate error; cannot create again",
+      "limits": "UI assertions only"
+    },
+    {
+      "id": "AUTH-04",
+      "ac": "AC-113",
+      "case": "AUTH-04",
+      "trace": "AC-113",
+      "title": "Login wrong then correct password",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Switch to login",
+        "Wrong pw -> error",
+        "Correct pw -> greeting"
+      ],
+      "expected": "Wrong stays on form; correct shows greeting",
+      "limits": "UI assertions only"
+    },
+    {
+      "id": "AUTH-05",
+      "ac": "AC-114",
+      "case": "AUTH-05",
+      "trace": "AC-114",
+      "title": "Session survives reload; logout clears it",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Reload -> still logged",
+        "Logout + reload -> guest"
+      ],
+      "expected": "Persistent session; cleared after logout",
+      "limits": "UI assertions only"
+    },
+    {
+      "id": "AUTH-06",
+      "ac": "AC-112",
+      "case": "AUTH-06",
+      "trace": "AC-112",
+      "title": "Saved itineraries unchanged by login",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Count saved as guest",
+        "Login",
+        "Count again"
+      ],
+      "expected": "Same count",
+      "limits": "UI count only; storage writes not observed"
+    },
+    {
+      "id": "CHAT-01",
+      "ac": "AC-120",
+      "case": "CHAT-01",
+      "trace": "AC-120",
+      "title": "Guest sees login prompt, no chat",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Ensure guest",
+        "Open assistant"
+      ],
+      "expected": "Login prompt; no composer",
+      "limits": "UI assertions only"
+    },
+    {
+      "id": "CHAT-02",
+      "ac": "AC-120",
+      "case": "CHAT-02",
+      "trace": "AC-120",
+      "title": "POI assistant: hours and price",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Login",
+        "Khám phá -> detail -> Hỏi trợ lý",
+        "Ask hours/price"
+      ],
+      "expected": "Vietnamese AI response with disclaimer",
+      "limits": "AI content assessed manually from recorded text"
+    },
+    {
+      "id": "CHAT-03",
+      "ac": "AC-120",
+      "case": "CHAT-03",
+      "trace": "AC-120",
+      "title": "Off-scope question -> refusal or redirect",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "General assistant",
+        "Ask Hanoi weather"
+      ],
+      "expected": "AI refuses or redirects to catalog",
+      "limits": "AI content assessed manually; wording varies"
+    },
+    {
+      "id": "CHAT-04",
+      "ac": "AC-120",
+      "case": "CHAT-04",
+      "trace": "AC-120",
+      "title": "Network error then retry succeeds",
+      "given": "AI Travel with real API (AUTH_STORAGE=memory, Gemini free) on API 37",
+      "steps": [
+        "Remove adb reverse 3000",
+        "Send -> error",
+        "Restore",
+        "Retry -> response"
+      ],
+      "expected": "Error with retry; after restore retry works",
+      "limits": "Network via adb reverse toggle"
+    }
+  ]
+}
