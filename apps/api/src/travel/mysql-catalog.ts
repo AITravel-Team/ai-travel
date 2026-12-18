@@ -18,7 +18,9 @@ export function databasePool(): Pool {
     timezone: 'Z',
     multipleStatements: false,
     connectTimeout: 5000,
-    ...(process.env.DATABASE_SSL_CA ? { ssl: { ca: readFileSync(process.env.DATABASE_SSL_CA) } } : {}),
+    ...(process.env.DATABASE_SSL_CA_BASE64
+      ? {ssl:{ca:Buffer.from(process.env.DATABASE_SSL_CA_BASE64,'base64'),rejectUnauthorized:true}}
+      : process.env.DATABASE_SSL_CA ? { ssl: { ca: readFileSync(process.env.DATABASE_SSL_CA) } } : {}),
   });
 }
 export class MysqlCatalogRepository implements CatalogRepository {

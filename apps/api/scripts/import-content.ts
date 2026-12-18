@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import type {RowDataPacket} from 'mysql2/promise';
 import {databasePool,MysqlCatalogRepository} from '../src/travel/mysql-catalog';
 import {hash,validateDataset} from '../src/travel/catalog';
-import {assertLocalDatabase} from '../src/travel/database-readiness';
+import {assertImportDatabase} from '../src/travel/database-readiness';
 import {loadPlannerMetadata} from '../src/travel/planner-context';
 
 async function run(){
@@ -45,7 +45,7 @@ async function run(){
  }
  const pool=databasePool();
  try{
-  await assertLocalDatabase(pool);
+  await assertImportDatabase(pool);
   assert.equal(hash(await new MysqlCatalogRepository(pool).getRelease(version)),hash(release));
   const c=await pool.getConnection();
   try{

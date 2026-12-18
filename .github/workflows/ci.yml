@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   verify:
@@ -48,3 +48,94 @@ jobs:
         run: pnpm --filter @ai-travel/api build
       - name: Export Expo for Android, iOS and web
         run: pnpm --filter @ai-travel/mobile build
+
+  deployment_config:
+    name: Check demo configuration
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.config.outputs.ready }}
+    steps:
+      - id: config
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [[ -n "$RAILWAY_TOKEN" && -n "$VERCEL_TOKEN" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo '::warning::Deployment skipped. Configure RAILWAY_TOKEN and VERCEL_TOKEN.'
+            echo 'Deployment skipped. Add both deployment secrets, then run this workflow manually on main.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    name: Deploy demo
+    needs: deployment_config
+    if: needs.deployment_config.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: ai-travel-demo
+      cancel-in-progress: false
+    env:
+      EXPO_PUBLIC_API_URL: https://api-production-0462a32d.up.railway.app
+      WEB_URL: https://ai-travel-demo-alpha.vercel.app
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare isolated web export and tracked API files
+        run: |
+          corepack enable pnpm
+          pnpm install --frozen-lockfile
+          node deploy/export-web.cjs
+          cp -R apps/mobile/dist "$RUNNER_TEMP/site"
+          mkdir "$RUNNER_TEMP/server"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/server"
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund @railway/cli@5.90.8 vercel@69.5.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Deploy only the API and wait for this deployment
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/server"
+          project=0bcd70be-4790-41c5-982a-dfdc74a48de3
+          env_id=53bcf846-25a3-4bfe-bf69-0e621702d12c
+          service=7cbafc82-229b-488b-8aaf-357d118b9bfb
+          args=(--project "$project" --environment "$env_id" --service "$service")
+          id=$(railway up "${args[@]}" --detach --json --message "main $GITHUB_SHA" | jq -er '.deploymentId')
+          for attempt in {1..80}; do
+            status=$(railway deployment list "${args[@]}" --json | jq -r --arg id "$id" '.[] | select(.id==$id) | .status')
+            echo "$id $status"
+            case "$status" in
+              SUCCESS) break ;;
+              FAILED|CRASHED|REMOVED|SKIPPED|STOPPED|CANCELED) exit 1 ;;
+            esac
+            sleep 10
+          done
+          test "$status" = SUCCESS
+          curl -fsS --max-time 30 "$EXPO_PUBLIC_API_URL/health" | jq -e '.status=="ok"'
+          curl -fsS --max-time 30 "$EXPO_PUBLIC_API_URL/v1/catalog" | jq -e '.items | length>0'
+      - name: Publish only Expo static files to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_m420dIIxAZsSJxtQd3JuxaCM
+          VERCEL_PROJECT_ID: prj_aPtUwzjSzxlKrYPwBzJWCIi7Le2I
+        run: |
+          cd "$RUNNER_TEMP/site"
+          vercel deploy --prod --yes --scope minh-bb0b --token "$VERCEL_TOKEN"
+      - name: Check public routes and CORS
+        run: |
+          for path in / /trip-input /assistant; do
+            curl -fsS --max-time 30 "$WEB_URL$path" -o "$RUNNER_TEMP/page.html"
+            grep -qi 'AI Travel' "$RUNNER_TEMP/page.html"
+          done
+          curl -fsS --max-time 30 -H "Origin: $WEB_URL" -D "$RUNNER_TEMP/headers" -o /dev/null "$EXPO_PUBLIC_API_URL/v1/catalog"
+          grep -iF "access-control-allow-origin: $WEB_URL" "$RUNNER_TEMP/headers"
