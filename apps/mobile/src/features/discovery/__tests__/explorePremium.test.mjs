@@ -10,6 +10,11 @@ test('Explore search accepts Vietnamese without diacritics and multiple words', 
   assert.deepEqual(model.filterExplorePlaces(places,'pho co hoi an',null,null).map(p=>p.id), ['a']);
   assert.deepEqual(model.filterExplorePlaces(places,'bien da nang',null,null).map(p=>p.id), ['b']);
 });
+test('Explore search does not match partial syllables in unrelated editorial prose', () => {
+  const distractor = place('d','Sun World Bà Nà Hills','Đà Nẵng','vui chơi');
+  distractor.content.summary = 'Một trải nghiệm dành cho hành trình khám phá.';
+  assert.deepEqual(model.filterExplorePlaces([...places,distractor],'chợ hàn',null,null).map(p=>p.id), ['c']);
+});
 test('Explore local filters combine and unknown category yields honest empty', () => {
   assert.deepEqual(model.filterExplorePlaces(places,'','Đà Nẵng','mua sắm').map(p=>p.id), ['c']);
   assert.equal(model.filterExplorePlaces(places,'','Hội An','mua sắm').length,0);
