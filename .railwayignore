@@ -1,0 +1,14 @@
+.git/
+.github/
+.agents/
+docs/
+**/node_modules/
+**/dist/
+**/.env*
+**/.expo/
+**/*.log
+**/*.apk
+**/*.jks
+**/*.keystore
+**/android/
+**/ios/

@@ -4,7 +4,7 @@ if (origin.protocol !== 'https:' || origin.origin !== env.CORS_ORIGINS)
   throw Error('Expected one HTTPS web origin');
 if (!/^[a-z0-9-]+\.railway\.internal$/.test(env.DATABASE_HOST || '') ||
     env.DATABASE_NAME !== 'ai_travel_demo' || env.DATABASE_USER !== 'ai_travel_runtime' ||
-    !env.DATABASE_PASSWORD || env.AUTH_STORAGE === 'memory') throw Error('Check runtime database config');
+    !env.DATABASE_SSL_CA_BASE64 || !env.DATABASE_PASSWORD || env.AUTH_STORAGE === 'memory') throw Error('Check runtime database config');
 Object.assign(env, {
   HOST: '0.0.0.0', CATALOG_SOURCE: 'mysql',
   CATALOG_RELEASE_FILE: '../../data/poi/verification-20261211/releases/catalog150-planner71-20261211-v2/release.json',
