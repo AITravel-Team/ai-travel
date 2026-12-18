@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { validateDataset } from '../src/travel/catalog';
 import { databasePool, publishDataset } from '../src/travel/mysql-catalog';
-import { assertLocalDatabase } from '../src/travel/database-readiness';
+import { assertImportDatabase } from '../src/travel/database-readiness';
 
 async function main() {
   const file = process.argv[2];
@@ -16,7 +16,7 @@ async function main() {
   }
   const pool = databasePool();
   try {
-    await assertLocalDatabase(pool);
+    await assertImportDatabase(pool);
     await publishDataset(pool, value);
     console.log('Published immutable dataset release.');
   } finally {

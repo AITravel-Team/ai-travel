@@ -1,0 +1,10 @@
+[build]
+builder = "RAILPACK"
+buildCommand = "node deploy/web.cjs --check && pnpm --filter @ai-travel/domain build && pnpm --filter @ai-travel/mobile exec expo export --platform web"
+
+[deploy]
+startCommand = "node deploy/web.cjs"
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

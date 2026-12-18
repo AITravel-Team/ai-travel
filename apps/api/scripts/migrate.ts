@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { databasePool } from '../src/travel/mysql-catalog';
 import type { RowDataPacket } from 'mysql2/promise';
-import { assertLocalDatabase } from '../src/travel/database-readiness';
+import { assertImportDatabase } from '../src/travel/database-readiness';
 
 async function main() {
   if (!process.argv.includes('--apply'))
@@ -22,7 +22,7 @@ async function main() {
   const compatibleChecksums = new Set([checksum, digest(lf.replace(/\n/g, '\r\n'))]);
   const pool = databasePool();
   try {
-    await assertLocalDatabase(pool);
+    await assertImportDatabase(pool);
   } catch (error) {
     await pool.end();
     throw error;

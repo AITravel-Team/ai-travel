@@ -1,0 +1,7 @@
+[build]
+builder = "RAILPACK"
+buildCommand = "pnpm --filter @ai-travel/api build"
+
+[deploy]
+startCommand = "cd apps/api && node ../../deploy/bootstrap.cjs"
+restartPolicyType = "NEVER"
