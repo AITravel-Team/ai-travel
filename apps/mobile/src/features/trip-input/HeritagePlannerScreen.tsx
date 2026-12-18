@@ -38,14 +38,12 @@ const REGION_PHOTO_HEIGHT = 120;
 
 function Stepper({
   label,
-  quickValues,
   value,
   onChange,
   max,
   errorText,
 }: {
   label: string;
-  quickValues: readonly number[];
   value: string;
   onChange: (v: string) => void;
   max: number;
@@ -127,41 +125,6 @@ function Stepper({
             +
           </Text>
         </Pressable>
-      </View>
-
-      {/* Quick number chips */}
-      <View style={{ flexDirection: 'row', gap: t.spacing.xs, flexWrap: 'wrap' }}>
-        {quickValues.map((q) => {
-          const active = value === String(q);
-          return (
-            <Pressable
-              key={q}
-              accessibilityRole="button"
-              accessibilityLabel={`Chọn ${q} ${label === 'Số ngày' ? 'ngày' : 'người'}`}
-              onPress={() => onChange(String(q))}
-              style={{
-                minWidth: 48,
-                minHeight: t.layout.controlMinHeight,
-                paddingHorizontal: t.spacing.md,
-                borderRadius: t.radius.control,
-                borderWidth: 1,
-                borderColor: active ? t.color.action.primary : t.color.border.subtle,
-                backgroundColor: active ? t.color.surface.selected : t.color.surface.canvas,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text
-                style={{
-                  ...type.label,
-                  color: active ? t.color.action.primary : t.color.text.primary,
-                }}
-              >
-                {q} {label === 'Số ngày' ? 'ngày' : 'người'}
-              </Text>
-            </Pressable>
-          );
-        })}
       </View>
     </View>
   );
@@ -486,7 +449,6 @@ export function HeritagePlannerScreen({
             <View style={{ gap: t.spacing.md }}>
               <Stepper
                 label="Số ngày"
-                quickValues={[1, 2, 3]}
                 value={values.numberOfDays}
                 onChange={(v) => update('numberOfDays', v)}
                 max={3}
@@ -499,7 +461,6 @@ export function HeritagePlannerScreen({
               <View style={{ height: 1, backgroundColor: t.color.border.subtle }} />
               <Stepper
                 label="Số người"
-                quickValues={[1, 2, 4, 6, 10]}
                 value={values.travelerCount}
                 onChange={(v) => update('travelerCount', v)}
                 max={10}
