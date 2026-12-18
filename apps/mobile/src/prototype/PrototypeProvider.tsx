@@ -32,6 +32,7 @@ import {
   type Acknowledgment,
 } from '@ai-travel/domain';
 import { TravelApi, travelErrorMessage, blockedProposalMessage } from '../services/travelApi';
+import { EMPTY_EXPLORE_FILTERS, type ExploreFilterState } from '../features/discovery/exploreModel';
 const apiUrl = process.env.EXPO_PUBLIC_PLANNER_TEST50 === 'true' ? '' : process.env.EXPO_PUBLIC_API_URL?.trim() ?? '';
 const getApi = () =>
   new TravelApi(apiUrl, (text) =>
@@ -73,6 +74,7 @@ function usePrototypeState() {
   const itinerary = itineraryState?.currentItinerary ?? null;
   const receipt = itineraryState?.serverReceipt;
   const [archivedPresentation,setArchivedPresentation]=useState<ArchivedTripPresentation|null>(null);
+  const [exploreFilters, setExploreFilters] = useState<ExploreFilterState>(EMPTY_EXPLORE_FILTERS);
   function dispatchItinerary(action: ItineraryReducerAction) {
     setItineraryState((current) => {
       if (!current) return current;
@@ -413,6 +415,8 @@ function usePrototypeState() {
     draftActive,
     itineraryState,
     dispatchItinerary,
+    exploreFilters,
+    setExploreFilters,
   };
 }
 type State = ReturnType<typeof usePrototypeState>;
