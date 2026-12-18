@@ -1,21 +1,21 @@
-# Kiểm kê sản phẩm theo bằng chứng · `b5d9301`
+# Kiểm kê sản phẩm theo bằng chứng · `b819a70`
 
 Đọc theo [PRD](../../product/prd.md) và phụ lục [FR](../../product/prd-functional-requirements.md), [User Stories](../../product/user-stories.md), [AC](../../product/acceptance-criteria.md), [Traceability](../../product/requirements-traceability.md), [Final Requirements Review](../../product/final-requirements-review.md), [Decision Log](../../product/decision-log.md), [week-03-mvp-scope](../../product/week-03-mvp-scope.md), [Contract Draft v0.4](../../contracts/issue-37-contract-draft-v0.4.md) và Issue `#35–#44`. Định danh ưu tiên theo tài liệu từng cấp; Map bổ sung riêng (`US-029` / `AC-MAP-001..047`), không nâng thành Must. `FR-034..037` và chức năng hoãn (`FEAT-15`, `FEAT-20`) không tính vào mẫu số MVP.
 
-Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/main` `29c5338`): [`FULL_REGRESSION_REPORT.md`](FULL_REGRESSION_REPORT.md), [`GEMINI_RELIABILITY_REPORT.md`](GEMINI_RELIABILITY_REPORT.md), [`AC036_ACCEPTANCE_REPORT.md`](AC036_ACCEPTANCE_REPORT.md), [`FULL_E2E_TEST_REPORT.md`](FULL_E2E_TEST_REPORT.md), [`ACCESSIBILITY_OFFLINE_REPORT.md`](ACCESSIBILITY_OFFLINE_REPORT.md), [`MYSQL_FRESH_INSTALL_REPORT.md`](MYSQL_FRESH_INSTALL_REPORT.md). Chỉ tính `COMPLETE` khi có luồng quan sát được và logic/test đối ứng trong phạm vi kiểm tra mà không còn blocker chủ sở hữu hay thiết bị. `PARTIAL` gồm nhánh chỉ có unit/integration test hoặc chưa phủ hết mọi nền tảng/owner gate.
+Nguồn đối chiếu ở `b819a70` (`main` sau hợp nhất `PR #78`, `PR #79`, `PR #80`): [`FULL_REGRESSION_REPORT.md`](FULL_REGRESSION_REPORT.md), [`GEMINI_RELIABILITY_REPORT.md`](GEMINI_RELIABILITY_REPORT.md), [`AC036_ACCEPTANCE_REPORT.md`](AC036_ACCEPTANCE_REPORT.md), [`FULL_E2E_TEST_REPORT.md`](FULL_E2E_TEST_REPORT.md), [`ACCESSIBILITY_OFFLINE_REPORT.md`](ACCESSIBILITY_OFFLINE_REPORT.md), [`MYSQL_FRESH_INSTALL_REPORT.md`](MYSQL_FRESH_INSTALL_REPORT.md), [`OWNER_AND_HARDWARE_CHECKLIST.md`](OWNER_AND_HARDWARE_CHECKLIST.md). Chỉ tính `COMPLETE` khi có luồng quan sát được và logic/test đối ứng trong phạm vi kiểm tra mà không còn blocker chủ sở hữu hay thiết bị. `PARTIAL` gồm nhánh chỉ có unit/integration test hoặc chưa phủ hết mọi nền tảng/owner gate.
 
-**Cập nhật quan trọng từ `155a455` → `b5d9301`:**
-- **`FEAT-04 / FR-003 / US-003 / AC-007..009` (`Should`):** chuyển từ `NOT_IMPLEMENTED` → **`COMPLETE`** nhờ thuật toán gợi ý xác định theo tag catalog tại [`apps/mobile/src/features/discovery/exploreModel.ts`](../../../apps/mobile/src/features/discovery/exploreModel.ts), [`HeritageExploreScreen.tsx`](../../../apps/mobile/src/features/discovery/HeritageExploreScreen.tsx), kiểm thử [`discoveryV5.test.mjs`](../../../apps/mobile/tests/components/discoveryV5.test.mjs) và xác minh trực tiếp trên Release APK `b5d9301`.
-- **`FEAT-07 / FR-009 / US-009 / AC-036` (`Should`):** chuyển từ `FAILED` → **`PARTIAL`** (sửa `pilot-run.ts`, pilot `12×3` trên `b5d9301` đạt `36/36` không lỗi và `AC-036 = 30/30 (100%)`, mean `92.98%`; giữ `PARTIAL` vì `formalAcceptance` chờ M08/M10/M01 phê duyệt threshold chính thức). **Không còn hạng mục `FAILED` nào trong MVP.**
-- **`P2 Could` (`FEAT-05 / AC-010..012` lọc giá vé và `FEAT-16 / AC-074..076` thay thế 1 POI):** giữ **`NOT_IMPLEMENTED`**, hoãn đúng nguyên tắc MVP chờ PO opt-in tường minh sau khi đóng `G1–G6`.
-- **`PD-02` (`AC-100`), `G1` bản quyền ảnh (`AC-001`), Issue `#37` (`M03/M08/M09`), thiết bị vật lý Android/iPhone & nghe TalkBack con người (`P4.07/P4.09`):** giữ **`BLOCKED`** cho tới khi có xác nhận chính thức.
+**Cập nhật quan trọng từ `b5d9301` → `b819a70` (`PR #78`, `#79`, `#80`):**
+- **`FEAT-05 / FR-004 / US-004 / AC-010..012` (`Could`):** chuyển từ `NOT_IMPLEMENTED` → **`COMPLETE`** sau khi PO phê duyệt mở phạm vi P2 (`PR #79`, `4834b8f`): phân loại giá theo người (`known-zero`, `estimated-zero`, `paid`, `unknown`), không coi `unknown` là `0 đ`, đồng bộ bộ lọc Explore ↔ Map, kiểm thử `discoveryV5.test.mjs` và xác minh trực tiếp trên Release APK `b819a70`.
+- **`FEAT-16 / FR-022 / US-018 / AC-074..076` (`Could`):** chuyển từ `NOT_IMPLEMENTED` → **`COMPLETE`** sau khi PO phê duyệt mở phạm vi P2 (`PR #80`, `b819a70`): thay thế POI 1:1 trong `SC04_DraftEditingView` bằng catalog thật, vô hiệu hóa check/ack cũ (`AC-075`), chặn thiếu dữ liệu qua `unknown` (`AC-076`), hiển thị diff 1:1 + tác động `CostLedger` trên `SC05`, kiểm thử `itineraryReducer.test.mjs` / `validation.test.mjs` / `itineraryScreens.test.mjs` và xác minh trực tiếp trên Release APK `b819a70`.
+- **Không còn hạng mục `NOT_IMPLEMENTED` hoặc `FAILED` nào trong MVP.**
+- **`PD-02` (`AC-100`), `G1` bản quyền ảnh (`AC-001`), Issue `#37` (`M03/M08/M09`), `G5` (`AC-036` threshold), thiết bị vật lý Android/iPhone & nghe TalkBack con người (`P4.07/P4.09`):** giữ **`BLOCKED` / `PARTIAL`** cho tới khi có xác nhận chính thức theo [`OWNER_AND_HARDWARE_CHECKLIST.md`](OWNER_AND_HARDWARE_CHECKLIST.md).
 
 | Nhóm | Tổng | Must | Should | Could | Map |
 | --- | --- | --- | --- | --- | --- |
-| FEAT | `3/27 (11.1%)` | `0/12 (0.0%)` | `2/10 (20.0%)` | `1/5 (20.0%)` | — |
-| FR | `4/33 (12.1%)` | `1/17 (5.9%)` | `2/10 (20.0%)` | `1/5 (20.0%)` | `0/1 (0.0%)` |
-| US | `4/29 (13.8%)` | `1/13 (7.7%)` | `2/10 (20.0%)` | `1/5 (20.0%)` | `0/1 (0.0%)` |
-| AC | `53/158 (33.5%)` | `26/67 (38.8%)` | `11/30 (36.7%)` | `3/14 (21.4%)` | `13/47 (27.7%)` |
+| FEAT | `5/27 (18.5%)` | `0/12 (0.0%)` | `2/10 (20.0%)` | `3/5 (60.0%)` | — |
+| FR | `6/33 (18.2%)` | `1/17 (5.9%)` | `2/10 (20.0%)` | `3/5 (60.0%)` | `0/1 (0.0%)` |
+| US | `6/29 (20.7%)` | `1/13 (7.7%)` | `2/10 (20.0%)` | `3/5 (60.0%)` | `0/1 (0.0%)` |
+| AC | `59/158 (37.3%)` | `26/67 (38.8%)` | `11/30 (36.7%)` | `9/14 (64.3%)` | `13/47 (27.7%)` |
 
 > Lưu ý: Tỷ lệ `COMPLETE` bảo thủ không cộng gộp `PARTIAL` (nơi code + unit/integration test đã chạy xanh nhưng còn thiếu owner gate/physical hardware/audited runtime edge case). Xem chi tiết `PARTIAL` vs `BLOCKED` từng mã bên dưới.
 
@@ -27,7 +27,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | FEAT-02 | Danh mục và chi tiết POI kiểm soát | Must | BLOCKED | FR-001 (`G1` bản quyền ảnh & verified fields còn mở) |
 | FEAT-03 | Tìm kiếm và lọc catalog | Should | PARTIAL | FR-002 |
 | FEAT-04 | Gợi ý khám phá theo sở thích | Should | **COMPLETE** | FR-003 (`b5d9301` implemented, unit+component tested & Release APK verified) |
-| FEAT-05 | Lọc POI theo ngân sách | Could | NOT_IMPLEMENTED | FR-004 (Deferred pending PO opt-in after core MVP & `G1–G6`) |
+| FEAT-05 | Lọc POI theo ngân sách | Could | **COMPLETE** | FR-004 (`PR #79` `4834b8f`: `exploreModel.ts`, `mapModel.ts`, `discoveryV5.test.mjs` & APK `b819a70` E2E PASS) |
 | FEAT-06 | Tạo lịch bằng AI thật qua backend | Must | PARTIAL | FR-007, FR-008 |
 | FEAT-07 | Cá nhân hóa lịch theo sở thích | Should | **PARTIAL** | FR-009 (Technical `30/30 = 100%` PASS trên `b5d9301`; chờ M08/M10/M01 duyệt threshold) |
 | FEAT-08 | Sắp lịch theo thời gian/ngân sách/phương tiện | Should | PARTIAL | FR-010 |
@@ -38,7 +38,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | FEAT-13 | Cảnh báo dự toán vượt ngân sách | Should | PARTIAL | FR-016 |
 | FEAT-14 | Chỉnh sửa nhiều tên và giờ trong draft | Must | PARTIAL | FR-017, FR-020, FR-021 |
 | FEAT-15 | Thêm/xóa cấu trúc hoạt động | Won't | POST_MVP | Hoãn theo scope |
-| FEAT-16 | Thay thế một POI | Could | NOT_IMPLEMENTED | FR-022 (Deferred pending PO opt-in after core MVP & `G1–G6`) |
+| FEAT-16 | Thay thế một POI | Could | **COMPLETE** | FR-022 (`PR #80` `b819a70`: `poiReplaceModel.ts`, `SC04_DraftEditingView.tsx`, `ReviewConfirmationPanel.tsx` & APK `b819a70` E2E PASS) |
 | FEAT-17 | Validation và Confirmation Gate | Must | PARTIAL | FR-018, FR-019 |
 | FEAT-18 | Kiểm tra giờ mở cửa | Must | PARTIAL | FR-032 |
 | FEAT-19 | Kiểm tra thời gian di chuyển | Should | PARTIAL | FR-011 |
@@ -60,7 +60,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | FR-001 | Xem catalog và chi tiết có nguồn | Must | BLOCKED | FEAT-02 · US-001 |
 | FR-002 | Tìm và lọc trong catalog | Should | PARTIAL | FEAT-03 · US-002 |
 | FR-003 | Gợi ý khám phá theo tag sở thích | Should | **COMPLETE** | FEAT-04 · US-003 (`b5d9301`) |
-| FR-004 | Lọc giá POI có đơn vị rõ | Could | NOT_IMPLEMENTED | FEAT-05 · US-004 |
+| FR-004 | Lọc giá POI có đơn vị rõ | Could | **COMPLETE** | FEAT-05 · US-004 (`PR #79`, `4834b8f`) |
 | FR-005 | Nhập và kiểm tra nhu cầu chuyến đi | Must | BLOCKED | FEAT-01 · US-005 |
 | FR-006 | Nhập tổng ngân sách nhóm và xem bình quân | Must | COMPLETE | FEAT-01 · US-006 |
 | FR-007 | Tạo lịch bằng AI thật qua backend | Must | PARTIAL | FEAT-06 · US-007, US-013 |
@@ -78,7 +78,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | FR-019 | Xác nhận đã xem lại proposal/draft có soft result | Must | PARTIAL | FEAT-17 · US-013, US-016 |
 | FR-020 | Review và atomic batch confirmation | Must | PARTIAL | FEAT-14 · US-016 |
 | FR-021 | Bỏ draft có xác nhận | Must | PARTIAL | FEAT-14 · US-017 |
-| FR-022 | Thay thế POI một-một trong draft | Could | NOT_IMPLEMENTED | FEAT-16 · US-018 |
+| FR-022 | Thay thế POI một-một trong draft | Could | **COMPLETE** | FEAT-16 · US-018 (`PR #80`, `b819a70`) |
 | FR-023 | Lưu thủ công đúng record | Must | PARTIAL | FEAT-21 · US-013, US-019 |
 | FR-024 | Danh sách và mở đúng chuyến đã lưu | Must | PARTIAL | FEAT-22 · US-019, US-020 |
 | FR-025 | Đọc lịch local khi mất mạng | Must | PARTIAL | FEAT-25 · US-020 |
@@ -98,7 +98,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | US-001 | Hiểu địa điểm từ thông tin có nguồn | Must | BLOCKED | FR-001 · `HeritageDetailScreen` · Catalog71 v2 + attribution. Quyền ảnh/verified fields còn mở Gate `G1`. |
 | US-002 | Thu hẹp địa điểm bằng tìm kiếm và bộ lọc | Should | PARTIAL | FR-002 · `HeritageExploreScreen` · Tìm và lọc có kết quả, reset, cache tab Explore mượt không loading lại. |
 | US-003 | Hiểu vì sao địa điểm phù hợp sở thích | Should | **COMPLETE** | FR-003 · `exploreModel` / `HeritageExploreScreen` · Gợi ý deterministic theo tag catalog, không gán ngầm khi rỗng, cảnh báo thiếu coverage + APK E2E PASS (`b5d9301`). |
-| US-004 | Lọc giá địa điểm mà không hiểu sai ngân sách | Could | NOT_IMPLEMENTED | FR-004 · Could hoãn chờ PO opt-in. |
+| US-004 | Lọc giá địa điểm mà không hiểu sai ngân sách | Could | **COMPLETE** | FR-004 · `PR #79` (`4834b8f`) & APK `b819a70` E2E PASS |
 | US-005 | Khai báo chuyến đi hợp lệ | Must | BLOCKED | FR-005 · `validateTripInput` / `HeritagePlannerScreen` · CTA Step 1 đã dock ở `b5d9301`; `AC-111` còn TalkBack nghe thực tế & thiết bị thật. |
 | US-006 | Nhập tổng ngân sách cả nhóm | Must | COMPLETE | FR-006 · `HeritagePlannerScreen` · VI-1 tổng nhóm; bỏ basis-switch cũ. |
 | US-007 | Nhận lịch AI thật đã được kiểm độc lập | Must | PARTIAL | FR-007, FR-018, FR-032 · `ProposalReviewScreen` · Pilot `36/36` & live APK VI-1 PASS; giữ mở review #37. |
@@ -112,7 +112,7 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | US-015 | Biết bản sửa có đủ điều kiện xác nhận hay không | Must | PARTIAL | FR-018, FR-032 · `core.ts` · Xung đột cứng chặn Confirm thực tế trên APK; `G5`/review #37 mở. |
 | US-016 | Review và xác nhận toàn bộ nhóm thay đổi | Must | PARTIAL | FR-019, FR-020 · `ItineraryModule` · Atomic confirm & ack gate kiểm chứng trên APK. |
 | US-017 | Bỏ hoặc tiếp tục bản nháp một cách an toàn | Must | PARTIAL | FR-021 · `ItineraryModule` · Hủy/tiếp tục draft giữ dữ liệu trên APK. |
-| US-018 | Thay một điểm dừng với kiểm tra lại | Could | NOT_IMPLEMENTED | FR-022 · Could hoãn chờ PO opt-in. |
+| US-018 | Thay một điểm dừng với kiểm tra lại | Could | **COMPLETE** | FR-022 · `PR #80` (`b819a70`) & APK `b819a70` E2E PASS |
 | US-019 | Lưu rồi tìm lại đúng chuyến trên thiết bị | Must | PARTIAL | FR-023, FR-024 · `SavedItineraryScreen` · Save/update/list `35/35` storage tests + APK cold start; `run-as` `b5d9301` chỉ trên build debuggable. |
 | US-020 | Đọc chuyến đã lưu khi mất mạng | Must | PARTIAL | FR-024, FR-025 · `SavedItineraryScreen` · APK cold-start offline + reconnect recovery PASS (`b5d9301`). |
 | US-021 | Đặt tên để nhận ra chuyến đã lưu | Should | PARTIAL | FR-026 · `SavedItineraryScreen` · APK đổi tên, trim NFC, `35/35` storage tests PASS. |
@@ -138,9 +138,9 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | AC-007 | Gợi ý có căn cứ tag | Should | **COMPLETE** | US-003 · TC-W4-007 (`b5d9301`) |
 | AC-008 | Sở thích rỗng không mặc định | Should | **COMPLETE** | US-003 · TC-W4-008 (`b5d9301`) |
 | AC-009 | Tag thiếu coverage | Should | **COMPLETE** | US-003 · TC-W4-009 (`b5d9301`) |
-| AC-010 | Lọc giá cùng đơn vị | Could | NOT_IMPLEMENTED | US-004 · TC-W4-010 |
-| AC-011 | Giá unknown không thành rẻ | Could | NOT_IMPLEMENTED | US-004 · TC-W4-011 |
-| AC-012 | Thiếu unit không so sai | Could | NOT_IMPLEMENTED | US-004 · TC-W4-012 |
+| AC-010 | Lọc giá cùng đơn vị | Could | **COMPLETE** | US-004 · TC-W4-010 (`PR #79`, `b819a70` APK PASS) |
+| AC-011 | Giá unknown không thành rẻ | Could | **COMPLETE** | US-004 · TC-W4-011 (`PR #79`, `b819a70` APK PASS) |
+| AC-012 | Thiếu unit không so sai | Could | **COMPLETE** | US-004 · TC-W4-012 (`PR #79`, `b819a70` APK PASS) |
 | AC-013 | Gửi nhu cầu đúng phạm vi | Must | COMPLETE | US-005 · TC-W4-013 |
 | AC-014 | Chặn thiếu hoặc sai required | Must | COMPLETE | US-005 · TC-W4-014 |
 | AC-015 | Biên days và people đã duyệt | Must | COMPLETE | US-005 · TC-W4-015 |
@@ -202,9 +202,9 @@ Nguồn đối chiếu ở `b5d9301` (`feat/mvp-final-completion` trên `origin/
 | AC-071 | Bỏ draft sau xác nhận | Must | COMPLETE | US-017 · TC-W4-071 |
 | AC-072 | Tiếp tục sửa giữ bản nháp | Must | COMPLETE | US-017 · TC-W4-072 |
 | AC-073 | Response muộn không hồi sinh draft | Must | PARTIAL | US-017 · TC-W4-073 |
-| AC-074 | Replace một-một và review hệ quả | Could | NOT_IMPLEMENTED | US-018 · TC-W4-074 |
-| AC-075 | Replace invalidate check | Could | NOT_IMPLEMENTED | US-018 · TC-W4-075 |
-| AC-076 | POI mới thiếu required data | Could | NOT_IMPLEMENTED | US-018 · TC-W4-076 |
+| AC-074 | Replace một-một và review hệ quả | Could | **COMPLETE** | US-018 · TC-W4-074 (`PR #80`, `b819a70` APK PASS) |
+| AC-075 | Replace invalidate check | Could | **COMPLETE** | US-018 · TC-W4-075 (`PR #80`, `b819a70` APK PASS) |
+| AC-076 | POI mới thiếu required data | Could | **COMPLETE** | US-018 · TC-W4-076 (`PR #80`, `b819a70` APK PASS) |
 | AC-077 | Manual save new hoặc update đúng record | Must | COMPLETE | US-019 · TC-W4-077 |
 | AC-078 | Write fail giữ dữ liệu để retry | Must | PARTIAL | US-019 · TC-W4-078 |
 | AC-079 | Chọn đúng record để mở | Must | COMPLETE | US-019 · TC-W4-079 |

@@ -2,11 +2,11 @@
 artifact: master-execution-tracker
 title: "AI Travel — Master Execution Tracker (P0–P9 Final Completion)"
 date: 2026-12-18
-baseline_commit: b5d930119ec335a7a17a84a1937e275457509dd7
+baseline_commit: b819a70734a78821e73a06c3669792c02636f47b
 overall_status: COMPLETED_WITH_BLOCKERS
 ---
 
-# Master Execution Tracker (`b5d9301`)
+# Master Execution Tracker (`b819a70`)
 
 **Valid Statuses:** `TODO` | `IN_PROGRESS` | `PASS` | `FAIL` | `BLOCKED` | `NOT_RUN` | `PENDING_REVIEW` | `PENDING_MERGE` | `DONE`
 
@@ -19,7 +19,7 @@ overall_status: COMPLETED_WITH_BLOCKERS
 | P0-4 | Phase 4 (P0) | Review Issue `#37` Contract v0.4 (`CONTRACT-01/02/03`) & fix `ContentController` throwing raw NestJS errors as `'INTERNAL_ERROR'` | P0 | `#37`, `#43` | `AC-023–073` | `G2`, `G4` | **PENDING_REVIEW** | `API_CONTRACT_REVIEW_REPORT.md`, `api test` `116/116 PASS` | `apps/api/src/travel/content.controller.ts`, `content.controller.test.ts` | `b68e8ed` | Pending PR | `M03`/`M08`/`M09` formal contract sign-off on `#37`; `G1` & `PD-02` open | Owner sign-offs on `#37`, `G1`, `PD-02` |
 | P1-5 | Phase 5 (P1) | Fix `QA-APK-OBS-02` (`<StatusBar style="dark" />`), `QA-APK-OBS-01` (docked Step 1 CTA), verify `font_scale=1.5/2.0` & true Offline Cold-Start + Reconnect on `b5d9301` APK | P0 | `#39`, `#40`, `#44` | `AC-084–086`, `AC-111` | `G6` | **BLOCKED** (Human TalkBack pending; Offline Cold-Start PASS) | `ACCESSIBILITY_OFFLINE_REPORT.md` | `apps/mobile/src/app/_layout.tsx`, `HeritagePlannerScreen.tsx` | `b5d9301` | Pending PR | Human audible TalkBack check + debuggable `run-as` `b5d9301` storage fault probe | M10 TalkBack check |
 | P1-6 | Phase 6 (P1) | Implement `FEAT-04 / FR-003 / US-003 / AC-007..009` deterministic Explore preference matching with grounded reasons, empty default, and scarce-coverage notice | P0 | `#35` | `AC-007–009` | `G6` | **DONE** | `discoveryV5.test.mjs` PASS inside `328/328` + live APK `AC007/008/009` PASS | `exploreModel.ts`, `HeritageDestinationCard.tsx`, `HeritageExploreScreen.tsx`, `ExploreScreen.tsx`, `discoveryV5.test.mjs` | `b5d9301` | Pending PR | None | Merge PR |
-| P2-7 | Phase 7 (P2) | Price filter (`FEAT-05 / FR-004 / US-004 / AC-010..012`) | P1-6 | `#35` | `AC-010–012` | `G7` | **BLOCKED** (Scope governance) | `PRODUCT_FEATURE_GAP_AUDIT.md` | — | — | — | Deferred `Could` pending explicit `M01` opt-in after `G1–G6` | PO decision needed |
-| P2-8 | Phase 8 (P2) | 1:1 POI replace in Draft (`FEAT-16 / FR-022 / US-018 / AC-074..076`) | P1-6 | `#41` | `AC-074–076` | `G7` | **BLOCKED** (Scope governance) | `PRODUCT_FEATURE_GAP_AUDIT.md` | — | — | — | Deferred `Could` pending explicit `M01` opt-in after `G1–G6` | PO decision needed |
-| P9 | Phase 9 | Full Regression across Domain (`19/19`), API (`116/116`), Mobile (`328/328`, `165/165`, `35/35`, `114/114`), Web (`15` bundles), `dataset:validate`, `audit.test.mjs` (`4/4`), `audit.mjs` (`729/729`, `0` fail) | P0–P1 | `#35–#44` | All | `G1–G8` | **PASS** | `FULL_REGRESSION_REPORT.md` | — | `b5d9301` | Pending PR | None | Re-run `audit.mjs` & final reports commit |
-| FINAL | Final | Publish all 12 completion docs (`MASTER_FINAL_COMPLETION_REPORT.md` etc.), push `feat/mvp-final-completion`, keep `main` & `stash@{0}` intact | P9 | `#35–#44` | All | `G1–G8` | **DONE** (`COMPLETED_WITH_BLOCKERS`) | All `12` docs in `docs/reports/mvp-completion/` | `docs/reports/mvp-completion/*` | Pending final commit | `feat/mvp-final-completion` | Owner gates `G1–G7` | PO reviews & merges PR |
+| P2-7 | Phase 7 (P2) | Price filter (`FEAT-05 / FR-004 / US-004 / AC-010..012`) synced Explore ↔ Map | P1-6 | `#35` | `AC-010–012` | `G7` | **DONE** | `PRODUCT_FEATURE_GAP_AUDIT.md`, `FULL_E2E_TEST_REPORT.md` | `discoveryPresentation.ts`, `exploreModel.ts`, `mapModel.ts`, `PrototypeProvider.tsx`, `HeritageExploreScreen.tsx`, `MapScreen.tsx`, `discoveryV5.test.mjs` | `80cf38a` | Merged `#79` (`4834b8f`) | None | Verified on `b819a70` APK |
+| P2-8 | Phase 8 (P2) | 1:1 POI replace in Draft (`FEAT-16 / FR-022 / US-018 / AC-074..076`) | P1-6 | `#41` | `AC-074–076` | `G7` | **DONE** | `PRODUCT_FEATURE_GAP_AUDIT.md`, `FULL_E2E_TEST_REPORT.md` | `poiReplaceModel.ts`, `itineraryReducer.ts`, `validation.ts`, `SC04_DraftEditingView.tsx`, `ReviewConfirmationPanel.tsx`, `itineraryScreens.test.mjs` | `9ffaf25` | Merged `#80` (`b819a70`) | None | Verified on `b819a70` APK |
+| P9 | Phase 9 | Full Regression on `b819a70`: Domain (`19/19`), API (`116/116`), Mobile (`333/333`, `168/168`, `35/35`, `116/116`), `dataset:validate`, `audit.test.mjs` (`4/4`), `audit.mjs`, APK `b819a70` E2E | P0–P2 | `#35–#44` | All | `G1–G8` | **PASS** | `FULL_REGRESSION_REPORT.md`, `FULL_E2E_TEST_REPORT.md` | — | `b819a70` | Merged `#78`, `#79`, `#80` | None | Final acceptance docs PR |
+| FINAL | Final | Publish updated completion docs + `OWNER_AND_HARDWARE_CHECKLIST.md`, keep `main` & `stash@{0}` intact | P9 | `#35–#44` | All | `G1–G8` | **DONE** (`COMPLETED_WITH_BLOCKERS`) | `MASTER_FINAL_COMPLETION_REPORT.md` | `docs/reports/mvp-completion/*` | Pending merge | `docs/mvp-p2-final-acceptance` | Owner gates `G1–G7` | Merge final docs PR into `main` |

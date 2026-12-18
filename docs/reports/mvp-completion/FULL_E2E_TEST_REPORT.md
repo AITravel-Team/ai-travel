@@ -1,12 +1,12 @@
 ---
 artifact: full-e2e-test-report
-title: "AI Travel — Full End-to-End Integration Test Report (b5d9301 Release APK)"
+title: "AI Travel — Full End-to-End Integration Test Report (b5d9301 & b819a70 Release APK)"
 date: 2026-12-18
-baseline_commit: b5d930119ec335a7a17a84a1937e275457509dd7
+baseline_commit: b819a70734a78821e73a06c3669792c02636f47b
 status: PASS_EMULATOR_WITH_PHYSICAL_DEVICE_LIMITATION
 ---
 
-# Full End-to-End Integration Test Report (`b5d9301` Release APK)
+# Full End-to-End Integration Test Report (`b5d9301` & `b819a70` Release APK)
 
 ## 1. Build & Device Under Test
 
@@ -39,4 +39,21 @@ status: PASS_EMULATOR_WITH_PHYSICAL_DEVICE_LIMITATION
 
 - **No physical Android device or iPhone** was available (`NOT_TESTED`); emulator verification covers `1080×2400` API 36 emulator behavior only.
 - **Map external routing app handoff (`AC-MAP-019`)** & **emulator GPS live stream fix (`MAP_GPS_SETTLED_COORDS`)**: emulator without Play Services FusedLocation stream timed out into the approved retry/list-usable state (`AC-MAP-037`). External Google Maps / OS app launch requires real hardware validation.
-- **Exact Next Action:** M10 executes real-device Android/iPhone & external-map handoff checks on `b5d9301` before closing Gate `G6`.
+- **External routing / physical hardware:** See [`OWNER_AND_HARDWARE_CHECKLIST.md`](OWNER_AND_HARDWARE_CHECKLIST.md) §4 before closing Gate `G6`.
+
+## 5. Delta P2 Release APK E2E (`b819a70` — `FEAT-05` & `FEAT-16`)
+
+Sau khi hợp nhất `PR #79` (`feat/p2-price-filter`, `4834b8f`) và `PR #80` (`feat/p2-poi-replace`, `b819a70`) vào `main`, đã build lại **standalone Release APK mới** trên `D:\qa` và chạy kiểm thử E2E trực tiếp trên `Pixel_8a_QA` (`emulator-5554`) kết nối backend API thật cổng `3009` (`AI_SAMPLE_FALLBACK_ENABLED=false`, Gemini thật):
+
+- **APK `b819a70`:** `D:\qa\apps\mobile\android\app\build\outputs\apk\release\app-release.apk` (`106,345,398` bytes, SHA-256 `31DAAADD83F1316C37407AB142B25E602957380EABA9C13E1400189E5CCE118E`).
+- **`FEAT-05` (Explore Price Filter + Map Sync — `AC-010..012`):**
+  - Explore hiển thị đủ các chip lọc giá theo người (`Tất cả giá`, `0 đ / Miễn phí`, `≤ 150.000 đ/người`, `> 150.000 đ/người`, `Chưa rõ giá / đơn vị` — `FEAT05_CHIPS_VISIBLE: true`).
+  - Chọn `0 đ / Miễn phí` và `≤ 150.000 đ/người` hiển thị cảnh báo phân biệt giá vé/người với tổng ngân sách và tách các POI chưa rõ giá thay vì coi là `0 đ` (`AC010_AC011_FREE_NOTICE: true`, `AC010_UNDER_150K_ACTIVE: true`).
+  - Chọn `Chưa rõ giá / đơn vị` xác nhận thông báo `không coi là 0 đ` (`AC011_AC012_UNKNOWN_FILTER: true`).
+  - Nhấn `Xem trên bản đồ` giữ đồng bộ filter giá giữa Explore và Map (`FEAT05_MAP_SYNCED_OK: true`).
+- **`FEAT-16` (Draft 1:1 POI Replacement — `AC-074..076`):**
+  - Planner `VI-1` gọi Gemini thật settle thành công (`VI1_GEMINI_SETTLED: true`) -> mở Draft Editor (`Phố cổ Hội An`) thấy nút `Đổi địa điểm` (`FEAT16_REPLACE_BTN_VISIBLE: true`).
+  - Mở modal `Chọn địa điểm thay thế (1:1)` hiển thị catalog thật kèm giá, thời lượng, giờ mở cửa (`FEAT16_MODAL_OPENED: true`), chọn `Ngũ Hành Sơn (catalog150-004)` -> cập nhật 1:1 trong draft (`FEAT16_ACT1_UPDATED_IN_DRAFT: Ngũ Hành Sơn CHANGED: true`) và bật `Kiểm tra & xem lại` (`FEAT16_CHECK_ENABLED: true`).
+  - Màn `Xem lại thay đổi` (`SC05`) hiển thị diff `Hoạt động 1 · Địa điểm (1:1)` (`Phố cổ Hội An (catalog150-001)` -> `Ngũ Hành Sơn (catalog150-004)`) và `Tác động dự toán sau thay đổi: 640.000 – 1.190.000 VND` (`FEAT16_SC05_1TO1_DIFF: true`, `FEAT16_SC05_COST_IMPACT: true`).
+  - Chặn `Xác nhận` trước khi ack (`FEAT16_SC05_BLOCKED_BEFORE_ACK: true`), sau ack cho phép Confirm (`FEAT16_CONFIRM_ENABLED_AFTER_ACK: true`), Timeline cập nhật `Ngũ Hành Sơn` (`FEAT16_TIMELINE_SHOWS_REPLACED_POI: true`), lưu thành công (`SAVED_OK: true`).
+- **Offline Cold-Start & Stability trên `b819a70`:** Đổi tên thành `DaNang_P2_QA` (`RENAMED_OK: true`), `ACTIVE_PROTECTED: true`, tắt Wi-Fi/Data + gỡ `adb reverse` + `force-stop` -> mở lạnh vẫn giữ nguyên `DaNang_P2_QA` và `Ngũ Hành Sơn` (`OFFLINE_HOME_ERR: true`, `OFFLINE_SAVED_PRESERVED: true`, `OFFLINE_REPLACED_POI_PRESERVED: true`), bật lại mạng phục hồi Home (`ONLINE_RECOVERY_LIVE: true`), `CRASH_LOG_EMPTY: true`.
