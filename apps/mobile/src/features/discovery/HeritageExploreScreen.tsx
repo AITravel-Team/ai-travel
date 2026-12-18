@@ -10,50 +10,28 @@ import { Chip, EmptyState } from '../../components/ui/V5Primitives';
 import { v5 } from '../../theme';
 import { presentDiscoveryCatalog } from './discoveryPresentation';
 import {
-  EMPTY_EXPLORE_FILTERS,
   EXPLORE_PREFERENCE_OPTIONS,
-  EXPLORE_PRICE_FILTER_OPTIONS,
-  evaluatePriceFilterNotice,
   exploreCategory,
   filterExplorePlaces,
   recommendExplorePlaces,
-  type ExploreFilterState,
-  type ExplorePriceFilter,
 } from './exploreModel';
 import { DiscoveryCatalogStatus } from './DiscoveryCatalog';
 import { HeritageDestinationGrid, RegionPicker } from './HeritageDestinationCard';
-export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap,navigation,search,initialPreferences,preferenceOptions,filterState,onFilterStateChange}:ExploreScreenProps){
-  const type=useComponentTypography();
-  const [localFilters,setLocalFilters]=useState<ExploreFilterState>(EMPTY_EXPLORE_FILTERS);
-  const activeFilters=filterState??localFilters;
-  const [preferences,setPreferences]=useState<string[]>(()=>(initialPreferences?[...initialPreferences]:[]));const [limit,setLimit]=useState(8);
-  const updateFilters=(patch:Partial<ExploreFilterState>)=>{
-    const next:ExploreFilterState={...activeFilters,...patch};
-    if(!filterState)setLocalFilters(next);
-    onFilterStateChange?.(next);
-  };
-  const value=search?.query??activeFilters.query;
-  const region=activeFilters.region;
-  const category=activeFilters.category;
-  const priceFilter=activeFilters.priceFilter;
+export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap,navigation,search,initialPreferences,preferenceOptions}:ExploreScreenProps){
+  const type=useComponentTypography();const [query,setQuery]=useState('');const [region,setRegion]=useState<string|null>(null);const [category,setCategory]=useState<string|null>(null);const [preferences,setPreferences]=useState<string[]>(()=>(initialPreferences?[...initialPreferences]:[]));const [limit,setLimit]=useState(8);
   const places=state.status==='ready'?presentDiscoveryCatalog(state.catalog):[];
   const options=preferenceOptions??EXPLORE_PREFERENCE_OPTIONS;
-  const filtered=filterExplorePlaces(places,value,region,category,priceFilter);
-  const priceNotice=evaluatePriceFilterNotice(places,priceFilter);
+  const value=search?.query??query;const filtered=filterExplorePlaces(places,value,region,category);
   const recommendation=recommendExplorePlaces(filtered,preferences,options);
   const hasPrefs=recommendation.selectedTags.length>0;
-  const results=Boolean(value.trim()||region||category||priceFilter);
+  const results=Boolean(value.trim()||region||category);
   const {colors:c,space:s}=v5;
   const categories=[...new Set(places.map(exploreCategory))].sort();
   const clear=()=>{
-    updateFilters(EMPTY_EXPLORE_FILTERS);search?.onQueryChange('');setPreferences([]);setLimit(8);
+    setQuery('');search?.onQueryChange('');setRegion(null);setCategory(null);setPreferences([]);setLimit(8);
   };
   const togglePref=(tag:string)=>{
     setPreferences(curr=>curr.includes(tag)?curr.filter(x=>x!==tag):[...curr,tag]);
-    setLimit(8);
-  };
-  const togglePrice=(id:ExplorePriceFilter)=>{
-    updateFilters({priceFilter:priceFilter===id?null:id});
     setLimit(8);
   };
   return <HeritagePage navigation={navigation}>
@@ -64,8 +42,8 @@ export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap
       </View>
       {onOpenMap&&<TextAction label="Bản đồ" accessibilityLabel="Xem trên bản đồ" onPress={onOpenMap}/>}
     </View>
-    <HeritageSearchBar value={value} onChange={v=>{updateFilters({query:v});setLimit(8);search?.onQueryChange(v);}}/>
-    <RegionPicker value={region} onChange={r=>{updateFilters({region:r});setLimit(8);}}/>
+    <HeritageSearchBar value={value} onChange={v=>{setQuery(v);setLimit(8);search?.onQueryChange(v);}}/>
+    <RegionPicker value={region} onChange={r=>{setRegion(r);setLimit(8);}}/>
     {places.length>0&&<View style={{gap:s.xs}}>
       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:s.sm}}>
         <Text accessibilityRole="header" style={{...type.label,color:c.secondary}}>Gợi ý theo sở thích · tùy chọn</Text>
@@ -76,30 +54,13 @@ export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap
           onPress={()=>togglePref(item.tag)}/>)}
       </View>
     </View>}
-    {places.length>0&&<View style={{gap:s.xs}}>
-      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:s.sm}}>
-        <Text accessibilityRole="header" style={{...type.label,color:c.secondary}}>Mức giá tham khảo · VND/người</Text>
-        {priceFilter!==null&&<TextAction label="Bỏ lọc giá" onPress={()=>{updateFilters({priceFilter:null});setLimit(8);}}/>}
-      </View>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:s.sm}}>
-        <Chip label="Tất cả giá" selected={priceFilter===null} onPress={()=>{updateFilters({priceFilter:null});setLimit(8);}}/>
-        {EXPLORE_PRICE_FILTER_OPTIONS.map(item=><Chip key={item.id} label={item.label} selected={priceFilter===item.id}
-          onPress={()=>togglePrice(item.id)}/>)}
-      </View>
-      {priceNotice&&<FeedbackBanner
-        severity="info"
-        message={priceNotice.message}
-        actionLabel="Bỏ lọc giá"
-        onAction={()=>{updateFilters({priceFilter:null});setLimit(8);}}
-      />}
-    </View>}
     {categories.length>0&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:s.sm}}>
-      <Chip label="Mọi danh mục" selected={!category} onPress={()=>{updateFilters({category:null});setLimit(8);}}/>
+      <Chip label="Mọi danh mục" selected={!category} onPress={()=>{setCategory(null);setLimit(8);}}/>
       {categories.map(item=><Chip key={item} label={item} selected={category===item}
-        onPress={()=>{updateFilters({category:category===item?null:item});setLimit(8);}}/>)}
+        onPress={()=>{setCategory(category===item?null:item);setLimit(8);}}/>)}
     </View>}
     <DiscoveryCatalogStatus state={state} onRetry={onRetry}/>
-    {(!!value||region!==null||category!==null||priceFilter!==null||hasPrefs)&&<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
+    {(!!value||region!==null||category!==null||hasPrefs)&&<View style={{flexDirection:'row',alignItems:'center',gap:s.sm}}>
       <Text accessibilityLiveRegion="polite" style={{...type.bodyStrong,flex:1,color:c.primary}}>
         {places.length>0?(hasPrefs?recommendation.items.length:filtered.length)+' địa điểm phù hợp':''}
       </Text>
@@ -122,12 +83,12 @@ export function HeritageExploreScreen({state,onRetry,onOpenDestination,onOpenMap
       {!filtered.length?<EmptyState title="Chưa có địa điểm phù hợp" detail="Thử từ khóa khác hoặc xóa bộ lọc."/>:<>
         <HeritageDestinationGrid items={filtered.slice(0,limit)} onOpen={onOpenDestination}/>
         {filtered.length>limit&&<TextAction label="Xem thêm địa điểm" onPress={()=>setLimit(limit+8)}/>}
-        <Text style={{...type.caption,color:c.secondary}}>Chi phí tham khảo theo từng địa điểm, không phải tổng ngân sách chuyến đi.</Text>
+        <Text style={{...type.caption,color:c.secondary}}>Chi phí tham khảo từ danh mục, chưa cập nhật theo thời gian thực.</Text>
       </>}
     </>:categories.map(item=><View key={item} style={{gap:s.md}}>
       <Text accessibilityRole="header" style={{...type.section,color:c.primary}}>{item}</Text>
       <HeritageDestinationGrid items={places.filter(p=>exploreCategory(p)===item).slice(0,4)} onOpen={onOpenDestination}/>
-      <TextAction label={'Xem tất cả · '+item} onPress={()=>{updateFilters({category:item});setLimit(8);}}/>
+      <TextAction label={'Xem tất cả · '+item} onPress={()=>{setCategory(item);setLimit(8);}}/>
     </View>))}
   </HeritagePage>;
 }
