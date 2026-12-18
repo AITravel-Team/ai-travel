@@ -25,12 +25,12 @@ export function RegionPicker({value,onChange,all='Tất cả'}:{
   </View>;
 }
 
-export function HeritageDestinationCard({place,onOpen,wide=false}:{place:DiscoveryPlace;onOpen:(id:string)=>void;wide?:boolean}) {
+export function HeritageDestinationCard({place,onOpen,wide=false,reason}:{place:DiscoveryPlace;onOpen:(id:string)=>void;wide?:boolean;reason?:string}) {
   const type=useComponentTypography();
   const {colors:c,space:s}=v5;
   const address=place.content?.address?.trim();
   return <Pressable accessibilityRole="button" accessibilityLabel={'Khám phá '+place.name}
-    accessibilityHint={[place.region,place.priceText].filter(Boolean).join('. ')}
+    accessibilityHint={[reason,place.region,place.priceText].filter(Boolean).join('. ')}
     onPress={()=>onOpen(place.id)} style={({pressed})=>({
       flexDirection:wide?'row':'column',minHeight:v5.touch,borderRadius:v5.radius.card,
       overflow:'hidden',backgroundColor:pressed?c.successSurface:c.surface,borderWidth:1,borderColor:c.divider,
@@ -41,18 +41,19 @@ export function HeritageDestinationCard({place,onOpen,wide=false}:{place:Discove
     <View style={{flexGrow:1,flexShrink:1,minWidth:0,padding:s.md,gap:s.xs,justifyContent:'center'}}>
       <Text style={{...type.caption,color:c.brand}}>{exploreCategory(place)}</Text>
       <Text style={{...type.section,...v5.type.headlineSmall,color:c.text}}>{place.name}</Text>
+      {!!reason&&<Text style={{...type.caption,color:c.primary}}>{reason}</Text>}
       <Text style={{...type.caption,color:c.secondary}}>{wide&&address?address:place.region}</Text>
       <Text style={{...type.label,color:c.primary}}>{place.priceText}</Text>
     </View>
   </Pressable>;
 }
 
-export function HeritageDestinationGrid({items,onOpen,tiles=false}:{
-  items:readonly DiscoveryPlace[];onOpen:(id:string)=>void;tiles?:boolean;
+export function HeritageDestinationGrid({items,onOpen,tiles=false,reasonsById}:{
+  items:readonly DiscoveryPlace[];onOpen:(id:string)=>void;tiles?:boolean;reasonsById?:Readonly<Record<string,string>>;
 }) {
   return <View style={{gap:v5.space.md,flexDirection:tiles?'row':'column',flexWrap:tiles?'wrap':'nowrap'}}>
     {items.map(place=><View key={place.id} style={tiles?{flexBasis:145,flexGrow:1}:undefined}>
-      <HeritageDestinationCard place={place} onOpen={onOpen} wide={!tiles}/>
+      <HeritageDestinationCard place={place} onOpen={onOpen} wide={!tiles} reason={reasonsById?.[place.id]}/>
     </View>)}
   </View>;
 }

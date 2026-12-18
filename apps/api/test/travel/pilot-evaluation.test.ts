@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {preparePilot} from '../../src/travel/pilot-lock';
-import {relevance,pilotJobs,assertPilotLock,scorePilotResponse,summarizePilot} from '../../src/travel/pilot-evaluation';
+import {relevance,pilotJobs,assertPilotLock,scorePilotResponse,summarizePilot,rescorePilotRecords} from '../../src/travel/pilot-evaluation';
 import {TravelService} from '../../src/travel/travel.service';
 import {hash} from '../../src/travel/catalog';
 import {testRelease,input} from './fixtures';
@@ -130,4 +130,19 @@ test('AC-036 prefers matching IDs without pruning, retries once and preserves us
   assert.equal(calls,['improve','refuse'].includes(scenario)?2:1);
   assert.equal(result.itinerary.days[0]?.activities[0]?.poiId,['improve','already-matched'].includes(scenario)?'synthetic-02':'synthetic-01');
  }
+});
+
+test('rescorePilotRecords maps catalog POI tags from the lock dataset to compute AC-036 fit without calling Gemini',async()=>{
+ const m=manifest();m.cases[0]!.input.optionalPreferences=['Di sản'];
+ const rel=testRelease();rel.pois[0]!.tags=['HERITAGE'];rel.manifestHash=hash(rel.pois);
+ const l=preparePilot(m,rel,context);const job=pilotJobs(l)[0]!;
+ const service=new TravelService({getRelease:async()=>rel},{generate:async()=>({kind:'CANDIDATE',candidate:{days:[{dayNumber:1,activities:[{poiId:'synthetic-01',name:'Synthetic test POI',start:'09:00',end:'09:30'}]}]}})},()=>Date.parse('2026-12-04T00:00:00Z'));
+ const res=await service.generate({requestId:'rescore-test',datasetVersion:rel.releaseId,tripInput:job.test.input});
+ assert.equal(res.outcome,'proposal');if(res.outcome!=='proposal')return;
+ const {checkId,status,conflicts,requiredChecks,costLedger,...target}=res.validation;
+ const checked=await service.check({...target,requestId:'rescore-check',itinerary:res.itinerary});
+ const rescored=rescorePilotRecords(l,[{jobId:job.id,response:res,independentCheck:checked}]);
+ assert.equal(rescored.summary.relevanceSummary.evaluated,1);
+ assert.equal(rescored.summary.relevanceSummary.passed,1);
+ assert.equal(rescored.records[0]?.score?.fit?.ratio,1);
 });

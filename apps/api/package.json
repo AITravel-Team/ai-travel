@@ -18,7 +18,8 @@
     "dataset:prepare": "pnpm --filter @ai-travel/domain build && node --import tsx scripts/prepare-dataset.ts",
     "db:smoke": "pnpm --filter @ai-travel/domain build && node --env-file-if-exists=.env --import tsx scripts/db-smoke.ts --rollback-only",
     "pilot:preflight": "pnpm --filter @ai-travel/domain build && node --env-file-if-exists=.env --import tsx scripts/pilot-preflight.ts",
-    "pilot:run": "pnpm --filter @ai-travel/domain build && node --env-file-if-exists=.env --import tsx scripts/pilot-run.ts"
+    "pilot:run": "pnpm --filter @ai-travel/domain build && node --env-file-if-exists=.env --import tsx scripts/pilot-run.ts",
+    "pilot:rescore": "pnpm --filter @ai-travel/domain build && node --import tsx scripts/pilot-rescore.ts"
   },
   "dependencies": {
     "@ai-travel/domain": "workspace:*",

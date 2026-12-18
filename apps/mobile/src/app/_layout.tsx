@@ -4,13 +4,13 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PrototypeProvider } from '../prototype/PrototypeProvider';
 export default function RootLayout() {
-  const path = usePathname();
+  usePathname();
   return (
     <SafeAreaProvider>
       <BrandFontProvider>
         <PrototypeProvider>
           <Stack screenOptions={{ headerShown: false, gestureEnabled: false }} />
-          <StatusBar style={path === '/' ? 'light' : 'dark'} />
+          <StatusBar style="dark" />
         </PrototypeProvider>
       </BrandFontProvider>
     </SafeAreaProvider>
